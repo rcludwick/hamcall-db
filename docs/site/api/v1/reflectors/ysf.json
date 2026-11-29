@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1728,
-  "generated": "2026-11-28",
+  "count": 1731,
+  "generated": "2026-11-29",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1198,6 +1198,22 @@
       "source": "dvref"
     },
     {
+      "country": "US",
+      "dashboard": "https://urf.kr9rk.com",
+      "description": "URF104",
+      "dial": {
+        "host": "urf.kr9rk.com",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "00104",
+      "license": "CC-BY-4.0",
+      "name": "URF104",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "KR9RK / Lakeshore Radio Association"
+    },
+    {
       "country": "BR",
       "dashboard": "https://ref105.dstar.com.br/",
       "description": "REF105",
@@ -1982,7 +1998,7 @@
     },
     {
       "country": "US",
-      "dashboard": "https://xlx217.dynamic-dns.net",
+      "dashboard": "http://xlx217.dynamic-dns.net:8363",
       "description": "URF217",
       "dial": {
         "host": "xlx217.dynamic-dns.net",
@@ -6228,10 +6244,10 @@
     },
     {
       "country": "ES",
-      "dashboard": "https://qsoforgeysf.ddns.net",
+      "dashboard": "https://ysf.qsoforge.es",
       "description": "Alicante",
       "dial": {
-        "host": "qsoforgeysf.ddns.net",
+        "host": "ysf.qsoforge.es",
         "kind": "ysf",
         "port": 42000
       },
@@ -6490,6 +6506,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "NMGBT-439275RPT P25 to YSF"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://urfsem.n9ald.radio",
+      "description": "URFSEM",
+      "dial": {
+        "host": "urfsem.n9ald.radio",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "08573",
+      "license": "CC-BY-4.0",
+      "name": "URFSEM",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "IT",
@@ -6855,22 +6886,6 @@
     },
     {
       "country": "US",
-      "dashboard": "https://urf.kr9rk.com",
-      "description": "URF104",
-      "dial": {
-        "host": "urf.kr9rk.com",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "10104",
-      "license": "CC-BY-4.0",
-      "name": "URF104",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "KR9RK / Lakeshore Radio Association"
-    },
-    {
-      "country": "US",
       "description": "AD8G",
       "dial": {
         "host": "ysf10169.ad8g.net",
@@ -7131,7 +7146,7 @@
       "name": "URF969",
       "network": "ysf",
       "source": "dvref",
-      "sponsor": "K0CKS / RRARC"
+      "sponsor": "K\u00d8CKS"
     },
     {
       "country": "UA",
@@ -12540,6 +12555,22 @@
     },
     {
       "country": "DE",
+      "dashboard": "https://ysf-deutschland.de",
+      "description": "Koeln-Aachen",
+      "dial": {
+        "host": "ysf-deutschland.de",
+        "kind": "ysf",
+        "port": 42341
+      },
+      "id": "26441",
+      "license": "CC-BY-4.0",
+      "name": "Koeln-Aachen",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "DC9VQ"
+    },
+    {
+      "country": "DE",
       "dashboard": "https://xlx850.bm262.de/ysf-de-inselfreunde/",
       "description": "BM-TG26444",
       "dial": {
@@ -16606,12 +16637,12 @@
     },
     {
       "country": "KR",
-      "dashboard": "http://dvref.ddnsfree.com/ysf841",
+      "dashboard": "http://dvref.duckdns.org/xlxd/",
       "description": "YSF841",
       "dial": {
         "host": "158.180.80.27",
         "kind": "ysf",
-        "port": 42001
+        "port": 42000
       },
       "id": "35691",
       "license": "CC-BY-4.0",
@@ -16622,12 +16653,12 @@
     },
     {
       "country": "KR",
-      "dashboard": "https://dvmq.ddnsfree.com/ysf182/",
+      "dashboard": "https://dvmq.ddnsfree.com/xlxd/",
       "description": "YSF182",
       "dial": {
         "host": "168.107.6.135",
         "kind": "ysf",
-        "port": 42001
+        "port": 42000
       },
       "id": "35692",
       "license": "CC-BY-4.0",
@@ -17858,6 +17889,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "Lookout Mountain Amateur Radio Community"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://fcs003.xreflector.net/#",
+      "description": "FCS003-56",
+      "dial": {
+        "host": "fcs003.xreflector.net",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "43422",
+      "license": "CC-BY-4.0",
+      "name": "Fwy-Circle",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "Freeway Digital Radio Group"
     },
     {
       "country": "US",

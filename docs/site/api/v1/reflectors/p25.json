@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 491,
-  "generated": "2026-11-28",
+  "count": 493,
+  "generated": "2026-11-29",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -71,21 +71,6 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "Place holder"
-    },
-    {
-      "country": "US",
-      "dashboard": "https://urf.kr9rk.com",
-      "dial": {
-        "host": "urf.kr9rk.com",
-        "kind": "p25",
-        "port": 41000
-      },
-      "id": "10104",
-      "license": "CC-BY-4.0",
-      "name": "URF104",
-      "network": "p25",
-      "source": "dvref",
-      "sponsor": "KR9RK / Lakeshore Radio Association"
     },
     {
       "country": "GB",
@@ -345,6 +330,22 @@
       "sponsor": "none"
     },
     {
+      "country": "US",
+      "dashboard": "https://urf.kr9rk.com",
+      "description": "<p>KR9RK multi-mode reflector. &nbsp;Linked to our repeaters daily @ 5PM CST/DST for the Happy Hour Un-Net.</p>",
+      "dial": {
+        "host": "urf.kr9rk.com",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "104",
+      "license": "CC-BY-4.0",
+      "name": "URF104",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "KR9RK / Lakeshore Radio Association"
+    },
+    {
       "country": "AU",
       "dashboard": "http://pacificp25.repeaters.info",
       "description": "<p>10400 Pacific P25</p>",
@@ -594,7 +595,7 @@
     {
       "country": "US",
       "dashboard": "http://urf.k0cks.com",
-      "description": "<p>RRARC K0CKS Reflector</p>",
+      "description": "<p>K&Oslash;CKS URF All-Mode Reflector</p>",
       "dial": {
         "host": "urf.k0cks.com",
         "kind": "p25",
@@ -605,7 +606,7 @@
       "name": "URF969",
       "network": "p25",
       "source": "dvref",
-      "sponsor": "K0CKS / RRARC"
+      "sponsor": "K\u00d8CKS"
     },
     {
       "country": "US",
@@ -714,6 +715,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "N7MKY David Hunter"
+    },
+    {
+      "country": "AR",
+      "dashboard": "https://p25-digilaplata.ddns.net/",
+      "dial": {
+        "host": "p25-digilaplata.ddns.net",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "13",
+      "license": "CC-BY-4.0",
+      "name": "P25 Digi La Plata",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "LU1DQU"
     },
     {
       "country": "US",
@@ -1338,7 +1354,7 @@
     },
     {
       "country": "US",
-      "dashboard": "https://xlx217.dynamic-dns.net",
+      "dashboard": "http://xlx217.dynamic-dns.net:8363",
       "description": "<p>Minimalist multimode XLX reflector supporting D-STAR, DMR, M17, NXDN, P25, and YSF.</p>\r\n<p style=\"padding-left: 40px;\">Module A has full transcoding</p>\r\n<p style=\"padding-left: 40px;\">All other modules are mode specific</p>",
       "dial": {
         "host": "xlx217.dynamic-dns.net",
@@ -7086,6 +7102,21 @@
       "id": "850",
       "license": "CC-BY-4.0",
       "name": "US-HAMLINK",
+      "network": "p25",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://urfsem.n9ald.radio",
+      "description": "<p>Under development and <strong>not </strong>in production at this time.&nbsp;&nbsp;</p>",
+      "dial": {
+        "host": "urfsem.n9ald.radio",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "8573",
+      "license": "CC-BY-4.0",
+      "name": "URFSEM",
       "network": "p25",
       "source": "dvref"
     },
