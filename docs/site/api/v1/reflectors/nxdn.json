@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 445,
-  "generated": "2026-11-28",
+  "count": 447,
+  "generated": "2026-11-29",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -23,21 +23,6 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "GR-Kenwood NXDN"
-    },
-    {
-      "country": "US",
-      "dashboard": "https://urf.kr9rk.com",
-      "dial": {
-        "host": "urf.kr9rk.com",
-        "kind": "nxdn",
-        "port": 41400
-      },
-      "id": "10104",
-      "license": "CC-BY-4.0",
-      "name": "URF104",
-      "network": "nxdn",
-      "source": "dvref",
-      "sponsor": "KR9RK / Lakeshore Radio Association"
     },
     {
       "country": "US",
@@ -114,6 +99,22 @@
       "source": "dvref"
     },
     {
+      "country": "US",
+      "dashboard": "https://urf.kr9rk.com",
+      "description": "<p>KR9RK multi-mode reflector. &nbsp;Linked to our repeaters daily @ 5PM CST/DST for the Happy Hour Un-Net.</p>",
+      "dial": {
+        "host": "urf.kr9rk.com",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "104",
+      "license": "CC-BY-4.0",
+      "name": "URF104",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "KR9RK / Lakeshore Radio Association"
+    },
+    {
       "country": "AU",
       "dashboard": "http://pacific.nxref.org",
       "description": "<p>Pacific NXDN TG 10400</p>",
@@ -164,7 +165,7 @@
     {
       "country": "US",
       "dashboard": "http://urf.k0cks.com",
-      "description": "<p>RRARC K0CKS Reflector</p>",
+      "description": "<p>K&Oslash;CKS URF All-Mode Reflector</p>",
       "dial": {
         "host": "urf.k0cks.com",
         "kind": "nxdn",
@@ -175,7 +176,7 @@
       "name": "URF969",
       "network": "nxdn",
       "source": "dvref",
-      "sponsor": "K0CKS / RRARC"
+      "sponsor": "K\u00d8CKS"
     },
     {
       "country": "US",
@@ -935,7 +936,7 @@
     },
     {
       "country": "BE",
-      "dashboard": "http://213.219.147.227:61309/NXDNReflector-Dashboard2/index.php",
+      "dashboard": "http://213.219.147.227:61544/NXDNReflector-Dashboard2/index.php",
       "dial": {
         "host": "213.219.147.227",
         "kind": "nxdn",
@@ -1135,7 +1136,7 @@
     },
     {
       "country": "US",
-      "dashboard": "https://xlx217.dynamic-dns.net",
+      "dashboard": "http://xlx217.dynamic-dns.net:8363",
       "description": "<p>Minimalist multimode XLX reflector supporting D-STAR, DMR, M17, NXDN, P25, and YSF.</p>\r\n<p style=\"padding-left: 40px;\">Module A has full transcoding</p>\r\n<p style=\"padding-left: 40px;\">All other modules are mode specific</p>",
       "dial": {
         "host": "xlx217.dynamic-dns.net",
@@ -1854,9 +1855,9 @@
     },
     {
       "country": "GB",
-      "dashboard": "https://www.qsos.uk",
+      "dashboard": "https://dashboard.m0xyn.radio",
       "dial": {
-        "host": "185.109.168.75",
+        "host": "nxdn.m0xyn.radio",
         "kind": "nxdn",
         "port": 41400
       },
@@ -1897,6 +1898,20 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "M0UPM"
+    },
+    {
+      "country": "GB",
+      "dashboard": "http://nxdn23522.dyndns.org",
+      "dial": {
+        "host": "nxdn23522.dyndns.org",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "23522",
+      "license": "CC-BY-4.0",
+      "name": "CLancs-Raynet",
+      "network": "nxdn",
+      "source": "dvref"
     },
     {
       "country": "GB",
@@ -6467,6 +6482,21 @@
       "id": "850",
       "license": "CC-BY-4.0",
       "name": "US-HAMLINK",
+      "network": "nxdn",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://urfsem.n9ald.radio",
+      "description": "<p>Under development and <strong>not </strong>in production at this time.&nbsp;&nbsp;</p>",
+      "dial": {
+        "host": "urfsem.n9ald.radio",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "8573",
+      "license": "CC-BY-4.0",
+      "name": "URFSEM",
       "network": "nxdn",
       "source": "dvref"
     },
