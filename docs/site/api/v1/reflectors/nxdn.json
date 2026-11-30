@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 447,
-  "generated": "2026-11-29",
+  "count": 449,
+  "generated": "2026-11-30",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1244,7 +1244,7 @@
     {
       "country": "IT",
       "dashboard": "http://xlx390.ddns.net:8087",
-      "description": "<p><strong>Rete multiprotocollo IT AOT ONDA TELEMANICA</strong></p>\r\n<p><strong>I nostri accessi:</strong></p>\r\n<p>DMR BM 22206</p>\r\n<p>XLX390 B</p>\r\n<p>NXDN 22206</p>\r\n<p>YSF 41403</p>\r\n<p>WIRES-X 41403</p>\r\n<p>YCS 22206-89</p>\r\n<p>Allstarlink 57714</p>\r\n<p>PEANUT XLX390B</p>\r\n<p>ECHOLINKIQ6PP-L (NODE: 234855)</p>\r\n<p>Le dashboard : http://185.203.119.229/db.php</p>",
+      "description": "<p><strong>Rete multiprotocollo IT AOT ONDA TELEMANICA</strong></p>\r\n<p><strong>I nostri accessi:</strong></p>\r\n<p>DMR BM 22206</p>\r\n<p>XLX390 B</p>\r\n<p>NXDN 22206</p>\r\n<p>YSF 41403</p>\r\n<p>WIRES-X 41403</p>\r\n<p>YCS 22206-89</p>\r\n<p>Allstarlink 57714</p>\r\n<p>PEANUT XLX390B</p>\r\n<p>ECHOLINKIQ6PP-L (NODE: 234855)</p>\r\n<p>Le dashboard : http://xlx390.ddns.net:8080/index.php</p>",
       "dial": {
         "host": "xlx390.ddns.net",
         "kind": "nxdn",
@@ -2198,6 +2198,22 @@
       "name": "Smolensk Obl. Digital network",
       "network": "nxdn",
       "source": "dvref"
+    },
+    {
+      "country": "UA",
+      "dashboard": "https://xlxd257.uw0wu.com/nxdn",
+      "description": "<p>NXDN talkgroup 257 of the Ukrainian XLX257 multiprotocol reflector. It is bridged to XLX257 module A (UA National), which also links BrandMeister TG 2555, YSF 96005, D-STAR XLX257 A and the other modes of XLX257. Sysop: UW0WU. Dashboard: <a href=\"https://xlxd257.uw0wu.com/\" target=\"_blank\" rel=\"noopener noreferrer\">https://xlxd257.uw0wu.com/</a></p>",
+      "dial": {
+        "host": "45.89.91.89",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "257",
+      "license": "CC-BY-4.0",
+      "name": "UA National - XLX257-A - BM TG2555",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "UW0WU"
     },
     {
       "country": "BY",
@@ -4294,6 +4310,21 @@
     },
     {
       "country": "US",
+      "dashboard": "http://xrf245.pennlinkgroup.com/nxdnA/",
+      "description": "<p>External NXDN Reflector, transcoded to DMR, and linked to XLX045A for Talk Group 31425 - Pennsylvania Cross Mode Talk Group.</p>",
+      "dial": {
+        "host": "54.85.206.3",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "31425",
+      "license": "CC-BY-4.0",
+      "name": "31425",
+      "network": "nxdn",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
       "dashboard": "http://nxdn.ridigitallink.net",
       "dial": {
         "host": "18.219.32.21",
@@ -5445,21 +5476,6 @@
       "sponsor": "LIVINGSTON AMATEUR RADIO KLUB"
     },
     {
-      "country": "PL",
-      "dashboard": "http://185.174.14.75/",
-      "dial": {
-        "host": "185.174.14.75",
-        "kind": "nxdn",
-        "port": 41401
-      },
-      "id": "51000",
-      "license": "CC-BY-4.0",
-      "name": "NXDN-51000 Poland",
-      "network": "nxdn",
-      "source": "dvref",
-      "sponsor": "NXDN-51000 Poland"
-    },
-    {
       "country": "PH",
       "dashboard": "https://dx8wmg.org/nxdn/",
       "description": "<p>DX8WMG NXDN to Multi-Mode Bridge</p>",
@@ -5597,6 +5613,22 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "KY4VC"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://xrf245.pennlinkgroup.com/nxdnE",
+      "description": "<p>External NXDN Reflector transcoded to DMR, and &nbsp;linked to URF045E</p>",
+      "dial": {
+        "host": "54.85.206.3",
+        "kind": "nxdn",
+        "port": 41401
+      },
+      "id": "545",
+      "license": "CC-BY-4.0",
+      "name": "545",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "PennLInk Group"
     },
     {
       "country": "GB",

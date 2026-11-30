@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 493,
-  "generated": "2026-11-29",
+  "count": 496,
+  "generated": "2026-11-30",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -179,6 +179,20 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "WE0FUN Fun Machine Linked Repeater System"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://xlx216.km8v.com/index.php?show=p25",
+      "dial": {
+        "host": "xlx216.km8v.com",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "10216",
+      "license": "CC-BY-4.0",
+      "name": "216 Cleveland",
+      "network": "p25",
+      "source": "dvref"
     },
     {
       "country": "US",
@@ -1449,7 +1463,7 @@
       "dashboard": "https://p25.is0.org/",
       "description": "<p>IT Sardinia - linked TG 22202 BrandMeister</p>",
       "dial": {
-        "host": "p25.is0.org",
+        "host": "94.32.71.16",
         "kind": "p25",
         "port": 41000
       },
@@ -1949,6 +1963,22 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "UA3LTS"
+    },
+    {
+      "country": "UA",
+      "dashboard": "https://xlxd257.uw0wu.com/p25",
+      "description": "<p>P25 talkgroup 257 of the Ukrainian XLX257 multiprotocol reflector. It is bridged to XLX257 module A (UA National), which also links BrandMeister TG 2555, YSF 96005, D-STAR XLX257 A and the other modes of XLX257. Sysop: UW0WU. Dashboard:&nbsp;<a href=\"https://xlxd257.uw0wu.com/\" target=\"_blank\" rel=\"noopener noreferrer\">https://xlxd257.uw0wu.com/</a></p>",
+      "dial": {
+        "host": "45.89.91.89",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "257",
+      "license": "CC-BY-4.0",
+      "name": "UA National - XLX257-A - BM TG2555",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "UW0WU"
     },
     {
       "country": "BY",
@@ -6728,6 +6758,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "LW2HAH - Bell Ville"
+    },
+    {
+      "country": "AR",
+      "dashboard": "https://xlx.argentinanetwork.ar",
+      "dial": {
+        "host": "xlx.argentinanetwork.ar",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "7223",
+      "license": "CC-BY-4.0",
+      "name": "Argentina Network",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "LW6EMN"
     },
     {
       "country": "BR",
