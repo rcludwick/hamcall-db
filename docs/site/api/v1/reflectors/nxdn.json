@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 449,
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -918,6 +918,20 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "nxdn-almere Welkom en veel plezier"
+    },
+    {
+      "country": "TH",
+      "dial": {
+        "host": "xlx8ac.hs8ac.com",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "20570",
+      "license": "CC-BY-4.0",
+      "name": "HS8AC Chumphon",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "HS8AC"
     },
     {
       "country": "GR",
@@ -4863,6 +4877,22 @@
     },
     {
       "country": "US",
+      "dashboard": "http://m17mke.ddns.net/urf/",
+      "description": "<p>Milwaukee, Wisconsin Universal Digital Voice Reflector. Module D provides cross-mode digital voice communications between M17, DMR, YSF, P25 and NXDN using software-based transcoding. Open to all licensed amateur radio operators worldwide.</p>\r\n<p>Operated by N9KRG.</p>",
+      "dial": {
+        "host": "m17mke.ddns.net",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "41417",
+      "license": "CC-BY-4.0",
+      "name": "URFMKE",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "N9KRG"
+    },
+    {
+      "country": "US",
       "dial": {
         "host": "tada-p25.mywire.org",
         "kind": "nxdn",
@@ -5844,22 +5874,6 @@
       "sponsor": "Place holder"
     },
     {
-      "country": "IT",
-      "dashboard": "http://89.46.75.115/2007-NXDN/",
-      "description": "<div class=\"row\">\r\n<div class=\"col-9\">\r\n<div class=\"card\">\r\n<div class=\"card-header\">\r\n<h3>2007 DXGROUP NXDN Reflector</h3>\r\n</div>\r\n<p>Gruppo OM Parco Giochi - 2007-DXGROUP</p>\r\n<p>NXDN #65100 - DMR #7065100 ( Gateway &lt;--&gt; DMR2NXDN ) - YSF #68800</p>\r\n<p>&nbsp;</p>\r\n<p>Dedicato a Diego IK2ZEM</p>\r\n</div>\r\n</div>\r\n</div>",
-      "dial": {
-        "host": "89.46.75.115",
-        "kind": "nxdn",
-        "port": 41400
-      },
-      "id": "65100",
-      "license": "CC-BY-4.0",
-      "name": "65100",
-      "network": "nxdn",
-      "source": "dvref",
-      "sponsor": "2007 DX GRoup"
-    },
-    {
       "country": "US",
       "dashboard": "http://45.33.22.225:4000/",
       "dial": {
@@ -6337,21 +6351,6 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "Uruguay Link"
-    },
-    {
-      "country": "ES",
-      "dashboard": "https://qsoforgenxdn.ddns.net",
-      "description": "<p>San vicente del raspeig, Alicante</p>",
-      "dial": {
-        "host": "qsoforgenxdn.ddns.net",
-        "kind": "nxdn",
-        "port": 41400
-      },
-      "id": "7575",
-      "license": "CC-BY-4.0",
-      "name": "ALICANTE",
-      "network": "nxdn",
-      "source": "dvref"
     },
     {
       "country": "US",

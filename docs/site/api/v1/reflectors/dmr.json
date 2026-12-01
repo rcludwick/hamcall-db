@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 193,
-  "generated": "2026-11-30",
+  "count": 195,
+  "generated": "2026-12-01",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -3194,7 +3194,31 @@
     {
       "country": "US",
       "dashboard": "https://cluster.nc4es.org",
-      "description": "<p>NC4ES Workgroup Cluster Radio System:</p>\r\n<p>Our mission is to ensure the delivery of healthcare services that protect the health and well-being of the residents and guests of North Carolina before, during, and after events that may overwhelm the healthcare system.</p>",
+      "description": "<p>NC4ES Workgroup Cluster Radio System:</p>\r\n<p>Our mission is to ensure the delivery of healthcare services that protect the health and well-being of the residents and guests of North Carolina before, during, and after events that may overwhelm the healthcare system.</p>\r\n<p>Network password is NC4ES</p>",
+      "dial": {
+        "host": "cluster.nc4es.org",
+        "kind": "mmdvm",
+        "port": 62030,
+        "requires": [
+          "dmr_id",
+          "password"
+        ],
+        "system": "nc4es-cluster",
+        "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/nc4es-cluster/talkgroups/"
+      },
+      "id": "nc4es-cluster-server-nc4es-duplex",
+      "license": "CC-BY-4.0",
+      "name": "NC4ES-Duplex",
+      "network": "dmr",
+      "source": "dvref",
+      "sponsor": "NC4ES",
+      "system": "nc4es-cluster",
+      "talkgroups": "reflectors/dmr/nc4es-cluster/talkgroups.json"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://cluster.nc4es.org",
+      "description": "<p>NC4ES Workgroup Cluster Radio System:</p>\r\n<p>Our mission is to ensure the delivery of healthcare services that protect the health and well-being of the residents and guests of North Carolina before, during, and after events that may overwhelm the healthcare system.</p>\r\n<p>Network password is NC4ES</p>",
       "dial": {
         "host": "cluster.nc4es.org",
         "kind": "mmdvm",
@@ -3206,9 +3230,9 @@
         "system": "nc4es-cluster",
         "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/nc4es-cluster/talkgroups/"
       },
-      "id": "nc4es-cluster-server-nc4es-public",
+      "id": "nc4es-cluster-server-nc4es-simplex",
       "license": "CC-BY-4.0",
-      "name": "NC4ES Public",
+      "name": "NC4ES-Simplex",
       "network": "dmr",
       "source": "dvref",
       "sponsor": "NC4ES",
@@ -3309,6 +3333,29 @@
       "sponsor": "David PA7LIM",
       "system": "pa7lim-dmr-network",
       "talkgroups": "reflectors/dmr/pa7lim-dmr-network/talkgroups.json"
+    },
+    {
+      "country": "ES",
+      "dashboard": "https://dmr.qsoforge.es",
+      "dial": {
+        "host": "dmr.qsoforge.es",
+        "kind": "mmdvm",
+        "port": 62031,
+        "requires": [
+          "dmr_id",
+          "password"
+        ],
+        "system": "qsoforge-hblink4",
+        "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/qsoforge-hblink4/talkgroups/"
+      },
+      "id": "qsoforge-hblink4-server-qsoforge-hblink4",
+      "license": "CC-BY-4.0",
+      "name": "QSOForge HBlink4",
+      "network": "dmr",
+      "source": "dvref",
+      "sponsor": "ea5ihi",
+      "system": "qsoforge-hblink4",
+      "talkgroups": "reflectors/dmr/qsoforge-hblink4/talkgroups.json"
     },
     {
       "country": "US",

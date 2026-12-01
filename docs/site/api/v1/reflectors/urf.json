@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 147,
-  "generated": "2026-11-30",
+  "count": 148,
+  "generated": "2026-12-01",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -522,20 +522,6 @@
       "sponsor": "Buxton Radio Amateurs"
     },
     {
-      "country": "US",
-      "dashboard": "https://flexradio.online/urf/",
-      "dial": {
-        "host": "flexradio.online",
-        "kind": "urf"
-      },
-      "id": "186",
-      "license": "CC-BY-4.0",
-      "name": "Flexible Radio Multimode Network",
-      "network": "urf",
-      "source": "dvref",
-      "sponsor": "FLEXRADIO"
-    },
-    {
       "country": "FR",
       "dashboard": "https://xlx208.f5kav.fr",
       "description": "<p>French D-Star URFD Multiprotocol Reflector and Smart Group Server, brought to you by F5KAV</p>",
@@ -676,9 +662,15 @@
         "host": "xlx.oz-dmr.network",
         "kind": "urf",
         "modules": [
+          "A",
           "C",
+          "D",
+          "F",
           "G",
-          "K"
+          "K",
+          "M",
+          "N",
+          "S"
         ]
       },
       "id": "247",
@@ -2469,6 +2461,35 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "G6PHF"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://m17mke.ddns.net/urf/",
+      "description": "<p>Milwaukee, Wisconsin Universal Digital Voice Reflector. Module D provides cross-mode digital voice communications between M17, DMR, YSF, P25 and NXDN using software-based transcoding. Open to all licensed amateur radio operators worldwide.</p>\r\n<p>Operated by N9KRG.</p>",
+      "dial": {
+        "host": "m17mke.ddns.net",
+        "kind": "urf"
+      },
+      "id": "MKE",
+      "license": "CC-BY-4.0",
+      "name": "Milwaukee Multimode Reflector",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "N9KRG"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://cluster.nc4es.org",
+      "dial": {
+        "host": "cluster.nc4es.org",
+        "kind": "urf"
+      },
+      "id": "NC4",
+      "license": "CC-BY-4.0",
+      "name": "NC4ES",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "NC4ES"
     },
     {
       "country": "US",
