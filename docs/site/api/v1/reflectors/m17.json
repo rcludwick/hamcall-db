@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 164,
-  "generated": "2026-11-30",
+  "count": 165,
+  "generated": "2026-12-01",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1398,7 +1398,7 @@
     },
     {
       "country": "FR",
-      "dashboard": "http://xlx.f1ptl.net:81/",
+      "dashboard": "https://xlx.f1ptl.net",
       "dial": {
         "callsign": "M17-310",
         "host": "xlx.f1ptl.net",
@@ -3794,6 +3794,26 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "XE1E"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://m17mke.ddns.net",
+      "description": "<p data-pm-slice=\"1 1 []\">Milwaukee, Wisconsin M17 digital voice reflector. Open to all licensed amateur radio operators worldwide. Promoting digital voice communications, experimentation, and the M17 amateur radio community.</p>",
+      "dial": {
+        "callsign": "M17-MKE",
+        "host": "m17mke.ddns.net",
+        "kind": "m17",
+        "modules": [
+          "B"
+        ],
+        "port": 17000
+      },
+      "id": "M17-MKE",
+      "license": "CC-BY-4.0",
+      "name": "Milwaukee M17 Reflector",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "N9KRG"
     },
     {
       "country": "US",
