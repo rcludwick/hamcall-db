@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 498,
-  "generated": "2026-12-01",
+  "count": 500,
+  "generated": "2026-12-02",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -3807,6 +3807,19 @@
     },
     {
       "country": "US",
+      "dial": {
+        "host": "dmr1.ddns.info",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "3115",
+      "license": "CC-BY-4.0",
+      "name": "AlohaNet ARES P25 Bridge",
+      "network": "p25",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
       "description": "<p>Virginia Statewide Talk Group</p>",
       "dial": {
         "host": "98.244.95.99",
@@ -6019,6 +6032,21 @@
       "sponsor": "HS3TDI"
     },
     {
+      "country": "GB",
+      "dashboard": "http://xlxlancs.uk/",
+      "description": "<p>Lancashire P25 Reflector&nbsp;</p>",
+      "dial": {
+        "host": "217.40.112.195",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "524",
+      "license": "CC-BY-4.0",
+      "name": "Lancashire Reflector",
+      "network": "p25",
+      "source": "dvref"
+    },
+    {
       "country": "NZ",
       "dashboard": "http://xlx530.hopto.org/P25",
       "dial": {
@@ -6550,7 +6578,7 @@
     },
     {
       "country": "TH",
-      "dashboard": "https://103.91.205.89/html/100watts.html",
+      "dashboard": "https://103.91.205.89/bangkok",
       "dial": {
         "host": "103.91.205.89",
         "kind": "p25",
@@ -6594,6 +6622,7 @@
     },
     {
       "country": "US",
+      "dashboard": "https://dvref.novars.space",
       "dial": {
         "host": "dvref.novars.space",
         "kind": "p25",
@@ -6601,7 +6630,7 @@
       },
       "id": "6942",
       "license": "CC-BY-4.0",
-      "name": "NOVARS P25",
+      "name": "N0VRS Digital Voice Network",
       "network": "p25",
       "source": "dvref",
       "sponsor": "Northwest Ohio VHF Amateur Radio Society"

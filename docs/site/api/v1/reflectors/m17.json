@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 165,
-  "generated": "2026-12-01",
+  "count": 170,
+  "generated": "2026-12-02",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -96,6 +96,25 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "M17"
+    },
+    {
+      "country": "CN",
+      "dashboard": "http://223.95.197.217:8002",
+      "dial": {
+        "callsign": "M17-006",
+        "host": "223.95.197.217",
+        "kind": "m17",
+        "modules": [
+          "A"
+        ],
+        "port": 17000
+      },
+      "id": "M17-006",
+      "license": "CC-BY-4.0",
+      "name": "XLX002A-46001",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "BG6GTU"
     },
     {
       "country": "GR",
@@ -392,6 +411,26 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "HA3YA"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://urf.kr9rk.com",
+      "dial": {
+        "callsign": "M17-104",
+        "host": "urf.kr9rk.com",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "M"
+        ],
+        "port": 17000
+      },
+      "id": "M17-104",
+      "license": "CC-BY-4.0",
+      "name": "KR9RK Digital Reflector",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "KR9RK"
     },
     {
       "country": "BR",
@@ -1661,6 +1700,30 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "VK5ZSH"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://xlx482.m0x.si",
+      "dial": {
+        "callsign": "M17-482",
+        "host": "xlx482.m0x.si",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "port": 17000
+      },
+      "id": "M17-482",
+      "license": "CC-BY-4.0",
+      "name": "xlx482",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "M0XSI"
     },
     {
       "country": "US",
@@ -3432,6 +3495,50 @@
       "sponsor": "N6JET"
     },
     {
+      "country": "MX",
+      "dashboard": "https://vmi3131392.contaboserver.net/m17-php-dash",
+      "dial": {
+        "callsign": "M17-JMB",
+        "host": "89.117.61.236",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "port": 17000
+      },
+      "id": "M17-JMB",
+      "license": "CC-BY-4.0",
+      "name": "M17-JMB",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "XE1JMB"
+    },
+    {
       "country": "PL",
       "dashboard": "https://xlx474.duckdns.org/",
       "description": "<p>KAB Amateur Radio Club. Modules A&ndash;D. Module D is intended for a planned interlink with M17-POL D; the interlink is not active yet.</p>",
@@ -3797,16 +3904,17 @@
     },
     {
       "country": "US",
-      "dashboard": "http://m17mke.ddns.net",
+      "dashboard": "http://m17mke.ddns.net/urf/",
       "description": "<p data-pm-slice=\"1 1 []\">Milwaukee, Wisconsin M17 digital voice reflector. Open to all licensed amateur radio operators worldwide. Promoting digital voice communications, experimentation, and the M17 amateur radio community.</p>",
       "dial": {
         "callsign": "M17-MKE",
         "host": "m17mke.ddns.net",
         "kind": "m17",
         "modules": [
-          "B"
+          "A",
+          "D"
         ],
-        "port": 17000
+        "port": 17001
       },
       "id": "M17-MKE",
       "license": "CC-BY-4.0",
@@ -3814,6 +3922,50 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "N9KRG"
+    },
+    {
+      "country": "TH",
+      "dashboard": "https://143.14.9.49/mrefd",
+      "dial": {
+        "callsign": "M17-MSK",
+        "host": "143.14.9.49",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "port": 17000
+      },
+      "id": "M17-MSK",
+      "license": "CC-BY-4.0",
+      "name": "All Mode",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "E24LIW"
     },
     {
       "country": "US",
