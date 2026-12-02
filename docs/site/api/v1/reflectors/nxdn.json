@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 449,
-  "generated": "2026-12-01",
+  "count": 451,
+  "generated": "2026-12-02",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -4317,7 +4317,7 @@
       },
       "id": "3142",
       "license": "CC-BY-4.0",
-      "name": "3142",
+      "name": "PennLink Group PA-Wide NXDN",
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "PennLink Group"
@@ -4333,7 +4333,7 @@
       },
       "id": "31425",
       "license": "CC-BY-4.0",
-      "name": "31425",
+      "name": "PennLink Group X-Mode XLX045A",
       "network": "nxdn",
       "source": "dvref"
     },
@@ -5318,6 +5318,21 @@
       "sponsor": "Ham Radio Village"
     },
     {
+      "country": "GB",
+      "dashboard": "https://xlx482.m0x.si",
+      "dial": {
+        "host": "xlx482.m0x.si",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "482",
+      "license": "CC-BY-4.0",
+      "name": "XLX482 Module B",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "M0XSI"
+    },
+    {
       "country": "US",
       "dashboard": "https://xlx049.dyndns.org",
       "description": "<p>XLX049C-REF049C-BM TG 312543</p>",
@@ -5872,6 +5887,22 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "Place holder"
+    },
+    {
+      "country": "IT",
+      "dashboard": "http://89.46.75.115/2007-NXDN/",
+      "description": "<div class=\"row\">\r\n<div class=\"col-9\">\r\n<div class=\"card\">\r\n<div class=\"card-header\">\r\n<h3>2007 DXGROUP NXDN Reflector</h3>\r\n</div>\r\n<p>Gruppo OM Parco Giochi - 2007-DXGROUP</p>\r\n<p>NXDN #65100 - DMR #7065100 ( Gateway &lt;--&gt; DMR2NXDN ) - YSF #68800</p>\r\n<p>&nbsp;</p>\r\n<p>Dedicato a Diego IK2ZEM</p>\r\n</div>\r\n</div>\r\n</div>",
+      "dial": {
+        "host": "89.46.75.115",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "65100",
+      "license": "CC-BY-4.0",
+      "name": "65100",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "2007 DX GRoup"
     },
     {
       "country": "US",
@@ -6749,7 +6780,7 @@
     },
     {
       "country": "TH",
-      "dashboard": "https://103.91.205.89/html/100watts.html",
+      "dashboard": "https://103.91.205.89/bangkok",
       "dial": {
         "host": "103.91.205.89",
         "kind": "nxdn",

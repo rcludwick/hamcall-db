@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 148,
-  "generated": "2026-12-01",
+  "count": 149,
+  "generated": "2026-12-02",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1504,26 +1504,6 @@
       "sponsor": "BRAC A25"
     },
     {
-      "country": "AQ",
-      "dashboard": "https://svrutz.dev",
-      "dial": {
-        "host": "svrutz.dev",
-        "kind": "urf",
-        "modules": [
-          "A",
-          "B",
-          "C",
-          "D"
-        ]
-      },
-      "id": "600",
-      "license": "CC-BY-4.0",
-      "name": "XLX600 Antarctica Reflector",
-      "network": "urf",
-      "source": "dvref",
-      "sponsor": "PP5PK"
-    },
-    {
       "country": "US",
       "dashboard": "https://xlx.somberjp.com",
       "dial": {
@@ -2213,6 +2193,20 @@
       "sponsor": "PP5PK"
     },
     {
+      "country": "AQ",
+      "dashboard": "https://svrutz.dev",
+      "dial": {
+        "host": "svrutz.dev",
+        "kind": "urf"
+      },
+      "id": "BRL",
+      "license": "CC-BY-4.0",
+      "name": "XLXBRL Antarctica Reflector",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "PP5PK"
+    },
+    {
       "country": "DE",
       "dashboard": "http://85.215.198.111:8970",
       "description": "<p>Eine Verbindung in das Funknetz-Celle ( FM 2m, FM 70cm, SSB KW*, FM-Funknetz TG26335, FM DB0CEL* , BM TG26334, YSF, NXDN, P25 )&nbsp;</p>\r\n<p>* nur zur OV-Runde aktiv&nbsp;</p>",
@@ -2476,6 +2470,20 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "N9KRG"
+    },
+    {
+      "country": "TH",
+      "dashboard": "https://143.14.9.49/mrefd",
+      "dial": {
+        "host": "143.14.9.49",
+        "kind": "urf"
+      },
+      "id": "MSK",
+      "license": "CC-BY-4.0",
+      "name": "All Mode",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "E24LIW"
     },
     {
       "country": "US",
