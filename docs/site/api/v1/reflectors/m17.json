@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 170,
-  "generated": "2026-12-02",
+  "count": 171,
+  "generated": "2026-12-03",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2211,9 +2211,31 @@
           "A",
           "B",
           "C",
-          "D"
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z"
         ],
-        "port": 17000
+        "port": 17001
       },
       "id": "M17-777",
       "license": "CC-BY-4.0",
@@ -2772,6 +2794,25 @@
       "sponsor": "UBA-LGE"
     },
     {
+      "country": "TH",
+      "dashboard": "https://103.91.205.89/bangkok",
+      "dial": {
+        "callsign": "M17-BKK",
+        "host": "103.91.205.89",
+        "kind": "m17",
+        "modules": [
+          "A"
+        ],
+        "port": 17000
+      },
+      "id": "M17-BKK",
+      "license": "CC-BY-4.0",
+      "name": "BKK",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "HS3SXW"
+    },
+    {
       "country": "US",
       "dashboard": "https://dvswitch.n7mky.com",
       "description": "<p>Welcome to the N7MKY M17 Connector!</p>",
@@ -3239,7 +3280,7 @@
     },
     {
       "country": "FR",
-      "dashboard": "http://m17-fra.f5dan.fr:86",
+      "dashboard": "https://m17-fra.f5dan.fr",
       "dial": {
         "callsign": "M17-FRA",
         "host": "m17-fra.f5dan.fr",
@@ -3914,7 +3955,7 @@
           "A",
           "D"
         ],
-        "port": 17001
+        "port": 17000
       },
       "id": "M17-MKE",
       "license": "CC-BY-4.0",
