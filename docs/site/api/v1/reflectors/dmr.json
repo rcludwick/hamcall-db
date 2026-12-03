@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 195,
-  "generated": "2026-12-02",
+  "generated": "2026-12-03",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -4113,6 +4113,29 @@
       "talkgroups": "reflectors/dmr/xlx696/talkgroups.json"
     },
     {
+      "country": "KZ",
+      "dashboard": "http://un1eak.svx03.kz:999/",
+      "dial": {
+        "host": "un1eak.svx03.kz",
+        "kind": "mmdvm",
+        "port": 62030,
+        "requires": [
+          "dmr_id",
+          "password"
+        ],
+        "system": "xlx777-a",
+        "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/xlx777-a/talkgroups/"
+      },
+      "id": "xlx777-a-server-un1eaksvx03kz",
+      "license": "CC-BY-4.0",
+      "name": "un1eak.svx03.kz",
+      "network": "dmr",
+      "source": "dvref",
+      "sponsor": "UN1EAK",
+      "system": "xlx777-a",
+      "talkgroups": "reflectors/dmr/xlx777-a/talkgroups.json"
+    },
+    {
       "country": "US",
       "dashboard": "https://kd2qqv.ddns.net",
       "description": "<p>TGIF 4005 ALLSTAR 680541 Bridge Connect</p>",
@@ -4135,30 +4158,6 @@
       "sponsor": "KD2QQV",
       "system": "xlx823",
       "talkgroups": "reflectors/dmr/xlx823/talkgroups.json"
-    },
-    {
-      "country": "KZ",
-      "dashboard": "http://un1eak.svx03.kz:999/",
-      "description": "<p>Bridge to Brandmeister TG-401</p>",
-      "dial": {
-        "host": "un1eak.svx03.kz",
-        "kind": "mmdvm",
-        "port": 62030,
-        "requires": [
-          "dmr_id",
-          "password"
-        ],
-        "system": "xlx888-a",
-        "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/xlx888-a/talkgroups/"
-      },
-      "id": "xlx888-a-server-un1eaksvx03kz",
-      "license": "CC-BY-4.0",
-      "name": "un1eak.svx03.kz",
-      "network": "dmr",
-      "source": "dvref",
-      "sponsor": "UN1EAK",
-      "system": "xlx888-a",
-      "talkgroups": "reflectors/dmr/xlx888-a/talkgroups.json"
     },
     {
       "country": "GB",

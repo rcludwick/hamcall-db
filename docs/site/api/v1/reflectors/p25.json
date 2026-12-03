@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 500,
-  "generated": "2026-12-02",
+  "count": 501,
+  "generated": "2026-12-03",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -3810,7 +3810,7 @@
       "dial": {
         "host": "dmr1.ddns.info",
         "kind": "p25",
-        "port": 41000
+        "port": 41001
       },
       "id": "3115",
       "license": "CC-BY-4.0",
@@ -5644,6 +5644,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "Ham Radio Village"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://xlx482.m0x.si",
+      "dial": {
+        "host": "xlx482.m0x.si",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "482",
+      "license": "CC-BY-4.0",
+      "name": "XLX482 Module B",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "M0XSI"
     },
     {
       "country": "US",

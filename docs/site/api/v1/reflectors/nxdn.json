@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 451,
-  "generated": "2026-12-02",
+  "count": 452,
+  "generated": "2026-12-03",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -950,7 +950,7 @@
     },
     {
       "country": "BE",
-      "dashboard": "http://213.219.147.227:61544/NXDNReflector-Dashboard2/index.php",
+      "dashboard": "http://213.219.147.227:61001/NXDNReflector-Dashboard2/index.php",
       "dial": {
         "host": "213.219.147.227",
         "kind": "nxdn",
@@ -1915,7 +1915,7 @@
     },
     {
       "country": "GB",
-      "dashboard": "http://nxdn23522.dyndns.org",
+      "dashboard": "http://nxdn23522.dyndns.org:33522",
       "dial": {
         "host": "nxdn23522.dyndns.org",
         "kind": "nxdn",
@@ -4023,6 +4023,19 @@
     },
     {
       "country": "US",
+      "dial": {
+        "host": "dmr1.ddns.info",
+        "kind": "nxdn",
+        "port": 41401
+      },
+      "id": "3115",
+      "license": "CC-BY-4.0",
+      "name": "AlohaNet ARES NXDN Bridge",
+      "network": "nxdn",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
       "dashboard": "http://illinkp25.radiotechnology.xyz",
       "description": "<p>ILLINOIS LINK NXDN REFLECTOR&nbsp;</p>\r\n<p>Multimode Reflector</p>",
       "dial": {
@@ -5950,7 +5963,7 @@
     },
     {
       "country": "FR",
-      "dashboard": "https://nxdn.f5dan.fr/",
+      "dashboard": "https://nxdn.f5dan.fr",
       "dial": {
         "host": "nxdn.f5dan.fr",
         "kind": "nxdn",

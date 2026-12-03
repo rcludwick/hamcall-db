@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1737,
-  "generated": "2026-12-02",
+  "count": 1740,
+  "generated": "2026-12-03",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -5387,6 +5387,20 @@
     },
     {
       "country": "US",
+      "description": "AlohaNet ARES",
+      "dial": {
+        "host": "dmr1.ddns.info",
+        "kind": "ysf",
+        "port": 42001
+      },
+      "id": "03115",
+      "license": "CC-BY-4.0",
+      "name": "URF-03115",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
       "dashboard": "http://3101.amcomm.network",
       "description": "South Carolina",
       "dial": {
@@ -5480,7 +5494,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://reflector.boontonarc.com",
+      "dashboard": "https://reflector.boontonarc.com/reflector-clients#ysf",
       "description": "BoontonARC",
       "dial": {
         "host": "ysf.boontonarc.com",
@@ -7402,7 +7416,8 @@
     },
     {
       "country": "US",
-      "description": "W4MIF XLX902",
+      "dashboard": "http://hunterrj1960pi.tail1d9080.ts.net",
+      "description": "POTA TALK",
       "dial": {
         "host": "65.35.142.174",
         "kind": "ysf",
@@ -7410,7 +7425,7 @@
       },
       "id": "11902",
       "license": "CC-BY-4.0",
-      "name": "XLX902",
+      "name": "XLX902 POTA",
       "network": "ysf",
       "source": "dvref"
     },
@@ -10739,6 +10754,20 @@
       "source": "dvref"
     },
     {
+      "country": "IT",
+      "description": "Bridge 2231436",
+      "dial": {
+        "host": "147.185.221.216",
+        "kind": "ysf",
+        "port": 32931
+      },
+      "id": "22398",
+      "license": "CC-BY-4.0",
+      "name": "SVX DOLOMITI",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
       "country": "ES",
       "dashboard": "http://ycs.xreflector.es/",
       "description": "(YCS224)",
@@ -11399,7 +11428,7 @@
     },
     {
       "country": "GB",
-      "dashboard": "http://ysf23522.dyndns.org:80",
+      "dashboard": "http://ysf23522.dyndns.org:81",
       "description": "Raynet Lancs",
       "dial": {
         "host": "ysf23522.dyndns.org",
@@ -18180,7 +18209,7 @@
       },
       "id": "43715",
       "license": "CC-BY-4.0",
-      "name": "XLX888",
+      "name": "XLX777",
       "network": "ysf",
       "source": "dvref",
       "sponsor": "UN1EAK"
@@ -22845,6 +22874,21 @@
       "name": "QQ-NET",
       "network": "ysf",
       "source": "dvref"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://dvref.novars.space",
+      "dial": {
+        "host": "dvref.novars.space",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "69420",
+      "license": "CC-BY-4.0",
+      "name": "NOVARS Bridge",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "Northwest Ohio VHF Amateur Radio Society"
     },
     {
       "country": "US",
