@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 452,
-  "generated": "2026-12-03",
+  "count": 455,
+  "generated": "2026-12-04",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -43,7 +43,7 @@
     {
       "country": "US",
       "dashboard": "http://10201.dyndns.org",
-      "description": "<p>N.A. Tac - NXDN</p>",
+      "description": "<p>NXDN - N.A. Tac - TG10201</p>",
       "dial": {
         "host": "10201.dyndns.org",
         "kind": "nxdn",
@@ -51,10 +51,10 @@
       },
       "id": "10201",
       "license": "CC-BY-4.0",
-      "name": "North America Tach",
+      "name": "North America Tac - TG-10201",
       "network": "nxdn",
       "source": "dvref",
-      "sponsor": "K6HP"
+      "sponsor": "NA Tac"
     },
     {
       "country": "US",
@@ -1774,6 +1774,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "145500.xyz"
+    },
+    {
+      "country": "US",
+      "description": "<p>Northern Michigan Linked Repeater Network URF reflector!</p>",
+      "dial": {
+        "host": "44.15.7.5",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "2272",
+      "license": "CC-BY-4.0",
+      "name": "URFD7A",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "N8DMH"
     },
     {
       "country": "CH",
@@ -3918,7 +3933,7 @@
     {
       "country": "US",
       "dashboard": "http://nfonorcalnxdn.dyndns.org",
-      "description": "<p>NorCal - NXDN</p>",
+      "description": "<p>NorCal - NXDN - TG-30639</p>",
       "dial": {
         "host": "nfonorcalnxdn.dyndns.org",
         "kind": "nxdn",
@@ -3926,10 +3941,10 @@
       },
       "id": "30639",
       "license": "CC-BY-4.0",
-      "name": "30639",
+      "name": "NorCal - TG-30639",
       "network": "nxdn",
       "source": "dvref",
-      "sponsor": "K6HP"
+      "sponsor": "NorCal"
     },
     {
       "country": "US",
@@ -4368,6 +4383,20 @@
     {
       "country": "US",
       "dial": {
+        "host": "216.16.42.87",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "3146",
+      "license": "CC-BY-4.0",
+      "name": "South Dakota",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "W0MOD"
+    },
+    {
+      "country": "US",
+      "dial": {
         "host": "ddns.w9ml.com",
         "kind": "nxdn",
         "port": 41400
@@ -4439,6 +4468,20 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "WX9KVH"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "host": "216.16.42.87",
+        "kind": "nxdn",
+        "port": 41401
+      },
+      "id": "31605",
+      "license": "CC-BY-4.0",
+      "name": "Sioux Falls SD",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "W0MOD"
     },
     {
       "country": "US",
@@ -4613,7 +4656,7 @@
     {
       "country": "US",
       "dashboard": "http://cwopsnxdn.dyndns.org",
-      "description": "<p>CW Ops - NXDN</p>",
+      "description": "<p>CW Ops - CW Academy - CW</p>",
       "dial": {
         "host": "cwopsnxdn.dyndns.org",
         "kind": "nxdn",
@@ -4624,7 +4667,7 @@
       "name": "CW Ops - CW Academy - CW",
       "network": "nxdn",
       "source": "dvref",
-      "sponsor": "K6HP"
+      "sponsor": "CWO / CWA"
     },
     {
       "country": "US",
@@ -4713,10 +4756,9 @@
       },
       "id": "33581",
       "license": "CC-BY-4.0",
-      "name": "NET TALK NXDN",
+      "name": "NET TALK",
       "network": "nxdn",
-      "source": "dvref",
-      "sponsor": "K6HP"
+      "source": "dvref"
     },
     {
       "country": "US",
@@ -6267,7 +6309,7 @@
       "country": "NL",
       "dashboard": "http://pd2v.ddns.net",
       "dial": {
-        "host": "62.194.228.69",
+        "host": "82.75.170.78",
         "kind": "nxdn",
         "port": 41400
       },
@@ -6849,10 +6891,9 @@
       },
       "id": "960",
       "license": "CC-BY-4.0",
-      "name": "NXDN Gray",
+      "name": "NorCal Gray",
       "network": "nxdn",
-      "source": "dvref",
-      "sponsor": "K6HP"
+      "source": "dvref"
     },
     {
       "country": "US",

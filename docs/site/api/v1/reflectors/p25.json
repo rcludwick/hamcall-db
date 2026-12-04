@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 501,
-  "generated": "2026-12-03",
+  "count": 506,
+  "generated": "2026-12-04",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1660,6 +1660,21 @@
       "sponsor": "YO3TCO"
     },
     {
+      "country": "US",
+      "description": "<p>Northern Michigan Linked Repeater Network URF reflector!</p>",
+      "dial": {
+        "host": "44.15.7.5",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "2272",
+      "license": "CC-BY-4.0",
+      "name": "URFD7A",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "N8DMH"
+    },
+    {
       "country": "CH",
       "dashboard": "https://project25.ch",
       "description": "<p><strong>TG 228</strong>&nbsp; Switzerland&nbsp;</p>",
@@ -1737,6 +1752,20 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "OE9PKV"
+    },
+    {
+      "country": "GB",
+      "dashboard": "http://192.168.1.188",
+      "dial": {
+        "host": "p15233.servecounterstrike.com",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "233",
+      "license": "CC-BY-4.0",
+      "name": "P25 Reflector, Lowestoft, UK",
+      "network": "p25",
+      "source": "dvref"
     },
     {
       "country": "GB",
@@ -4170,6 +4199,20 @@
     },
     {
       "country": "US",
+      "dial": {
+        "host": "216.16.42.87",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "3146",
+      "license": "CC-BY-4.0",
+      "name": "South Dakota",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "W0MOD"
+    },
+    {
+      "country": "US",
       "dashboard": "http://138.128.242.208:4000/",
       "dial": {
         "host": "138.128.242.208",
@@ -4430,6 +4473,20 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "UPNS"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "host": "216.16.42.87",
+        "kind": "p25",
+        "port": 41001
+      },
+      "id": "31605",
+      "license": "CC-BY-4.0",
+      "name": "Sioux Falls SD",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "W0MOD"
     },
     {
       "country": "US",
@@ -7145,6 +7202,20 @@
       "id": "8206",
       "license": "CC-BY-4.0",
       "name": "ham p25",
+      "network": "p25",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://urfhou.kd5dfb.net",
+      "dial": {
+        "host": "urfhou.kd5dfb.net",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "8207",
+      "license": "CC-BY-4.0",
+      "name": "Houston P25",
       "network": "p25",
       "source": "dvref"
     },

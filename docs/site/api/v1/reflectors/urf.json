@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 149,
-  "generated": "2026-12-03",
+  "count": 150,
+  "generated": "2026-12-04",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2267,6 +2267,20 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "2021_ADN_SYSTEMS_GREECE"
+    },
+    {
+      "country": "US",
+      "description": "<p>Northern Michigan Linked Repeater Network URF reflector!</p>",
+      "dial": {
+        "host": "44.15.7.5",
+        "kind": "urf"
+      },
+      "id": "D7A",
+      "license": "CC-BY-4.0",
+      "name": "NMLRN-LINK",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "N8DMH"
     },
     {
       "country": "IT",
