@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1740,
-  "generated": "2026-12-03",
+  "count": 1744,
+  "generated": "2026-12-04",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -3983,10 +3983,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://xlx.kd5dfb.net",
+      "dashboard": "http://urfhou.kd5dfb.net",
       "description": "Houston XLX827",
       "dial": {
-        "host": "xlx.kd5dfb.net",
+        "host": "urfhou.kd5dfb.net",
         "kind": "ysf",
         "port": 42000
       },
@@ -5111,6 +5111,19 @@
       "sponsor": "KD7ZLJ"
     },
     {
+      "country": "US",
+      "dial": {
+        "host": "44.15.7.5",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "02272",
+      "license": "CC-BY-4.0",
+      "name": "NMLRN-LINK",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
       "country": "AR",
       "dashboard": "https://c4fm.com.ar/nuevo/index.php",
       "description": "Encuentro",
@@ -5835,6 +5848,20 @@
       "source": "dvref"
     },
     {
+      "country": "AR",
+      "description": "Public test",
+      "dial": {
+        "host": "nahu-ysf.duckdns.org",
+        "kind": "ysf",
+        "port": 42050
+      },
+      "id": "06248",
+      "license": "CC-BY-4.0",
+      "name": "NAHU_PRUEB",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
       "country": "GB",
       "dashboard": "http://192.168.1.163",
       "description": "chaseroom",
@@ -6319,6 +6346,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "Andree Moser DG7DK"
+    },
+    {
+      "country": "US",
+      "description": "South Dakota",
+      "dial": {
+        "host": "216.16.42.87",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "07670",
+      "license": "CC-BY-4.0",
+      "name": "SouthDakota",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "W0MOD"
     },
     {
       "country": "GB",
@@ -10757,9 +10799,9 @@
       "country": "IT",
       "description": "Bridge 2231436",
       "dial": {
-        "host": "147.185.221.216",
+        "host": "147.185.221.220",
         "kind": "ysf",
-        "port": 32931
+        "port": 39814
       },
       "id": "22398",
       "license": "CC-BY-4.0",
@@ -17735,22 +17777,6 @@
     },
     {
       "country": "FR",
-      "dashboard": "https://nws.ysf-france.fr/ysf-nord",
-      "description": "pYSF3",
-      "dial": {
-        "host": "nws.ysf-france.fr",
-        "kind": "ysf",
-        "port": 42294
-      },
-      "id": "42294",
-      "license": "CC-BY-4.0",
-      "name": "YSF-NORD",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "F1PTL Bruno"
-    },
-    {
-      "country": "FR",
       "dashboard": "https://xlx.f1ptl.net",
       "description": "Serveur XLX310",
       "dial": {
@@ -22410,6 +22436,21 @@
     },
     {
       "country": "US",
+      "dashboard": "https://xlx020.k2ie.net",
+      "description": "XLX020",
+      "dial": {
+        "host": "xlx020.k2ie.net",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "66396",
+      "license": "CC-BY-4.0",
+      "name": "XLX020",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
       "description": "AARN YSF Ref",
       "dial": {
         "host": "44.27.143.69",
@@ -22952,6 +22993,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "M0XDR"
+    },
+    {
+      "country": "US",
+      "description": "Sioux Falls SD",
+      "dial": {
+        "host": "216.16.42.87",
+        "kind": "ysf",
+        "port": 42001
+      },
+      "id": "69716",
+      "license": "CC-BY-4.0",
+      "name": "SiouxFalls",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "W0MOD"
     },
     {
       "country": "US",

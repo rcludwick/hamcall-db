@@ -1,22 +1,22 @@
 {
   "api_version": "v1",
   "client_refresh_days": 7,
-  "count": 4177,
+  "count": 4194,
   "endpoints": {
     "all": "reflectors.json",
     "allstar": "allstar.json",
     "network": "reflectors/{network}.json",
     "openapi": "openapi.json"
   },
-  "expires_hint": "2026-12-10",
-  "generated": "2026-12-03",
+  "expires_hint": "2026-12-11",
+  "generated": "2026-12-04",
   "license": "mixed \u2014 see per-row license and NOTICE",
   "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
   "networks": {
     "dmr": {
-      "count": 195,
-      "generated": "2026-12-03",
+      "count": 197,
+      "generated": "2026-12-04",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -425,6 +425,12 @@
           "generated": "2026-11-11",
           "url": "reflectors/dmr/hb_k9clf/talkgroups.json"
         },
+        "hb_pl_kadzidlo": {
+          "count": 2,
+          "fetched": "2026-12-04",
+          "generated": "2026-12-04",
+          "url": "reflectors/dmr/hb_pl_kadzidlo/talkgroups.json"
+        },
         "hblink-5021-malaysia": {
           "count": 1,
           "fetched": "2026-11-19",
@@ -769,7 +775,7 @@
         },
         "xlx508-dmr-access": {
           "count": 0,
-          "fetched": "2026-11-03",
+          "fetched": "2026-12-04",
           "generated": "2026-10-04",
           "url": "reflectors/dmr/xlx508-dmr-access/talkgroups.json"
         },
@@ -781,7 +787,7 @@
         },
         "xlx696": {
           "count": 1,
-          "fetched": "2026-11-03",
+          "fetched": "2026-12-04",
           "generated": "2026-10-04",
           "url": "reflectors/dmr/xlx696/talkgroups.json"
         },
@@ -793,7 +799,7 @@
         },
         "xlx823": {
           "count": 1,
-          "fetched": "2026-11-03",
+          "fetched": "2026-12-04",
           "generated": "2026-10-04",
           "url": "reflectors/dmr/xlx823/talkgroups.json"
         },
@@ -843,8 +849,8 @@
       "url": "reflectors/dmr.json"
     },
     "dstar": {
-      "count": 969,
-      "generated": "2026-12-03",
+      "count": 971,
+      "generated": "2026-12-04",
       "license": "mixed \u2014 see per-row license and NOTICE",
       "source": {
         "name": "XLX registry (LX1IQ) + Pi-Star DExtra hosts + Pi-Star DPlus/DCS names",
@@ -854,7 +860,7 @@
     },
     "m17": {
       "count": 171,
-      "generated": "2026-12-03",
+      "generated": "2026-12-04",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -863,8 +869,8 @@
       "url": "reflectors/m17.json"
     },
     "nxdn": {
-      "count": 452,
-      "generated": "2026-12-03",
+      "count": 455,
+      "generated": "2026-12-04",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -873,8 +879,8 @@
       "url": "reflectors/nxdn.json"
     },
     "p25": {
-      "count": 501,
-      "generated": "2026-12-03",
+      "count": 506,
+      "generated": "2026-12-04",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -883,8 +889,8 @@
       "url": "reflectors/p25.json"
     },
     "urf": {
-      "count": 149,
-      "generated": "2026-12-03",
+      "count": 150,
+      "generated": "2026-12-04",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -893,8 +899,8 @@
       "url": "reflectors/urf.json"
     },
     "ysf": {
-      "count": 1740,
-      "generated": "2026-12-03",
+      "count": 1744,
+      "generated": "2026-12-04",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",

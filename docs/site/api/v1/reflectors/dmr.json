@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 195,
-  "generated": "2026-12-03",
+  "count": 197,
+  "generated": "2026-12-04",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2141,6 +2141,54 @@
       "sponsor": "K9CLF",
       "system": "hb_k9clf",
       "talkgroups": "reflectors/dmr/hb_k9clf/talkgroups.json"
+    },
+    {
+      "country": "PL",
+      "dashboard": "http://sp5naf.ddns.net:8585",
+      "description": "<p>Polski Serwer HBLink Kadzidlo</p>\r\n<div id=\"sconnect-is-installed\" style=\"display: none;\">2.14.0.0</div>",
+      "dial": {
+        "host": "sp5naf.ddns.net",
+        "kind": "mmdvm",
+        "port": 55570,
+        "requires": [
+          "dmr_id",
+          "password"
+        ],
+        "system": "hb_pl_kadzidlo",
+        "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/hb_pl_kadzidlo/talkgroups/"
+      },
+      "id": "hb_pl_kadzidlo-server-hb_pl_kadzidlo_dmo",
+      "license": "CC-BY-4.0",
+      "name": "HB_PL_Kadzidlo_DMO",
+      "network": "dmr",
+      "source": "dvref",
+      "sponsor": "SP5NAF",
+      "system": "hb_pl_kadzidlo",
+      "talkgroups": "reflectors/dmr/hb_pl_kadzidlo/talkgroups.json"
+    },
+    {
+      "country": "PL",
+      "dashboard": "http://sp5naf.ddns.net:8585",
+      "description": "<p>Polski Serwer HBLink Kadzidlo</p>\r\n<div id=\"sconnect-is-installed\" style=\"display: none;\">2.14.0.0</div>",
+      "dial": {
+        "host": "sp5naf.ddns.net",
+        "kind": "mmdvm",
+        "port": 55571,
+        "requires": [
+          "dmr_id",
+          "password"
+        ],
+        "system": "hb_pl_kadzidlo",
+        "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/hb_pl_kadzidlo/talkgroups/"
+      },
+      "id": "hb_pl_kadzidlo-server-hb_pl_kadzidlo_dup",
+      "license": "CC-BY-4.0",
+      "name": "HB_PL_Kadzidlo_DUP",
+      "network": "dmr",
+      "source": "dvref",
+      "sponsor": "SP5NAF",
+      "system": "hb_pl_kadzidlo",
+      "talkgroups": "reflectors/dmr/hb_pl_kadzidlo/talkgroups.json"
     },
     {
       "country": "MY",
