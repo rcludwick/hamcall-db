@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1744,
-  "generated": "2026-12-04",
+  "count": 1745,
+  "generated": "2026-12-05",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2078,15 +2078,15 @@
     {
       "country": "IT",
       "dashboard": "https://xlx.is0.org/",
-      "description": "TG22202-BM",
+      "description": "URFIS0",
       "dial": {
-        "host": "xlx.is0.org",
+        "host": "94.32.71.16",
         "kind": "ysf",
         "port": 43000
       },
       "id": "00231",
       "license": "CC-BY-4.0",
-      "name": "XLX231",
+      "name": "URFIS0",
       "network": "ysf",
       "source": "dvref",
       "sponsor": "IS0GQX Bruno"
@@ -9567,6 +9567,22 @@
     },
     {
       "country": "ES",
+      "dashboard": "http://garde2024.duckdns.org",
+      "description": "GRUPO GARDE",
+      "dial": {
+        "host": "79.112.77.132",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "21408",
+      "license": "CC-BY-4.0",
+      "name": "GARDE",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "EA3GWC"
+    },
+    {
+      "country": "ES",
       "dashboard": "https://fusion.c4fm.es/",
       "description": "SOLO-C4FM",
       "dial": {
@@ -10271,7 +10287,7 @@
       },
       "id": "22202",
       "license": "CC-BY-4.0",
-      "name": "IS0 Sardegna",
+      "name": "IS0-Sardegna",
       "network": "ysf",
       "source": "dvref",
       "sponsor": "IS0GQX Bruno"
@@ -10799,9 +10815,9 @@
       "country": "IT",
       "description": "Bridge 2231436",
       "dial": {
-        "host": "147.185.221.220",
+        "host": "46.234.217.59",
         "kind": "ysf",
-        "port": 39814
+        "port": 42115
       },
       "id": "22398",
       "license": "CC-BY-4.0",
@@ -11261,7 +11277,7 @@
       "name": "LDPARC",
       "network": "ysf",
       "source": "dvref",
-      "sponsor": "2E0TJW"
+      "sponsor": "M8TJW"
     },
     {
       "country": "MX",

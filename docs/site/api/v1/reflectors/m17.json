@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 171,
-  "generated": "2026-12-04",
+  "count": 173,
+  "generated": "2026-12-05",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2202,6 +2202,37 @@
     },
     {
       "country": "US",
+      "dashboard": "http://xlx073.wiredham.org/index.php",
+      "description": "<p>https://ham-radio-fog.org</p>",
+      "dial": {
+        "callsign": "M17-73F",
+        "host": "xlx073.wiredham.org",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L"
+        ],
+        "port": 17000
+      },
+      "id": "M17-73F",
+      "license": "CC-BY-4.0",
+      "name": "The FOG XLX073",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "Future Oriented Gateways"
+    },
+    {
+      "country": "US",
       "dashboard": "https://innet.tplinkdns.com",
       "dial": {
         "callsign": "M17-777",
@@ -3009,6 +3040,28 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "HB9CSR Basel Group"
+    },
+    {
+      "country": "CO",
+      "dashboard": "https://m17col.duckdns.org",
+      "description": "<p>Reflector M17 para Colombia, operado por EnKryP. M&oacute;dulos B, C, X.</p>",
+      "dial": {
+        "callsign": "M17-COL",
+        "host": "45.76.84.191",
+        "kind": "m17",
+        "modules": [
+          "B",
+          "C",
+          "X"
+        ],
+        "port": 17000
+      },
+      "id": "M17-COL",
+      "license": "CC-BY-4.0",
+      "name": "M17-COL Colombia",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "EnKryP"
     },
     {
       "country": "CZ",
