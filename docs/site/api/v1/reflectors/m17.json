@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 173,
-  "generated": "2026-12-05",
+  "count": 174,
+  "generated": "2026-12-06",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -676,7 +676,7 @@
       "description": "<p>The Dive 155 Multimode YSF 00155 = D-Star DCS 155A = DMR XLX 155A = TGIF 9155 = BM 314137 = M17 155A</p>",
       "dial": {
         "callsign": "M17-155",
-        "host": "66.41.213.79",
+        "host": "xlx155.thedive155.com",
         "kind": "m17",
         "modules": [
           "A"
@@ -1287,6 +1287,29 @@
       "name": "CZ M17",
       "network": "m17",
       "source": "dvref"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://reflector.kb2idx.com",
+      "dial": {
+        "callsign": "M17-239",
+        "host": "reflector.kb2idx.com",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "port": 17000
+      },
+      "id": "M17-239",
+      "license": "CC-BY-4.0",
+      "name": "MY REFLECTOR",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "KB2IDX"
     },
     {
       "country": "GB",

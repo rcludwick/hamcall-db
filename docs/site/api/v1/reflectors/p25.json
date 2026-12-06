@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 506,
-  "generated": "2026-12-05",
+  "count": 507,
+  "generated": "2026-12-06",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1755,9 +1755,8 @@
     },
     {
       "country": "GB",
-      "dashboard": "http://p25.ddns.net",
       "dial": {
-        "host": "193.237.137.199",
+        "host": "p25.ddns.net",
         "kind": "p25",
         "port": 41000
       },
@@ -6042,6 +6041,20 @@
     },
     {
       "country": "TH",
+      "dial": {
+        "host": "103.91.204.59",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "52001",
+      "license": "CC-BY-4.0",
+      "name": "10Watts Conferences",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "E25NO"
+    },
+    {
+      "country": "TH",
       "dashboard": "https://e2hub.vra.or.th/",
       "description": "<p>Thailand P25 talkgroup 52012 operated by the Volunteer Radio Association (VRA), sysop E25FGL. It is peered into XLXE2H module B, so P25 users can talk with D-STAR, DMR, YSF, M17 and NXDN TG 52012 users.</p>",
       "dial": {
@@ -7636,13 +7649,13 @@
     {
       "country": "US",
       "dial": {
-        "host": "72.134.238.36",
+        "host": "ke6upi.com",
         "kind": "p25",
         "port": 41000
       },
-      "id": "9510",
+      "id": "951",
       "license": "CC-BY-4.0",
-      "name": "IEARG",
+      "name": "IEARG KE6UPI",
       "network": "p25",
       "source": "dvref",
       "sponsor": "KE6UPI"
