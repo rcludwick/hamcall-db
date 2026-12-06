@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 455,
-  "generated": "2026-12-05",
+  "count": 457,
+  "generated": "2026-12-06",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -5608,6 +5608,20 @@
     },
     {
       "country": "TH",
+      "dial": {
+        "host": "103.91.204.59",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "52001",
+      "license": "CC-BY-4.0",
+      "name": "10Watts Conferences",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "E25NO"
+    },
+    {
+      "country": "TH",
       "dashboard": "https://e2hub.vra.or.th/",
       "description": "<p>Thailand NXDN talkgroup 52012 operated by the Volunteer Radio Association (VRA), sysop E25FGL. It is peered into XLXE2H module B, so NXDN users can talk with D-STAR, DMR, YSF, M17 and P25 TG 52012 users.</p>",
       "dial": {
@@ -6847,6 +6861,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "HS3SXW"
+    },
+    {
+      "country": "US",
+      "description": "<p>Small Group in Temecula, CA.</p>",
+      "dial": {
+        "host": "ke6upi.com",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "951",
+      "license": "CC-BY-4.0",
+      "name": "IEARG",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "KE6UPI"
     },
     {
       "country": "US",
