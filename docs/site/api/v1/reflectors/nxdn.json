@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 457,
-  "generated": "2026-12-06",
+  "count": 461,
+  "generated": "2026-12-07",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -644,6 +644,7 @@
     },
     {
       "country": "US",
+      "dashboard": "https://xlxall.org",
       "dial": {
         "host": "44.27.143.69",
         "kind": "nxdn",
@@ -4278,6 +4279,21 @@
     },
     {
       "country": "US",
+      "dashboard": "https://vps-5470fb14.vps.ovh.us/",
+      "dial": {
+        "host": "15.204.233.214",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "31363",
+      "license": "CC-BY-4.0",
+      "name": "Adirondack",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "W2SLK"
+    },
+    {
+      "country": "US",
       "description": "<p>Foothills Wave Whisperers</p>",
       "dial": {
         "host": "67.213.34.230",
@@ -5467,6 +5483,22 @@
       "sponsor": "KK7GKG"
     },
     {
+      "country": "TH",
+      "dashboard": "http://44.32.81.15/nxdn",
+      "description": "<p>NXDN Reflector 505 Thailand By HS9STL</p>",
+      "dial": {
+        "host": "44.32.81.15",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "505",
+      "license": "CC-BY-4.0",
+      "name": "NXDN 505 Reflector Thailand",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "HS9STL"
+    },
+    {
       "country": "AU",
       "dashboard": "https://nxdn-50500.dale.id.au/",
       "description": "<p><strong>VK Calling Hub</strong><br><strong>M17: </strong>434 E, <strong>ASL</strong>: 572982, <strong>YSF</strong>: 50500 (AU-VK-DVAU50500), <strong>P25</strong>: 50500, bridged to DVAU DMR 50500</p>",
@@ -6454,6 +6486,20 @@
     },
     {
       "country": "US",
+      "dial": {
+        "host": "p25.docksea.com",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "7573",
+      "license": "CC-BY-4.0",
+      "name": "Westlink",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "n7eal"
+    },
+    {
+      "country": "US",
       "dashboard": "https://p25.digital-america.org/",
       "description": "<p>XLX.TNHAMS.NET Californa XLX LINK WITH TENNESSE&nbsp;</p>",
       "dial": {
@@ -6540,6 +6586,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "W4END"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://urfhou.kd5dfb.net",
+      "description": "<p>Houston Multi-Mode Reflector</p>",
+      "dial": {
+        "host": "urfhou.kd5dfb.net",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "8207",
+      "license": "CC-BY-4.0",
+      "name": "URFHOU",
+      "network": "nxdn",
+      "source": "dvref"
     },
     {
       "country": "US",

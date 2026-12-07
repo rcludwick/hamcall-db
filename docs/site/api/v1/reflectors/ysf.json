@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1748,
-  "generated": "2026-12-06",
+  "count": 1751,
+  "generated": "2026-12-07",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2960,6 +2960,21 @@
       "sponsor": "W0CHP"
     },
     {
+      "country": "NL",
+      "dashboard": "https://xlx497.endoria.net/",
+      "description": "URFEDR",
+      "dial": {
+        "host": "xlx497.endoria.net",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "00497",
+      "license": "CC-BY-4.0",
+      "name": "URFEDR",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
       "country": "AU",
       "dashboard": "http://xlx500.org",
       "description": "YSF-XLX500",
@@ -5708,36 +5723,6 @@
       "sponsor": "G\u00d8BUS"
     },
     {
-      "country": "US",
-      "description": "KK7GKG/1",
-      "dial": {
-        "host": "site1a.kk7gkg.com",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "05030",
-      "license": "CC-BY-4.0",
-      "name": "KK7GKG PIN",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "KK7GKG"
-    },
-    {
-      "country": "US",
-      "description": "KK7GKG/2",
-      "dial": {
-        "host": "205.121.52.125",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "05031",
-      "license": "CC-BY-4.0",
-      "name": "KK7GKG SA",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "KK7GKG"
-    },
-    {
       "country": "AU",
       "dashboard": "https://australia.oz-dmr.network",
       "description": "FD TG 505 CALL",
@@ -6594,6 +6579,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "TEXAS-DFW Linked Systems"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://urfhou.kd5dfb.net",
+      "description": "URFHOU",
+      "dial": {
+        "host": "urfhou.kd5dfb.net",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "08207",
+      "license": "CC-BY-4.0",
+      "name": "URFHOU",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "CN",
@@ -7639,21 +7639,6 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "N0EIR"
-    },
-    {
-      "country": "US",
-      "dashboard": "http://107.201.91.106:80",
-      "dial": {
-        "host": "107.201.91.106",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "12829",
-      "license": "CC-BY-4.0",
-      "name": "HOODSTOCK",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "KO4GLF"
     },
     {
       "country": "PR",
@@ -16301,6 +16286,22 @@
     },
     {
       "country": "US",
+      "dashboard": "http://jax-beach.hamfm.com",
+      "description": "URFJAX",
+      "dial": {
+        "host": "jax-beach.hamfm.com",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "32250",
+      "license": "CC-BY-4.0",
+      "name": "URFJAX",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "W2JDM"
+    },
+    {
+      "country": "US",
       "dashboard": "http://ysf.alert-alabama.org/YSFReflector-Dashboard/",
       "description": "ALERT-K4NWS",
       "dial": {
@@ -17252,6 +17253,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "JQ1NCG"
+    },
+    {
+      "country": "FR",
+      "dashboard": "https://f8buu.fr",
+      "description": "LANDES",
+      "dial": {
+        "host": "f8buu.fr",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "40000",
+      "license": "CC-BY-4.0",
+      "name": "LANDES",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "US",
@@ -18208,6 +18224,20 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "VE3HRC"
+    },
+    {
+      "country": "US",
+      "description": "Place to talk",
+      "dial": {
+        "host": "50.35.21.120",
+        "kind": "ysf",
+        "port": 42395
+      },
+      "id": "43571",
+      "license": "CC-BY-4.0",
+      "name": "W0WBT-ROOM",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "PH",
@@ -21607,7 +21637,7 @@
       "country": "GB",
       "description": "GB3AG YSF Link",
       "dial": {
-        "host": "2.103.231.74",
+        "host": "92.21.60.177",
         "kind": "ysf",
         "port": 42002
       },
@@ -22511,6 +22541,7 @@
     },
     {
       "country": "US",
+      "dashboard": "https://xlxall.org",
       "description": "AARN YSF Ref",
       "dial": {
         "host": "44.27.143.69",
@@ -22523,6 +22554,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "KE9EZI"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://xlxall.org",
+      "description": "AARN Net Link",
+      "dial": {
+        "host": "44.27.143.69",
+        "kind": "ysf",
+        "port": 42002
+      },
+      "id": "66484",
+      "license": "CC-BY-4.0",
+      "name": "AARN-NETS",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "Alliance Amateur Radio Network (AARN)"
     },
     {
       "country": "TH",
@@ -25477,7 +25524,7 @@
       },
       "id": "85088",
       "license": "CC-BY-4.0",
-      "name": "Dynamic 88",
+      "name": "N9UV/R",
       "network": "ysf",
       "source": "dvref"
     },

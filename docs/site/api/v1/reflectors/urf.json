@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 150,
-  "generated": "2026-12-06",
+  "count": 154,
+  "generated": "2026-12-07",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -622,6 +622,23 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "Chaverim Radio Club"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://reflector.k2ej.com",
+      "dial": {
+        "host": "xlx219.k2ej.com",
+        "kind": "urf",
+        "modules": [
+          "A"
+        ]
+      },
+      "id": "219",
+      "license": "CC-BY-4.0",
+      "name": "K2EJs attempt at world domination",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "Me, myself, and I"
     },
     {
       "country": "JP",
@@ -2314,6 +2331,23 @@
       "sponsor": "2021_ADN_SYSTEMS_GREECE"
     },
     {
+      "country": "NL",
+      "dashboard": "https://xlx497.endoria.net/",
+      "description": "<p>A transcoding reflector with three active modules. Also Peanut-linked.</p>",
+      "dial": {
+        "host": "xlx497.endoria.net",
+        "kind": "urf",
+        "modules": [
+          "C"
+        ]
+      },
+      "id": "EDR",
+      "license": "CC-BY-4.0",
+      "name": "XLX497 Transcoding reflector",
+      "network": "urf",
+      "source": "dvref"
+    },
+    {
       "country": "US",
       "dashboard": "http://xlxfox.foxhole.radio",
       "description": "<p>Under Constructions</p>",
@@ -2384,6 +2418,32 @@
       "sponsor": "BG2GA"
     },
     {
+      "country": "US",
+      "dashboard": "https://urfhou.kd5dfb.net",
+      "description": "<p>Houston Multi-Mode Reflector</p>",
+      "dial": {
+        "host": "urfhou.kd5dfb.net",
+        "kind": "urf",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "G",
+          "M",
+          "N",
+          "P",
+          "Y",
+          "Z"
+        ]
+      },
+      "id": "HOU",
+      "license": "CC-BY-4.0",
+      "name": "Houston Multi-Mode Reflector",
+      "network": "urf",
+      "source": "dvref"
+    },
+    {
       "country": "IT",
       "dashboard": "https://xlx.is0.org/",
       "description": "<p>Regional Transcoding Sardinia Island TG 22202/BM (www.is0.org)</p>",
@@ -2414,6 +2474,20 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "FreeDMR IT"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://jax-beach.hamfm.com",
+      "dial": {
+        "host": "jax-beach.hamfm.com",
+        "kind": "urf"
+      },
+      "id": "JAX",
+      "license": "CC-BY-4.0",
+      "name": "Jax Beach",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "W2JDM"
     },
     {
       "country": "US",
