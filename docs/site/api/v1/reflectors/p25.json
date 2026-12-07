@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 507,
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1044,7 +1044,7 @@
     },
     {
       "country": "US",
-      "dashboard": "https://dashboard.allianceamateur.org",
+      "dashboard": "https://xlxall.org",
       "description": "<p>Home of P25 on XLXALL, the Alliance Amateur Radio Network&rsquo;s multi-mode reflector (KE9EZI). We&rsquo;re a small, welcoming group that loves helping newer hams get on the air. P25 has its own module (P) for now. Stop by and say hi.</p>",
       "dial": {
         "host": "44.27.143.69",
@@ -1755,20 +1755,6 @@
     },
     {
       "country": "GB",
-      "dial": {
-        "host": "p25.ddns.net",
-        "kind": "p25",
-        "port": 41000
-      },
-      "id": "233",
-      "license": "CC-BY-4.0",
-      "name": "P25 Reflector, Lowestoft, UK",
-      "network": "p25",
-      "source": "dvref",
-      "sponsor": "g7usp"
-    },
-    {
-      "country": "GB",
       "dashboard": "https://p25.freestar.network",
       "dial": {
         "host": "p25.freestar.network",
@@ -2156,6 +2142,20 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "KP4OO"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "host": "nz3c-ysf.duckdns.org",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "27534",
+      "license": "CC-BY-4.0",
+      "name": "NZ3C P25 Reflector",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "NZ3C"
     },
     {
       "country": "US",
@@ -4364,10 +4364,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://upns.kk7gkg.com:8080",
+      "dashboard": "http://reflectors.kk7gkg.com:8080",
       "description": "<p>UPNS SW<br>ALL UPNS AFFILIATED REPEATERS FALLBACK HERE</p>",
       "dial": {
-        "host": "upns.kk7gkg.com",
+        "host": "reflectors.kk7gkg.com",
         "kind": "p25",
         "port": 41000
       },
@@ -4396,10 +4396,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://upns.kk7gkg.com:8081",
+      "dashboard": "http://reflectors.kk7gkg.com:8081",
       "description": "<p>UPNS NORTH</p>",
       "dial": {
-        "host": "upns.kk7gkg.com",
+        "host": "reflectors.kk7gkg.com",
         "kind": "p25",
         "port": 41001
       },
@@ -4412,10 +4412,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://upns.kk7gkg.com:8082",
+      "dashboard": "http://reflectors.kk7gkg.com:8082",
       "description": "<p>UPNS CENTRAL</p>",
       "dial": {
-        "host": "upns.kk7gkg.com",
+        "host": "reflectors.kk7gkg.com",
         "kind": "p25",
         "port": 41002
       },
@@ -4428,10 +4428,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://upns.kk7gkg.com:8083",
+      "dashboard": "http://reflectors.kk7gkg.com:8083",
       "description": "<p>UPNS SOUTH</p>",
       "dial": {
-        "host": "upns.kk7gkg.com",
+        "host": "reflectors.kk7gkg.com",
         "kind": "p25",
         "port": 41003
       },
@@ -4444,10 +4444,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://upns.kk7gkg.com:8084",
+      "dashboard": "http://reflectors.kk7gkg.com:8084",
       "description": "<p>UPNS EVENT</p>",
       "dial": {
-        "host": "upns.kk7gkg.com",
+        "host": "reflectors.kk7gkg.com",
         "kind": "p25",
         "port": 41004
       },
@@ -4460,10 +4460,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://upns.kk7gkg.com:8085",
+      "dashboard": "http://reflectors.kk7gkg.com:8085",
       "description": "<p>UPNS IT</p>",
       "dial": {
-        "host": "upns.kk7gkg.com",
+        "host": "reflectors.kk7gkg.com",
         "kind": "p25",
         "port": 41005
       },
@@ -4502,6 +4502,20 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "XPR PINOY NETWORK"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "host": "108.49.64.214",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "31644",
+      "license": "CC-BY-4.0",
+      "name": "P25 KB1AJT",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "KB1AJT"
     },
     {
       "country": "US",
@@ -5795,21 +5809,6 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "9W4GKH"
-    },
-    {
-      "country": "US",
-      "description": "<p>P25 Bridge into the KK7GKG Repeater System Via Allstar Node 600796</p>\r\n<p>Managed by KK7GKG</p>",
-      "dial": {
-        "host": "site1a.kk7gkg.com",
-        "kind": "p25",
-        "port": 41000
-      },
-      "id": "5030",
-      "license": "CC-BY-4.0",
-      "name": "KK7GKG ASL Bridge 1",
-      "network": "p25",
-      "source": "dvref",
-      "sponsor": "KK7GKG"
     },
     {
       "country": "US",
@@ -7222,6 +7221,7 @@
     {
       "country": "US",
       "dashboard": "https://urfhou.kd5dfb.net",
+      "description": "<p>Houston Multi-Mode Reflector</p>",
       "dial": {
         "host": "urfhou.kd5dfb.net",
         "kind": "p25",
@@ -7229,7 +7229,7 @@
       },
       "id": "8207",
       "license": "CC-BY-4.0",
-      "name": "Houston P25",
+      "name": "URFHOU",
       "network": "p25",
       "source": "dvref"
     },
