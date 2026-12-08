@@ -1,22 +1,22 @@
 {
   "api_version": "v1",
   "client_refresh_days": 7,
-  "count": 4219,
+  "count": 4225,
   "endpoints": {
     "all": "reflectors.json",
     "allstar": "allstar.json",
     "network": "reflectors/{network}.json",
     "openapi": "openapi.json"
   },
-  "expires_hint": "2026-12-14",
-  "generated": "2026-12-07",
+  "expires_hint": "2026-12-15",
+  "generated": "2026-12-08",
   "license": "mixed \u2014 see per-row license and NOTICE",
   "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
   "networks": {
     "dmr": {
-      "count": 197,
-      "generated": "2026-12-07",
+      "count": 198,
+      "generated": "2026-12-08",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -85,13 +85,13 @@
         },
         "adn-systems-espana": {
           "count": 0,
-          "fetched": "2026-11-07",
+          "fetched": "2026-12-08",
           "generated": "2026-09-09",
           "url": "reflectors/dmr/adn-systems-espana/talkgroups.json"
         },
         "adn-systems-switzerland": {
           "count": 0,
-          "fetched": "2026-11-07",
+          "fetched": "2026-12-08",
           "generated": "2026-09-09",
           "url": "reflectors/dmr/adn-systems-switzerland/talkgroups.json"
         },
@@ -617,6 +617,12 @@
           "generated": "2026-09-28",
           "url": "reflectors/dmr/radio-makuto-espana/talkgroups.json"
         },
+        "red-argentina": {
+          "count": 1,
+          "fetched": "2026-12-08",
+          "generated": "2026-12-08",
+          "url": "reflectors/dmr/red-argentina/talkgroups.json"
+        },
         "scotland": {
           "count": 1,
           "fetched": "2026-11-28",
@@ -715,7 +721,7 @@
         },
         "wp3d-florida": {
           "count": 1,
-          "fetched": "2026-11-07",
+          "fetched": "2026-12-08",
           "generated": "2026-10-08",
           "url": "reflectors/dmr/wp3d-florida/talkgroups.json"
         },
@@ -850,7 +856,7 @@
     },
     "dstar": {
       "count": 975,
-      "generated": "2026-12-07",
+      "generated": "2026-12-08",
       "license": "mixed \u2014 see per-row license and NOTICE",
       "source": {
         "name": "XLX registry (LX1IQ) + Pi-Star DExtra hosts + Pi-Star DPlus/DCS names",
@@ -860,7 +866,7 @@
     },
     "m17": {
       "count": 174,
-      "generated": "2026-12-07",
+      "generated": "2026-12-08",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -870,7 +876,7 @@
     },
     "nxdn": {
       "count": 461,
-      "generated": "2026-12-07",
+      "generated": "2026-12-08",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -879,8 +885,8 @@
       "url": "reflectors/nxdn.json"
     },
     "p25": {
-      "count": 507,
-      "generated": "2026-12-07",
+      "count": 508,
+      "generated": "2026-12-08",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -890,7 +896,7 @@
     },
     "urf": {
       "count": 154,
-      "generated": "2026-12-07",
+      "generated": "2026-12-08",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -899,8 +905,8 @@
       "url": "reflectors/urf.json"
     },
     "ysf": {
-      "count": 1751,
-      "generated": "2026-12-07",
+      "count": 1755,
+      "generated": "2026-12-08",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",

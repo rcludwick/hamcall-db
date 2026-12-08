@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 507,
-  "generated": "2026-12-07",
+  "count": 508,
+  "generated": "2026-12-08",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1395,6 +1395,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "N3BBF"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://reflector.k2ej.com/",
+      "dial": {
+        "host": "reflector.k2ej.com",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "219",
+      "license": "CC-BY-4.0",
+      "name": "URF219",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "ME, myself, and I"
     },
     {
       "country": "US",
@@ -5353,7 +5368,7 @@
       },
       "id": "4487",
       "license": "CC-BY-4.0",
-      "name": "448.700 Repeater Aurora Denver CO",
+      "name": "448.700 Repeater Aurora, Denver CO",
       "network": "p25",
       "source": "dvref",
       "sponsor": "N0OBA"
@@ -6794,7 +6809,7 @@
       },
       "id": "7075",
       "license": "CC-BY-4.0",
-      "name": "147.075 Repeater in Monument, CO",
+      "name": "147.075 Repeater in Monument, Denver, Aurora CO",
       "network": "p25",
       "source": "dvref",
       "sponsor": "N0OBA"

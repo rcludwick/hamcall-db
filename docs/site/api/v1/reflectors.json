@@ -2,19 +2,19 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/\nXLX reflector data from the XLX registry maintained by Luc Engelmann, LX1IQ (http://xlxapi.rlx.lu/).\nStandalone XRF reflector data from the Pi-Star DExtra host file (http://www.pistar.uk/downloads/DExtra_Hosts.txt).\nREF and DCS reflector names from the Pi-Star DPlus and DCS host files (http://www.pistar.uk/downloads/), which compile them from dstargateway.org and xreflector.net DNS.",
   "client_refresh_days": 7,
-  "count": 4219,
-  "generated": "2026-12-07",
+  "count": 4225,
+  "generated": "2026-12-08",
   "license": "mixed \u2014 see per-row license and NOTICE",
   "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
   "networks": {
-    "dmr": 197,
+    "dmr": 198,
     "dstar": 975,
     "m17": 174,
     "nxdn": 461,
-    "p25": 507,
+    "p25": 508,
     "urf": 154,
-    "ysf": 1751
+    "ysf": 1755
   },
   "reflectors": [
     {
@@ -3510,6 +3510,30 @@
       "talkgroups": "reflectors/dmr/radio-makuto-espana/talkgroups.json"
     },
     {
+      "country": "AR",
+      "dashboard": "https://44.27.139.126/dvswitch/",
+      "description": "<p>RED Experimental, enlazando nodos y servicio meteorologico mas los servicios de GPS, APRS entre otros.</p>",
+      "dial": {
+        "host": "44.27.139.126",
+        "kind": "mmdvm",
+        "port": 41400,
+        "requires": [
+          "dmr_id",
+          "password"
+        ],
+        "system": "red-argentina",
+        "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/red-argentina/talkgroups/"
+      },
+      "id": "red-argentina-server-4427139126",
+      "license": "CC-BY-4.0",
+      "name": "44.27.139.126",
+      "network": "dmr",
+      "source": "dvref",
+      "sponsor": "LU2AJL",
+      "system": "red-argentina",
+      "talkgroups": "reflectors/dmr/red-argentina/talkgroups.json"
+    },
+    {
       "country": "GB",
       "dashboard": "https://scotland.cq-uk.uk",
       "description": "<p>System-X Dmr Server</p>",
@@ -6483,7 +6507,7 @@
         "DCS101"
       ],
       "country": "Coggeshall, GB",
-      "dashboard": "http://xlx101.ddns.net:8080/",
+      "dashboard": "http://xlx101.ddns.net:8080/db/",
       "description": "Derek G0WJD",
       "dial": {
         "callsign": "XRF101",
@@ -8059,9 +8083,7 @@
       "aliases": [
         "XRF178",
         "REF178",
-        "REF994",
-        "DCS178",
-        "DCS994"
+        "DCS178"
       ],
       "country": "Buxton, GB",
       "dashboard": "https://xlx.buxton.radio",
@@ -8661,7 +8683,7 @@
       "description": "French D-Star XLX Multiprotocol Reflector and Smart Group Server, brought to you by F5KAV",
       "dial": {
         "callsign": "XRF208",
-        "host": "213.186.34.50",
+        "host": "51.68.235.95",
         "kind": "dextra",
         "port": 30001
       },
@@ -8712,28 +8734,6 @@
       "id": "XLX210",
       "license": "none-stated",
       "name": "XLX210",
-      "network": "dstar",
-      "source": "xlx"
-    },
-    {
-      "alias_source": "pistar",
-      "aliases": [
-        "XRF211",
-        "REF211",
-        "DCS211"
-      ],
-      "country": "Spain",
-      "dashboard": "http://xlx211.radio-nw.net",
-      "description": "XLX211 Multiprotocol Reflector by EA4EJV, info: [email removed]",
-      "dial": {
-        "callsign": "XRF211",
-        "host": "81.33.32.19",
-        "kind": "dextra",
-        "port": 30001
-      },
-      "id": "XLX211",
-      "license": "none-stated",
-      "name": "XLX211",
       "network": "dstar",
       "source": "xlx"
     },
@@ -9429,7 +9429,7 @@
       "description": "Hitachi Digipeater (DMR-SFR)",
       "dial": {
         "callsign": "XRF245",
-        "host": "153.175.206.251",
+        "host": "153.164.33.128",
         "kind": "dextra",
         "port": 30001
       },
@@ -9997,7 +9997,7 @@
       "description": "Funabashi",
       "dial": {
         "callsign": "XRF274",
-        "host": "60.37.144.231",
+        "host": "153.195.149.174",
         "kind": "dextra",
         "port": 30001
       },
@@ -10259,7 +10259,7 @@
       "description": "XLX288 / YSF IT-URF288 #22250",
       "dial": {
         "callsign": "XRF288",
-        "host": "79.23.24.243",
+        "host": "79.49.141.88",
         "kind": "dextra",
         "port": 30001
       },
@@ -10778,6 +10778,28 @@
     {
       "alias_source": "pistar",
       "aliases": [
+        "XRF318",
+        "REF318",
+        "DCS318"
+      ],
+      "country": "US",
+      "dashboard": "http://xlx.kn6rbp.com",
+      "description": "HemetMultiMode XLX318 YSF59173 WiresX62917 AllStar553311 AmCommDMR31065",
+      "dial": {
+        "callsign": "XRF318",
+        "host": "47.181.192.143",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX318",
+      "license": "none-stated",
+      "name": "XLX318",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
         "XRF319",
         "REF319",
         "DCS319"
@@ -11110,8 +11132,8 @@
         "DCS334"
       ],
       "country": "United States of America",
-      "dashboard": "http://alabamalink.info/xlx",
-      "description": "D-Star XLX Multiprotocol Reflector, brought to you by KT4ROY",
+      "dashboard": "http://dstar.alabamalink.info",
+      "description": "Sponsored by the Alabama Link Group",
       "dial": {
         "callsign": "XRF334",
         "host": "96.47.95.121",
@@ -12565,7 +12587,7 @@
       "description": "VE2SUS REF420 ve2sus.com",
       "dial": {
         "callsign": "XRF420",
-        "host": "173.206.227.186",
+        "host": "198.16.203.243",
         "kind": "dextra",
         "port": 30001
       },
@@ -13928,7 +13950,7 @@
       "description": "Experimental transcoding reflector",
       "dial": {
         "callsign": "XRF497",
-        "host": "185.10.49.200",
+        "host": "178.104.108.226",
         "kind": "dextra",
         "port": 30001
       },
@@ -15542,7 +15564,6 @@
     {
       "alias_source": "pistar",
       "aliases": [
-        "XRF620",
         "REF620",
         "DCS620"
       ],
@@ -18480,28 +18501,6 @@
     {
       "alias_source": "pistar",
       "aliases": [
-        "XRF826",
-        "REF826",
-        "DCS826"
-      ],
-      "country": "China",
-      "dashboard": "http://8.163.29.23:80/",
-      "description": "XLX826_MOD:C For BM TG46020.Multi-Mode:D-Star<>DMR<>P25<>YSF<>NXDN<>FMO",
-      "dial": {
-        "callsign": "XRF826",
-        "host": "47.109.179.81",
-        "kind": "dextra",
-        "port": 30001
-      },
-      "id": "XLX826",
-      "license": "none-stated",
-      "name": "XLX826",
-      "network": "dstar",
-      "source": "xlx"
-    },
-    {
-      "alias_source": "pistar",
-      "aliases": [
         "XRF827",
         "REF827",
         "DCS827"
@@ -18771,8 +18770,8 @@
         "DCS845"
       ],
       "country": "USA",
-      "dashboard": "https://xlx845.pota.review/dashboard",
-      "description": "Sponsored by POTA News and Reviews https://pota.review",
+      "dashboard": "https://xlx845.pota.review",
+      "description": "Sponsored by POTA News and Review https://pota.review",
       "dial": {
         "callsign": "XRF845",
         "host": "71.174.60.28",
@@ -18816,7 +18815,7 @@
       ],
       "country": "Germany",
       "dashboard": "http://xlx850.bm262.de",
-      "description": "MultiMode: BM-TG263<>YSF: DE-Germany<>Wires-X: DL-WIRESX-BM263 <> Tetra",
+      "description": "MultiMode DV: BM-TG263<=>YSF: DE-Germany<=>Wires-X: DL-WIRESX-BM263",
       "dial": {
         "callsign": "XRF850",
         "host": "116.203.56.12",
@@ -18907,7 +18906,7 @@
       "description": "Gruppo Dstar Agrigento",
       "dial": {
         "callsign": "XRF862",
-        "host": "188.240.42.57",
+        "host": "195.231.118.80",
         "kind": "dextra",
         "port": 30001
       },
@@ -19352,6 +19351,28 @@
       "id": "XLX901",
       "license": "none-stated",
       "name": "XLX901",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF902",
+        "REF902",
+        "DCS902"
+      ],
+      "country": "USA",
+      "dashboard": "http://155.138.215.82",
+      "description": "-Puxa Asturies- kj4ebe",
+      "dial": {
+        "callsign": "XRF902",
+        "host": "155.138.215.82",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX902",
+      "license": "none-stated",
+      "name": "XLX902",
       "network": "dstar",
       "source": "xlx"
     },
@@ -20893,30 +20914,6 @@
     {
       "alias_source": "pistar",
       "aliases": [
-        "XRF994",
-        "REF178",
-        "REF994",
-        "DCS178",
-        "DCS994"
-      ],
-      "country": "Buxton, GB",
-      "dashboard": "https://urf.buxton.radio/",
-      "description": "Testing - Our Main Reflector is URF/XLX178",
-      "dial": {
-        "callsign": "XRF994",
-        "host": "80.229.161.124",
-        "kind": "dextra",
-        "port": 30001
-      },
-      "id": "XLX994",
-      "license": "none-stated",
-      "name": "XLX994",
-      "network": "dstar",
-      "source": "xlx"
-    },
-    {
-      "alias_source": "pistar",
-      "aliases": [
         "XRF995",
         "REF995",
         "DCS995"
@@ -21384,8 +21381,8 @@
         "DCSBUX"
       ],
       "country": "Buxton, GB",
-      "dashboard": "urf.buxton.radio",
-      "description": "Buxton Radio Amateurs - our main reflector is URF/XLX178",
+      "dashboard": "https://urf.buxton.radio/",
+      "description": "Buxton Radio Amateurs - Testing - Our Main Reflector is URF/XLX178",
       "dial": {
         "callsign": "XRFBUX",
         "host": "89.22.197.39",
@@ -21476,7 +21473,7 @@
       "description": "XLXCHA China \u4e2d\u56fd\u53cd\u5c04\u5668 \u9002\u5408\u4e2d\u56fd\u5927\u9646\u5730\u533a\u4f7f\u7528",
       "dial": {
         "callsign": "XRFCHA",
-        "host": "110.90.202.254",
+        "host": "110.84.209.138",
         "kind": "dextra",
         "port": 30001
       },
@@ -22757,28 +22754,6 @@
       "id": "XLXNFL",
       "license": "none-stated",
       "name": "XLXNFL",
-      "network": "dstar",
-      "source": "xlx"
-    },
-    {
-      "alias_source": "pistar",
-      "aliases": [
-        "XRFNGL",
-        "REFNGL",
-        "DCSNGL"
-      ],
-      "country": "EU",
-      "dashboard": "http://xlx.sp9ngl.com",
-      "description": "XLXNGL Multiprotocol Reflector by SP9NGL, info: [email removed]",
-      "dial": {
-        "callsign": "XRFNGL",
-        "host": "83.18.105.193",
-        "kind": "dextra",
-        "port": 30001
-      },
-      "id": "XLXNGL",
-      "license": "none-stated",
-      "name": "XLXNGL",
       "network": "dstar",
       "source": "xlx"
     },
@@ -24923,7 +24898,7 @@
     {
       "dial": {
         "callsign": "XRF555",
-        "host": "172.247.124.203",
+        "host": "178.107.232.203",
         "kind": "dextra",
         "port": 30001
       },
@@ -24974,6 +24949,19 @@
       "id": "XRF600",
       "license": "none-stated",
       "name": "XRF600",
+      "network": "dstar",
+      "source": "dextra"
+    },
+    {
+      "dial": {
+        "callsign": "XRF620",
+        "host": "61.195.108.241",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XRF620",
+      "license": "none-stated",
+      "name": "XRF620",
       "network": "dstar",
       "source": "dextra"
     },
@@ -25070,6 +25058,24 @@
       "id": "XRF801",
       "license": "none-stated",
       "name": "XRF801",
+      "network": "dstar",
+      "source": "dextra"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "REF826",
+        "DCS826"
+      ],
+      "dial": {
+        "callsign": "XRF826",
+        "host": "47.109.179.81",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XRF826",
+      "license": "none-stated",
+      "name": "XRF826",
       "network": "dstar",
       "source": "dextra"
     },
@@ -28950,7 +28956,7 @@
       "dashboard": "https://xlxlef-dash.gb7hh.co.uk",
       "dial": {
         "callsign": "M17-LEF",
-        "host": "77.68.25.66",
+        "host": "45.76.130.186",
         "kind": "m17",
         "modules": [
           "A",
@@ -30447,7 +30453,7 @@
     },
     {
       "country": "US",
-      "description": "<p>NXDN repeater group. RF repeaters.</p>",
+      "description": "<p>NXDN repeater group. Moto talk</p>",
       "dial": {
         "host": "area51nxdn.zapto.org",
         "kind": "nxdn",
@@ -38689,6 +38695,21 @@
     },
     {
       "country": "US",
+      "dashboard": "https://reflector.k2ej.com/",
+      "dial": {
+        "host": "reflector.k2ej.com",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "219",
+      "license": "CC-BY-4.0",
+      "name": "URF219",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "ME, myself, and I"
+    },
+    {
+      "country": "US",
       "dashboard": "http://prideradionetwork.com",
       "description": "<p>Pride Radio Network, a network by and for LGBTQIA+ hams and their allies. For information about our network, visit https://prideradionetwork.weebly.com</p>",
       "dial": {
@@ -42644,7 +42665,7 @@
       },
       "id": "4487",
       "license": "CC-BY-4.0",
-      "name": "448.700 Repeater Aurora Denver CO",
+      "name": "448.700 Repeater Aurora, Denver CO",
       "network": "p25",
       "source": "dvref",
       "sponsor": "N0OBA"
@@ -44085,7 +44106,7 @@
       },
       "id": "7075",
       "license": "CC-BY-4.0",
-      "name": "147.075 Repeater in Monument, CO",
+      "name": "147.075 Repeater in Monument, Denver, Aurora CO",
       "network": "p25",
       "source": "dvref",
       "sponsor": "N0OBA"
@@ -49811,6 +49832,22 @@
       "sponsor": "Chaverim Radio Club"
     },
     {
+      "country": "US",
+      "dashboard": "https://reflector.k2ej.com/",
+      "description": "K2EJ Fusion",
+      "dial": {
+        "host": "reflector.k2ej.com",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "00219",
+      "license": "CC-BY-4.0",
+      "name": "URF219",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "Meeeeeeee"
+    },
+    {
       "country": "BH",
       "dashboard": "http://172.233.145.145",
       "description": "AGDX",
@@ -52341,6 +52378,21 @@
       "source": "dvref"
     },
     {
+      "country": "US",
+      "description": "N7MSM-YSF",
+      "dial": {
+        "host": "198.71.60.78",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "01233",
+      "license": "CC-BY-4.0",
+      "name": "STARVALLEY-WY",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "N7MSM"
+    },
+    {
       "country": "GB",
       "dashboard": "http://82.165.7.197",
       "description": "XLX234",
@@ -54022,7 +54074,7 @@
     },
     {
       "country": "CA",
-      "dashboard": "http://ve2mrc.ddns.net:8080",
+      "dashboard": "http://ve2mrc.ddns.net",
       "description": "Montreal - Fr",
       "dial": {
         "host": "ve2mrc.ddns.net",
@@ -54038,7 +54090,7 @@
     },
     {
       "country": "CA",
-      "dashboard": "http://amiatous.ddns.net:8080",
+      "dashboard": "http://amiatous.ddns.net",
       "description": "Laval Q.C.",
       "dial": {
         "host": "amiatous.ddns.net",
@@ -56938,6 +56990,20 @@
       "id": "20432",
       "license": "CC-BY-4.0",
       "name": "Noord-Brabant",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
+      "country": "GB",
+      "description": "BROMLEY RG UK",
+      "dial": {
+        "host": "rnu181231-ysf-gb7ok-lon.ddns.me",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "20460",
+      "license": "CC-BY-4.0",
+      "name": "GB7OK-LONDON",
       "network": "ysf",
       "source": "dvref"
     },
@@ -71028,6 +71094,20 @@
     },
     {
       "country": "US",
+      "description": "AE5MR ROOM",
+      "dial": {
+        "host": "69.164.195.192",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "71201",
+      "license": "CC-BY-4.0",
+      "name": "GOODOLEBOYS",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
       "dashboard": "https://xlx175.ke8khn.com",
       "dial": {
         "host": "162.248.92.25",
@@ -74581,9 +74661,10 @@
     },
     {
       "country": "US",
+      "dashboard": "https://dash.ke6upi.com",
       "description": "KE6UPI",
       "dial": {
-        "host": "ysf.ke6upi.com",
+        "host": "108.61.206.156",
         "kind": "ysf",
         "port": 42000
       },
