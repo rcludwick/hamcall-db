@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1751,
-  "generated": "2026-12-07",
+  "count": 1755,
+  "generated": "2026-12-08",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2027,6 +2027,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "Chaverim Radio Club"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://reflector.k2ej.com/",
+      "description": "K2EJ Fusion",
+      "dial": {
+        "host": "reflector.k2ej.com",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "00219",
+      "license": "CC-BY-4.0",
+      "name": "URF219",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "Meeeeeeee"
     },
     {
       "country": "BH",
@@ -4559,6 +4575,21 @@
       "source": "dvref"
     },
     {
+      "country": "US",
+      "description": "N7MSM-YSF",
+      "dial": {
+        "host": "198.71.60.78",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "01233",
+      "license": "CC-BY-4.0",
+      "name": "STARVALLEY-WY",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "N7MSM"
+    },
+    {
       "country": "GB",
       "dashboard": "http://82.165.7.197",
       "description": "XLX234",
@@ -6240,7 +6271,7 @@
     },
     {
       "country": "CA",
-      "dashboard": "http://ve2mrc.ddns.net:8080",
+      "dashboard": "http://ve2mrc.ddns.net",
       "description": "Montreal - Fr",
       "dial": {
         "host": "ve2mrc.ddns.net",
@@ -6256,7 +6287,7 @@
     },
     {
       "country": "CA",
-      "dashboard": "http://amiatous.ddns.net:8080",
+      "dashboard": "http://amiatous.ddns.net",
       "description": "Laval Q.C.",
       "dial": {
         "host": "amiatous.ddns.net",
@@ -9156,6 +9187,20 @@
       "id": "20432",
       "license": "CC-BY-4.0",
       "name": "Noord-Brabant",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
+      "country": "GB",
+      "description": "BROMLEY RG UK",
+      "dial": {
+        "host": "rnu181231-ysf-gb7ok-lon.ddns.me",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "20460",
+      "license": "CC-BY-4.0",
+      "name": "GB7OK-LONDON",
       "network": "ysf",
       "source": "dvref"
     },
@@ -23246,6 +23291,20 @@
     },
     {
       "country": "US",
+      "description": "AE5MR ROOM",
+      "dial": {
+        "host": "69.164.195.192",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "71201",
+      "license": "CC-BY-4.0",
+      "name": "GOODOLEBOYS",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
       "dashboard": "https://xlx175.ke8khn.com",
       "dial": {
         "host": "162.248.92.25",
@@ -26799,9 +26858,10 @@
     },
     {
       "country": "US",
+      "dashboard": "https://dash.ke6upi.com",
       "description": "KE6UPI",
       "dial": {
-        "host": "ysf.ke6upi.com",
+        "host": "108.61.206.156",
         "kind": "ysf",
         "port": 42000
       },
