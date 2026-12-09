@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 461,
-  "generated": "2026-12-08",
+  "count": 464,
+  "generated": "2026-12-09",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -951,7 +951,7 @@
     },
     {
       "country": "BE",
-      "dashboard": "http://213.219.147.227:61001/NXDNReflector-Dashboard2/index.php",
+      "dashboard": "http://213.219.147.227:64297/NXDNReflector-Dashboard2/index.php",
       "dial": {
         "host": "213.219.147.227",
         "kind": "nxdn",
@@ -1914,6 +1914,21 @@
       "sponsor": "FreeSTAR Network"
     },
     {
+      "country": "US",
+      "description": "<p>KA1VSC</p>",
+      "dial": {
+        "host": "64.176.206.81",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "23501",
+      "license": "CC-BY-4.0",
+      "name": "KA1VSC",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "KA1VSC"
+    },
+    {
       "country": "GB",
       "dashboard": "https://xlxlef-dash.gb7hh.co.uk",
       "description": "<p>Loughton and Epping Forest Amateur Radio Society - LEFARS</p>",
@@ -2065,6 +2080,22 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "WG5EEK"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://urf.buxton.radio/",
+      "description": "<p>Welcome.</p>\r\n<p>This is our \"test\" reflector such that we can validate any updates/tweaks before applying to our main reflector URF178.</p>\r\n<p>We welcome all to use either/both URF178 and URFBUX which are usually peered/linked.</p>",
+      "dial": {
+        "host": "urf.buxton.radio",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "241",
+      "license": "CC-BY-4.0",
+      "name": "URFBUX",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "Buxton Radio Amateurs"
     },
     {
       "country": "FI",
@@ -5606,6 +5637,20 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "LIVINGSTON AMATEUR RADIO KLUB"
+    },
+    {
+      "country": "ID",
+      "dial": {
+        "host": "103.89.6.27",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "51075",
+      "license": "CC-BY-4.0",
+      "name": "Indonesia NXDN Talkgroup 51075",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "Indonesia Amateur Radio"
     },
     {
       "country": "PH",

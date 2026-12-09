@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 1755,
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -532,22 +532,6 @@
       "name": "HB9V",
       "network": "ysf",
       "source": "dvref"
-    },
-    {
-      "country": "GB",
-      "dashboard": "https://digital2.cumbriacq.com",
-      "description": "CumbriaCQ4",
-      "dial": {
-        "host": "digital2.cumbriacq.com",
-        "kind": "ysf",
-        "port": 42100
-      },
-      "id": "00041",
-      "license": "CC-BY-4.0",
-      "name": "cumbriaCQ4",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "cumbriaCQ.com"
     },
     {
       "country": "US",
@@ -2030,10 +2014,10 @@
     },
     {
       "country": "US",
-      "dashboard": "https://reflector.k2ej.com/",
-      "description": "K2EJ Fusion",
+      "dashboard": "https://reflector.k2ej.com",
+      "description": "URF219",
       "dial": {
-        "host": "reflector.k2ej.com",
+        "host": "xlx219.k2ej.com",
         "kind": "ysf",
         "port": 42000
       },
@@ -2042,7 +2026,7 @@
       "name": "URF219",
       "network": "ysf",
       "source": "dvref",
-      "sponsor": "Meeeeeeee"
+      "sponsor": "Me, myself, and I"
     },
     {
       "country": "BH",
@@ -11781,6 +11765,22 @@
       "source": "dvref"
     },
     {
+      "country": "GB",
+      "dashboard": "https://urf.buxton.radio/",
+      "description": "URFBUX",
+      "dial": {
+        "host": "urf.buxton.radio",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "24100",
+      "license": "CC-BY-4.0",
+      "name": "URFBUX",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "Buxton Radio Amateurs"
+    },
+    {
       "country": "AU",
       "dashboard": "https://kernwifi.com.au/",
       "description": "VK WiresX",
@@ -14806,7 +14806,7 @@
     {
       "country": "GB",
       "dashboard": "https://nwfg.info/home/",
-      "description": "NWFG5",
+      "description": "NWMG",
       "dial": {
         "host": "154.61.61.38",
         "kind": "ysf",
@@ -14814,7 +14814,7 @@
       },
       "id": "28804",
       "license": "CC-BY-4.0",
-      "name": "NWFG5",
+      "name": "NWMG",
       "network": "ysf",
       "source": "dvref",
       "sponsor": "NWFG"
@@ -14960,7 +14960,7 @@
     },
     {
       "country": "ES",
-      "dashboard": "http://ea4ddl.ddns.net",
+      "dashboard": "http://107.152.42.188:8080",
       "description": "TOLEDO",
       "dial": {
         "host": "107.152.42.188",
@@ -26101,7 +26101,7 @@
     {
       "country": "GB",
       "dashboard": "https://urf001.cumbriacq.com/urf",
-      "description": "cumbriaCQ3",
+      "description": "cumbriaCQ-921",
       "dial": {
         "host": "urf001.cumbriacq.com",
         "kind": "ysf",
@@ -26109,7 +26109,7 @@
       },
       "id": "88888",
       "license": "CC-BY-4.0",
-      "name": "cumbriaCQ3",
+      "name": "cumbriaCQ-921",
       "network": "ysf",
       "source": "dvref",
       "sponsor": "cumbriaCQ.com"

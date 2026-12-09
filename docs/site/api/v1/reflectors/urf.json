@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 154,
-  "generated": "2026-12-08",
+  "count": 155,
+  "generated": "2026-12-09",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2211,6 +2211,24 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "PP5PK"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://urf.buxton.radio/",
+      "description": "<p>Welcome.</p>\r\n<p>This is our \"test\" reflector such that we can validate any updates/tweaks before applying to our main reflector URF178.</p>\r\n<p>We welcome all to use either/both URF178 and URFBUX which are usually peered/linked.</p>",
+      "dial": {
+        "host": "urf.buxton.radio",
+        "kind": "urf",
+        "modules": [
+          "A"
+        ]
+      },
+      "id": "BUX",
+      "license": "CC-BY-4.0",
+      "name": "Buxton Radio Amateurs Secondary (see URF178)",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "Buxton Radio Amateurs"
     },
     {
       "country": "DE",

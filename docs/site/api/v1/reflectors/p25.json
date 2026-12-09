@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 508,
-  "generated": "2026-12-08",
+  "count": 513,
+  "generated": "2026-12-09",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1242,6 +1242,22 @@
     },
     {
       "country": "FR",
+      "dashboard": "https://p25-dashboard.f4lfb.fr",
+      "description": "<p>&laquo; France P25 &ndash; F4LFB - P25 uniquement, sans passerelle &raquo; lien dashboard :</p>\r\n<p>https://p25-dashboard.f4lfb.fr</p>",
+      "dial": {
+        "host": "p25.f4lfb.fr",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "208",
+      "license": "CC-BY-4.0",
+      "name": "P25 France",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "F4LFB"
+    },
+    {
+      "country": "FR",
       "dashboard": "https://francemultiprotocole.fr",
       "description": "<p>RI49 - Francemultiprotocole</p>",
       "dial": {
@@ -1398,9 +1414,9 @@
     },
     {
       "country": "US",
-      "dashboard": "https://reflector.k2ej.com/",
+      "dashboard": "https://reflector.k2ej.com",
       "dial": {
-        "host": "reflector.k2ej.com",
+        "host": "xlx219.k2ej.com",
         "kind": "p25",
         "port": 41000
       },
@@ -1409,7 +1425,7 @@
       "name": "URF219",
       "network": "p25",
       "source": "dvref",
-      "sponsor": "ME, myself, and I"
+      "sponsor": "Me, myself, and I"
     },
     {
       "country": "US",
@@ -1770,6 +1786,21 @@
     },
     {
       "country": "GB",
+      "dashboard": "http://p25.ddns.net",
+      "dial": {
+        "host": "193.237.137.199",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "233",
+      "license": "CC-BY-4.0",
+      "name": "P25 Reflector, Lowestoft, UK",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "g7usp"
+    },
+    {
+      "country": "GB",
       "dashboard": "https://p25.freestar.network",
       "dial": {
         "host": "p25.freestar.network",
@@ -1812,6 +1843,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "FreeSTAR Network"
+    },
+    {
+      "country": "US",
+      "description": "<p>KA1VSC</p>",
+      "dial": {
+        "host": "64.176.206.81",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "23501",
+      "license": "CC-BY-4.0",
+      "name": "KA1VSC",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "KA1VSC"
     },
     {
       "country": "GB",
@@ -1874,6 +1920,22 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "WG5EEK"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://urf.buxton.radio/",
+      "description": "<p>Welcome.</p>\r\n<p>This is our \"test\" reflector such that we can validate any updates/tweaks before applying to our main reflector URF178.</p>\r\n<p>We welcome all to use either/both URF178 and URFBUX which are usually peered/linked.</p>",
+      "dial": {
+        "host": "urf.buxton.radio",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "241",
+      "license": "CC-BY-4.0",
+      "name": "URFBUX",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "Buxton Radio Amateurs"
     },
     {
       "country": "LT",
@@ -4330,6 +4392,20 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "Utah Digital Repeater Network"
+    },
+    {
+      "country": "US",
+      "description": "<p>A reflector/talkgroup ran by W7PBC for Oregon hams and clubs! This TG is open to everyone to hang out and chat, and linked on the W7PBC digital repeater in Alsea!&nbsp;</p>",
+      "dial": {
+        "host": "p25.w7pbc.net",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "31521",
+      "license": "CC-BY-4.0",
+      "name": "P25 Oregon Talkgroup",
+      "network": "p25",
+      "source": "dvref"
     },
     {
       "country": "US",
