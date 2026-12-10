@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 513,
-  "generated": "2026-12-09",
+  "count": 516,
+  "generated": "2026-12-10",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1786,9 +1786,8 @@
     },
     {
       "country": "GB",
-      "dashboard": "http://p25.ddns.net",
       "dial": {
-        "host": "193.237.137.199",
+        "host": "p25.ddns.net",
         "kind": "p25",
         "port": 41000
       },
@@ -1848,7 +1847,7 @@
       "country": "US",
       "description": "<p>KA1VSC</p>",
       "dial": {
-        "host": "64.176.206.81",
+        "host": "23501.ka1vsc.com",
         "kind": "p25",
         "port": 41000
       },
@@ -1905,6 +1904,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "cumbriaCQ.com"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://england.oz-dmr.network",
+      "dial": {
+        "host": "england.oz-dmr.network",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "23595",
+      "license": "CC-BY-4.0",
+      "name": "OZ-DMR Network",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "OZ-DMR Network"
     },
     {
       "country": "US",
@@ -2205,6 +2219,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "P25-26512 Warszawa Poland"
+    },
+    {
+      "country": "PL",
+      "dashboard": "http://91.134.132.221/P25",
+      "dial": {
+        "host": "91.134.132.221",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "26555",
+      "license": "CC-BY-4.0",
+      "name": "P25-26555 WWL Wolomin Poland",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "P25-26555 WWL Wolomin Poland"
     },
     {
       "country": "US",
@@ -4013,7 +4042,7 @@
       },
       "id": "31201",
       "license": "CC-BY-4.0",
-      "name": "BYRG TalkGroup",
+      "name": "BYRG",
       "network": "p25",
       "source": "dvref",
       "sponsor": "Backyard Repeater Group"
@@ -7444,6 +7473,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "Stephen Brown - K1LNX"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://vex.cumbriacq.com/",
+      "dial": {
+        "host": "vex.cumbriacq.com",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "88",
+      "license": "CC-BY-4.0",
+      "name": "cumbriaCQ-VEX",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "cumbriaCQ.com"
     },
     {
       "country": "US",

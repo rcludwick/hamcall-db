@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 155,
-  "generated": "2026-12-09",
+  "generated": "2026-12-10",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -653,31 +653,6 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "JS1YTG"
-    },
-    {
-      "country": "GB",
-      "dashboard": "https://xlx.oz-dmr.network/",
-      "dial": {
-        "host": "xlx.oz-dmr.network",
-        "kind": "urf",
-        "modules": [
-          "A",
-          "C",
-          "D",
-          "F",
-          "G",
-          "K",
-          "M",
-          "N",
-          "S"
-        ]
-      },
-      "id": "247",
-      "license": "CC-BY-4.0",
-      "name": "OZ-DMR NETWORK",
-      "network": "urf",
-      "source": "dvref",
-      "sponsor": "OZ-DMR NETWORK"
     },
     {
       "country": "GR",
@@ -2085,6 +2060,28 @@
       "sponsor": "Ure C\u00f3rdoba"
     },
     {
+      "country": "GB",
+      "dashboard": "https://urf994.ddns.net",
+      "description": "<p>Reflector of The Online Radio Group (MX0ONL) managed by G3AGM</p>",
+      "dial": {
+        "host": "urf994.ddns.net",
+        "kind": "urf",
+        "modules": [
+          "A",
+          "D",
+          "M",
+          "S",
+          "Y"
+        ]
+      },
+      "id": "994",
+      "license": "CC-BY-4.0",
+      "name": "The Online Radio Group Reflector",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "G3AGM & MX0ONL"
+    },
+    {
       "country": "RU",
       "dial": {
         "host": "157.228.138.240",
@@ -2187,27 +2184,6 @@
       "id": "BRA",
       "license": "CC-BY-4.0",
       "name": "BR XLXBRA",
-      "network": "urf",
-      "source": "dvref",
-      "sponsor": "PP5PK"
-    },
-    {
-      "country": "BR",
-      "dashboard": "https://svrutz.dev",
-      "dial": {
-        "host": "svrutz.dev",
-        "kind": "urf",
-        "modules": [
-          "A",
-          "B",
-          "C",
-          "D",
-          "E"
-        ]
-      },
-      "id": "BRL",
-      "license": "CC-BY-4.0",
-      "name": "XLXBRL Brazil Reflector",
       "network": "urf",
       "source": "dvref",
       "sponsor": "PP5PK"
@@ -2402,6 +2378,24 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "IW6NBX"
+    },
+    {
+      "country": "PL",
+      "dashboard": "https://sq5buj.pl:81",
+      "description": "<p>GRODZISK MAZOWIECKI</p>",
+      "dial": {
+        "host": "83.238.162.244",
+        "kind": "urf",
+        "modules": [
+          "B"
+        ]
+      },
+      "id": "GRM",
+      "license": "CC-BY-4.0",
+      "name": "PL-URFGRM",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "SQ5BUJ"
     },
     {
       "country": "US",
