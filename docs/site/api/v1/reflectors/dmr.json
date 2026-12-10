@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 198,
-  "generated": "2026-12-09",
+  "count": 199,
+  "generated": "2026-12-10",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -720,6 +720,29 @@
       "sponsor": "CRHRC",
       "system": "crhrc",
       "talkgroups": "reflectors/dmr/crhrc/talkgroups.json"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://dmr.cumbriacq.com",
+      "dial": {
+        "host": "vex.cumbriacq.com",
+        "kind": "mmdvm",
+        "port": 62032,
+        "requires": [
+          "dmr_id",
+          "password"
+        ],
+        "system": "cumbriacq-dmr-master",
+        "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/cumbriacq-dmr-master/talkgroups/"
+      },
+      "id": "cumbriacq-dmr-master-server-cumbriacq-vex-server",
+      "license": "CC-BY-4.0",
+      "name": "CumbriaCQ VEX Server",
+      "network": "dmr",
+      "source": "dvref",
+      "sponsor": "CumbriaCQ",
+      "system": "cumbriacq-dmr-master",
+      "talkgroups": "reflectors/dmr/cumbriacq-dmr-master/talkgroups.json"
     },
     {
       "country": "GB",

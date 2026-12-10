@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 464,
-  "generated": "2026-12-09",
+  "count": 468,
+  "generated": "2026-12-10",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1917,7 +1917,7 @@
       "country": "US",
       "description": "<p>KA1VSC</p>",
       "dial": {
-        "host": "64.176.206.81",
+        "host": "23501.ka1vsc.com",
         "kind": "nxdn",
         "port": 41400
       },
@@ -2309,6 +2309,22 @@
     },
     {
       "country": "PL",
+      "dashboard": "https://sq5buj.pl:81",
+      "description": "<p>GRODZISK MAZOWIECKI</p>",
+      "dial": {
+        "host": "83.238.162.244",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "2605",
+      "license": "CC-BY-4.0",
+      "name": "URFGRM",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "SQ5BUJ"
+    },
+    {
+      "country": "PL",
       "dashboard": "http://5.249.151.6/nxdn/",
       "dial": {
         "host": "5.249.151.6",
@@ -2507,6 +2523,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "NXDN-26512 Warszawa Poland"
+    },
+    {
+      "country": "PL",
+      "dashboard": "http://91.134.132.221",
+      "dial": {
+        "host": "91.134.132.221",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "26555",
+      "license": "CC-BY-4.0",
+      "name": "NXDN -26555 WWL Wolomin  Poland",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "NXDN-26555  WWL Wolomin  Poland"
     },
     {
       "country": "PT",
@@ -5639,6 +5670,21 @@
       "sponsor": "LIVINGSTON AMATEUR RADIO KLUB"
     },
     {
+      "country": "PL",
+      "dashboard": "http://185.174.14.75/",
+      "dial": {
+        "host": "185.174.14.75",
+        "kind": "nxdn",
+        "port": 41401
+      },
+      "id": "51000",
+      "license": "CC-BY-4.0",
+      "name": "NXDN-51000 Poland",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "NXDN-51000 Poland"
+    },
+    {
       "country": "ID",
       "dial": {
         "host": "103.89.6.27",
@@ -6752,6 +6798,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "Stephen Brown - K1LNX"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://vex.cumbriacq.com/",
+      "dial": {
+        "host": "vex.cumbriacq.com",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "88",
+      "license": "CC-BY-4.0",
+      "name": "Cumbriacq-VEX",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "CumbriaCQ.com"
     },
     {
       "country": "US",

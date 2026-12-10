@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1755,
-  "generated": "2026-12-09",
+  "count": 1761,
+  "generated": "2026-12-10",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -534,6 +534,22 @@
       "source": "dvref"
     },
     {
+      "country": "GB",
+      "dashboard": "https://digital.cumbriacq.com/live",
+      "description": "Scotland CCQ",
+      "dial": {
+        "host": "00041.cumbriacq.com",
+        "kind": "ysf",
+        "port": 42100
+      },
+      "id": "00041",
+      "license": "CC-BY-4.0",
+      "name": "Scotland CCQ",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "cumbriaCQ.com"
+    },
+    {
       "country": "US",
       "dashboard": "http://n4fox.org",
       "description": "YSF/DMR/ALL*",
@@ -674,6 +690,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "CQ-UK WORLDWIDE"
+    },
+    {
+      "country": "PL",
+      "dashboard": "http://xlx054.ddns.net/db3/",
+      "description": "XLX039",
+      "dial": {
+        "host": "xlx054.ddns.net",
+        "kind": "ysf",
+        "port": 42004
+      },
+      "id": "00053",
+      "license": "CC-BY-4.0",
+      "name": "XLX039",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "YSF00053"
     },
     {
       "country": "PL",
@@ -1792,7 +1824,7 @@
     {
       "country": "PL",
       "dashboard": "https://sq5buj.pl:81",
-      "description": "Grodzisk Maz.",
+      "description": "URFGRM",
       "dial": {
         "host": "83.238.162.244",
         "kind": "ysf",
@@ -1800,7 +1832,7 @@
       },
       "id": "00184",
       "license": "CC-BY-4.0",
-      "name": "GRODZISK",
+      "name": "URFGRM",
       "network": "ysf",
       "source": "dvref",
       "sponsor": "SQ5BUJ"
@@ -2154,22 +2186,6 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "JS1YTG"
-    },
-    {
-      "country": "GB",
-      "dashboard": "https://xlx.oz-dmr.network/",
-      "description": "URF247",
-      "dial": {
-        "host": "xlx.oz-dmr.network",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "00247",
-      "license": "CC-BY-4.0",
-      "name": "URF247",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "OZ-DMR NETWORK"
     },
     {
       "country": "GB",
@@ -4438,6 +4454,22 @@
       "sponsor": "AK6MW"
     },
     {
+      "country": "GB",
+      "dashboard": "https://urf994.ddns.net",
+      "description": "URF994",
+      "dial": {
+        "host": "urf994.ddns.net",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "00994",
+      "license": "CC-BY-4.0",
+      "name": "URF994",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "G3AGM & MX0ONL"
+    },
+    {
       "country": "US",
       "dashboard": "https://xlx.nrvcq.com",
       "description": "Virginia, USA",
@@ -5304,6 +5336,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "LW2HAH"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://192.168.1.76/index.php",
+      "description": "W6LAD",
+      "dial": {
+        "host": "104.247.145.90",
+        "kind": "ysf",
+        "port": 42002
+      },
+      "id": "02563",
+      "license": "CC-BY-4.0",
+      "name": "The-Mail-Room",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "W6LAD"
     },
     {
       "country": "US",
@@ -6271,10 +6319,10 @@
     },
     {
       "country": "CA",
-      "dashboard": "http://amiatous.ddns.net",
+      "dashboard": "http://va2vdc.ddns.net",
       "description": "Laval Q.C.",
       "dial": {
-        "host": "amiatous.ddns.net",
+        "host": "va2vdc.ddns.net",
         "kind": "ysf",
         "port": 42002
       },
@@ -7474,7 +7522,7 @@
     {
       "country": "US",
       "dashboard": "http://hunterrj1960pi.tail1d9080.ts.net",
-      "description": "POTA TALK",
+      "description": "W4MLB-PCARS",
       "dial": {
         "host": "65.35.142.174",
         "kind": "ysf",
@@ -7482,7 +7530,7 @@
       },
       "id": "11902",
       "license": "CC-BY-4.0",
-      "name": "XLX902 POTA",
+      "name": "XLX902 W4MLB",
       "network": "ysf",
       "source": "dvref"
     },
@@ -11248,6 +11296,21 @@
     },
     {
       "country": "DE",
+      "dashboard": "https://www.dg7abl.de",
+      "description": "DG7ABL XLX",
+      "dial": {
+        "host": "dg7abl.de",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "23234",
+      "license": "CC-BY-4.0",
+      "name": "DG7ABL XLX",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
+      "country": "DE",
       "description": "DA1SR",
       "dial": {
         "host": "217.154.210.18",
@@ -11589,6 +11652,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "cumbriacq.com"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://vex.cumbriacq.com/",
+      "description": "cumbriaCQ-VEX",
+      "dial": {
+        "host": "vex.cumbriacq.com",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "23535",
+      "license": "CC-BY-4.0",
+      "name": "cumbriaCQ-VEX",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "cumbriaCQ.com"
     },
     {
       "country": "JP",
@@ -12906,6 +12985,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "F0DEI"
+    },
+    {
+      "country": "PL",
+      "dashboard": "http://91.134.132.221/YSF",
+      "description": "YSF-26555 WWL",
+      "dial": {
+        "host": "91.134.132.221",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "26555",
+      "license": "CC-BY-4.0",
+      "name": "YSF-26555 WWL",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "YSF-26555 WWL Wolomin Poland"
     },
     {
       "country": "IT",
@@ -17819,22 +17914,6 @@
     },
     {
       "country": "FR",
-      "dashboard": "https://nws.ysf-france.fr/tg20843/index.php",
-      "description": "pYSF3",
-      "dial": {
-        "host": "nws.ysf-france.fr",
-        "kind": "ysf",
-        "port": 42243
-      },
-      "id": "42243",
-      "license": "CC-BY-4.0",
-      "name": "YSF-TG20843",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "F1PTL Bruno"
-    },
-    {
-      "country": "FR",
       "dashboard": "https://nws.ysf-france.fr",
       "description": "pYSF3",
       "dial": {
@@ -20594,6 +20673,20 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "YN1OB YN1J OSERNIC"
+    },
+    {
+      "country": "MX",
+      "description": "Monterrey",
+      "dial": {
+        "host": "189.152.90.20",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "52812",
+      "license": "CC-BY-4.0",
+      "name": "RTORITTE",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "TH",
@@ -26226,9 +26319,9 @@
     },
     {
       "country": "US",
-      "description": "New England",
+      "description": "NE Wireless",
       "dial": {
-        "host": "104.236.92.130",
+        "host": "142.202.190.36",
         "kind": "ysf",
         "port": 42000
       },
@@ -26264,7 +26357,7 @@
       },
       "id": "90000",
       "license": "CC-BY-4.0",
-      "name": "Club-618",
+      "name": "XLX995",
       "network": "ysf",
       "source": "dvref"
     },
