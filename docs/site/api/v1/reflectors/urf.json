@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 155,
-  "generated": "2026-12-10",
+  "count": 153,
+  "generated": "2026-12-11",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -653,28 +653,6 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "JS1YTG"
-    },
-    {
-      "country": "GR",
-      "dashboard": "http://xlx251.sv2hwl.gr/",
-      "description": "<p>2021_ADN_SYSTEMS_GREECE</p>",
-      "dial": {
-        "host": "xlx251.sv2hwl.gr",
-        "kind": "urf",
-        "modules": [
-          "B",
-          "C",
-          "D",
-          "E",
-          "F"
-        ]
-      },
-      "id": "251",
-      "license": "CC-BY-4.0",
-      "name": "Multi-XLX251-ADN.Systems.Greece",
-      "network": "urf",
-      "source": "dvref",
-      "sponsor": "2021_ADN_SYSTEMS_GREECE"
     },
     {
       "country": "GR",
@@ -2062,9 +2040,9 @@
     {
       "country": "GB",
       "dashboard": "https://urf994.ddns.net",
-      "description": "<p>Reflector of The Online Radio Group (MX0ONL) managed by G3AGM</p>",
+      "description": "<p>UK multimode reflector</p>",
       "dial": {
-        "host": "urf994.ddns.net",
+        "host": "urf994.g3agm.radio",
         "kind": "urf",
         "modules": [
           "A",
@@ -2294,22 +2272,6 @@
       "sponsor": "IZ7DDC"
     },
     {
-      "country": "US",
-      "dashboard": "https://urf.leapfrog.radio",
-      "dial": {
-        "host": "urf.leapfrog.radio",
-        "kind": "urf",
-        "modules": [
-          "A"
-        ]
-      },
-      "id": "DIG",
-      "license": "CC-BY-4.0",
-      "name": "DIG",
-      "network": "urf",
-      "source": "dvref"
-    },
-    {
       "country": "GR",
       "dashboard": "http://192.227.177.16/",
       "description": "<p>2021_ADN_SYSTEMS_GREECE</p>",
@@ -2392,7 +2354,7 @@
       },
       "id": "GRM",
       "license": "CC-BY-4.0",
-      "name": "PL-URFGRM",
+      "name": "PL-GRODZISK",
       "network": "urf",
       "source": "dvref",
       "sponsor": "SQ5BUJ"

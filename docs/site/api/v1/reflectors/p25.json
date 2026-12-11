@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 516,
-  "generated": "2026-12-10",
+  "count": 519,
+  "generated": "2026-12-11",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1383,6 +1383,21 @@
     },
     {
       "country": "ES",
+      "dashboard": "http://xurev.ddns.net:8086",
+      "description": "<p>P25 Reflector test</p>",
+      "dial": {
+        "host": "xurev.ddns.net",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "21446",
+      "license": "CC-BY-4.0",
+      "name": "Com. Valenciana",
+      "network": "p25",
+      "source": "dvref"
+    },
+    {
+      "country": "ES",
       "dashboard": "http://p25.xreflector.es/tg2147",
       "dial": {
         "host": "p25.xreflector.es",
@@ -2130,6 +2145,22 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "P25 TG-260 Poland"
+    },
+    {
+      "country": "PL",
+      "dashboard": "https://sq5buj.pl:81",
+      "description": "<p>GRODZISK MAZOWIECKI</p>",
+      "dial": {
+        "host": "83.238.162.244",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "2605",
+      "license": "CC-BY-4.0",
+      "name": "URFGRM",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "SQ5BUJ"
     },
     {
       "country": "DE",
@@ -4079,6 +4110,21 @@
     },
     {
       "country": "US",
+      "dashboard": "https://w0jay2026.duckdns.org",
+      "dial": {
+        "host": "32.220.185.108",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "31257",
+      "license": "CC-BY-4.0",
+      "name": "NEARC",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "W0JAY"
+    },
+    {
+      "country": "US",
       "description": "<p>Southwest MO, Linked to BM 31291</p>",
       "dial": {
         "host": "p25.ddns.me",
@@ -5428,7 +5474,7 @@
       },
       "id": "44064",
       "license": "CC-BY-4.0",
-      "name": "JP-OWARI",
+      "name": "JP-JAPAN",
       "network": "p25",
       "source": "dvref",
       "sponsor": "JA2CCV"
