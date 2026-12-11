@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 468,
-  "generated": "2026-12-10",
+  "count": 469,
+  "generated": "2026-12-11",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -782,10 +782,10 @@
     },
     {
       "country": "GR",
-      "dashboard": "http://51.195.107.129:85/",
-      "description": "<p>GR-Hellas-ADN-NXDN</p>",
+      "dashboard": "https://nxdn10.sv2hwl.gr/",
+      "description": "<p>GR-Hellas-ADN-NXDN</p>\r\n<hr>\r\n<p>https://live.sv2hwl.gr/</p>",
       "dial": {
-        "host": "51.195.107.129",
+        "host": "nxdn10.sv2hwl.gr",
         "kind": "nxdn",
         "port": 41400
       },
@@ -1245,7 +1245,7 @@
       "dashboard": "https://nxdn.is0.org/",
       "description": "<p>22202 IT Sardinia - Linked TG 22202 BrandMeister</p>",
       "dial": {
-        "host": "nxdn.is0.org",
+        "host": "94.32.71.16",
         "kind": "nxdn",
         "port": 41400
       },
@@ -4252,6 +4252,21 @@
     },
     {
       "country": "US",
+      "dashboard": "https://w0jay2026.duckdns.org",
+      "dial": {
+        "host": "32.220.185.108",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "31257",
+      "license": "CC-BY-4.0",
+      "name": "NEARC",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "W0JAY"
+    },
+    {
+      "country": "US",
       "description": "<p>SW Missouri, Linked to P25 &amp; BM 31291</p>",
       "dial": {
         "host": "nxdn.ddns.me",
@@ -5168,7 +5183,7 @@
       },
       "id": "44120",
       "license": "CC-BY-4.0",
-      "name": "JP-OWARI",
+      "name": "JP-JAPAN",
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "JA2CCV"
