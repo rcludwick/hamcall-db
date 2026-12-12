@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 469,
-  "generated": "2026-12-11",
+  "count": 471,
+  "generated": "2026-12-12",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1887,7 +1887,7 @@
       "country": "GB",
       "dashboard": "https://dashboard.m0xyn.radio",
       "dial": {
-        "host": "nxdn.m0xyn.radio",
+        "host": "yorkshirenetuk.m0xyn.radio",
         "kind": "nxdn",
         "port": 41400
       },
@@ -3932,6 +3932,21 @@
       "sponsor": "S55ML, S56IAR"
     },
     {
+      "country": "MK",
+      "dashboard": "http://nxdnmkd.ddns.net/NXDNReflector-Dashboard2/",
+      "dial": {
+        "host": "nxdnmkd.ddns.net",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "294",
+      "license": "CC-BY-4.0",
+      "name": "NXDN-MKD",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "Z32IT"
+    },
+    {
       "country": "CA",
       "dashboard": "http://304.ve5aas.ca",
       "description": "<p>Saskwarn/Parkland Radio Hub, Saskatchewan, Canada. Linked amateur radio network supporting AllStar node 512333, BrandMeister DMR TG30252, YSF reflector 51233 (CA-XLX304, module A), D-Star DCS304 module B, P25 TG30252 and NXDN TG30252. Operated by VE5AAS.</p>",
@@ -5157,6 +5172,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "UN1EAK"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://dmr.nannery.pro",
+      "dial": {
+        "host": "digital.kc2vrj.com",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "440",
+      "license": "CC-BY-4.0",
+      "name": "NC-440",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "KC2VRJ"
     },
     {
       "country": "JP",
