@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 519,
-  "generated": "2026-12-11",
+  "count": 521,
+  "generated": "2026-12-12",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1965,6 +1965,20 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "Buxton Radio Amateurs"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "host": "44.15.7.19",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "2416",
+      "license": "CC-BY-4.0",
+      "name": "D7AUXCOM",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "n8dmh"
     },
     {
       "country": "LT",
@@ -5478,6 +5492,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "JA2CCV"
+    },
+    {
+      "country": "US",
+      "dashboard": "HTTPS://dmr.nannery.pro",
+      "dial": {
+        "host": "digital.kc2vrj.com",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "441",
+      "license": "CC-BY-4.0",
+      "name": "NC-440",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "KC2VRJ"
     },
     {
       "country": "JP",

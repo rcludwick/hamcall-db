@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1761,
-  "generated": "2026-12-11",
+  "count": 1762,
+  "generated": "2026-12-12",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -333,9 +333,9 @@
       "dashboard": "https://dashboard.m0xyn.radio",
       "description": "YorkshireNet",
       "dial": {
-        "host": "ysf.m0xyn.radio",
+        "host": "gb-yorkshireuk.m0xyn.radio",
         "kind": "ysf",
-        "port": 42005
+        "port": 42000
       },
       "id": "00026",
       "license": "CC-BY-4.0",
@@ -2803,6 +2803,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "TG 22241 BM"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://dmr.nannery.pro",
+      "description": "Linked System",
+      "dial": {
+        "host": "digital.kc2vrj.com",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "00441",
+      "license": "CC-BY-4.0",
+      "name": "NC 440",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "KC2VRJ"
     },
     {
       "country": "DE",
@@ -9644,10 +9660,10 @@
     },
     {
       "country": "ES",
-      "dashboard": "http://garde2024.duckdns.org",
+      "dashboard": "https://garde2024.duckdns.org",
       "description": "GRUPO GARDE",
       "dial": {
-        "host": "80.103.16.23",
+        "host": "garde2024.duckdns.org",
         "kind": "ysf",
         "port": 42000
       },
@@ -13189,7 +13205,7 @@
       "country": "US",
       "description": "US-SENTRY",
       "dial": {
-        "host": "99.105.192.230",
+        "host": "44.27.131.126",
         "kind": "ysf",
         "port": 42001
       },
@@ -23339,9 +23355,9 @@
       "dashboard": "https://dashboard.m0xyn.radio",
       "description": "Yorkshire Net",
       "dial": {
-        "host": "ysf.m0xyn.radio",
+        "host": "gb-yorkshirenet.m0xyn.radio",
         "kind": "ysf",
-        "port": 42002
+        "port": 42001
       },
       "id": "71050",
       "license": "CC-BY-4.0",

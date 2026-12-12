@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 199,
-  "generated": "2026-12-11",
+  "count": 200,
+  "generated": "2026-12-12",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1928,6 +1928,30 @@
       "sponsor": "IU7MNA",
       "system": "hamthings",
       "talkgroups": "reflectors/dmr/hamthings/talkgroups.json"
+    },
+    {
+      "country": "ES",
+      "dashboard": "http://194.164.160.190:8080",
+      "description": "<p>DMR SERVER version HBLINK3</p>",
+      "dial": {
+        "host": "194.164.160.190",
+        "kind": "mmdvm",
+        "port": 54321,
+        "requires": [
+          "dmr_id",
+          "password"
+        ],
+        "system": "hb-indalo",
+        "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/hb-indalo/talkgroups/"
+      },
+      "id": "hb-indalo-server-hb-indalo",
+      "license": "CC-BY-4.0",
+      "name": "HB-INDALO",
+      "network": "dmr",
+      "source": "dvref",
+      "sponsor": "EA7BHR",
+      "system": "hb-indalo",
+      "talkgroups": "reflectors/dmr/hb-indalo/talkgroups.json"
     },
     {
       "country": "CN",
