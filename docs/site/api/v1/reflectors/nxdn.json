@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 471,
-  "generated": "2026-12-12",
+  "count": 472,
+  "generated": "2026-12-13",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1826,7 +1826,7 @@
       "dashboard": "http://nxdn.praha8-bohnice.eu:4000",
       "description": "<p>Hobby Test</p>",
       "dial": {
-        "host": "80.211.223.145",
+        "host": "nxdn.praha8-bohnice.eu",
         "kind": "nxdn",
         "port": 41400
       },
@@ -5911,6 +5911,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "PennLInk Group"
+    },
+    {
+      "country": "CA",
+      "dashboard": "https://nxdn.dhc6.ca",
+      "dial": {
+        "host": "dv.dhc6.ca",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "5519",
+      "license": "CC-BY-4.0",
+      "name": "Headwaters - ON, CA",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "VE3XLT"
     },
     {
       "country": "GB",

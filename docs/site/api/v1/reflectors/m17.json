@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 178,
-  "generated": "2026-12-12",
+  "generated": "2026-12-13",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2407,6 +2407,25 @@
       "sponsor": "VK4UE"
     },
     {
+      "country": "US",
+      "dashboard": "https://wmrasystem.com/db",
+      "dial": {
+        "callsign": "M17-835",
+        "host": "wmrasystem.com",
+        "kind": "m17",
+        "modules": [
+          "D"
+        ],
+        "port": 17000
+      },
+      "id": "M17-835",
+      "license": "CC-BY-4.0",
+      "name": "WMRA",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "WMRA"
+    },
+    {
       "country": "KR",
       "dashboard": "http://dvref.ddnsfree.com/mrefd/index.php",
       "dial": {
@@ -4112,50 +4131,6 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "N9KRG"
-    },
-    {
-      "country": "TH",
-      "dashboard": "https://143.14.9.49/mrefd",
-      "dial": {
-        "callsign": "M17-MSK",
-        "host": "143.14.9.49",
-        "kind": "m17",
-        "modules": [
-          "A",
-          "B",
-          "C",
-          "D",
-          "E",
-          "F",
-          "G",
-          "H",
-          "I",
-          "J",
-          "K",
-          "L",
-          "M",
-          "N",
-          "O",
-          "P",
-          "Q",
-          "R",
-          "S",
-          "T",
-          "U",
-          "V",
-          "W",
-          "X",
-          "Y",
-          "Z"
-        ],
-        "port": 17000
-      },
-      "id": "M17-MSK",
-      "license": "CC-BY-4.0",
-      "name": "All Mode",
-      "network": "m17",
-      "source": "dvref",
-      "sponsor": "E24LIW"
     },
     {
       "country": "US",

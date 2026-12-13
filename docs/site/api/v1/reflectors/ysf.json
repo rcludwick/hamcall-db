@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1762,
-  "generated": "2026-12-12",
+  "count": 1763,
+  "generated": "2026-12-13",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -6597,6 +6597,22 @@
       "sponsor": "PennLink Group"
     },
     {
+      "country": "US",
+      "dashboard": "https://wmrasystem.com/db",
+      "description": "WMRA",
+      "dial": {
+        "host": "wmrasystem.com",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "07941",
+      "license": "CC-BY-4.0",
+      "name": "WMRA",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "WMRA"
+    },
+    {
       "country": "GB",
       "dashboard": "http://www.mw0kec.xyz:8080",
       "description": "HighfieldsARC",
@@ -7242,7 +7258,7 @@
       "country": "RO",
       "description": "YO5KAW-Radio c",
       "dial": {
-        "host": "188.27.183.97",
+        "host": "188.27.181.254",
         "kind": "ysf",
         "port": 42002
       },
@@ -13205,7 +13221,7 @@
       "country": "US",
       "description": "US-SENTRY",
       "dial": {
-        "host": "44.27.131.126",
+        "host": "99.105.192.230",
         "kind": "ysf",
         "port": 42001
       },
@@ -15816,7 +15832,7 @@
       "dashboard": "https://ysfreflector.kb2ear.net/",
       "description": "Link XLX020D",
       "dial": {
-        "host": "ysfreflector.kb2ear.net",
+        "host": "52.23.107.220",
         "kind": "ysf",
         "port": 42000
       },
@@ -16229,7 +16245,7 @@
       "dashboard": "https://ysf020.kb2ear.net",
       "description": "Link REF020A",
       "dial": {
-        "host": "ysfreflector.kb2ear.net",
+        "host": "52.23.107.220",
         "kind": "ysf",
         "port": 42100
       },
@@ -17491,7 +17507,7 @@
       "dashboard": "http://fortiga.ddns.net:42180",
       "description": "SCANIA TEAM",
       "dial": {
-        "host": "85.73.215.190",
+        "host": "85.73.210.109",
         "kind": "ysf",
         "port": 42007
       },
@@ -22696,10 +22712,10 @@
     },
     {
       "country": "US",
-      "dashboard": "https://xlx020.k2ie.net",
+      "dashboard": "http://xlx020.k2ie.net",
       "description": "XLX020",
       "dial": {
-        "host": "xlx020.k2ie.net",
+        "host": "66.175.215.217",
         "kind": "ysf",
         "port": 42000
       },
@@ -22707,7 +22723,8 @@
       "license": "CC-BY-4.0",
       "name": "XLX020",
       "network": "ysf",
-      "source": "dvref"
+      "source": "dvref",
+      "sponsor": "020 Digital Multiprotocol Group"
     },
     {
       "country": "US",

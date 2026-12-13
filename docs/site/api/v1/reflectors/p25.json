@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 521,
-  "generated": "2026-12-12",
+  "count": 522,
+  "generated": "2026-12-13",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1525,7 +1525,7 @@
       "dial": {
         "host": "94.32.71.16",
         "kind": "p25",
-        "port": 41000
+        "port": 41041
       },
       "id": "22202",
       "license": "CC-BY-4.0",
@@ -1757,7 +1757,7 @@
       "dashboard": "http://80.211.223.145:4001",
       "description": "<p>Hobby Test</p>",
       "dial": {
-        "host": "80.211.223.145",
+        "host": "nxdn.praha8-bohnice.eu",
         "kind": "p25",
         "port": 41000
       },
@@ -4226,6 +4226,22 @@
       "name": "HKC IRC",
       "network": "p25",
       "source": "dvref"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://radnetp25.freeddns.org/",
+      "description": "<p>P25 Reflector connected to RADnet (Rochester Area Digital).&nbsp; Located near Rochester, NY USA.</p>",
+      "dial": {
+        "host": "xlx945.freeddns.org",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "31366",
+      "license": "CC-BY-4.0",
+      "name": "RADnet P25",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "RADnet"
     },
     {
       "country": "US",
