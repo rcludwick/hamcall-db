@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 153,
-  "generated": "2026-12-13",
+  "count": 155,
+  "generated": "2026-12-14",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1421,6 +1421,20 @@
       "sponsor": "RadioSC"
     },
     {
+      "country": "CA",
+      "dashboard": "https://urf519.dhc6.ca",
+      "dial": {
+        "host": "dv.dhc6.ca",
+        "kind": "urf"
+      },
+      "id": "519",
+      "license": "CC-BY-4.0",
+      "name": "Headwaters - ON, CA",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "VE3XLT"
+    },
+    {
       "country": "US",
       "dashboard": "https://xlx587.openquad.net",
       "description": "<p>The Quadnet Digitial Voice Network, https://www.openquad.net</p>",
@@ -2185,6 +2199,20 @@
       "sponsor": "Buxton Radio Amateurs"
     },
     {
+      "country": "GB",
+      "dashboard": "https://digital2.cumbriaCQ.com/urf",
+      "dial": {
+        "host": "digital2.cumbriacq.com",
+        "kind": "urf"
+      },
+      "id": "CCQ",
+      "license": "CC-BY-4.0",
+      "name": "CumbriaCQ",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "CumbriaCQ.com"
+    },
+    {
       "country": "DE",
       "dashboard": "http://85.215.198.111:8970",
       "description": "<p>Eine Verbindung in das Funknetz-Celle ( FM 2m, FM 70cm, SSB KW*, FM-Funknetz TG26335, FM DB0CEL* , BM TG26334, YSF, NXDN, P25 )&nbsp;</p>\r\n<p>* nur zur OV-Runde aktiv&nbsp;</p>",
@@ -2226,7 +2254,7 @@
     },
     {
       "country": "GR",
-      "dashboard": "http://xlxd51.sv2hwl.gr/",
+      "dashboard": "https://xlxd51.sv2hwl.gr/",
       "description": "<p>2021_ADN_SYSTEMS_GREECE</p>",
       "dial": {
         "host": "xlxd51.sv2hwl.gr",

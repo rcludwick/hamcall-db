@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 522,
-  "generated": "2026-12-13",
+  "count": 523,
+  "generated": "2026-12-14",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -4502,7 +4502,7 @@
       "country": "US",
       "description": "<p>A reflector/talkgroup ran by W7PBC for Oregon hams and clubs! This TG is open to everyone to hang out and chat, and linked on the W7PBC digital repeater in Alsea!&nbsp;</p>",
       "dial": {
-        "host": "p25.w7pbc.net",
+        "host": "repeater.w7pbc.net",
         "kind": "p25",
         "port": 41000
       },
@@ -6431,6 +6431,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "WA8WG"
+    },
+    {
+      "country": "CA",
+      "dashboard": "https://urf519.dhc6.ca",
+      "dial": {
+        "host": "dv.dhc6.ca",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "5519",
+      "license": "CC-BY-4.0",
+      "name": "URF519",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "VE3XLT"
     },
     {
       "country": "US",

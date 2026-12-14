@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 472,
-  "generated": "2026-12-13",
+  "count": 473,
+  "generated": "2026-12-14",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1992,21 +1992,6 @@
     },
     {
       "country": "GB",
-      "dashboard": "https://urf001.cumbriacq.com/urf/",
-      "dial": {
-        "host": "digital2.cumbriacq.com",
-        "kind": "nxdn",
-        "port": 41400
-      },
-      "id": "23534",
-      "license": "CC-BY-4.0",
-      "name": "CumbriaCQ",
-      "network": "nxdn",
-      "source": "dvref",
-      "sponsor": "cumbriaCQ"
-    },
-    {
-      "country": "GB",
       "dashboard": "http://nxdnscotland.ddns.net/",
       "description": "<p>hello, I've just noticed the hostfile handling has changed, we have a nxdn talkgroup could you please add our hostfile to the list. It's been active for serveral years.</p>\r\n<p>many thanks</p>\r\n<p>regards&nbsp;</p>\r\n<p>Carl Joyce MM0HJX</p>",
       "dial": {
@@ -2096,6 +2081,19 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "Buxton Radio Amateurs"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "host": "44.15.7.19",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "2416",
+      "license": "CC-BY-4.0",
+      "name": "D7AUXTAC",
+      "network": "nxdn",
+      "source": "dvref"
     },
     {
       "country": "FI",
@@ -4563,6 +4561,19 @@
     },
     {
       "country": "US",
+      "dial": {
+        "host": "repeater.w7pbc.net",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "31521",
+      "license": "CC-BY-4.0",
+      "name": "NXDN Oregon Talkgroup",
+      "network": "nxdn",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
       "dashboard": "https://xlx315.duckdns.org/",
       "description": "<p style=\"padding-left: 40px; text-align: center;\"><strong>Wisconsin DMR(Digital Mode Reflector)</strong></p>\r\n<p style=\"padding-left: 40px; text-align: center;\"><span style=\"text-decoration: underline;\">The following are all linked on XLX315A :</span></p>\r\n<p style=\"padding-left: 40px; text-align: center;\">DMR TG 31555 via CLAND IPSC2</p>\r\n<p style=\"padding-left: 40px; text-align: center;\">P25 TG 31555 via WI Regional P25 Reflector</p>\r\n<p style=\"padding-left: 40px; text-align: center;\">NXDN TG 31555 via NXCore</p>\r\n<p style=\"padding-left: 40px; text-align: center;\">YSF31555 via XLXD</p>\r\n<p style=\"padding-left: 40px; text-align: center;\">M17-315 via XLXD</p>\r\n<p style=\"padding-left: 40px; text-align: center;\">-------------------------------------</p>\r\n<p style=\"padding-left: 40px; text-align: center;\">XLXD Server is hosted by WX9KVH</p>\r\n<p style=\"padding-left: 40px; text-align: center;\">IPSC2 is hosted by N9OIG</p>\r\n<p style=\"padding-left: 40px; text-align: center;\">P25 Reflector is hosted by N9FBF</p>\r\n<p style=\"padding-left: 40px; text-align: center;\">-------------------------------------</p>\r\n<p style=\"padding-left: 40px; text-align: center;\">Visit wisconsindmr.com for more info.</p>\r\n<p style=\"padding-left: 40px; text-align: center;\">&nbsp;</p>",
       "dial": {
@@ -5914,7 +5925,7 @@
     },
     {
       "country": "CA",
-      "dashboard": "https://nxdn.dhc6.ca",
+      "dashboard": "https://urf519.dhc6.ca",
       "dial": {
         "host": "dv.dhc6.ca",
         "kind": "nxdn",
@@ -5922,7 +5933,7 @@
       },
       "id": "5519",
       "license": "CC-BY-4.0",
-      "name": "Headwaters - ON, CA",
+      "name": "URF519",
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "VE3XLT"

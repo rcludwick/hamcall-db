@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1763,
-  "generated": "2026-12-13",
+  "count": 1767,
+  "generated": "2026-12-14",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -171,12 +171,12 @@
     },
     {
       "country": "GB",
-      "dashboard": "https://digital.cumbriacq.com/marras",
+      "dashboard": "https://vex.cumbriacq.com",
       "description": "MARRAS",
       "dial": {
-        "host": "57.128.190.202",
+        "host": "51.195.202.172",
         "kind": "ysf",
-        "port": 42201
+        "port": 42001
       },
       "id": "00016",
       "license": "CC-BY-4.0",
@@ -540,7 +540,7 @@
       "dial": {
         "host": "00041.cumbriacq.com",
         "kind": "ysf",
-        "port": 42100
+        "port": 42000
       },
       "id": "00041",
       "license": "CC-BY-4.0",
@@ -5850,6 +5850,22 @@
       "sponsor": "G5GTX"
     },
     {
+      "country": "CA",
+      "dashboard": "https://urf519.dhc6.ca",
+      "description": "URF519",
+      "dial": {
+        "host": "dv.dhc6.ca",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "05519",
+      "license": "CC-BY-4.0",
+      "name": "URF519",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "VE3XLT"
+    },
+    {
       "country": "GB",
       "dashboard": "https://dv.getonair.uk",
       "description": "GetOnAir DV",
@@ -10892,6 +10908,22 @@
     },
     {
       "country": "IT",
+      "dashboard": "https://ysf.vittorioplu.synology.me",
+      "description": "Pantelleria",
+      "dial": {
+        "host": "ysf.vittorioplu.synology.me",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "22297",
+      "license": "CC-BY-4.0",
+      "name": "PANTELLERIA",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "IH9GSM"
+    },
+    {
+      "country": "IT",
       "dashboard": "http://185.203.216.4:3021/main.php",
       "description": "YSF DG_ID 99",
       "dial": {
@@ -11676,7 +11708,7 @@
       "dial": {
         "host": "57.128.190.202",
         "kind": "ysf",
-        "port": 42100
+        "port": 42000
       },
       "id": "23534",
       "license": "CC-BY-4.0",
@@ -12232,7 +12264,7 @@
     },
     {
       "country": "RU",
-      "dashboard": "http://kavkaz.qrz.ru/ysf/index.php",
+      "dashboard": "http://37.18.35.2/pysf3/main.php",
       "description": "BM TG 250617",
       "dial": {
         "host": "37.18.35.2",
@@ -22759,6 +22791,22 @@
       "sponsor": "Alliance Amateur Radio Network (AARN)"
     },
     {
+      "country": "US",
+      "dashboard": "https://dashboard.allianceamateur.org/modules#mod-Z",
+      "description": "AARN to DVNZ",
+      "dial": {
+        "host": "44.27.143.69",
+        "kind": "ysf",
+        "port": 42004
+      },
+      "id": "66485",
+      "license": "CC-BY-4.0",
+      "name": "AARN-DVNZ",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "Alliance Amateur Radio Network (KE9EZI)"
+    },
+    {
       "country": "TH",
       "dashboard": "https://xlx818.hamnew.com/",
       "description": "XLX reflector",
@@ -25948,6 +25996,21 @@
       "source": "dvref"
     },
     {
+      "country": "PL",
+      "description": "YSF CHOTYLOW",
+      "dial": {
+        "host": "185.237.161.170",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "87318",
+      "license": "CC-BY-4.0",
+      "name": "SR8UVC",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "SP8QEO"
+    },
+    {
       "country": "CN",
       "dial": {
         "host": "218.79.254.55",
@@ -26279,7 +26342,7 @@
       "dial": {
         "host": "digital.cumbriacq.com",
         "kind": "ysf",
-        "port": 42100
+        "port": 42000
       },
       "id": "89134",
       "license": "CC-BY-4.0",
