@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 155,
-  "generated": "2026-12-14",
+  "count": 157,
+  "generated": "2026-12-15",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -817,7 +817,7 @@
     {
       "country": "TR",
       "dashboard": "https://xlx286.dmrturkiye.com",
-      "description": "<p>T&Uuml;RK\u0130YE Multi-Mode Reflector DMR YSF D-STAR NXDN P25<br><br></p>",
+      "description": "<p>T&Uuml;RK\u0130YE URF286 Multi-Mode Reflector &bull; D-STAR &bull; DMR &bull; YSF &bull; NXDN &bull; P25 &bull; M17 &bull; D Transcoder Module<br><br></p>",
       "dial": {
         "host": "xlx286.dmrturkiye.com",
         "kind": "urf",
@@ -1130,6 +1130,19 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "Digital Voice GREECE"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://urf.kf0lpt.com",
+      "dial": {
+        "host": "urf.kf0lpt.com",
+        "kind": "urf"
+      },
+      "id": "373",
+      "license": "CC-BY-4.0",
+      "name": "URF TEST REF",
+      "network": "urf",
+      "source": "dvref"
     },
     {
       "country": "US",
@@ -2555,7 +2568,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://m17mke.ddns.net/urf/",
+      "dashboard": "http://m17mke.ddns.net/",
       "description": "<p>Milwaukee, Wisconsin Universal Digital Voice Reflector. Module D provides cross-mode digital voice communications between M17, DMR, YSF, P25 and NXDN using software-based transcoding. Open to all licensed amateur radio operators worldwide.</p>\r\n<p>Operated by N9KRG.</p>",
       "dial": {
         "host": "m17mke.ddns.net",
@@ -2720,6 +2733,20 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "CX3DW"
+    },
+    {
+      "country": "ES",
+      "description": "<div>Radioclub AREX M17 reflector hosted by EB4FOG.</div>\r\n<div>Open for amateur radio experimentation and M17 networking.</div>",
+      "dial": {
+        "host": "eb4fogo.ddns.net",
+        "kind": "urf"
+      },
+      "id": "URX",
+      "license": "CC-BY-4.0",
+      "name": "Radioclub arex",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "ea4urx"
     },
     {
       "country": "UY",

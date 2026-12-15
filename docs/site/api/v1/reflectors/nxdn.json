@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 473,
-  "generated": "2026-12-14",
+  "count": 476,
+  "generated": "2026-12-15",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -998,6 +998,21 @@
     },
     {
       "country": "FR",
+      "dashboard": "https://dashboard.f4mzi.fr/nxdn/",
+      "description": "<p>Discussions en Fran&ccedil;ais autour de Linux</p>\r\n<p>host : nxdn.f4mzi.fr:41400&nbsp;</p>",
+      "dial": {
+        "host": "dashboard.f4mzi.fr",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "20859",
+      "license": "CC-BY-4.0",
+      "name": "LinuxFR NXDN Reflector",
+      "network": "nxdn",
+      "source": "dvref"
+    },
+    {
+      "country": "FR",
       "dashboard": "https://francemultiprotocole.fr",
       "description": "<p>RI49 - Francemultiprotocole</p>",
       "dial": {
@@ -1084,7 +1099,7 @@
       },
       "id": "21406",
       "license": "CC-BY-4.0",
-      "name": "Radioclub-arex",
+      "name": "Radioclub arex",
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "ea4urx"
@@ -4340,9 +4355,9 @@
     },
     {
       "country": "US",
-      "dashboard": "https://nxdn.kc2vrj.com",
+      "dashboard": "https://nxdn.k2ie.net",
       "dial": {
-        "host": "198.74.61.105",
+        "host": "66.175.215.217",
         "kind": "nxdn",
         "port": 41400
       },
@@ -4561,6 +4576,7 @@
     },
     {
       "country": "US",
+      "dashboard": "https://repeater.w7pbc.net/?conf=NXDNReflector",
       "dial": {
         "host": "repeater.w7pbc.net",
         "kind": "nxdn",
@@ -4959,6 +4975,20 @@
       "sponsor": "KB2IDX"
     },
     {
+      "country": "US",
+      "dashboard": "https://urf.kf0lpt.com",
+      "dial": {
+        "host": "urf.kf0lpt.com",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "37300",
+      "license": "CC-BY-4.0",
+      "name": "URF373",
+      "network": "nxdn",
+      "source": "dvref"
+    },
+    {
       "country": "TH",
       "dashboard": "https://nxdn38.kozow.com",
       "description": "<p><span style=\"vertical-align: inherit;\"><span style=\"vertical-align: inherit;\">Interlink XLX138 Module B&nbsp;</span></span><br><a href=\"https://xlx138.freeddns.org/\"><span style=\"vertical-align: inherit;\"><span style=\"vertical-align: inherit;\">https://xlx138.freeddns.org</span></span></a><br><br>Analog Digital Radio Thailand Team</p>",
@@ -5051,7 +5081,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://m17mke.ddns.net/urf/",
+      "dashboard": "http://m17mke.ddns.net/",
       "description": "<p>Milwaukee, Wisconsin Universal Digital Voice Reflector. Module D provides cross-mode digital voice communications between M17, DMR, YSF, P25 and NXDN using software-based transcoding. Open to all licensed amateur radio operators worldwide.</p>\r\n<p>Operated by N9KRG.</p>",
       "dial": {
         "host": "m17mke.ddns.net",
@@ -6720,6 +6750,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "KC1UJZ"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://wmrasystem.com/db/",
+      "dial": {
+        "host": "wmrasystem.com",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "7941",
+      "license": "CC-BY-4.0",
+      "name": "WHITE MOUNTAIN REPEATER ASSOCIATION",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "WMRA"
     },
     {
       "country": "AT",

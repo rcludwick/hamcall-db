@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 523,
-  "generated": "2026-12-14",
+  "count": 528,
+  "generated": "2026-12-15",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1258,6 +1258,21 @@
     },
     {
       "country": "FR",
+      "dashboard": "https://dashboard.f4mzi.fr/p25/",
+      "description": "<p>Discussions en Fran&ccedil;ais autour de Linux</p>\r\n<p>host : p25.f4mzi.fr:41000&nbsp;</p>",
+      "dial": {
+        "host": "dashboard.f4mzi.fr",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "20859",
+      "license": "CC-BY-4.0",
+      "name": "LinuxFR P25 Reflector",
+      "network": "p25",
+      "source": "dvref"
+    },
+    {
+      "country": "FR",
       "dashboard": "https://francemultiprotocole.fr",
       "description": "<p>RI49 - Francemultiprotocole</p>",
       "dial": {
@@ -1365,6 +1380,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "xreflector"
+    },
+    {
+      "country": "ES",
+      "dashboard": "https://eb4fogo.ddns.net",
+      "dial": {
+        "host": "eb4fogo.ddns.net",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "21406",
+      "license": "CC-BY-4.0",
+      "name": "Radioclub arex",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "ea4urx"
     },
     {
       "country": "ES",
@@ -4200,9 +4230,9 @@
     },
     {
       "country": "US",
-      "dashboard": "https://p25.kc2vrj.com",
+      "dashboard": "https://p25.k2ie.net",
       "dial": {
-        "host": "198.74.61.105",
+        "host": "66.175.215.217",
         "kind": "p25",
         "port": 41000
       },
@@ -4500,6 +4530,7 @@
     },
     {
       "country": "US",
+      "dashboard": "https://repeater.w7pbc.net/?conf=P25Reflector",
       "description": "<p>A reflector/talkgroup ran by W7PBC for Oregon hams and clubs! This TG is open to everyone to hang out and chat, and linked on the W7PBC digital repeater in Alsea!&nbsp;</p>",
       "dial": {
         "host": "repeater.w7pbc.net",
@@ -5194,6 +5225,20 @@
       "sponsor": "PennLink Group"
     },
     {
+      "country": "US",
+      "dashboard": "https://urf.kf0lpt.com",
+      "dial": {
+        "host": "urf.kf0lpt.com",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "37300",
+      "license": "CC-BY-4.0",
+      "name": "URF373",
+      "network": "p25",
+      "source": "dvref"
+    },
+    {
       "country": "TH",
       "dashboard": "http://p2538.freeddns.org/",
       "description": "<p><span style=\"color: rgb(255, 255, 255);\"><span style=\"vertical-align: inherit;\"><span style=\"vertical-align: inherit;\">\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e01\u0e31\u0e1a XLX138 \u0e42\u0e21\u0e14\u0e39\u0e25 B </span></span><br><a style=\"color: rgb(255, 255, 255);\" href=\"https://xlx138.freeddns.org/\"><span style=\"vertical-align: inherit;\"><span style=\"vertical-align: inherit;\">https://xlx138.freeddns.org</span></span></a></span></p>",
@@ -5303,7 +5348,22 @@
     },
     {
       "country": "US",
-      "dashboard": "http://m17mke.ddns.net/urf/",
+      "description": "<p>N1OMJ Multi Mode - YSF, DMR &amp; P25</p>",
+      "dial": {
+        "host": "giovanizzi.com",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "41266",
+      "license": "CC-BY-4.0",
+      "name": "N1OMJ Multi YSF DMR P25",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "Mike Giovannucci N1OMJ"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://m17mke.ddns.net/",
       "description": "<p>Milwaukee, Wisconsin Universal Digital Voice Reflector. Module D provides cross-mode digital voice communications between M17, DMR, YSF, P25 and NXDN using software-based transcoding. Open to all licensed amateur radio operators worldwide.</p>\r\n<p>Operated by N9KRG.</p>",
       "dial": {
         "host": "m17mke.ddns.net",
@@ -7415,6 +7475,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "KC1UJZ"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://wmrasystem.com/db/",
+      "dial": {
+        "host": "wmrasystem.com",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "7941",
+      "license": "CC-BY-4.0",
+      "name": "WHITE MOUNTAIN REPEATER ASSOCIATION",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "WMRA"
     },
     {
       "country": "US",

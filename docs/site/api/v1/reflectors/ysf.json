@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1767,
-  "generated": "2026-12-14",
+  "count": 1770,
+  "generated": "2026-12-15",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -6630,7 +6630,7 @@
     },
     {
       "country": "GB",
-      "dashboard": "http://www.mw0kec.xyz:8080",
+      "dashboard": "http://ysf.mw0kec.xyz:8080",
       "description": "HighfieldsARC",
       "dial": {
         "host": "ysf.mw0kec.xyz",
@@ -10029,7 +10029,7 @@
     {
       "country": "ES",
       "dashboard": "http://eb4fogo.ddns.net",
-      "description": "radioclubAREX",
+      "description": "radioclub arex",
       "dial": {
         "host": "eb4fogo.ddns.net",
         "kind": "ysf",
@@ -10039,7 +10039,8 @@
       "license": "CC-BY-4.0",
       "name": "radioclubAREX",
       "network": "ysf",
-      "source": "dvref"
+      "source": "dvref",
+      "sponsor": "ea4urx"
     },
     {
       "country": "ES",
@@ -16990,10 +16991,10 @@
     },
     {
       "country": "FR",
-      "dashboard": "http://ysf.2084.adn.systems/",
+      "dashboard": "https://dashboard.f4mzi.fr/ysf/",
       "description": "Linux-french",
       "dial": {
-        "host": "ysf.2084.adn.systems",
+        "host": "dashboard.f4mzi.fr",
         "kind": "ysf",
         "port": 42000
       },
@@ -17285,6 +17286,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "KY4X-Repeater"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://urf.kf0lpt.com",
+      "description": "URF373",
+      "dial": {
+        "host": "urf.kf0lpt.com",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "37300",
+      "license": "CC-BY-4.0",
+      "name": "URF373",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "US",
@@ -17704,7 +17720,21 @@
     },
     {
       "country": "US",
-      "dashboard": "http://m17mke.ddns.net/urf/",
+      "description": "MO",
+      "dial": {
+        "host": "gallium.zyphost.com",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "41414",
+      "license": "CC-BY-4.0",
+      "name": "KF0ZYR",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://m17mke.ddns.net/",
       "description": "URFMKE",
       "dial": {
         "host": "m17mke.ddns.net",
@@ -20898,7 +20928,7 @@
     },
     {
       "country": "TH",
-      "dashboard": "https://xlx918.180152.xyz:8810",
+      "dashboard": "http://xlx918.180152.xyz:8808",
       "description": "XLX918",
       "dial": {
         "host": "xlx918.180152.xyz",
@@ -23495,6 +23525,21 @@
     },
     {
       "country": "US",
+      "description": "N1OMJ Multi",
+      "dial": {
+        "host": "giovanizzi.com",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "71266",
+      "license": "CC-BY-4.0",
+      "name": "N1OMJ-MULTI",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "Mike Giovannucci N1OMJ"
+    },
+    {
+      "country": "US",
       "dashboard": "https://xlx175.ke8khn.com",
       "dial": {
         "host": "162.248.92.25",
@@ -25368,7 +25413,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://45.33.73.221/",
+      "dashboard": "http://64.222.239.177/",
       "description": "XLXSOM",
       "dial": {
         "host": "45.33.73.221",
