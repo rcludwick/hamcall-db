@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 528,
-  "generated": "2026-12-15",
+  "count": 527,
+  "generated": "2026-12-16",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -747,8 +747,8 @@
     },
     {
       "country": "US",
-      "dashboard": "http://p25.kd9fuw.com:4001/",
-      "description": "<p>Central Wisconsin Digital Network - Calling talkgroup</p>\r\n<p>Linked to XLX131 Module A</p>\r\n<p>Email me if you have any questions - [email removed]</p>",
+      "dashboard": "http://p25.kd9fuw.com:4001",
+      "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>",
       "dial": {
         "host": "p25.kd9fuw.com",
         "kind": "p25",
@@ -763,10 +763,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://tac1.kd9fuw.com:4002",
-      "description": "<p>Central Wisconsin Digital Network - Tac 1</p>\r\n<p>Linked to XLX131 Module B</p>\r\n<p>Email me if you have any questions - [email removed]</p>",
+      "dashboard": "http://nxdn.kd9fuw.com/",
+      "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>",
       "dial": {
-        "host": "tac1.kd9fuw.com",
+        "host": "nx01311.kd9fuw.com",
         "kind": "p25",
         "port": 41001
       },
@@ -779,10 +779,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://tac2.kd9fuw.com:4003",
-      "description": "<p>Central Wisconsin Digital Network - Tac 2</p>\r\n<p>Linked to XLX131 Module C</p>\r\n<p>Email me if you have any questions - [email removed]</p>",
+      "dashboard": "http://p2501312.kd9fuw.com:4003",
+      "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>",
       "dial": {
-        "host": "tac2.kd9fuw.com",
+        "host": "p2501312.kd9fuw.com",
         "kind": "p25",
         "port": 41002
       },
@@ -4732,6 +4732,7 @@
     },
     {
       "country": "US",
+      "dashboard": "http://p25.homeservice.freeddns.org",
       "dial": {
         "host": "108.49.64.214",
         "kind": "p25",
@@ -6840,21 +6841,6 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "KF7KGN - UHDARC"
-    },
-    {
-      "country": "US",
-      "dashboard": "http://45.33.22.225:4000/",
-      "dial": {
-        "host": "45.33.22.225",
-        "kind": "p25",
-        "port": 41000
-      },
-      "id": "65123",
-      "license": "CC-BY-4.0",
-      "name": "MRN P25 Reflector",
-      "network": "p25",
-      "source": "dvref",
-      "sponsor": "Murphy  Radio Network (MRN)"
     },
     {
       "country": "US",

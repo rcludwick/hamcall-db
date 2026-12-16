@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 476,
-  "generated": "2026-12-15",
+  "count": 479,
+  "generated": "2026-12-16",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -364,7 +364,7 @@
     {
       "country": "US",
       "dashboard": "http://nxdn.kd9fuw.com:4000",
-      "description": "<table class=\"table is-fullwidth\" style=\"width: 74.6491%;\">\r\n<tbody>\r\n<tr>\r\n<td style=\"width: 99.8894%;\" colspan=\"2\">\r\n<p>Central Wisconsin Digital Network - Calling talkgroup</p>\r\n<p>Linked to XLX131 Module A</p>\r\n<p>Email me if you have any questions - [email removed]</p>\r\n</td>\r\n</tr>\r\n</tbody>\r\n</table>",
+      "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>\r\n<p>P25 TG 1311 | Tac 1</p>\r\n<p>P25 TG 1312 | Tac 2</p>\r\n<p>NXDN TG 131 | Call</p>\r\n<p>NXDN TG 1311 | Tac 1</p>\r\n<p>NXDN TG 1312 | Tac 2</p>",
       "dial": {
         "host": "nxdn.kd9fuw.com",
         "kind": "nxdn",
@@ -372,7 +372,39 @@
       },
       "id": "131",
       "license": "CC-BY-4.0",
-      "name": "CenWis",
+      "name": "CenWis Call",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "KD9FUW"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://nxdn.kd9fuw.com",
+      "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>",
+      "dial": {
+        "host": "nx01311.kd9fuw.com",
+        "kind": "nxdn",
+        "port": 41401
+      },
+      "id": "1311",
+      "license": "CC-BY-4.0",
+      "name": "CenWis Tac 1",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "KD9FUW"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://nxdn.kd9fuw.com",
+      "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>",
+      "dial": {
+        "host": "nx01312.kd9fuw.com",
+        "kind": "nxdn",
+        "port": 41402
+      },
+      "id": "1312",
+      "license": "CC-BY-4.0",
+      "name": "CenWis Tac 2",
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "KD9FUW"
@@ -2004,6 +2036,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "2E0LXY"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://urf001.cumbriacq.com/urf/",
+      "dial": {
+        "host": "urf921.cumbriacq.com",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "23534",
+      "license": "CC-BY-4.0",
+      "name": "CumbriaCQ",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "cumbriaCQ"
     },
     {
       "country": "GB",

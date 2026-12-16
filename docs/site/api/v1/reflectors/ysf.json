@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1770,
-  "generated": "2026-12-15",
+  "count": 1771,
+  "generated": "2026-12-16",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1453,7 +1453,7 @@
     {
       "country": "US",
       "dashboard": "http://xlx.kd9fuw.com",
-      "description": "CenWis XLX131",
+      "description": "XLX131 CenWis",
       "dial": {
         "host": "xlx.kd9fuw.com",
         "kind": "ysf",
@@ -1461,7 +1461,7 @@
       },
       "id": "00131",
       "license": "CC-BY-4.0",
-      "name": "XLX131",
+      "name": "XLX131 CenWis",
       "network": "ysf",
       "source": "dvref",
       "sponsor": "KD9FUW"
@@ -7768,22 +7768,6 @@
     },
     {
       "country": "US",
-      "dashboard": "http://45.33.22.225:4000/",
-      "description": "MRN",
-      "dial": {
-        "host": "45.33.22.225",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "13041",
-      "license": "CC-BY-4.0",
-      "name": "TEXAS-MRN-X",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "Murphy Radio Network (MRN)"
-    },
-    {
-      "country": "US",
       "dashboard": "http://mrn-network.duckdns.org/",
       "description": "US Texas MRN",
       "dial": {
@@ -12752,7 +12736,7 @@
     },
     {
       "country": "DE",
-      "dashboard": "https://fm07.dedyn.io/ysf/",
+      "dashboard": "https://fm07.dedyn.io/ysfhub",
       "description": "FM-Nuernberg",
       "dial": {
         "host": "fm07.dedyn.io",
@@ -18069,6 +18053,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "F1PTL Bruno"
+    },
+    {
+      "country": "FR",
+      "dashboard": "https://nws.ysf-france.fr/ysf-nord/",
+      "description": "YSF-Nord-59",
+      "dial": {
+        "host": "nws.ysf-france.fr",
+        "kind": "ysf",
+        "port": 42294
+      },
+      "id": "42294",
+      "license": "CC-BY-4.0",
+      "name": "YSF-NORD",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "F5NTS"
     },
     {
       "country": "FR",
@@ -25413,10 +25413,9 @@
     },
     {
       "country": "US",
-      "dashboard": "http://64.222.239.177/",
       "description": "XLXSOM",
       "dial": {
-        "host": "45.33.73.221",
+        "host": "64.222.239.177",
         "kind": "ysf",
         "port": 42000
       },
@@ -27311,6 +27310,20 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "IQ5QD"
+    },
+    {
+      "country": "GB",
+      "description": "CityandSticks",
+      "dial": {
+        "host": "82.14.43.248",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "98625",
+      "license": "CC-BY-4.0",
+      "name": "CityandSticks",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "JP",

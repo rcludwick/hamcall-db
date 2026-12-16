@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 157,
-  "generated": "2026-12-15",
+  "count": 158,
+  "generated": "2026-12-16",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1136,7 +1136,10 @@
       "dashboard": "https://urf.kf0lpt.com",
       "dial": {
         "host": "urf.kf0lpt.com",
-        "kind": "urf"
+        "kind": "urf",
+        "modules": [
+          "A"
+        ]
       },
       "id": "373",
       "license": "CC-BY-4.0",
@@ -2548,6 +2551,21 @@
       "sponsor": "N6JET"
     },
     {
+      "country": "US",
+      "dashboard": "http://innet.tplinkdns.com",
+      "description": "<p>JesusSaves Network</p>",
+      "dial": {
+        "host": "innet.tplinkdns.com",
+        "kind": "urf"
+      },
+      "id": "JSS",
+      "license": "CC-BY-4.0",
+      "name": "JesusSaves",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "KC1UJZ"
+    },
+    {
       "country": "GB",
       "dashboard": "https://urf825.meshnetworks.co.uk/public",
       "description": "<p>One of the 2 core reflectors on the UK NWMG multimode digital voice network.</p>",
@@ -2583,9 +2601,10 @@
     },
     {
       "country": "US",
+      "dashboard": "https://urfdng.na9vy.us",
       "description": "<p>Setting up a URFD-NG server</p>",
       "dial": {
-        "host": "44.27.137.66",
+        "host": "na9vy.us",
         "kind": "urf"
       },
       "id": "NA9",

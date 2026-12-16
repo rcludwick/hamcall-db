@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 199,
-  "generated": "2026-12-15",
+  "count": 198,
+  "generated": "2026-12-16",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2248,30 +2248,6 @@
       "sponsor": "HBLink 5021 Malaysia",
       "system": "hblink-5021-malaysia",
       "talkgroups": "reflectors/dmr/hblink-5021-malaysia/talkgroups.json"
-    },
-    {
-      "country": "US",
-      "dashboard": "http://na9vy.us:44",
-      "description": "<p>Indiana Link - Covering areas of north central and northern Indiana. Several county nets are linked to the system during the evenings.<br><br>Linked to Brandmiester TG 31181, DMR XLX181 Module A, YSF31181/XLX181 Module A.</p>",
-      "dial": {
-        "host": "na9vy.us:44",
-        "kind": "mmdvm",
-        "port": 62030,
-        "requires": [
-          "dmr_id",
-          "password"
-        ],
-        "system": "indiana-link",
-        "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/indiana-link/talkgroups/"
-      },
-      "id": "indiana-link-server-dmr-mmdvm",
-      "license": "CC-BY-4.0",
-      "name": "DMR-MMDVM",
-      "network": "dmr",
-      "source": "dvref",
-      "sponsor": "Southern Indiana Network",
-      "system": "indiana-link",
-      "talkgroups": "reflectors/dmr/indiana-link/talkgroups.json"
     },
     {
       "country": "US",
