@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 178,
-  "generated": "2026-12-16",
+  "count": 179,
+  "generated": "2026-12-17",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2491,6 +2491,26 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "DS5QDR DV HAM World"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://m17-847.kk7mnz.com",
+      "description": "<p>URF847 is a universal, multi-protocol digital voice reflector that supports D-Star protocols (DPlus, DCS, DExtra and G3), DMR protocols (MMDVMHost, DMR+ and NXDN), M17, P25 (using IMBE) and YSF.</p>\r\n\r\n<div>&nbsp;</div>\r\n\r\n<div>DCS847 A</div>\r\n\r\n<div>\r\n<div>\r\n<div>REF847 A</div>\r\n\r\n<div>XLX847 A</div>\r\n\r\n<div>XRF847 A</div>\r\n\r\n<div>&nbsp;</div>\r\n\r\n<div>M17-847</div>\r\n\r\n<div>NXDN TG 847</div>\r\n\r\n<div>P25 TG 847</div>\r\n\r\n<div>TGIF 30847</div>\r\n\r\n<div>YSF 00847 - ChandlerHams</div>\r\n</div>\r\n\r\n<div>&nbsp;</div>\r\n\r\n<div>https://xlx847.kk7mnz.com\r\n<div>&nbsp;\r\n<div>Chandler Ham Radio Club (N7CHN)</div>\r\n</div>\r\n</div>\r\n</div>",
+      "dial": {
+        "callsign": "M17-847",
+        "host": "98.171.104.209",
+        "kind": "m17",
+        "modules": [
+          "A"
+        ],
+        "port": 17000
+      },
+      "id": "M17-847",
+      "license": "CC-BY-4.0",
+      "name": "M17-847",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "Chandler Hams"
     },
     {
       "country": "DE",

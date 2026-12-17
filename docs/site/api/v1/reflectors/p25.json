@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 527,
-  "generated": "2026-12-16",
+  "count": 528,
+  "generated": "2026-12-17",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -5286,6 +5286,20 @@
     },
     {
       "country": "US",
+      "description": "<p>Northeast Kansas reflector for local use. No wide area linking please</p>",
+      "dial": {
+        "host": "44.27.140.174",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "40046",
+      "license": "CC-BY-4.0",
+      "name": "NEK-Local",
+      "network": "p25",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
       "dashboard": "http://45.79.160.177/p25/",
       "description": "<p>N1JBC Reflector</p>",
       "dial": {
@@ -5351,7 +5365,7 @@
       "country": "US",
       "description": "<p>N1OMJ Multi Mode - YSF, DMR &amp; P25</p>",
       "dial": {
-        "host": "giovanizzi.com",
+        "host": "n1omj.refhost.net",
         "kind": "p25",
         "port": 41000
       },

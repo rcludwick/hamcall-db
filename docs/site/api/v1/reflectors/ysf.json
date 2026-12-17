@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1771,
-  "generated": "2026-12-16",
+  "count": 1774,
+  "generated": "2026-12-17",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -7425,6 +7425,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "SP3VSR"
+    },
+    {
+      "country": "PL",
+      "description": "POLSKI - YSF",
+      "dial": {
+        "host": "185.237.161.170",
+        "kind": "ysf",
+        "port": 42010
+      },
+      "id": "11121",
+      "license": "CC-BY-4.0",
+      "name": "POLSKA",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "SP8QEO"
     },
     {
       "country": "US",
@@ -20863,6 +20878,21 @@
       "sponsor": "EB6ACD"
     },
     {
+      "country": "ES",
+      "description": "Islas Baleares",
+      "dial": {
+        "host": "82.223.54.35",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "53280",
+      "license": "CC-BY-4.0",
+      "name": "BALEARES",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "EB6ACD"
+    },
+    {
       "country": "US",
       "dashboard": "http://ysf.n8qq.com/",
       "description": "Ohio Statewide",
@@ -23527,7 +23557,7 @@
       "country": "US",
       "description": "N1OMJ Multi",
       "dial": {
-        "host": "giovanizzi.com",
+        "host": "n1omj.refhost.net",
         "kind": "ysf",
         "port": 42000
       },
@@ -25094,6 +25124,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "QRV"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://k8upe.sytes.net:83",
+      "description": "MI TO UT",
+      "dial": {
+        "host": "98.250.33.169",
+        "kind": "ysf",
+        "port": 42002
+      },
+      "id": "80100",
+      "license": "CC-BY-4.0",
+      "name": "MI-UT Link",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "CL",
