@@ -616,8 +616,13 @@ def talkgroup_document(
     source_url: str,
     attribution: str,
     generated: str,
+    row_licenses: Sequence[str] = (),
 ) -> dict[str, object]:
     """Build the published mirror of ONE DMR network's talkgroup list.
+
+    ``row_licenses`` labels the file the way a reflector file is labelled: plain
+    CC BY 4.0 by default (DVRef's lists), mixed when the list comes from a source
+    with no stated licence, such as TGIF's own list.
 
     ``generated`` is the date this network's talkgroups last CHANGED, and it is passed
     in rather than derived from the clock because that is the whole freshness contract
@@ -638,7 +643,7 @@ def talkgroup_document(
         "system": system,
         "generated": generated,
         "client_refresh_days": CLIENT_REFRESH_DAYS,
-        **_license_block(),
+        **_license_block(row_licenses),
         "attribution": attribution,
         # The same {name, url} object every other document carries — one key, one shape
         # across the whole API. The url is this network's own upstream endpoint, which
@@ -950,8 +955,7 @@ _DIAL_FIELD_PROPERTIES: dict[str, dict[str, object]] = {
     "system": {
         "type": "string",
         "description": (
-            "Which DMR network this server belongs to. A talkgroup number means nothing "
-            "without it."
+            "Which DMR network this server belongs to. A talkgroup number means nothing without it."
         ),
         "examples": ["freedmr-network"],
     },

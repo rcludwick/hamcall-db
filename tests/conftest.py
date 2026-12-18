@@ -1,0 +1,31 @@
+"""Shared test setup."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+import hamcall_db.build_reflectors as reflectors_build
+
+
+class OfflineTgif:
+    """TGIF's talkgroup source with no network: every fetch fails, as if offline."""
+
+    url = "https://api.tgif.network/dmr/talkgroups/json"
+    attribution = "offline test"
+    license = "none-stated"
+
+    def download(self, work_dir: Path) -> Path:
+        raise OSError("offline test")
+
+
+@pytest.fixture(autouse=True)
+def _no_tgif_network(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep every reflector build test off api.tgif.network.
+
+    The nightly build fetches TGIF's list whenever a TGIF server row is published, which
+    the hand-kept row makes true in every build test. A test that wants the list patches
+    ``TgifTalkgroupSource`` again with its own stand-in.
+    """
+    monkeypatch.setattr(reflectors_build, "TgifTalkgroupSource", OfflineTgif)

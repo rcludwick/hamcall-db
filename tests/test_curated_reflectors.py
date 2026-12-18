@@ -33,6 +33,7 @@ def test_the_shipped_tgif_row_is_what_astar_needs() -> None:
         "port": 62031,
         "system": "tgif",
         "requires": ["dmr_id", "password"],
+        "talkgroups_url": "https://api.tgif.network/dmr/talkgroups/json",
     }
 
 
@@ -106,10 +107,9 @@ def test_the_nightly_build_publishes_tgif_and_does_not_fetch_its_talkgroups(
     assert rows["tgif-server-tgif"]["dial"]["host"] == "tgif.network"
     # The file is still all CC BY: the curated row does not make it "mixed".
     assert document["license"] == "CC BY 4.0"
-    # No DVRef talkgroup list is known for TGIF, so none is requested for it.
+    # DVRef has no TGIF network, so its list is never requested there; it comes
+    # from TGIF itself (offline in this test, see conftest.py).
     assert "tgif" not in asked
-    # And the published file, read back as the fallback, keeps it out too.
-    assert "tgif" not in reflectors_build._systems_with_servers(document)
 
 
 def test_a_dvref_answer_with_no_rows_does_not_publish_tgif_alone(

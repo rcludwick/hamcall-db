@@ -76,6 +76,7 @@ from hamcall_db.sources.dvref import (
     DvrefThrottled,
 )
 from hamcall_db.sources.dvref import ATTRIBUTION as DVREF_ATTRIBUTION
+from hamcall_db.sources.tgif import TGIF_SOURCE_NAME, TGIF_SYSTEM, TgifTalkgroupSource
 from hamcall_db.sources.xlx import XLX_LIST_URL, XlxSource
 from hamcall_db.sqlite_writer import write_dmr_talkgroups_sqlite, write_reflectors_sqlite
 from hamcall_db.writer import write_dmr_talkgroups_parquet, write_reflectors_parquet
@@ -257,6 +258,69 @@ def _unchanged(document: dict[str, object] | None, rows: Sequence[TalkgroupRecor
     if not document:
         return False
     return document.get("talkgroups") == [talkgroup_json(record) for record in rows]
+
+
+def _own_talkgroup_sources() -> dict[str, Callable[[], TgifTalkgroupSource]]:
+    """DMR networks whose talkgroups come from the network itself, not from DVRef.
+
+    Looked up at call time, not bound at import, so a test can substitute the source.
+    These are kept out of the DVRef rotation: DVRef has no list for them, so a request
+    there would only spend the hourly budget on a 404.
+    """
+    return {TGIF_SYSTEM: TgifTalkgroupSource}
+
+
+def _refresh_own_talkgroups(
+    systems: Sequence[str],
+    documents: dict[str, dict[str, object]],
+    fetched: dict[str, str],
+    work_dir: Path,
+    *,
+    today: date,
+) -> tuple[list[str], list[str]]:
+    """Fetch each network-published talkgroup list, every night.
+
+    One request per network, outside DVRef's budget, so there is no rotation. The same
+    guards as the DVRef mirrors apply: a failed fetch, or an empty answer where a list
+    was published before, keeps the previous file. The file is labelled with the
+    source's own licence, which for TGIF is "none stated", so it is published as mixed.
+    """
+    changed: list[str] = []
+    failed: list[str] = []
+    sources = _own_talkgroup_sources()
+    for system in systems:
+        make_source = sources.get(system)
+        if make_source is None:
+            continue
+        source = make_source()
+        try:
+            rows = list(source.parse(source.download(work_dir), synced_at=today.isoformat()))
+        except Exception as exc:  # noqa: BLE001 - one network must not sink the build
+            typer.echo(f"WARNING: {system}/talkgroups failed ({exc})", err=True)
+            failed.append(f"{system}/talkgroups")
+            continue
+        if not rows:
+            if _published_count(documents.get(system)):
+                typer.echo(
+                    f"WARNING: {system}/talkgroups returned no rows; keeping the previous file",
+                    err=True,
+                )
+                failed.append(f"{system}/talkgroups:empty")
+            continue
+        fetched[system] = today.isoformat()
+        if _unchanged(documents.get(system), rows):
+            continue
+        documents[system] = talkgroup_document(
+            system,
+            rows,
+            source_name=TGIF_SOURCE_NAME,
+            source_url=source.url,
+            attribution=source.attribution,
+            generated=fetched[system],
+            row_licenses=[source.license],
+        )
+        changed.append(system)
+    return changed, failed
 
 
 def _refresh_talkgroups(
@@ -484,9 +548,12 @@ def build(
             if r.system and wants_talkgroup_mirror(r.source, r.talkgroups_url)
         }
     ) or _systems_with_servers(_load_existing(out, DvrefDmrSource.network))
-    if not skip_dvref and dmr_systems:
+    # Networks that publish their own list (TGIF) are fetched from it, never from DVRef.
+    own_systems = [s for s in dmr_systems if s in _own_talkgroup_sources()]
+    dvref_systems = [s for s in dmr_systems if s not in own_systems]
+    if not skip_dvref and dvref_systems:
         changed, talkgroup_failures = _refresh_talkgroups(
-            dmr_systems,
+            dvref_systems,
             talkgroup_documents,
             talkgroup_fetched,
             day_dir / "dvref",
@@ -494,9 +561,15 @@ def build(
         )
         failed.extend(talkgroup_failures)
         typer.echo(
-            f"dvref/talkgroups: {len(changed)} of {len(dmr_systems)} networks changed, "
+            f"dvref/talkgroups: {len(changed)} of {len(dvref_systems)} networks changed, "
             f"{len(talkgroup_documents)} mirrored in all"
         )
+    if own_systems:
+        changed, own_failures = _refresh_own_talkgroups(
+            own_systems, talkgroup_documents, talkgroup_fetched, day_dir / "talkgroups", today=today
+        )
+        failed.extend(own_failures)
+        typer.echo(f"own talkgroup lists: {', '.join(own_systems)}; {len(changed)} changed")
 
     # The mirror's path travels ON the server row, so a client follows a link instead of
     # assembling a path and hoping. Only where a mirror exists: 111 networks are covered
@@ -685,8 +758,9 @@ def build(
 
         # DMR talkgroups: one row per (system, tg), built from the documents actually
         # published — so a network whose fetch failed contributes the list that is live,
-        # not nothing. Talkgroups are all DVRef data (CC BY 4.0), so they share the .db
-        # and take their own .parquet (one schema per file).
+        # not nothing. Talkgroups are DVRef data (CC BY 4.0) plus TGIF's own list (no
+        # stated licence, used under the policy in NOTICE); they share the .db and take
+        # their own .parquet (one schema per file).
         talkgroup_records: list[TalkgroupRecord] = [
             record
             for system in sorted(talkgroup_documents)

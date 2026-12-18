@@ -22,9 +22,9 @@ The licenses in play cover different things:
   * OSM PARK GRIDS (source 8) are a separate ODbL release (see LICENSE-ODbL),
     published only when there are OSM-derived rows.
 
-  * REFLECTOR DIRECTORY (sources 11-14) is a separate dataset under CC BY 4.0
-    for this project's contributions and DVRef-sourced rows, with per-row
-    licence labels (see LICENSE-CC-BY and the section after source 14).
+  * REFLECTOR DIRECTORY (sources 11-14 and 22) is a separate dataset under
+    CC BY 4.0 for this project's contributions and DVRef-sourced rows, with per-row
+    licence labels (see LICENSE-CC-BY and the section after source 22).
     Rows labelled `source: "curated"` are hand-kept by this project
     (hamcall_db/data/curated_reflectors.json): servers no upstream directory
     lists, such as the TGIF DMR master, each checked against the operator's
@@ -482,7 +482,7 @@ Combined dataset terms
 
 The CC BY-NC published dataset (the callsign current/history Parquet + SQLite,
 the POTA parks table, and the US pota_park_grids set — i.e. everything EXCEPT
-the separate OSM file, source 8, and the reflector directory, sources 11-14) is
+the separate OSM file, source 8, and the reflector directory, sources 11-14 and 22) is
 a derived work that combines sources 1-7 and 15-20. Anyone who redistributes it must
 comply with the union of these terms, which means:
 
@@ -612,8 +612,30 @@ issue on this repository.
    already come from sources 12-13, and matching is BY ADDRESS (REF001 and
    XRF001 are different machines that share a number).
 
-   THE REFLECTOR DIRECTORY IS A SEPARATE DATASET (sources 11-14)
-   -------------------------------------------------------------
+22. TGIF Network — DMR talkgroup list for the TGIF network (published in the reflector directory; no upstream licence)
+   Coverage: The talkgroups on TGIF (~3,350), number and name only, published
+             as reflectors/dmr/tgif/talkgroups.json and in the talkgroup
+             artifacts. DVRef, source 11, has no TGIF network (its talkgroup
+             endpoint answers 404 for "tgif", checked 2026-12-18), so the
+             list comes from TGIF itself. The free-text descriptions and
+             websites in TGIF's file are not published.
+   Maintainer: TGIF Network (https://tgif.network/).
+   Source:   https://api.tgif.network/dmr/talkgroups/json, the JSON download
+             linked from https://tgif.network/talkgroups.php. No token.
+   License:  None published. TGIF's Terms & Conditions
+             (https://tgif.network/terms-conditions.php, last updated
+             2021-04-28) and Disclaimer govern use of the network and website
+             and say nothing about this list; checked 2026-12-18. Used under
+             the project policy for openly published data above, with
+             attribution; the file is labelled mixed, not CC BY.
+   Required attribution statement:
+
+       Talkgroup list provided by TGIF Network — https://tgif.network/
+
+   ACCESS: fetched once a night, with this project's User-Agent.
+
+   THE REFLECTOR DIRECTORY IS A SEPARATE DATASET (sources 11-14 and 22)
+   --------------------------------------------------------------------
    The reflector artifacts — hamcall-db-reflectors-YYYY-MM-DD.parquet, the
    matching .db (table: reflectors), and the static JSON API under site/api/v1/
    — are NOT part of the CC BY-NC combined dataset and must never be merged
@@ -621,9 +643,10 @@ issue on this repository.
 
    hamcall-db's own contributions (schema, selection, derived fields) and all
    DVRef-sourced rows are CC BY 4.0. Rows from the XLX registry and Pi-Star
-   host files are factual listings whose publishers state no licence; they are
-   redistributed as facts and no rights are granted beyond those the upstream
-   provides. Each row carries a per-row license field.
+   host files, and TGIF's talkgroup list, are factual listings whose
+   publishers state no licence; they are redistributed as facts and no rights
+   are granted beyond those the upstream provides. Each reflector row carries
+   a per-row license field; the TGIF talkgroup file is labelled mixed.
 
    Keeping it apart is a license requirement, not a filing preference.
    DVRef's data is CC BY 4.0, and CC BY 4.0 section 2(a)(5)(B) forbids imposing
@@ -644,7 +667,7 @@ part of this combined CC BY-NC dataset: it is licensed under ODbL (see the
 LICENSE-ODbL file and source 8 above) and must be redistributed under its own
 terms. Do not co-locate or merge it into the CC BY-NC artifacts.
 
-The SEPARATE reflector directory (sources 11-14) is likewise NOT part of this
+The SEPARATE reflector directory (sources 11-14 and 22) is likewise NOT part of this
 combined CC BY-NC dataset (see the section above and the LICENSE-CC-BY file).
 Merging it into the CC BY-NC artifacts would violate CC BY 4.0's prohibition on
 adding restrictions. Do not co-locate or merge it into the CC BY-NC artifacts.
