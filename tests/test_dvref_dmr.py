@@ -25,6 +25,7 @@ from hamcall_db import build_reflectors as reflectors_build
 from hamcall_db import reflectors
 from hamcall_db.reflectors import ReflectorRecord, entry_json, network_document, write_api
 from hamcall_db.sources import dvref
+from hamcall_db.sources.curated import load_curated
 from hamcall_db.sources.dvref import DvrefAuthError, DvrefDmrSource, DvrefSource
 
 FIXTURE = Path(__file__).parent / "fixtures" / "dvref" / "dmr-networks.json"
@@ -440,20 +441,23 @@ def test_the_nightly_build_publishes_dmr(tmp_path: Path, monkeypatch: pytest.Mon
         monkeypatch.setattr(reflectors_build, name, _NoNetwork)
     monkeypatch.setattr(reflectors_build, "DvrefDmrSource", _FixtureDmrSource)
 
+    # The hand-kept rows (sources/curated.py) join DVRef's: TGIF has no DVRef server.
+    PUBLISHED = SERVERS_IN_FIXTURE + sum(r.network == "dmr" for r in load_curated())
+
     out = tmp_path / "api"
     reflectors_build.build(
         out=out, work_dir=tmp_path / "work", skip_dvref=False, dist=tmp_path / "dist"
     )
 
     document = json.loads((out / "reflectors" / "dmr.json").read_text(encoding="utf-8"))
-    assert document["count"] == SERVERS_IN_FIXTURE
+    assert document["count"] == PUBLISHED
 
     manifest = json.loads((out / "index.json").read_text(encoding="utf-8"))
     assert manifest["networks"]["dmr"]["url"] == "reflectors/dmr.json"
-    assert manifest["networks"]["dmr"]["count"] == SERVERS_IN_FIXTURE
+    assert manifest["networks"]["dmr"]["count"] == PUBLISHED
 
     combined = json.loads((out / "reflectors.json").read_text(encoding="utf-8"))
-    assert combined["networks"]["dmr"] == SERVERS_IN_FIXTURE
+    assert combined["networks"]["dmr"] == PUBLISHED
 
     stamp = datetime.now(UTC).date().isoformat()
     with sqlite3.connect(tmp_path / "dist" / f"hamcall-db-reflectors-{stamp}.db") as con:
@@ -474,10 +478,10 @@ def test_the_nightly_build_publishes_dmr(tmp_path: Path, monkeypatch: pytest.Mon
     import polars as pl
 
     frame = pl.read_parquet(tmp_path / "dist" / f"hamcall-db-reflectors-{stamp}.parquet")
-    assert frame.height == SERVERS_IN_FIXTURE
+    assert frame.height == PUBLISHED
     # `system` is on the envelope, so it reaches the artifacts for EVERY row, not only
     # the dialable ones — see the round-trip tests above.
-    assert frame["system"].drop_nulls().len() == SERVERS_IN_FIXTURE
+    assert frame["system"].drop_nulls().len() == PUBLISHED
     assert frame["talkgroup"].drop_nulls().len() == 0
     assert frame.schema["talkgroup"] == pl.Int64
     assert frame.schema["requires"] == pl.List(pl.Utf8)

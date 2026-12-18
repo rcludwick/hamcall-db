@@ -58,6 +58,7 @@ from hamcall_db.reflectors import (
     talkgroups_from_document,
     write_api,
 )
+from hamcall_db.sources.curated import load_curated, merge_curated, wants_talkgroup_mirror
 from hamcall_db.sources.dextra import (
     DextraHostsSource,
     without_known_addresses,
@@ -226,13 +227,19 @@ def _systems_with_servers(document: dict[str, object] | None) -> list[str]:
     rows = document.get("reflectors") if document else None
     if not isinstance(rows, list):
         return []
-    return sorted(
-        {
-            str(row["system"])
-            for row in rows
-            if isinstance(row, dict) and isinstance(row.get("system"), str) and row["system"]
-        }
-    )
+    systems: set[str] = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        system = row.get("system")
+        dial = row.get("dial") if isinstance(row.get("dial"), dict) else {}
+        if (
+            isinstance(system, str)
+            and system
+            and wants_talkgroup_mirror(row.get("source"), dial.get("talkgroups_url"))
+        ):
+            systems.add(system)
+    return sorted(systems)
 
 
 def _published_count(document: dict[str, object] | None) -> int:
@@ -442,6 +449,15 @@ def build(
             typer.echo(f"WARNING: dvref/{segment} failed ({exc})", err=True)
             failed.append(f"dvref/{segment}")
 
+    # Hand-kept servers no upstream publishes (sources/curated.py), merged only into a
+    # network DVRef answered for tonight: a night that could not fetch it republishes
+    # yesterday's file, which already carries them. Upstream rows win on any overlap.
+    curated = load_curated()
+    for network in list(dvref_records):
+        extra = [r for r in curated if r.network == network]
+        if extra and dvref_records[network]:  # never a file of curated rows alone
+            dvref_records[network] = merge_curated(dvref_records[network], extra)
+
     # --- DMR talkgroups: tonight's rotating slice (hdb-refl-dmrtg) -----------------
     # Last of the DVRef work on purpose. These are up to TALKGROUP_SLICE requests
     # against the same hourly account budget the reflector lists spend from, so they
@@ -461,9 +477,13 @@ def build(
     # Which networks are worth a request: the ones with a server. Taken from tonight's
     # rows when the DMR endpoint answered, and from the published file when it did not —
     # a night that cannot fetch the directory can still rotate the talkgroups behind it.
-    dmr_systems = sorted({r.system for r in dmr_rows if r.system}) or _systems_with_servers(
-        _load_existing(out, DvrefDmrSource.network)
-    )
+    dmr_systems = sorted(
+        {
+            r.system
+            for r in dmr_rows
+            if r.system and wants_talkgroup_mirror(r.source, r.talkgroups_url)
+        }
+    ) or _systems_with_servers(_load_existing(out, DvrefDmrSource.network))
     if not skip_dvref and dmr_systems:
         changed, talkgroup_failures = _refresh_talkgroups(
             dmr_systems,

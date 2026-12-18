@@ -88,6 +88,8 @@ SOURCE_LICENSES: dict[str, str] = {
     "dvref": ROW_LICENSE_CC_BY,
     "xlx": ROW_LICENSE_NONE_STATED,
     "dextra": ROW_LICENSE_NONE_STATED,
+    # Hand-kept rows (sources/curated.py): this project's own contribution.
+    "curated": ROW_LICENSE_CC_BY,
 }
 
 
@@ -256,7 +258,7 @@ class ReflectorRecord:
     sponsor: str | None = None  # who runs it, as upstream words it
     description: str | None = None
     dashboard: str | None = None  # web dashboard URL, when upstream publishes one
-    source: str | None = None  # 'dvref' | 'xlx' | 'dextra' — which importer made this row
+    source: str | None = None  # 'dvref' | 'xlx' | 'dextra' | 'curated' — who made this row
     synced_at: str | None = None  # ISO date of the upstream pull
 
     # --- DMR only ------------------------------------------------------------------
@@ -873,7 +875,7 @@ _ENVELOPE_PROPERTIES: dict[str, dict[str, object]] = {
     "source": {
         "type": "string",
         "description": "Which importer produced the row: provenance, for debugging a bad entry.",
-        "examples": ["xlx", "dvref", "dextra"],
+        "examples": ["xlx", "dvref", "dextra", "curated"],
     },
     "license": {
         "type": "string",

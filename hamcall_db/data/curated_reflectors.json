@@ -1,0 +1,23 @@
+{
+  "_readme": [
+    "Hand-kept reflector rows that no upstream publishes. A person edits this file.",
+    "Each row is merged into its network's directory by hamcall_db/sources/curated.py.",
+    "An upstream row for the same DMR system always wins: the curated row is dropped.",
+    "Check every host and port against the operator's own published setup page, and",
+    "record where and when in 'checked'. Never put a password or security key here."
+  ],
+  "reflectors": [
+    {
+      "id": "tgif-server-tgif",
+      "network": "dmr",
+      "name": "TGIF",
+      "system": "tgif",
+      "host": "tgif.network",
+      "port": 62031,
+      "requires": ["dmr_id", "password"],
+      "sponsor": "TGIF Network",
+      "dashboard": "https://tgif.network/",
+      "checked": "2026-12-18, https://tgif.network/help_dmrgateway.php (Address=tgif.network, Port=62031)"
+    }
+  ]
+}
