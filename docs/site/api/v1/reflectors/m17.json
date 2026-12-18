@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 179,
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1748,6 +1748,24 @@
       "sponsor": "VK5ZSH"
     },
     {
+      "country": "US",
+      "dial": {
+        "callsign": "M17-444",
+        "host": "71.126.12.187",
+        "kind": "m17",
+        "modules": [
+          "A"
+        ],
+        "port": 17000
+      },
+      "id": "M17-444",
+      "license": "CC-BY-4.0",
+      "name": "N2UGS the MIGHTY 444 WA2HKS",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "N2UGS"
+    },
+    {
       "country": "GB",
       "dashboard": "https://xlx482.m0x.si",
       "dial": {
@@ -2428,25 +2446,6 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "VK4UE"
-    },
-    {
-      "country": "US",
-      "dashboard": "https://wmrasystem.com/db",
-      "dial": {
-        "callsign": "M17-835",
-        "host": "wmrasystem.com",
-        "kind": "m17",
-        "modules": [
-          "D"
-        ],
-        "port": 17000
-      },
-      "id": "M17-835",
-      "license": "CC-BY-4.0",
-      "name": "WMRA",
-      "network": "m17",
-      "source": "dvref",
-      "sponsor": "WMRA"
     },
     {
       "country": "KR",

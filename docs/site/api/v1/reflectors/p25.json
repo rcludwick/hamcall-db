@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 528,
-  "generated": "2026-12-17",
+  "count": 532,
+  "generated": "2026-12-18",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -715,6 +715,21 @@
       "sponsor": "Emergency Radio Long Island"
     },
     {
+      "country": "ES",
+      "description": "<p>Reflector P25 espa&ntilde;ol La Galera</p>",
+      "dial": {
+        "host": "lagalera.ddns.net",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "12321",
+      "license": "CC-BY-4.0",
+      "name": "ES-LA-GALERA",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "La Galera"
+    },
+    {
       "country": "US",
       "dashboard": "https://dvswitch.n7mky.com/?conf=P25Reflector",
       "description": "<p>Welcome! Getting P25 up and running!</p>",
@@ -904,7 +919,7 @@
       "country": "US",
       "description": "<p>This is an installation of DVSwitch and P25Reflector. It links to Allstar Node 483561, which is connected to 483560 on our local 146.790 repeater. This bridge is meant to open a new avenue to our local repeater for remote users.&nbsp;</p>\r\n<p>The 146.790 repeater is located in Greenville, Ohio, and is sponsored by the Treaty City Amateur Radio Association, W8UMD. Adam, W8FLH is our repeater trustee.</p>\r\n<p>Our local Darke County ARES net meets every Monday evening at 7:00 PM ET on 146.790. Feel free to join us! For more info, see http://w8flh.net</p>",
       "dial": {
-        "host": "38.194.188.228",
+        "host": "38.194.126.252",
         "kind": "p25",
         "port": 41000
       },
@@ -2193,7 +2208,7 @@
     {
       "country": "PL",
       "dashboard": "https://sq5buj.pl:81",
-      "description": "<p>GRODZISK MAZOWIECKI</p>",
+      "description": "<p>URF Multimode reflector GRM [Grodzisk Mazowiecki]</p>",
       "dial": {
         "host": "83.238.162.244",
         "kind": "p25",
@@ -5012,6 +5027,19 @@
     },
     {
       "country": "US",
+      "dial": {
+        "host": "44.27.144.40",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "32178",
+      "license": "CC-BY-4.0",
+      "name": "drycreek east tn",
+      "network": "p25",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
       "dashboard": "http://66492.ip.hamvoip.org",
       "dial": {
         "host": "66492.ip.hamvoip.org",
@@ -5391,6 +5419,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "N9KRG"
+    },
+    {
+      "country": "US",
+      "dashboard": "HTTP://XLX418.KN6RBP.COM",
+      "description": "<p>P25 and M17 Experimental Bridge, Hemet</p>",
+      "dial": {
+        "host": "XLX418.KN6RBP.COM",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "418",
+      "license": "CC-BY-4.0",
+      "name": "URF418",
+      "network": "p25",
+      "source": "dvref"
     },
     {
       "country": "US",
@@ -6416,6 +6459,21 @@
       "name": "Lancashire Reflector",
       "network": "p25",
       "source": "dvref"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://p25-dash.n2ugs.com",
+      "dial": {
+        "host": "71.126.12.187",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "52515",
+      "license": "CC-BY-4.0",
+      "name": "N2UGS the MIGHTY 444 WA2HKS",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "N2UGS"
     },
     {
       "country": "NZ",
@@ -7478,21 +7536,6 @@
     },
     {
       "country": "US",
-      "dashboard": "https://wmrasystem.com/db/",
-      "dial": {
-        "host": "wmrasystem.com",
-        "kind": "p25",
-        "port": 41000
-      },
-      "id": "7941",
-      "license": "CC-BY-4.0",
-      "name": "WHITE MOUNTAIN REPEATER ASSOCIATION",
-      "network": "p25",
-      "source": "dvref",
-      "sponsor": "WMRA"
-    },
-    {
-      "country": "US",
       "description": "<p>W4END multimode bridge - linked to TGIF TG 35749, AllStar 481550 and NXDN/P25 805</p>",
       "dial": {
         "host": "173.17.194.7",
@@ -7991,6 +8034,20 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "VK3JED"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://155.138.208.22/p25/index.php",
+      "dial": {
+        "host": "155.138.208.22",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "9564",
+      "license": "CC-BY-4.0",
+      "name": "NY1US Reflector",
+      "network": "p25",
+      "source": "dvref"
     },
     {
       "country": "US",

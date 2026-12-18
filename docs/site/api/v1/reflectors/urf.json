@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 159,
-  "generated": "2026-12-17",
+  "count": 160,
+  "generated": "2026-12-18",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1213,6 +1213,20 @@
       "sponsor": "N1LMA"
     },
     {
+      "country": "US",
+      "dashboard": "HTTP://XLX418.KN6RBP.COM",
+      "description": "<p>P25 and M17 Experimental Bridge, Hemet</p>",
+      "dial": {
+        "host": "XLX418.KN6RBP.COM",
+        "kind": "urf"
+      },
+      "id": "418",
+      "license": "CC-BY-4.0",
+      "name": "Hemet All Mode",
+      "network": "urf",
+      "source": "dvref"
+    },
+    {
       "country": "CA",
       "dashboard": "https://xlx.ve2sus.com",
       "dial": {
@@ -2403,7 +2417,7 @@
     {
       "country": "PL",
       "dashboard": "https://sq5buj.pl:81",
-      "description": "<p>GRODZISK MAZOWIECKI</p>",
+      "description": "<p>URF Multimode reflector GRM [Grodzisk Mazowiecki]</p>",
       "dial": {
         "host": "83.238.162.244",
         "kind": "urf",
@@ -2567,7 +2581,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://innet.tplinkdns.com",
+      "dashboard": "http://innet.tplinkdns.com:8363",
       "description": "<p>JesusSaves Network</p>",
       "dial": {
         "host": "innet.tplinkdns.com",
