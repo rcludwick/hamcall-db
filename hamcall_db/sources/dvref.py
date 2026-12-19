@@ -650,6 +650,7 @@ class DvrefDmrTalkgroupSource(_DvrefEndpoint):
                 tg=number,
                 name=_str(row.get("name")),
                 synced_at=stamp,
+                source="dvref",
             )
 
 

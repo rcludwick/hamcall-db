@@ -541,12 +541,12 @@ def test_generated_is_when_this_networks_list_last_changed(tmp_path: Path) -> No
     assert document["generated"] == "2026-08-30"
 
 
-def test_the_row_carries_the_number_and_the_name_only(tmp_path: Path) -> None:
+def test_the_row_carries_the_number_the_name_and_the_source(tmp_path: Path) -> None:
     rows = _document("systemx", tmp_path)["talkgroups"]
-    assert {"tg": 235, "name": "235 Alive"} in rows
+    assert {"tg": 235, "name": "235 Alive", "source": "dvref"} in rows
     # `system` and the date live in the envelope: they are the same for every row in
     # the file, and repeating them 21 times buys a client nothing.
-    assert all(set(row) <= {"tg", "name"} for row in rows)
+    assert all(set(row) <= {"tg", "name", "source"} for row in rows)
 
 
 def test_a_nameless_talkgroup_omits_the_key_rather_than_publishing_null() -> None:

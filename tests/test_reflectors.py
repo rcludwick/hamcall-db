@@ -1448,3 +1448,47 @@ def test_allstar_document_matches_openapi() -> None:
     )
     assert set(document) == set(schemas["AllStarDirectory"]["properties"])
     assert set(document["nodes"][0]) == set(schemas["AllStarNode"]["properties"])
+
+
+def test_talkgroup_json_carries_source() -> None:
+    record = reflectors.TalkgroupRecord(system="x", tg=5, name="A", source="adn")
+    assert reflectors.talkgroup_json(record) == {"tg": 5, "name": "A", "source": "adn"}
+
+
+def test_legacy_rows_default_source() -> None:
+    document: dict[str, object] = {
+        "system": "freedmr-network",
+        "generated": "2026-12-01",
+        "talkgroups": [{"tg": 1}],
+    }
+    assert reflectors.talkgroups_from_document(document)[0].source == "dvref"
+    tgif = {**document, "system": "tgif"}
+    assert reflectors.talkgroups_from_document(tgif)[0].source == "tgif"
+    tagged = {**document, "talkgroups": [{"tg": 1, "source": "adn"}]}
+    assert reflectors.talkgroups_from_document(tagged)[0].source == "adn"
+
+
+def _merge_inputs() -> tuple[list[reflectors.TalkgroupRecord], list[reflectors.TalkgroupRecord]]:
+    dvref_rows = [
+        reflectors.TalkgroupRecord(system="n", tg=1, name="D1", source="dvref"),
+        reflectors.TalkgroupRecord(system="n", tg=2, name="D2", source="dvref"),
+    ]
+    network = [
+        reflectors.TalkgroupRecord(system="n", tg=3, name="N3", source="adn"),
+        reflectors.TalkgroupRecord(system="n", tg=2, name="N2", source="adn"),
+    ]
+    return dvref_rows, network
+
+
+def test_merge_dvref_wins() -> None:
+    dvref_rows, network = _merge_inputs()
+    merged = reflectors.merge_talkgroups(dvref_rows, network, own_wins=True)
+    assert [r.tg for r in merged] == [1, 2, 3]
+    assert (merged[1].name, merged[1].source) == ("D2", "dvref")
+
+
+def test_merge_other_wins() -> None:
+    dvref_rows, network = _merge_inputs()
+    merged = reflectors.merge_talkgroups(network, dvref_rows, own_wins=False)
+    assert [r.tg for r in merged] == [1, 2, 3]
+    assert (merged[1].name, merged[1].source) == ("D2", "dvref")

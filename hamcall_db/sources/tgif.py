@@ -89,7 +89,9 @@ class TgifTalkgroupSource:
             seen.add(number)
             name = row.get("name")
             name = html.unescape(name).strip() if isinstance(name, str) else ""
-            yield TalkgroupRecord(system=self.system, tg=number, name=name or None, synced_at=stamp)
+            yield TalkgroupRecord(
+                system=self.system, tg=number, name=name or None, synced_at=stamp, source="tgif"
+            )
 
 
 def _number(value: object) -> int | None:

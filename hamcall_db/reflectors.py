@@ -337,6 +337,10 @@ class TalkgroupRecord:
     # artifacts rebuild it from what is being published. Both answer "as of when?"; the
     # artifacts take the second because that is the date the file itself carries.
     synced_at: str | None = None
+    # Which list this row came from ('dvref', 'tgif', 'adn', ...). Last field so
+    # positional construction elsewhere keeps working. Each refresh uses it to tell its
+    # own rows from the other side's when it merges two lists for one network.
+    source: str | None = None
 
     def __post_init__(self) -> None:
         # Same one choke point as the reflector rows: names are sysop-written free text
@@ -664,7 +668,26 @@ def talkgroup_json(record: TalkgroupRecord) -> dict[str, object]:
     out: dict[str, object] = {"tg": record.tg}
     if record.name:
         out["name"] = record.name
+    if record.source:
+        out["source"] = record.source
     return out
+
+
+def merge_talkgroups(
+    own: Sequence[TalkgroupRecord],
+    other: Sequence[TalkgroupRecord],
+    *,
+    own_wins: bool,
+) -> list[TalkgroupRecord]:
+    """The union of two talkgroup lists keyed on ``tg``, sorted by ``tg``.
+
+    When both lists carry the same ``tg``, the ``own`` row wins if ``own_wins`` and the
+    ``other`` row wins otherwise.
+    """
+    first, second = (other, own) if own_wins else (own, other)
+    merged = {r.tg: r for r in first}
+    merged.update({r.tg: r for r in second})
+    return [merged[tg] for tg in sorted(merged)]
 
 
 def talkgroups_from_document(document: dict[str, object]) -> list[TalkgroupRecord]:
@@ -677,6 +700,7 @@ def talkgroups_from_document(document: dict[str, object]) -> list[TalkgroupRecor
     system = str(document.get("system") or "")
     stamp = document.get("generated")
     rows = document.get("talkgroups")
+    default_source = "tgif" if system == "tgif" else "dvref"
     if not system or not isinstance(rows, list):
         return []
 
@@ -693,6 +717,7 @@ def talkgroups_from_document(document: dict[str, object]) -> list[TalkgroupRecor
                 tg=number,
                 name=_opt_str(row.get("name")),
                 synced_at=str(stamp) if stamp else None,
+                source=_opt_str(row.get("source")) or default_source,
             )
         )
     return out
@@ -1373,6 +1398,14 @@ def openapi_document() -> dict[str, object]:
                             "type": "string",
                             "description": "Display name, as upstream words it.",
                             "examples": ["235 Alive"],
+                        },
+                        "source": {
+                            "type": "string",
+                            "description": (
+                                "Which list this row came from: `dvref`, `tgif`, or a "
+                                "network's own list."
+                            ),
+                            "examples": ["dvref"],
                         },
                     },
                     "required": ["tg"],

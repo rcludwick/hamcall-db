@@ -100,7 +100,7 @@ def test_the_build_publishes_tgif_talkgroups_from_tgif(
     mirror = _read(out / "reflectors" / "dmr" / "tgif" / "talkgroups.json")
     assert mirror["system"] == "tgif"
     assert mirror["count"] == 6
-    assert {"tg": 31665, "name": "TGIF The Mothership"} in mirror["talkgroups"]
+    assert {"tg": 31665, "name": "TGIF The Mothership", "source": "tgif"} in mirror["talkgroups"]
     assert mirror["source"] == {
         "name": "TGIF Network",
         "url": "https://api.tgif.network/dmr/talkgroups/json",
