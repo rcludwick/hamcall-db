@@ -2,19 +2,19 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/\nXLX reflector data from the XLX registry maintained by Luc Engelmann, LX1IQ (http://xlxapi.rlx.lu/).\nStandalone XRF reflector data from the Pi-Star DExtra host file (http://www.pistar.uk/downloads/DExtra_Hosts.txt).\nREF and DCS reflector names from the Pi-Star DPlus and DCS host files (http://www.pistar.uk/downloads/), which compile them from dstargateway.org and xreflector.net DNS.",
   "client_refresh_days": 7,
-  "count": 4300,
+  "count": 4302,
   "generated": "2026-12-19",
   "license": "mixed \u2014 see per-row license and NOTICE",
   "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
   "networks": {
     "dmr": 199,
-    "dstar": 971,
+    "dstar": 972,
     "m17": 179,
     "nxdn": 483,
     "p25": 533,
     "urf": 160,
-    "ysf": 1775
+    "ysf": 1776
   },
   "reflectors": [
     {
@@ -8226,8 +8226,8 @@
         "DCS183"
       ],
       "country": "Korea",
-      "dashboard": "http://ds5qdr-3rd.iptime.org:88/xlxd/",
-      "description": "Hosted by DS5QDR linked to XLX182",
+      "dashboard": "http://ds5qdr-3rd.iptime.org:88/xlxd",
+      "description": "Hosted by DS5QDR",
       "dial": {
         "callsign": "XRF183",
         "host": "220.119.199.180",
@@ -10049,7 +10049,7 @@
       "description": "Funabashi",
       "dial": {
         "callsign": "XRF274",
-        "host": "153.195.204.200",
+        "host": "153.165.130.107",
         "kind": "dextra",
         "port": 30001
       },
@@ -10506,7 +10506,7 @@
       ],
       "country": "Brazil",
       "dashboard": "https://xlx300.net",
-      "description": "XLX300 Brazil",
+      "description": "XLX300 BR",
       "dial": {
         "callsign": "XRF300",
         "host": "94.141.97.97",
@@ -11583,7 +11583,7 @@
       "description": "Unified Radios Transcoding Reflector",
       "dial": {
         "callsign": "XRF360",
-        "host": "40.177.24.27",
+        "host": "35.182.208.28",
         "kind": "dextra",
         "port": 30001
       },
@@ -12306,7 +12306,7 @@
       ],
       "country": "Fl\u00e9malle",
       "dashboard": "http://synoweb.ddns.net",
-      "description": "XLX402 Multiprotocol Reflector by ON4VK, ON3JM",
+      "description": "XLX402 Digital Voice Reflector - D-Star/DMR/C4FM (no transcoding) by ON4VK, ON3JM",
       "dial": {
         "callsign": "XRF402",
         "host": "91.86.232.96",
@@ -13042,6 +13042,28 @@
       "id": "XLX435",
       "license": "none-stated",
       "name": "XLX435",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF437",
+        "REF437",
+        "DCS437"
+      ],
+      "country": "your_country",
+      "dashboard": "http://109.172.7.162/xlxd",
+      "description": "your_comment",
+      "dial": {
+        "callsign": "XRF437",
+        "host": "109.172.7.162",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX437",
+      "license": "none-stated",
+      "name": "XLX437",
       "network": "dstar",
       "source": "xlx"
     },
@@ -18837,8 +18859,8 @@
         "DCS845"
       ],
       "country": "USA",
-      "dashboard": "https://xlx845.pota.review/dashboard",
-      "description": "Sponsored by POTA News and Reviews https://pota.review",
+      "dashboard": "https://xlx845.pota.review",
+      "description": "Sponsored by POTA News and Review https://pota.review",
       "dial": {
         "callsign": "XRF845",
         "host": "71.174.60.28",
@@ -18882,7 +18904,7 @@
       ],
       "country": "Germany",
       "dashboard": "http://xlx850.bm262.de",
-      "description": "MultiMode: BM-TG263<>YSF: DE-Germany<>Wires-X: DL-WIRESX-BM263 <> Tetra",
+      "description": "MultiMode DV: BM-TG263<=>YSF: DE-Germany<=>Wires-X: DL-WIRESX-BM263",
       "dial": {
         "callsign": "XRF850",
         "host": "116.203.56.12",
@@ -19669,9 +19691,9 @@
         "REF913",
         "DCS913"
       ],
-      "country": "USA",
-      "dashboard": "https://xlx913.lmarc.net:9443/db/index.php",
-      "description": "SouthEast Link - Every mode that you can think of! - lmarc.net",
+      "country": "US",
+      "dashboard": "http://epb1.lmarc.net:8089/xlx913/index.php",
+      "description": "A part of the SouthEast Link systems - lmarc.net",
       "dial": {
         "callsign": "XRF913",
         "host": "68.169.168.32",
@@ -24467,7 +24489,7 @@
     {
       "dial": {
         "callsign": "XRF014",
-        "host": "104.21.21.239",
+        "host": "172.67.201.108",
         "kind": "dextra",
         "port": 30001
       },
@@ -24744,7 +24766,7 @@
     {
       "dial": {
         "callsign": "XRF321",
-        "host": "104.21.57.126",
+        "host": "172.67.163.225",
         "kind": "dextra",
         "port": 30001
       },
@@ -53826,6 +53848,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "G7RZU"
+    },
+    {
+      "country": "US",
+      "description": "US XLX397",
+      "dial": {
+        "host": "64.121.36.162",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "02397",
+      "license": "CC-BY-4.0",
+      "name": "XLX397",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "W1LA"
     },
     {
       "country": "ES",

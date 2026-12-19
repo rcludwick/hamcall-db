@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 3,
-  "generated": "2026-11-28",
+  "count": 11,
+  "generated": "2026-12-19",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -16,16 +16,59 @@
   "system": "hamradiolink",
   "talkgroups": [
     {
+      "name": "ARERT - Weather related Chat",
+      "source": "dvref",
+      "tg": 1008
+    },
+    {
+      "name": "Easy to Hear Nite Chat",
+      "source": "dvref",
+      "tg": 2017
+    },
+    {
+      "name": "CQ-UK",
+      "source": "dvref",
+      "tg": 2351
+    },
+    {
       "name": "MNSTATE",
+      "source": "dvref",
       "tg": 3127
     },
     {
       "name": "WISTATE",
+      "source": "dvref",
       "tg": 3155
     },
     {
+      "name": "Texas-Nexus",
+      "source": "dvref",
+      "tg": 4334
+    },
+    {
       "name": "WIDMR",
+      "source": "dvref",
       "tg": 31555
+    },
+    {
+      "name": "America Link",
+      "source": "dvref",
+      "tg": 31656
+    },
+    {
+      "name": "HANDIHAMS",
+      "source": "dvref",
+      "tg": 31990
+    },
+    {
+      "name": "Talk-Tech-Trivia",
+      "source": "dvref",
+      "tg": 47435
+    },
+    {
+      "name": "Netholics",
+      "source": "dvref",
+      "tg": 67498
     }
   ]
 }
