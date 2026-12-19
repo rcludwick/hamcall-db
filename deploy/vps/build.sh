@@ -67,5 +67,10 @@ fi
 
 git add docs/site/api
 git commit -q -m "reflectors: refresh directory ($(date -u +%F))"
+# The build can run for hours now (DVRef's talkgroups are fetched about a minute
+# apart), so main may have moved since the reset above. Replay this one data
+# commit on top of it rather than lose the night to a refused push. A conflict
+# means someone hand-edited the API files meanwhile: stop and leave it for a person.
+git pull -q --rebase origin main || { git rebase --abort 2>/dev/null || true; echo "rebase onto main failed; not pushing" >&2; exit 1; }
 git push -q origin main
 echo "pushed $(git rev-parse --short HEAD)"

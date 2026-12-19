@@ -896,7 +896,8 @@ def test_a_throttled_night_keeps_every_mirror_it_had(
 
     _build(out, tmp_path / "night2", monkeypatch, talkgroups=_Throttled, dist=None)
 
-    assert len(attempts) == 1  # stopped at the first refusal, not eight times
+    # Waited out and retried, then given up: never all eight networks.
+    assert len(attempts) == reflectors_build.MAX_CONSECUTIVE_THROTTLES
     assert {p: p.read_bytes() for p in sorted(out.rglob("*.json"))} == before
 
 
@@ -953,3 +954,231 @@ def test_the_artifacts_carry_the_talkgroup_table(
         # and neither CC BY-NC table may ever appear beside them.
         assert tables == {"reflectors", "dmr_talkgroups"}
     assert row == ("systemx", "235 Alive", stamp)
+
+
+# --- pacing: spend the hourly budget a minute at a time ---------------------------
+
+
+class _FakeClock:
+    """A clock that only moves when the code under test sleeps."""
+
+    def __init__(self) -> None:
+        self.now = 0.0
+        self.sleeps: list[float] = []
+
+    def monotonic(self) -> float:
+        return self.now
+
+    def sleep(self, seconds: float) -> None:
+        self.sleeps.append(seconds)
+        self.now += seconds
+
+
+def _pacer(clock: _FakeClock, **kwargs: float) -> reflectors_build.TalkgroupPacer:
+    return reflectors_build.TalkgroupPacer(clock=clock.monotonic, sleep=clock.sleep, **kwargs)
+
+
+def test_the_nightly_pace_fits_the_whole_slice_inside_an_hour_of_requests() -> None:
+    pacer = reflectors_build.TalkgroupPacer()
+    # 40 requests a minute or more apart never exceed 60 an hour, and the budget leaves
+    # room for the slice plus several of upstream's ten-minute waits.
+    assert pacer.gap_s >= 60
+    assert pacer.budget_s >= TALKGROUP_SLICE * pacer.gap_s + 3 * 600
+    # Rob, 2026-12-18: the job may take four hours or more if that is what it needs.
+    assert pacer.budget_s >= 4 * 3600
+
+
+def test_requests_are_spaced_by_the_gap_not_sent_back_to_back(tmp_path: Path) -> None:
+    clock = _FakeClock()
+    changed, failed = reflectors_build._refresh_talkgroups(
+        ["a", "b", "c"],
+        {},
+        {},
+        tmp_path,
+        today=TODAY,
+        make_source=_FixtureTalkgroupSource,
+        pacer=_pacer(clock, gap_s=65, budget_s=10_000),
+    )
+    assert failed == []
+    # A gap before every request, the first included: the directory requests went
+    # just before it.
+    assert clock.sleeps == [65, 65, 65]
+
+
+def test_a_throttle_is_waited_out_and_the_same_network_retried(tmp_path: Path) -> None:
+    clock = _FakeClock()
+    attempted: list[str] = []
+    throttled_once: set[str] = set()
+
+    class _ThrottledOnce(_FixtureTalkgroupSource):
+        def download(self, work_dir: Path) -> Path:
+            attempted.append(self.system)
+            if self.system == "b" and "b" not in throttled_once:
+                throttled_once.add("b")
+                raise DvrefThrottled("slow down", retry_after=600)
+            return super().download(work_dir)
+
+    fetched: dict[str, str] = {}
+    changed, failed = reflectors_build._refresh_talkgroups(
+        ["a", "b", "c"],
+        {},
+        fetched,
+        tmp_path,
+        today=TODAY,
+        make_source=_ThrottledOnce,
+        pacer=_pacer(clock, gap_s=65, budget_s=10_000),
+    )
+    assert attempted == ["a", "b", "b", "c"]
+    assert failed == []
+    assert sorted(fetched) == ["a", "b", "c"]
+    assert 600 + reflectors_build.THROTTLE_MARGIN_S in clock.sleeps
+
+
+def test_a_throttle_whose_wait_would_overrun_the_budget_stops_the_slice(
+    tmp_path: Path,
+) -> None:
+    clock = _FakeClock()
+    attempted: list[str] = []
+
+    class _Throttled(_FixtureTalkgroupSource):
+        def download(self, work_dir: Path) -> Path:
+            attempted.append(self.system)
+            raise DvrefThrottled("slow down", retry_after=600)
+
+    changed, failed = reflectors_build._refresh_talkgroups(
+        ["a", "b"],
+        {},
+        {},
+        tmp_path,
+        today=TODAY,
+        make_source=_Throttled,
+        pacer=_pacer(clock, gap_s=65, budget_s=300),
+    )
+    assert attempted == ["a"]
+    assert failed == ["dvref/talkgroups:throttled"]
+    assert clock.now <= 300
+
+
+def test_a_throttle_without_a_stated_wait_assumes_ten_minutes(tmp_path: Path) -> None:
+    clock = _FakeClock()
+    calls: list[str] = []
+
+    class _ThrottledOnce(_FixtureTalkgroupSource):
+        def download(self, work_dir: Path) -> Path:
+            calls.append(self.system)
+            if len(calls) == 1:
+                raise DvrefThrottled("slow down", retry_after=None)
+            return super().download(work_dir)
+
+    reflectors_build._refresh_talkgroups(
+        ["a"],
+        {},
+        {},
+        tmp_path,
+        today=TODAY,
+        make_source=_ThrottledOnce,
+        pacer=_pacer(clock, gap_s=65, budget_s=10_000),
+    )
+    assert clock.sleeps == [
+        65,
+        reflectors_build.DEFAULT_THROTTLE_WAIT_S + reflectors_build.THROTTLE_MARGIN_S,
+    ]
+
+
+def test_the_slice_stops_when_the_budget_cannot_fit_another_gap(tmp_path: Path) -> None:
+    clock = _FakeClock()
+    changed, failed = reflectors_build._refresh_talkgroups(
+        ["a", "b", "c"],
+        {},
+        {},
+        tmp_path,
+        today=TODAY,
+        make_source=_FixtureTalkgroupSource,
+        pacer=_pacer(clock, gap_s=65, budget_s=100),
+    )
+    # One gap of 65 fits in 100, a second would not.
+    assert changed == ["a"]
+    assert "dvref/talkgroups:out-of-time" in failed
+    assert clock.now <= 100
+
+
+def test_repeated_throttles_give_up_the_night_even_with_time_left(tmp_path: Path) -> None:
+    clock = _FakeClock()
+    attempted: list[str] = []
+
+    class _AlwaysThrottled(_FixtureTalkgroupSource):
+        def download(self, work_dir: Path) -> Path:
+            attempted.append(self.system)
+            raise DvrefThrottled("slow down", retry_after=600)
+
+    fetched: dict[str, str] = {}
+    changed, failed = reflectors_build._refresh_talkgroups(
+        ["a", "b"],
+        {},
+        fetched,
+        tmp_path,
+        today=TODAY,
+        make_source=_AlwaysThrottled,
+        pacer=_pacer(clock, gap_s=65, budget_s=100_000),
+    )
+    assert attempted == ["a"] * reflectors_build.MAX_CONSECUTIVE_THROTTLES
+    assert failed == ["dvref/talkgroups:throttled"]
+    assert fetched == {}
+
+
+def test_a_success_between_throttles_resets_the_count(tmp_path: Path) -> None:
+    # throttle, ok, throttle, throttle, ok: never three in a row, so the slice finishes.
+    clock = _FakeClock()
+    script = iter(["throttle", "ok", "throttle", "throttle", "ok", "ok"])
+    attempted: list[str] = []
+
+    class _Scripted(_FixtureTalkgroupSource):
+        def download(self, work_dir: Path) -> Path:
+            attempted.append(self.system)
+            if next(script) == "throttle":
+                raise DvrefThrottled("slow down", retry_after=600)
+            return super().download(work_dir)
+
+    fetched: dict[str, str] = {}
+    changed, failed = reflectors_build._refresh_talkgroups(
+        ["a", "b", "c"],
+        {},
+        fetched,
+        tmp_path,
+        today=TODAY,
+        make_source=_Scripted,
+        pacer=_pacer(clock, gap_s=65, budget_s=100_000),
+    )
+    assert attempted == ["a", "a", "b", "b", "b", "c"]
+    assert failed == []
+    assert sorted(fetched) == ["a", "b", "c"]
+
+
+def test_an_error_after_a_throttle_moves_on_and_resets_the_count(tmp_path: Path) -> None:
+    clock = _FakeClock()
+    script = iter(["throttle", "throttle", "error", "throttle", "throttle", "ok"])
+    attempted: list[str] = []
+
+    class _Scripted(_FixtureTalkgroupSource):
+        def download(self, work_dir: Path) -> Path:
+            attempted.append(self.system)
+            step = next(script)
+            if step == "throttle":
+                raise DvrefThrottled("slow down", retry_after=600)
+            if step == "error":
+                raise OSError("connection reset")
+            return super().download(work_dir)
+
+    fetched: dict[str, str] = {}
+    changed, failed = reflectors_build._refresh_talkgroups(
+        ["a", "b"],
+        {},
+        fetched,
+        tmp_path,
+        today=TODAY,
+        make_source=_Scripted,
+        pacer=_pacer(clock, gap_s=65, budget_s=100_000),
+    )
+    assert attempted == ["a", "a", "a", "b", "b", "b"]
+    assert failed == ["dvref/talkgroups/a"]
+    assert sorted(fetched) == ["b"]

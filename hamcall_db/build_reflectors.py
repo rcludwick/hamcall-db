@@ -34,8 +34,9 @@ an outage upstream must not translate into every client's reflector picker going
 from __future__ import annotations
 
 import json
+import time
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import replace
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
 from functools import partial
 from pathlib import Path
@@ -445,6 +446,80 @@ def _refresh_network_talkgroups(
     return changed, failed
 
 
+# --- DMR talkgroups: pacing against DVRef's hourly budget ---------------------------
+#
+# DVRef allows 60 authenticated requests an hour, but it does not let them all arrive at
+# once. Sent back to back, the build was refused after about ten requests with "retry
+# after 600s" — every night from about 2026-12-10, so each night refreshed four lists
+# instead of forty. The fix is to spend the budget the way it is stated: one request a
+# minute or so, and when upstream still says wait, wait the time it names and carry on
+# rather than giving up on the night.
+#
+# The job runs on its own box at 05:30 UTC with nobody waiting on it, so time is cheap:
+# Rob said on 2026-12-18 it may take four hours or more if that is what it needs. The
+# budget is there only so a broken upstream cannot keep the job alive forever.
+
+# Seconds before each talkgroup request, the first one included, since the six
+# directory requests went just before it. 60 an hour is one a minute, but the refusals
+# suggest DVRef also counts about ten per ten minutes; 75 s keeps eight in any such
+# window, which leaves room. 40 lists take 50 minutes.
+TALKGROUP_REQUEST_GAP_S = 75.0
+# How long the whole talkgroup refresh may take, waits included.
+TALKGROUP_TIME_BUDGET_S = 4 * 3600.0
+# Upstream's usual wait, used when a 429 does not say how long.
+DEFAULT_THROTTLE_WAIT_S = 600
+# Added to every wait upstream names, so the retry lands after the window, not on it.
+THROTTLE_MARGIN_S = 5
+# Throttles in a row, with no answer in between, after which the night is given up. A
+# wait that is followed by another refusal means the window is not what we think, and
+# asking every ten minutes for four hours would only spend tomorrow's budget too.
+MAX_CONSECUTIVE_THROTTLES = 3
+
+
+@dataclass
+class TalkgroupPacer:
+    """Spaces talkgroup requests and decides whether a wait still fits tonight.
+
+    ``clock`` and ``sleep`` are injectable so the tests run in no time.
+    """
+
+    gap_s: float = TALKGROUP_REQUEST_GAP_S
+    budget_s: float = TALKGROUP_TIME_BUDGET_S
+    clock: Callable[[], float] = time.monotonic
+    sleep: Callable[[float], None] = time.sleep
+    _started: float | None = field(default=None, init=False, repr=False)
+    _skip_gap: bool = field(default=False, init=False, repr=False)
+
+    def _elapsed(self) -> float:
+        if self._started is None:
+            self._started = self.clock()
+        return self.clock() - self._started
+
+    def wait(self, seconds: float) -> bool:
+        """Sleep ``seconds`` if that still fits the budget; False when it does not."""
+        if self._elapsed() + seconds > self.budget_s:
+            return False
+        self.sleep(seconds)
+        return True
+
+    def before_request(self) -> bool:
+        """Wait the gap before a request; False when that no longer fits the budget."""
+        if self._skip_gap:
+            self._skip_gap = False
+            self._elapsed()
+            return True
+        return self.wait(self.gap_s)
+
+    def skip_next_gap(self) -> None:
+        """The next request follows a throttle wait, which already spaced it."""
+        self._skip_gap = True
+
+
+def nightly_pacer() -> TalkgroupPacer:
+    """The pacer the nightly build uses; tests swap it for one that never sleeps."""
+    return TalkgroupPacer()
+
+
 def _refresh_talkgroups(
     systems: Sequence[str],
     documents: dict[str, dict[str, object]],
@@ -454,6 +529,7 @@ def _refresh_talkgroups(
     today: date,
     make_source: Callable[[str], DvrefDmrTalkgroupSource] | None = None,
     network_sources: Mapping[str, type[NetworkTalkgroupSource]] | None = None,
+    pacer: TalkgroupPacer | None = None,
 ) -> tuple[list[str], list[str]]:
     """Refetch tonight's slice of talkgroup lists, updating ``documents`` in place.
 
@@ -465,12 +541,14 @@ def _refresh_talkgroups(
     Every network NOT in the slice keeps the document it already has, which is the whole
     point — this is keep-last-good applied 111 times.
 
-    **A throttle stops the slice.** Upstream counts against an account budget the
-    reflector lists draw on too, so once it says "slow down" every further request is
-    both refused and charged; carrying on would turn one late night into a night where
-    the directory itself cannot be fetched. Talkgroups are deliberately fetched last for
-    the same reason. A network whose fetch fails keeps its old ``fetched`` date, so it
-    is first in line again tomorrow.
+    **A throttle is waited out, then stops the slice.** With a ``pacer`` (the nightly
+    build always passes one), requests go a gap apart, and a 429 is answered by waiting
+    the time upstream names and asking again for the same network. Three throttles in
+    a row, or a wait that would overrun the pacer's budget, stop the slice: upstream
+    counts against an account budget the reflector lists draw on too, and requests it
+    refuses are still charged. Without a pacer, the first throttle stops the slice.
+    Talkgroups are deliberately fetched last for the same reason. A network whose fetch
+    fails keeps its old ``fetched`` date, so it is first in line again tomorrow.
     """
     changed: list[str] = []
     failed: list[str] = []
@@ -480,11 +558,37 @@ def _refresh_talkgroups(
     # Networks that also publish their own list: those rows are kept when DVRef's refresh.
     by_slug = _network_sources_by_slug() if network_sources is None else network_sources
 
-    for system in talkgroup_slice(systems, fetched, today=today):
+    queue = list(talkgroup_slice(systems, fetched, today=today))
+    throttles_in_a_row = 0
+    while queue:
+        system = queue[0]
+        if pacer is not None and not pacer.before_request():
+            typer.echo(
+                f"WARNING: dvref talkgroups out of time before {system} — "
+                f"{len(queue)} left for tomorrow; {len(changed)} changed",
+                err=True,
+            )
+            failed.append("dvref/talkgroups:out-of-time")
+            break
         source = build_source(system)
         try:
             rows = list(source.parse(source.download(work_dir)))
         except DvrefThrottled as exc:
+            throttles_in_a_row += 1
+            wait_s = (exc.retry_after or DEFAULT_THROTTLE_WAIT_S) + THROTTLE_MARGIN_S
+            if (
+                pacer is not None
+                and throttles_in_a_row < MAX_CONSECUTIVE_THROTTLES
+                and pacer.wait(wait_s)
+            ):
+                # Upstream said how long; that time has passed. Ask again for the same
+                # network, with no extra gap: the wait already spaced the request.
+                typer.echo(
+                    f"dvref talkgroups throttled at {system}; waited {wait_s}s, retrying",
+                    err=True,
+                )
+                pacer.skip_next_gap()
+                continue
             wait = f" (retry after {exc.retry_after}s)" if exc.retry_after else ""
             typer.echo(
                 f"WARNING: dvref talkgroups throttled at {system}{wait} — "
@@ -494,9 +598,13 @@ def _refresh_talkgroups(
             failed.append("dvref/talkgroups:throttled")
             break
         except Exception as exc:  # noqa: BLE001 - one network must not sink the build
+            queue.pop(0)
+            throttles_in_a_row = 0
             typer.echo(f"WARNING: dvref talkgroups/{system} failed ({exc})", err=True)
             failed.append(f"dvref/talkgroups/{system}")
             continue
+        queue.pop(0)
+        throttles_in_a_row = 0
 
         if not rows and _published_count(documents.get(system)):
             # Same posture as the shrink guard: a list that HAD rows and now has none is
@@ -689,6 +797,7 @@ def build(
             talkgroup_fetched,
             day_dir / "dvref",
             today=today,
+            pacer=nightly_pacer(),
         )
         failed.extend(talkgroup_failures)
         typer.echo(

@@ -10,7 +10,14 @@ A systemd timer fires at 05:30 UTC (plus up to 20 minutes of random delay,
 `Persistent=true`). It starts the oneshot service, which runs
 `/opt/hamcall-db/build.sh`. That script pulls `origin/main`, builds the reflector
 directory, runs `verify.py`, then builds the AllStar directory as a separate
-step, and commits and pushes only if the output changed.
+step, and commits and pushes only if the output changed. Before pushing it
+rebases that one commit onto `origin/main`, because the run can last hours.
+
+A run takes about an hour and may take several. DVRef allows 60 requests an hour
+but refuses a burst, so the 40 talkgroup lists a night are fetched about a minute
+apart, and a throttle is waited out and retried. Three throttles in a row end the
+night's talkgroups, and the whole refresh has a 4-hour budget. The service's
+`TimeoutStartSec=5h` sits above that.
 
 The AllStar step (`hamcall-db-allstar`, checked by `verify_allstar.py`) is
 isolated from the reflectors. If the download fails, the directory is too small,

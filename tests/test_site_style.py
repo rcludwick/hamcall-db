@@ -36,9 +36,7 @@ def _text(page: str) -> str:
 
 @pytest.mark.parametrize("page", PAGES)
 def test_site_page_has_no_em_dashes(page):
-    lines = [
-        str(n) for n, line in enumerate(_text(page).splitlines(), 1) if "—" in line
-    ]
+    lines = [str(n) for n, line in enumerate(_text(page).splitlines(), 1) if "—" in line]
     assert not lines, f"{page}: em dash on line(s) {', '.join(lines)}"
 
 
@@ -94,9 +92,7 @@ def test_api_page_documents_every_reflector_field():
 def test_allstar_page_documents_every_field():
     """allstar.md names every field of the AllStar schemas as `name`."""
     schemas = openapi_document()["components"]["schemas"]
-    wanted = _property_names(schemas["AllStarDirectory"]) | _property_names(
-        schemas["AllStarNode"]
-    )
+    wanted = _property_names(schemas["AllStarDirectory"]) | _property_names(schemas["AllStarNode"])
     page = _text("allstar.md")
     missing = sorted(n for n in wanted if f"`{n}`" not in page)
     assert not missing, f"allstar.md does not mention: {missing}"

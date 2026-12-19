@@ -18,9 +18,7 @@ def test_build_sh_parses():
 
 
 def test_verify_accepts_published_api():
-    result = subprocess.run(
-        [sys.executable, str(VERIFY)], cwd=ROOT, capture_output=True, text=True
-    )
+    result = subprocess.run([sys.executable, str(VERIFY)], cwd=ROOT, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     assert "networks" in result.stdout
 

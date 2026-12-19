@@ -31,3 +31,13 @@ def _no_tgif_network(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(reflectors_build, "TgifTalkgroupSource", OfflineTgif)
     # Likewise the five networks' own lists; a test that wants one patches a stand-in in.
     monkeypatch.setattr(reflectors_build, "NETWORK_TALKGROUP_SOURCES", ())
+
+
+@pytest.fixture(autouse=True)
+def _no_real_sleep(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A build test must not sleep a minute between DVRef talkgroup requests."""
+    monkeypatch.setattr(
+        reflectors_build,
+        "nightly_pacer",
+        lambda: reflectors_build.TalkgroupPacer(sleep=lambda seconds: None),
+    )
