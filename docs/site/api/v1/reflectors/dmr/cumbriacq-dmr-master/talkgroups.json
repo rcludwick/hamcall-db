@@ -1,13 +1,14 @@
 {
   "api_version": "v1",
-  "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
+  "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/ Talkgroup list provided by Cumbria CQ \u2014 https://dmr.cumbriacq.com/",
   "client_refresh_days": 7,
-  "count": 1,
-  "generated": "2026-09-12",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "count": 22,
+  "generated": "2026-12-19",
+  "license": "mixed \u2014 see per-row license and NOTICE",
+  "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
   "network": "dmr",
+  "rights": "hamcall-db's own contributions (schema, selection, derived fields) and all DVRef-sourced rows are CC BY 4.0. Rows from the XLX registry and Pi-Star host files are factual listings whose publishers state no licence; they are redistributed as facts and no rights are granted beyond those the upstream provides.",
   "schema_version": 1,
   "source": {
     "name": "DVRef",
@@ -16,8 +17,114 @@
   "system": "cumbriacq-dmr-master",
   "talkgroups": [
     {
+      "name": "Local",
+      "source": "cumbriacq",
+      "tg": 9
+    },
+    {
+      "name": "Marras \u2014 moved to 23516",
+      "source": "cumbriacq",
+      "tg": 16
+    },
+    {
+      "name": "World Wide",
+      "source": "cumbriacq",
+      "tg": 91
+    },
+    {
+      "name": "Europe Wide",
+      "source": "cumbriacq",
+      "tg": 92
+    },
+    {
+      "name": "NWMG",
+      "source": "cumbriacq",
+      "tg": 825
+    },
+    {
+      "name": "CQ-UK",
+      "source": "cumbriacq",
+      "tg": 2351
+    },
+    {
+      "name": "Disconnect all dynamic",
+      "source": "cumbriacq",
+      "tg": 4000
+    },
+    {
+      "name": "D-APRS",
+      "source": "cumbriacq",
+      "tg": 9059
+    },
+    {
+      "name": "Cumbria Aurora Alert",
+      "source": "cumbriacq",
+      "tg": 9510
+    },
+    {
+      "name": "Parrot",
+      "source": "cumbriacq",
+      "tg": 9990
+    },
+    {
+      "name": "FreeSTAR UK",
+      "source": "cumbriacq",
+      "tg": 23426
+    },
+    {
+      "name": "Marras",
+      "source": "cumbriacq",
+      "tg": 23516
+    },
+    {
+      "name": "Yorkshire Net",
+      "source": "cumbriacq",
+      "tg": 23530
+    },
+    {
+      "name": "Cumbria CQ",
+      "source": "cumbriacq",
+      "tg": 23534
+    },
+    {
+      "name": "ScotMulti",
+      "source": "cumbriacq",
+      "tg": 23551
+    },
+    {
       "name": "CumbriaCQ",
+      "source": "dvref",
       "tg": 89134
+    },
+    {
+      "name": "GB3CU",
+      "source": "cumbriacq",
+      "tg": 234126
+    },
+    {
+      "name": "Solway Chat",
+      "source": "cumbriacq",
+      "tg": 234140
+    },
+    {
+      "name": "GB3WU",
+      "source": "cumbriacq",
+      "tg": 234154
+    },
+    {
+      "name": "GB7PG",
+      "source": "cumbriacq",
+      "tg": 234167
+    },
+    {
+      "name": "NWAG",
+      "source": "cumbriacq",
+      "tg": 235175
+    },
+    {
+      "name": "KCWide",
+      "source": "cumbriacq",
+      "tg": 313136
     }
   ]
 }

@@ -1,18 +1,290 @@
 {
   "api_version": "v1",
-  "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
+  "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/ Talkgroup list provided by DVSPh \u2014 https://dvsph.net/",
   "client_refresh_days": 7,
-  "count": 0,
-  "generated": "2026-09-25",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "count": 54,
+  "generated": "2026-12-19",
+  "license": "mixed \u2014 see per-row license and NOTICE",
+  "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
   "network": "dmr",
+  "rights": "hamcall-db's own contributions (schema, selection, derived fields) and all DVRef-sourced rows are CC BY 4.0. Rows from the XLX registry and Pi-Star host files are factual listings whose publishers state no licence; they are redistributed as facts and no rights are granted beyond those the upstream provides.",
   "schema_version": 1,
   "source": {
     "name": "DVRef",
     "url": "https://dvref.com/api/v2/dmr/networks/ipsc2-dvsph/talkgroups/"
   },
   "system": "ipsc2-dvsph",
-  "talkgroups": []
+  "talkgroups": [
+    {
+      "name": "World-Wide Calling",
+      "source": "dvsph",
+      "tg": 1
+    },
+    {
+      "name": "Europe Calling",
+      "source": "dvsph",
+      "tg": 2
+    },
+    {
+      "name": "North America",
+      "source": "dvsph",
+      "tg": 3
+    },
+    {
+      "name": "Australia",
+      "source": "dvsph",
+      "tg": 5
+    },
+    {
+      "name": "Northern Ireland Cluster (Only available on GB3OM and GB7UL)",
+      "source": "dvsph",
+      "tg": 8
+    },
+    {
+      "name": "Local (Repeater Only)",
+      "source": "dvsph",
+      "tg": 9
+    },
+    {
+      "name": "English World-Wide Calling",
+      "source": "dvsph",
+      "tg": 13
+    },
+    {
+      "name": "UK Chat 1",
+      "source": "dvsph",
+      "tg": 80
+    },
+    {
+      "name": "UK Chat 2",
+      "source": "dvsph",
+      "tg": 81
+    },
+    {
+      "name": "UK Chat 3",
+      "source": "dvsph",
+      "tg": 82
+    },
+    {
+      "name": "UK Chat 4",
+      "source": "dvsph",
+      "tg": 83
+    },
+    {
+      "name": "UK Chat 5",
+      "source": "dvsph",
+      "tg": 84
+    },
+    {
+      "name": "World-Wide Chat 1 English",
+      "source": "dvsph",
+      "tg": 113
+    },
+    {
+      "name": "World-Wide Chat 1 (All Languages)",
+      "source": "dvsph",
+      "tg": 119
+    },
+    {
+      "name": "World-Wide Chat 2 English",
+      "source": "dvsph",
+      "tg": 123
+    },
+    {
+      "name": "World-Wide Chat 2 (All Languages)",
+      "source": "dvsph",
+      "tg": 129
+    },
+    {
+      "name": "UK Calling",
+      "source": "dvsph",
+      "tg": 235
+    },
+    {
+      "name": "MilNet",
+      "source": "dvsph",
+      "tg": 733
+    },
+    {
+      "name": "South East England",
+      "source": "dvsph",
+      "tg": 801
+    },
+    {
+      "name": "South West England",
+      "source": "dvsph",
+      "tg": 810
+    },
+    {
+      "name": "North West England",
+      "source": "dvsph",
+      "tg": 820
+    },
+    {
+      "name": "Midlands England",
+      "source": "dvsph",
+      "tg": 830
+    },
+    {
+      "name": "East of England",
+      "source": "dvsph",
+      "tg": 840
+    },
+    {
+      "name": "EA Special Link (GB7AV GB7EX GB7HH)",
+      "source": "dvsph",
+      "tg": 842
+    },
+    {
+      "name": "Special Link (GB7AI GB7BL GB7EY GB7GM)",
+      "source": "dvsph",
+      "tg": 851
+    },
+    {
+      "name": "Special Link (GB7DM GB7KY GB7SM GB7XG GB7GX)",
+      "source": "dvsph",
+      "tg": 852
+    },
+    {
+      "name": "Northeast England",
+      "source": "dvsph",
+      "tg": 860
+    },
+    {
+      "name": "Wales and Marches Regional",
+      "source": "dvsph",
+      "tg": 870
+    },
+    {
+      "name": "Northern Ireland Regional",
+      "source": "dvsph",
+      "tg": 880
+    },
+    {
+      "name": "Brandmeister UK Calling",
+      "source": "dvsph",
+      "tg": 2350
+    },
+    {
+      "name": "BM UK Chat 1",
+      "source": "dvsph",
+      "tg": 2351
+    },
+    {
+      "name": "BM UK Chat 2",
+      "source": "dvsph",
+      "tg": 2352
+    },
+    {
+      "name": "BM UK Chat 3",
+      "source": "dvsph",
+      "tg": 2353
+    },
+    {
+      "name": "Brandmeister Scotland Wide",
+      "source": "dvsph",
+      "tg": 2355
+    },
+    {
+      "name": "Irish Chat 1",
+      "source": "dvsph",
+      "tg": 2721
+    },
+    {
+      "name": "Irish Chat 2",
+      "source": "dvsph",
+      "tg": 2722
+    },
+    {
+      "name": "Irish Chat 3",
+      "source": "dvsph",
+      "tg": 2723
+    },
+    {
+      "name": "Irish Calling",
+      "source": "dvsph",
+      "tg": 2724
+    },
+    {
+      "name": "Echo Test",
+      "source": "dvsph",
+      "tg": 9990
+    },
+    {
+      "name": "BATC ATV Talk Back",
+      "source": "dvsph",
+      "tg": 23420
+    },
+    {
+      "name": "Yorkshire Net",
+      "source": "dvsph",
+      "tg": 23450
+    },
+    {
+      "name": "EARS Radio",
+      "source": "dvsph",
+      "tg": 23451
+    },
+    {
+      "name": "Wales Chat",
+      "source": "dvsph",
+      "tg": 23470
+    },
+    {
+      "name": "Hubnet",
+      "source": "dvsph",
+      "tg": 23526
+    },
+    {
+      "name": "Raynet UK",
+      "source": "dvsph",
+      "tg": 23531
+    },
+    {
+      "name": "Essex Raynet",
+      "source": "dvsph",
+      "tg": 23532
+    },
+    {
+      "name": "Scotland Chat",
+      "source": "dvsph",
+      "tg": 23550
+    },
+    {
+      "name": "RSGB Youth",
+      "source": "dvsph",
+      "tg": 23554
+    },
+    {
+      "name": "Scotland Calling",
+      "source": "dvsph",
+      "tg": 23555
+    },
+    {
+      "name": "UK Wide Multimode",
+      "source": "dvsph",
+      "tg": 23556
+    },
+    {
+      "name": "Scotland East",
+      "source": "dvsph",
+      "tg": 23557
+    },
+    {
+      "name": "Scotland North",
+      "source": "dvsph",
+      "tg": 23558
+    },
+    {
+      "name": "Scotland West",
+      "source": "dvsph",
+      "tg": 23559
+    },
+    {
+      "name": "BM JOTA UK",
+      "source": "dvsph",
+      "tg": 235907
+    }
+  ]
 }

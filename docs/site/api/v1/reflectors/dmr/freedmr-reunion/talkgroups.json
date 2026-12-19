@@ -1,13 +1,14 @@
 {
   "api_version": "v1",
-  "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
+  "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/ Talkgroup list provided by FreeDMR \u2014 https://console.freedmr.uk/",
   "client_refresh_days": 7,
-  "count": 1,
-  "generated": "2026-09-17",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "count": 742,
+  "generated": "2026-12-19",
+  "license": "mixed \u2014 see per-row license and NOTICE",
+  "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
   "network": "dmr",
+  "rights": "hamcall-db's own contributions (schema, selection, derived fields) and all DVRef-sourced rows are CC BY 4.0. Rows from the XLX registry and Pi-Star host files are factual listings whose publishers state no licence; they are redistributed as facts and no rights are granted beyond those the upstream provides.",
   "schema_version": 1,
   "source": {
     "name": "DVRef",
@@ -16,8 +17,3714 @@
   "system": "freedmr-reunion",
   "talkgroups": [
     {
+      "name": "Worldwide",
+      "source": "freedmr",
+      "tg": 91
+    },
+    {
+      "name": "GR GREECE DV",
+      "source": "freedmr",
+      "tg": 202
+    },
+    {
+      "name": "Nederlands-National",
+      "source": "freedmr",
+      "tg": 204
+    },
+    {
+      "name": "Belgium-National",
+      "source": "freedmr",
+      "tg": 206
+    },
+    {
+      "name": "France DMR+",
+      "source": "freedmr",
+      "tg": 208
+    },
+    {
+      "name": "Monaco",
+      "source": "freedmr",
+      "tg": 212
+    },
+    {
+      "name": "Andorra",
+      "source": "freedmr",
+      "tg": 213
+    },
+    {
+      "name": "National Spain",
+      "source": "freedmr",
+      "tg": 214
+    },
+    {
+      "name": "Hungary",
+      "source": "freedmr",
+      "tg": 216
+    },
+    {
+      "name": "Bosnia and Herzegovina",
+      "source": "freedmr",
+      "tg": 218
+    },
+    {
+      "name": "Croatia",
+      "source": "freedmr",
+      "tg": 219
+    },
+    {
+      "name": "Serbia",
+      "source": "freedmr",
+      "tg": 220
+    },
+    {
+      "name": "Italy",
+      "source": "freedmr",
+      "tg": 222
+    },
+    {
+      "name": "Romania National",
+      "source": "freedmr",
+      "tg": 226
+    },
+    {
+      "name": "Switzerland",
+      "source": "freedmr",
+      "tg": 228
+    },
+    {
+      "name": "Czech Republic",
+      "source": "freedmr",
+      "tg": 230
+    },
+    {
+      "name": "Slovakia",
+      "source": "freedmr",
+      "tg": 231
+    },
+    {
+      "name": "Austria",
+      "source": "freedmr",
+      "tg": 232
+    },
+    {
+      "name": "Denmark",
+      "source": "freedmr",
+      "tg": 238
+    },
+    {
+      "name": "Sweden Call",
+      "source": "freedmr",
+      "tg": 240
+    },
+    {
+      "name": "Norway call",
+      "source": "freedmr",
+      "tg": 242
+    },
+    {
+      "name": "Finland Call",
+      "source": "freedmr",
+      "tg": 244
+    },
+    {
+      "name": "Lithuania",
+      "source": "freedmr",
+      "tg": 246
+    },
+    {
+      "name": "Latvia",
+      "source": "freedmr",
+      "tg": 247
+    },
+    {
+      "name": "Estonia",
+      "source": "freedmr",
+      "tg": 248
+    },
+    {
+      "name": "Russian Federation",
+      "source": "freedmr",
+      "tg": 250
+    },
+    {
+      "name": "Ukraine",
+      "source": "freedmr",
+      "tg": 255
+    },
+    {
+      "name": "Belarus",
+      "source": "freedmr",
+      "tg": 257
+    },
+    {
+      "name": "Moldova",
+      "source": "freedmr",
+      "tg": 259
+    },
+    {
+      "name": "Poland HBLink",
+      "source": "freedmr",
+      "tg": 260
+    },
+    {
+      "name": "DL National",
+      "source": "freedmr",
+      "tg": 262
+    },
+    {
+      "name": "Gibraltar",
+      "source": "freedmr",
+      "tg": 266
+    },
+    {
+      "name": "Portugal Nacional",
+      "source": "freedmr",
+      "tg": 268
+    },
+    {
+      "name": "Luxembourg",
+      "source": "freedmr",
+      "tg": 270
+    },
+    {
+      "name": "Ireland",
+      "source": "freedmr",
+      "tg": 272
+    },
+    {
+      "name": "Iceland",
+      "source": "freedmr",
+      "tg": 274
+    },
+    {
+      "name": "Albania",
+      "source": "freedmr",
+      "tg": 276
+    },
+    {
+      "name": "Malta",
+      "source": "freedmr",
+      "tg": 278
+    },
+    {
+      "name": "Cyprus DV",
+      "source": "freedmr",
+      "tg": 280
+    },
+    {
+      "name": "Georgia",
+      "source": "freedmr",
+      "tg": 282
+    },
+    {
+      "name": "Armenia",
+      "source": "freedmr",
+      "tg": 283
+    },
+    {
+      "name": "BG National",
+      "source": "freedmr",
+      "tg": 284
+    },
+    {
+      "name": "Faroe Islands",
+      "source": "freedmr",
+      "tg": 288
+    },
+    {
+      "name": "San Marino",
+      "source": "freedmr",
+      "tg": 292
+    },
+    {
+      "name": "Slovenia",
+      "source": "freedmr",
+      "tg": 293
+    },
+    {
+      "name": "Macedonia",
+      "source": "freedmr",
+      "tg": 294
+    },
+    {
+      "name": "Liechtenstein",
+      "source": "freedmr",
+      "tg": 295
+    },
+    {
+      "name": "Montenegro",
+      "source": "freedmr",
+      "tg": 297
+    },
+    {
+      "name": "Canada Wide Yukon & NWT",
+      "source": "freedmr",
+      "tg": 302
+    },
+    {
+      "name": "United States of America",
+      "source": "freedmr",
+      "tg": 310
+    },
+    {
+      "name": "Guam",
+      "source": "freedmr",
+      "tg": 311
+    },
+    {
+      "name": "National",
+      "source": "freedmr",
+      "tg": 330
+    },
+    {
+      "name": "United States Virgin Islands",
+      "source": "freedmr",
+      "tg": 332
+    },
+    {
+      "name": "Mexico National",
+      "source": "freedmr",
+      "tg": 334
+    },
+    {
+      "name": "Jamaica",
+      "source": "freedmr",
+      "tg": 338
+    },
+    {
+      "name": "Barbados",
+      "source": "freedmr",
+      "tg": 342
+    },
+    {
+      "name": "Antigua and Barbuda",
+      "source": "freedmr",
+      "tg": 344
+    },
+    {
+      "name": "Cayman Islands",
+      "source": "freedmr",
+      "tg": 346
+    },
+    {
+      "name": "British Virgin Islands",
+      "source": "freedmr",
+      "tg": 348
+    },
+    {
+      "name": "Bermuda",
+      "source": "freedmr",
+      "tg": 350
+    },
+    {
+      "name": "Grenada",
+      "source": "freedmr",
+      "tg": 352
+    },
+    {
+      "name": "Montserrat",
+      "source": "freedmr",
+      "tg": 354
+    },
+    {
+      "name": "Saint Kitts and Nevis",
+      "source": "freedmr",
+      "tg": 356
+    },
+    {
+      "name": "Saint Lucia",
+      "source": "freedmr",
+      "tg": 358
+    },
+    {
+      "name": "Saint Vincent and the Grenadines",
+      "source": "freedmr",
+      "tg": 360
+    },
+    {
+      "name": "Aruba",
+      "source": "freedmr",
+      "tg": 363
+    },
+    {
+      "name": "Bahamas",
+      "source": "freedmr",
+      "tg": 364
+    },
+    {
+      "name": "Anguilla",
+      "source": "freedmr",
+      "tg": 365
+    },
+    {
+      "name": "Dominica",
+      "source": "freedmr",
+      "tg": 366
+    },
+    {
+      "name": "Cuba",
+      "source": "freedmr",
+      "tg": 368
+    },
+    {
+      "name": "DR National",
+      "source": "freedmr",
+      "tg": 370
+    },
+    {
+      "name": "Haiti",
+      "source": "freedmr",
+      "tg": 372
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "source": "freedmr",
+      "tg": 374
+    },
+    {
+      "name": "Turks and Caicos Islands",
+      "source": "freedmr",
+      "tg": 376
+    },
+    {
+      "name": "Azerbaijan",
+      "source": "freedmr",
+      "tg": 400
+    },
+    {
+      "name": "Kazakhstan",
+      "source": "freedmr",
+      "tg": 401
+    },
+    {
+      "name": "Bhutan",
+      "source": "freedmr",
+      "tg": 402
+    },
+    {
+      "name": "India",
+      "source": "freedmr",
+      "tg": 404
+    },
+    {
+      "name": "AP FDMR Network",
+      "source": "freedmr",
+      "tg": 410
+    },
+    {
+      "name": "Afghanistan",
+      "source": "freedmr",
+      "tg": 412
+    },
+    {
+      "name": "Sri Lanka",
+      "source": "freedmr",
+      "tg": 413
+    },
+    {
+      "name": "Myanmar",
+      "source": "freedmr",
+      "tg": 414
+    },
+    {
+      "name": "Lebanon",
+      "source": "freedmr",
+      "tg": 415
+    },
+    {
+      "name": "Jordan",
+      "source": "freedmr",
+      "tg": 416
+    },
+    {
+      "name": "Syria",
+      "source": "freedmr",
+      "tg": 417
+    },
+    {
+      "name": "Iraq",
+      "source": "freedmr",
+      "tg": 418
+    },
+    {
+      "name": "Kuwait",
+      "source": "freedmr",
+      "tg": 419
+    },
+    {
+      "name": "Saudi Arabia",
+      "source": "freedmr",
+      "tg": 420
+    },
+    {
+      "name": "Oman",
+      "source": "freedmr",
+      "tg": 422
+    },
+    {
+      "name": "United Arab Emirates",
+      "source": "freedmr",
+      "tg": 424
+    },
+    {
+      "name": "Israel",
+      "source": "freedmr",
+      "tg": 425
+    },
+    {
+      "name": "Bahrain",
+      "source": "freedmr",
+      "tg": 426
+    },
+    {
+      "name": "Qatar",
+      "source": "freedmr",
+      "tg": 427
+    },
+    {
+      "name": "Mongolia",
+      "source": "freedmr",
+      "tg": 428
+    },
+    {
+      "name": "Nepal",
+      "source": "freedmr",
+      "tg": 429
+    },
+    {
+      "name": "Iran",
+      "source": "freedmr",
+      "tg": 432
+    },
+    {
+      "name": "Uzbekistan",
+      "source": "freedmr",
+      "tg": 434
+    },
+    {
+      "name": "Tajikistan",
+      "source": "freedmr",
+      "tg": 436
+    },
+    {
+      "name": "Kyrgyzstan",
+      "source": "freedmr",
+      "tg": 437
+    },
+    {
+      "name": "Turkmenistan",
+      "source": "freedmr",
+      "tg": 438
+    },
+    {
+      "name": "Call-QSY",
+      "source": "freedmr",
+      "tg": 440
+    },
+    {
+      "name": "Korea South",
+      "source": "freedmr",
+      "tg": 450
+    },
+    {
+      "name": "Vietnam",
+      "source": "freedmr",
+      "tg": 452
+    },
+    {
+      "name": "Hong Kong",
+      "source": "freedmr",
+      "tg": 454
+    },
+    {
+      "name": "Macau",
+      "source": "freedmr",
+      "tg": 455
+    },
+    {
+      "name": "Cambodia",
+      "source": "freedmr",
+      "tg": 456
+    },
+    {
+      "name": "Laos",
+      "source": "freedmr",
+      "tg": 457
+    },
+    {
+      "name": "China",
+      "source": "freedmr",
+      "tg": 460
+    },
+    {
+      "name": "Taiwan",
+      "source": "freedmr",
+      "tg": 466
+    },
+    {
+      "name": "Korea North",
+      "source": "freedmr",
+      "tg": 467
+    },
+    {
+      "name": "Bangladesh",
+      "source": "freedmr",
+      "tg": 470
+    },
+    {
+      "name": "Maldives",
+      "source": "freedmr",
+      "tg": 472
+    },
+    {
+      "name": "Malaysia",
+      "source": "freedmr",
+      "tg": 502
+    },
+    {
+      "name": "Australia - National Calling",
+      "source": "freedmr",
+      "tg": 505
+    },
+    {
+      "name": "Indonesia",
+      "source": "freedmr",
+      "tg": 510
+    },
+    {
+      "name": "East Timor",
+      "source": "freedmr",
+      "tg": 514
+    },
+    {
+      "name": "Philippines",
+      "source": "freedmr",
+      "tg": 515
+    },
+    {
+      "name": "Thailand Nation Wide [ call ]",
+      "source": "freedmr",
+      "tg": 520
+    },
+    {
+      "name": "Singapore",
+      "source": "freedmr",
+      "tg": 525
+    },
+    {
+      "name": "Brunei",
+      "source": "freedmr",
+      "tg": 528
+    },
+    {
+      "name": "ZL National",
+      "source": "freedmr",
+      "tg": 530
+    },
+    {
+      "name": "Nauru",
+      "source": "freedmr",
+      "tg": 536
+    },
+    {
+      "name": "Papua New Guinea",
+      "source": "freedmr",
+      "tg": 537
+    },
+    {
+      "name": "Tonga",
+      "source": "freedmr",
+      "tg": 539
+    },
+    {
+      "name": "Solomon Islands",
+      "source": "freedmr",
+      "tg": 540
+    },
+    {
+      "name": "Vanuatu",
+      "source": "freedmr",
+      "tg": 541
+    },
+    {
+      "name": "Fiji",
+      "source": "freedmr",
+      "tg": 542
+    },
+    {
+      "name": "American Samoa",
+      "source": "freedmr",
+      "tg": 544
+    },
+    {
+      "name": "Kiribati",
+      "source": "freedmr",
+      "tg": 545
+    },
+    {
+      "name": "Cook Islands",
+      "source": "freedmr",
+      "tg": 548
+    },
+    {
+      "name": "Samoa",
+      "source": "freedmr",
+      "tg": 549
+    },
+    {
+      "name": "Micronesia Federated",
+      "source": "freedmr",
+      "tg": 550
+    },
+    {
+      "name": "Marshall Islands",
+      "source": "freedmr",
+      "tg": 551
+    },
+    {
+      "name": "Palau",
+      "source": "freedmr",
+      "tg": 552
+    },
+    {
+      "name": "Tuvalu",
+      "source": "freedmr",
+      "tg": 553
+    },
+    {
+      "name": "Egypt",
+      "source": "freedmr",
+      "tg": 602
+    },
+    {
+      "name": "Algeria",
+      "source": "freedmr",
+      "tg": 603
+    },
+    {
+      "name": "Morocco-National",
+      "source": "freedmr",
+      "tg": 604
+    },
+    {
+      "name": "Tunisia",
+      "source": "freedmr",
+      "tg": 605
+    },
+    {
+      "name": "Libya",
+      "source": "freedmr",
+      "tg": 606
+    },
+    {
+      "name": "Gambia",
+      "source": "freedmr",
+      "tg": 607
+    },
+    {
+      "name": "Senegal",
+      "source": "freedmr",
+      "tg": 608
+    },
+    {
+      "name": "Mauritania",
+      "source": "freedmr",
+      "tg": 609
+    },
+    {
+      "name": "Mali",
+      "source": "freedmr",
+      "tg": 610
+    },
+    {
+      "name": "Guinea",
+      "source": "freedmr",
+      "tg": 611
+    },
+    {
+      "name": "Burkina Faso",
+      "source": "freedmr",
+      "tg": 613
+    },
+    {
+      "name": "Niger",
+      "source": "freedmr",
+      "tg": 614
+    },
+    {
+      "name": "Togo",
+      "source": "freedmr",
+      "tg": 615
+    },
+    {
+      "name": "Benin",
+      "source": "freedmr",
+      "tg": 616
+    },
+    {
+      "name": "Mauritius",
+      "source": "freedmr",
+      "tg": 617
+    },
+    {
+      "name": "Liberia",
+      "source": "freedmr",
+      "tg": 618
+    },
+    {
+      "name": "Sierra Leone",
+      "source": "freedmr",
+      "tg": 619
+    },
+    {
+      "name": "Ghana",
+      "source": "freedmr",
+      "tg": 620
+    },
+    {
+      "name": "Nigeria",
+      "source": "freedmr",
+      "tg": 621
+    },
+    {
+      "name": "Chad",
+      "source": "freedmr",
+      "tg": 622
+    },
+    {
+      "name": "Central African Republic",
+      "source": "freedmr",
+      "tg": 623
+    },
+    {
+      "name": "Cameroon",
+      "source": "freedmr",
+      "tg": 624
+    },
+    {
+      "name": "Cape Verde",
+      "source": "freedmr",
+      "tg": 625
+    },
+    {
+      "name": "Sao Tome and Principe",
+      "source": "freedmr",
+      "tg": 626
+    },
+    {
+      "name": "Equatorial Guinea",
+      "source": "freedmr",
+      "tg": 627
+    },
+    {
+      "name": "Gabon",
+      "source": "freedmr",
+      "tg": 628
+    },
+    {
+      "name": "Angola",
+      "source": "freedmr",
+      "tg": 631
+    },
+    {
+      "name": "Guinea-Bissau",
+      "source": "freedmr",
+      "tg": 632
+    },
+    {
+      "name": "Seychelles",
+      "source": "freedmr",
+      "tg": 633
+    },
+    {
+      "name": "Sudan",
+      "source": "freedmr",
+      "tg": 634
+    },
+    {
+      "name": "Rwanda",
+      "source": "freedmr",
+      "tg": 635
+    },
+    {
+      "name": "Ethiopia",
+      "source": "freedmr",
+      "tg": 636
+    },
+    {
+      "name": "Somalia",
+      "source": "freedmr",
+      "tg": 637
+    },
+    {
+      "name": "Djibouti",
+      "source": "freedmr",
+      "tg": 638
+    },
+    {
+      "name": "Kenya",
+      "source": "freedmr",
+      "tg": 639
+    },
+    {
+      "name": "Tanzania",
+      "source": "freedmr",
+      "tg": 640
+    },
+    {
+      "name": "Uganda",
+      "source": "freedmr",
+      "tg": 641
+    },
+    {
+      "name": "Burundi",
+      "source": "freedmr",
+      "tg": 642
+    },
+    {
+      "name": "Mozambique",
+      "source": "freedmr",
+      "tg": 643
+    },
+    {
+      "name": "Madagascar",
+      "source": "freedmr",
+      "tg": 646
+    },
+    {
       "name": "Reunion Island",
+      "source": "dvref",
       "tg": 647
+    },
+    {
+      "name": "Namibia",
+      "source": "freedmr",
+      "tg": 649
+    },
+    {
+      "name": "Malawi",
+      "source": "freedmr",
+      "tg": 650
+    },
+    {
+      "name": "Lesotho",
+      "source": "freedmr",
+      "tg": 651
+    },
+    {
+      "name": "Botswana",
+      "source": "freedmr",
+      "tg": 652
+    },
+    {
+      "name": "Eswatini",
+      "source": "freedmr",
+      "tg": 653
+    },
+    {
+      "name": "Comoros",
+      "source": "freedmr",
+      "tg": 654
+    },
+    {
+      "name": "South Africa",
+      "source": "freedmr",
+      "tg": 655
+    },
+    {
+      "name": "Eritrea",
+      "source": "freedmr",
+      "tg": 657
+    },
+    {
+      "name": "Belize",
+      "source": "freedmr",
+      "tg": 702
+    },
+    {
+      "name": "Guatemala",
+      "source": "freedmr",
+      "tg": 704
+    },
+    {
+      "name": "El Salvador",
+      "source": "freedmr",
+      "tg": 706
+    },
+    {
+      "name": "Honduras",
+      "source": "freedmr",
+      "tg": 708
+    },
+    {
+      "name": "YN-Nacional",
+      "source": "freedmr",
+      "tg": 710
+    },
+    {
+      "name": "Costa Rica",
+      "source": "freedmr",
+      "tg": 712
+    },
+    {
+      "name": "Panama",
+      "source": "freedmr",
+      "tg": 714
+    },
+    {
+      "name": "Peru",
+      "source": "freedmr",
+      "tg": 716
+    },
+    {
+      "name": "Argentina",
+      "source": "freedmr",
+      "tg": 722
+    },
+    {
+      "name": "Brasil National",
+      "source": "freedmr",
+      "tg": 724
+    },
+    {
+      "name": "CHILE - Nacional",
+      "source": "freedmr",
+      "tg": 730
+    },
+    {
+      "name": "Colombia Nacional",
+      "source": "freedmr",
+      "tg": 732
+    },
+    {
+      "name": "VENEZUELA",
+      "source": "freedmr",
+      "tg": 734
+    },
+    {
+      "name": "Bolivia",
+      "source": "freedmr",
+      "tg": 736
+    },
+    {
+      "name": "Guyana",
+      "source": "freedmr",
+      "tg": 738
+    },
+    {
+      "name": "Ecuador",
+      "source": "freedmr",
+      "tg": 740
+    },
+    {
+      "name": "Paraguay",
+      "source": "freedmr",
+      "tg": 744
+    },
+    {
+      "name": "Suriname",
+      "source": "freedmr",
+      "tg": 746
+    },
+    {
+      "name": "Uruguay",
+      "source": "freedmr",
+      "tg": 748
+    },
+    {
+      "name": "JOTA JOTI YOTA",
+      "source": "freedmr",
+      "tg": 907
+    },
+    {
+      "name": "SW Cluster",
+      "source": "freedmr",
+      "tg": 950
+    },
+    {
+      "name": "Worldwide PRIDE (Allstar 56108)",
+      "source": "freedmr",
+      "tg": 969
+    },
+    {
+      "name": "Greece Chat",
+      "source": "freedmr",
+      "tg": 2020
+    },
+    {
+      "name": "Central Greece",
+      "source": "freedmr",
+      "tg": 2021
+    },
+    {
+      "name": "Central & West Macedonia",
+      "source": "freedmr",
+      "tg": 2022
+    },
+    {
+      "name": "Peloponnese",
+      "source": "freedmr",
+      "tg": 2023
+    },
+    {
+      "name": "Thessaly",
+      "source": "freedmr",
+      "tg": 2024
+    },
+    {
+      "name": "Dodecanese Islands",
+      "source": "freedmr",
+      "tg": 2025
+    },
+    {
+      "name": "Epirus",
+      "source": "freedmr",
+      "tg": 2026
+    },
+    {
+      "name": "Thrace & East Macedonia",
+      "source": "freedmr",
+      "tg": 2027
+    },
+    {
+      "name": "All Greek islands",
+      "source": "freedmr",
+      "tg": 2028
+    },
+    {
+      "name": "Crete Island",
+      "source": "freedmr",
+      "tg": 2029
+    },
+    {
+      "name": "Belgium-North",
+      "source": "freedmr",
+      "tg": 2061
+    },
+    {
+      "name": "Belgium-South",
+      "source": "freedmr",
+      "tg": 2062
+    },
+    {
+      "name": "Belgium-East",
+      "source": "freedmr",
+      "tg": 2063
+    },
+    {
+      "name": "Belgium-On Demand",
+      "source": "freedmr",
+      "tg": 2064
+    },
+    {
+      "name": "Belgium-On Demand",
+      "source": "freedmr",
+      "tg": 2065
+    },
+    {
+      "name": "Belgium-On Demand",
+      "source": "freedmr",
+      "tg": 2066
+    },
+    {
+      "name": "Belgium-On Demand",
+      "source": "freedmr",
+      "tg": 2067
+    },
+    {
+      "name": "Belgium-On Demand",
+      "source": "freedmr",
+      "tg": 2068
+    },
+    {
+      "name": "Belgium-On Demand",
+      "source": "freedmr",
+      "tg": 2069
+    },
+    {
+      "name": "France Urgence",
+      "source": "freedmr",
+      "tg": 2080
+    },
+    {
+      "name": "ZONE 1 EA",
+      "source": "freedmr",
+      "tg": 2141
+    },
+    {
+      "name": "ZONE 2 EA",
+      "source": "freedmr",
+      "tg": 2142
+    },
+    {
+      "name": "ZONE 3 EA",
+      "source": "freedmr",
+      "tg": 2143
+    },
+    {
+      "name": "ZONE 4 EA",
+      "source": "freedmr",
+      "tg": 2144
+    },
+    {
+      "name": "ZONE 5 EA",
+      "source": "freedmr",
+      "tg": 2145
+    },
+    {
+      "name": "ZONE 6 EA",
+      "source": "freedmr",
+      "tg": 2146
+    },
+    {
+      "name": "ZONE 7 EA",
+      "source": "freedmr",
+      "tg": 2147
+    },
+    {
+      "name": "ZONE 8 EA",
+      "source": "freedmr",
+      "tg": 2148
+    },
+    {
+      "name": "ZONE 9 EA",
+      "source": "freedmr",
+      "tg": 2149
+    },
+    {
+      "name": "Romania Chatter",
+      "source": "freedmr",
+      "tg": 2260
+    },
+    {
+      "name": "Romania District YO2",
+      "source": "freedmr",
+      "tg": 2262
+    },
+    {
+      "name": "Romania District YO3",
+      "source": "freedmr",
+      "tg": 2263
+    },
+    {
+      "name": "Romania District YO4",
+      "source": "freedmr",
+      "tg": 2264
+    },
+    {
+      "name": "Romania District YO5",
+      "source": "freedmr",
+      "tg": 2265
+    },
+    {
+      "name": "Romania District YO6",
+      "source": "freedmr",
+      "tg": 2266
+    },
+    {
+      "name": "Romania District YO7",
+      "source": "freedmr",
+      "tg": 2267
+    },
+    {
+      "name": "Romania District YO8",
+      "source": "freedmr",
+      "tg": 2268
+    },
+    {
+      "name": "Romania District YO9",
+      "source": "freedmr",
+      "tg": 2269
+    },
+    {
+      "name": "Swiss German",
+      "source": "freedmr",
+      "tg": 2280
+    },
+    {
+      "name": "Suisse Romande",
+      "source": "freedmr",
+      "tg": 2281
+    },
+    {
+      "name": "Valais",
+      "source": "freedmr",
+      "tg": 2282
+    },
+    {
+      "name": "Bern Capital",
+      "source": "freedmr",
+      "tg": 2283
+    },
+    {
+      "name": "Basilea",
+      "source": "freedmr",
+      "tg": 2284
+    },
+    {
+      "name": "Argovia / Swiss central",
+      "source": "freedmr",
+      "tg": 2285
+    },
+    {
+      "name": "Ticino",
+      "source": "freedmr",
+      "tg": 2286
+    },
+    {
+      "name": "Grigioni",
+      "source": "freedmr",
+      "tg": 2287
+    },
+    {
+      "name": "Zurich",
+      "source": "freedmr",
+      "tg": 2288
+    },
+    {
+      "name": "Oriental Swiss",
+      "source": "freedmr",
+      "tg": 2289
+    },
+    {
+      "name": "CQ North",
+      "source": "freedmr",
+      "tg": 2345
+    },
+    {
+      "name": "SOARC Sherwood Observatory",
+      "source": "freedmr",
+      "tg": 2348
+    },
+    {
+      "name": "UK Central",
+      "source": "freedmr",
+      "tg": 2350
+    },
+    {
+      "name": "Chat 1",
+      "source": "freedmr",
+      "tg": 2351
+    },
+    {
+      "name": "Chat 2",
+      "source": "freedmr",
+      "tg": 2352
+    },
+    {
+      "name": "Chat 3",
+      "source": "freedmr",
+      "tg": 2353
+    },
+    {
+      "name": "Chat 4",
+      "source": "freedmr",
+      "tg": 2354
+    },
+    {
+      "name": "Chat 5",
+      "source": "freedmr",
+      "tg": 2355
+    },
+    {
+      "name": "Chat 6",
+      "source": "freedmr",
+      "tg": 2356
+    },
+    {
+      "name": "Isle of Man",
+      "source": "freedmr",
+      "tg": 2357
+    },
+    {
+      "name": "London",
+      "source": "freedmr",
+      "tg": 2358
+    },
+    {
+      "name": "Kernow & Jersey",
+      "source": "freedmr",
+      "tg": 2359
+    },
+    {
+      "name": "Denmark Nordjylland",
+      "source": "freedmr",
+      "tg": 2381
+    },
+    {
+      "name": "Denmark Midtjylland",
+      "source": "freedmr",
+      "tg": 2382
+    },
+    {
+      "name": "Denmark Syddanmark",
+      "source": "freedmr",
+      "tg": 2383
+    },
+    {
+      "name": "Denmark Copenhagen",
+      "source": "freedmr",
+      "tg": 2384
+    },
+    {
+      "name": "Denmark Sjaelland",
+      "source": "freedmr",
+      "tg": 2385
+    },
+    {
+      "name": "Sweden chat 1",
+      "source": "freedmr",
+      "tg": 2401
+    },
+    {
+      "name": "Sweden chat 2",
+      "source": "freedmr",
+      "tg": 2402
+    },
+    {
+      "name": "Sweden chat 3",
+      "source": "freedmr",
+      "tg": 2403
+    },
+    {
+      "name": "Sweden chat 4",
+      "source": "freedmr",
+      "tg": 2404
+    },
+    {
+      "name": "Sweden chat 5",
+      "source": "freedmr",
+      "tg": 2405
+    },
+    {
+      "name": "Sachsen-Anhalt/Mecklenburg-Vorpommern",
+      "source": "freedmr",
+      "tg": 2620
+    },
+    {
+      "name": "Berlin/Brandenburg",
+      "source": "freedmr",
+      "tg": 2621
+    },
+    {
+      "name": "Hamburg/Schleswig-Holstein",
+      "source": "freedmr",
+      "tg": 2622
+    },
+    {
+      "name": "Niedersachsen/Bremen",
+      "source": "freedmr",
+      "tg": 2623
+    },
+    {
+      "name": "Nordrhein-Westfalen",
+      "source": "freedmr",
+      "tg": 2624
+    },
+    {
+      "name": "Rheinland-Pfalz/Saarland",
+      "source": "freedmr",
+      "tg": 2625
+    },
+    {
+      "name": "Hessen",
+      "source": "freedmr",
+      "tg": 2626
+    },
+    {
+      "name": "Baden-Wuerttemberg",
+      "source": "freedmr",
+      "tg": 2627
+    },
+    {
+      "name": "Bayern",
+      "source": "freedmr",
+      "tg": 2628
+    },
+    {
+      "name": "Sachsen/Thueringen",
+      "source": "freedmr",
+      "tg": 2629
+    },
+    {
+      "name": "Portugal Norte",
+      "source": "freedmr",
+      "tg": 2681
+    },
+    {
+      "name": "Portugal Centro",
+      "source": "freedmr",
+      "tg": 2682
+    },
+    {
+      "name": "Portugal Capital",
+      "source": "freedmr",
+      "tg": 2683
+    },
+    {
+      "name": "Portugal Alentejo",
+      "source": "freedmr",
+      "tg": 2684
+    },
+    {
+      "name": "Portugal Algarve",
+      "source": "freedmr",
+      "tg": 2685
+    },
+    {
+      "name": "Azores Is.",
+      "source": "freedmr",
+      "tg": 2686
+    },
+    {
+      "name": "Madeira Is.",
+      "source": "freedmr",
+      "tg": 2687
+    },
+    {
+      "name": "Ireland 0",
+      "source": "freedmr",
+      "tg": 2720
+    },
+    {
+      "name": "Ireland 1",
+      "source": "freedmr",
+      "tg": 2721
+    },
+    {
+      "name": "Ireland Calling",
+      "source": "freedmr",
+      "tg": 2722
+    },
+    {
+      "name": "Ireland Chat",
+      "source": "freedmr",
+      "tg": 2723
+    },
+    {
+      "name": "Cyprus Chat",
+      "source": "freedmr",
+      "tg": 2801
+    },
+    {
+      "name": "Cyprus - Nicosia",
+      "source": "freedmr",
+      "tg": 2802
+    },
+    {
+      "name": "Cyprus - Famagusta",
+      "source": "freedmr",
+      "tg": 2803
+    },
+    {
+      "name": "Cyprus - Larnaca",
+      "source": "freedmr",
+      "tg": 2804
+    },
+    {
+      "name": "Cyprus - Limassol",
+      "source": "freedmr",
+      "tg": 2805
+    },
+    {
+      "name": "Cyprus - Paphos",
+      "source": "freedmr",
+      "tg": 2806
+    },
+    {
+      "name": "TG-Sofia RF LZ0NRG",
+      "source": "freedmr",
+      "tg": 2842
+    },
+    {
+      "name": "Strumica",
+      "source": "freedmr",
+      "tg": 2949
+    },
+    {
+      "name": "Newfoundland & Labrador & P.E.I.",
+      "source": "freedmr",
+      "tg": 3020
+    },
+    {
+      "name": "Nova Scotia",
+      "source": "freedmr",
+      "tg": 3021
+    },
+    {
+      "name": "Quebec",
+      "source": "freedmr",
+      "tg": 3022
+    },
+    {
+      "name": "Ontario",
+      "source": "freedmr",
+      "tg": 3023
+    },
+    {
+      "name": "Manitoba",
+      "source": "freedmr",
+      "tg": 3024
+    },
+    {
+      "name": "Saskatchewan",
+      "source": "freedmr",
+      "tg": 3025
+    },
+    {
+      "name": "Alberta",
+      "source": "freedmr",
+      "tg": 3026
+    },
+    {
+      "name": "British Columbia",
+      "source": "freedmr",
+      "tg": 3027
+    },
+    {
+      "name": "Nunavut Yukon & NWT",
+      "source": "freedmr",
+      "tg": 3028
+    },
+    {
+      "name": "New Brunswick",
+      "source": "freedmr",
+      "tg": 3029
+    },
+    {
+      "name": "USA Nationwide",
+      "source": "freedmr",
+      "tg": 3100
+    },
+    {
+      "name": "Alabama",
+      "source": "freedmr",
+      "tg": 3101
+    },
+    {
+      "name": "Alaska",
+      "source": "freedmr",
+      "tg": 3102
+    },
+    {
+      "name": "Arizona",
+      "source": "freedmr",
+      "tg": 3104
+    },
+    {
+      "name": "Arkansas",
+      "source": "freedmr",
+      "tg": 3105
+    },
+    {
+      "name": "California",
+      "source": "freedmr",
+      "tg": 3106
+    },
+    {
+      "name": "Colorado",
+      "source": "freedmr",
+      "tg": 3108
+    },
+    {
+      "name": "Connecticut",
+      "source": "freedmr",
+      "tg": 3109
+    },
+    {
+      "name": "Delaware",
+      "source": "freedmr",
+      "tg": 3110
+    },
+    {
+      "name": "District of Columbia",
+      "source": "freedmr",
+      "tg": 3111
+    },
+    {
+      "name": "Florida",
+      "source": "freedmr",
+      "tg": 3112
+    },
+    {
+      "name": "Georgia",
+      "source": "freedmr",
+      "tg": 3113
+    },
+    {
+      "name": "Hawai",
+      "source": "freedmr",
+      "tg": 3115
+    },
+    {
+      "name": "Idaho",
+      "source": "freedmr",
+      "tg": 3116
+    },
+    {
+      "name": "Illinois",
+      "source": "freedmr",
+      "tg": 3117
+    },
+    {
+      "name": "Indiana",
+      "source": "freedmr",
+      "tg": 3118
+    },
+    {
+      "name": "Iowa",
+      "source": "freedmr",
+      "tg": 3119
+    },
+    {
+      "name": "Kansas",
+      "source": "freedmr",
+      "tg": 3120
+    },
+    {
+      "name": "Kentucky",
+      "source": "freedmr",
+      "tg": 3121
+    },
+    {
+      "name": "Louisiana",
+      "source": "freedmr",
+      "tg": 3122
+    },
+    {
+      "name": "Maine",
+      "source": "freedmr",
+      "tg": 3123
+    },
+    {
+      "name": "Maryland",
+      "source": "freedmr",
+      "tg": 3124
+    },
+    {
+      "name": "Massachusetts",
+      "source": "freedmr",
+      "tg": 3125
+    },
+    {
+      "name": "Michigan",
+      "source": "freedmr",
+      "tg": 3126
+    },
+    {
+      "name": "Minnesota",
+      "source": "freedmr",
+      "tg": 3127
+    },
+    {
+      "name": "Mississippi",
+      "source": "freedmr",
+      "tg": 3128
+    },
+    {
+      "name": "Missouri",
+      "source": "freedmr",
+      "tg": 3129
+    },
+    {
+      "name": "Montana",
+      "source": "freedmr",
+      "tg": 3130
+    },
+    {
+      "name": "Nebraska",
+      "source": "freedmr",
+      "tg": 3131
+    },
+    {
+      "name": "Nevada",
+      "source": "freedmr",
+      "tg": 3132
+    },
+    {
+      "name": "New Hampshire",
+      "source": "freedmr",
+      "tg": 3133
+    },
+    {
+      "name": "New Jersey",
+      "source": "freedmr",
+      "tg": 3134
+    },
+    {
+      "name": "New Mexico",
+      "source": "freedmr",
+      "tg": 3135
+    },
+    {
+      "name": "New York",
+      "source": "freedmr",
+      "tg": 3136
+    },
+    {
+      "name": "North Carolina",
+      "source": "freedmr",
+      "tg": 3137
+    },
+    {
+      "name": "North Dakota",
+      "source": "freedmr",
+      "tg": 3138
+    },
+    {
+      "name": "Ohio",
+      "source": "freedmr",
+      "tg": 3139
+    },
+    {
+      "name": "Oklahoma",
+      "source": "freedmr",
+      "tg": 3140
+    },
+    {
+      "name": "Oregon",
+      "source": "freedmr",
+      "tg": 3141
+    },
+    {
+      "name": "Pennsylvania",
+      "source": "freedmr",
+      "tg": 3142
+    },
+    {
+      "name": "Puerto Rico",
+      "source": "freedmr",
+      "tg": 3143
+    },
+    {
+      "name": "Rhode Island",
+      "source": "freedmr",
+      "tg": 3144
+    },
+    {
+      "name": "South Carolina",
+      "source": "freedmr",
+      "tg": 3145
+    },
+    {
+      "name": "South Dakota",
+      "source": "freedmr",
+      "tg": 3146
+    },
+    {
+      "name": "Tennessee",
+      "source": "freedmr",
+      "tg": 3147
+    },
+    {
+      "name": "Texas",
+      "source": "freedmr",
+      "tg": 3148
+    },
+    {
+      "name": "Utah",
+      "source": "freedmr",
+      "tg": 3149
+    },
+    {
+      "name": "Vermont",
+      "source": "freedmr",
+      "tg": 3150
+    },
+    {
+      "name": "Virginia",
+      "source": "freedmr",
+      "tg": 3151
+    },
+    {
+      "name": "Virgin Islands",
+      "source": "freedmr",
+      "tg": 3152
+    },
+    {
+      "name": "Washington",
+      "source": "freedmr",
+      "tg": 3153
+    },
+    {
+      "name": "West Virginia",
+      "source": "freedmr",
+      "tg": 3154
+    },
+    {
+      "name": "Wisconsin",
+      "source": "freedmr",
+      "tg": 3155
+    },
+    {
+      "name": "Wyoming",
+      "source": "freedmr",
+      "tg": 3156
+    },
+    {
+      "name": "Crossroads-USA Reflector",
+      "source": "freedmr",
+      "tg": 3160
+    },
+    {
+      "name": "New England",
+      "source": "freedmr",
+      "tg": 3161
+    },
+    {
+      "name": "La Isla",
+      "source": "freedmr",
+      "tg": 3162
+    },
+    {
+      "name": "USA SOUTHEAST",
+      "source": "freedmr",
+      "tg": 3165
+    },
+    {
+      "name": "DVSwitch",
+      "source": "freedmr",
+      "tg": 3166
+    },
+    {
+      "name": "PR00",
+      "source": "freedmr",
+      "tg": 3300
+    },
+    {
+      "name": "PR02",
+      "source": "freedmr",
+      "tg": 3302
+    },
+    {
+      "name": "PR03",
+      "source": "freedmr",
+      "tg": 3303
+    },
+    {
+      "name": "PR04",
+      "source": "freedmr",
+      "tg": 3304
+    },
+    {
+      "name": "PR05",
+      "source": "freedmr",
+      "tg": 3305
+    },
+    {
+      "name": "PR06",
+      "source": "freedmr",
+      "tg": 3306
+    },
+    {
+      "name": "PR07",
+      "source": "freedmr",
+      "tg": 3307
+    },
+    {
+      "name": "PR08",
+      "source": "freedmr",
+      "tg": 3308
+    },
+    {
+      "name": "PR09",
+      "source": "freedmr",
+      "tg": 3309
+    },
+    {
+      "name": "AllSTar<>TGIF<>Echolink<>M17",
+      "source": "freedmr",
+      "tg": 3340
+    },
+    {
+      "name": "XE1 Zone",
+      "source": "freedmr",
+      "tg": 3341
+    },
+    {
+      "name": "XE2 Zone",
+      "source": "freedmr",
+      "tg": 3342
+    },
+    {
+      "name": "XE3 Zone",
+      "source": "freedmr",
+      "tg": 3343
+    },
+    {
+      "name": "Mexico Aprende-Learning",
+      "source": "freedmr",
+      "tg": 3349
+    },
+    {
+      "name": "El Kiosko",
+      "source": "freedmr",
+      "tg": 3700
+    },
+    {
+      "name": "DR Zone 1",
+      "source": "freedmr",
+      "tg": 3701
+    },
+    {
+      "name": "DR Zone 2",
+      "source": "freedmr",
+      "tg": 3702
+    },
+    {
+      "name": "DR Zone 3",
+      "source": "freedmr",
+      "tg": 3703
+    },
+    {
+      "name": "DR Zone 4",
+      "source": "freedmr",
+      "tg": 3704
+    },
+    {
+      "name": "DR Zone 5",
+      "source": "freedmr",
+      "tg": 3705
+    },
+    {
+      "name": "DR Zone 6",
+      "source": "freedmr",
+      "tg": 3706
+    },
+    {
+      "name": "DR Zone 7",
+      "source": "freedmr",
+      "tg": 3707
+    },
+    {
+      "name": "DR Zone 8",
+      "source": "freedmr",
+      "tg": 3708
+    },
+    {
+      "name": "Palestine",
+      "source": "freedmr",
+      "tg": 4251
+    },
+    {
+      "name": "Chat 1",
+      "source": "freedmr",
+      "tg": 4401
+    },
+    {
+      "name": "Chat 2",
+      "source": "freedmr",
+      "tg": 4402
+    },
+    {
+      "name": "Chat 3",
+      "source": "freedmr",
+      "tg": 4403
+    },
+    {
+      "name": "Chat 4",
+      "source": "freedmr",
+      "tg": 4404
+    },
+    {
+      "name": "Chat 5",
+      "source": "freedmr",
+      "tg": 4405
+    },
+    {
+      "name": "CN 4601 Talkgroup",
+      "source": "freedmr",
+      "tg": 4601
+    },
+    {
+      "name": "Australia - Antarctic",
+      "source": "freedmr",
+      "tg": 5050
+    },
+    {
+      "name": "Australia - ACT",
+      "source": "freedmr",
+      "tg": 5051
+    },
+    {
+      "name": "Australia - NSW",
+      "source": "freedmr",
+      "tg": 5052
+    },
+    {
+      "name": "Australia - VIC",
+      "source": "freedmr",
+      "tg": 5053
+    },
+    {
+      "name": "Australia - QLD",
+      "source": "freedmr",
+      "tg": 5054
+    },
+    {
+      "name": "Australia - SA",
+      "source": "freedmr",
+      "tg": 5055
+    },
+    {
+      "name": "Australia - WA",
+      "source": "freedmr",
+      "tg": 5056
+    },
+    {
+      "name": "Australia - TAS",
+      "source": "freedmr",
+      "tg": 5057
+    },
+    {
+      "name": "Australia - NT",
+      "source": "freedmr",
+      "tg": 5058
+    },
+    {
+      "name": "Australia - Ext Territories",
+      "source": "freedmr",
+      "tg": 5059
+    },
+    {
+      "name": "Zamboanga Peninsula",
+      "source": "freedmr",
+      "tg": 5158
+    },
+    {
+      "name": "Reserved",
+      "source": "freedmr",
+      "tg": 5201
+    },
+    {
+      "name": "CHAT 2",
+      "source": "freedmr",
+      "tg": 5202
+    },
+    {
+      "name": "ZL 1 Region",
+      "source": "freedmr",
+      "tg": 5301
+    },
+    {
+      "name": "ZL 2 Regional",
+      "source": "freedmr",
+      "tg": 5302
+    },
+    {
+      "name": "ZL 3 Region",
+      "source": "freedmr",
+      "tg": 5303
+    },
+    {
+      "name": "ZL 4 Region",
+      "source": "freedmr",
+      "tg": 5304
+    },
+    {
+      "name": "XLX530-D",
+      "source": "freedmr",
+      "tg": 5306
+    },
+    {
+      "name": "Cross Mode DMR = ANALOGUE",
+      "source": "freedmr",
+      "tg": 6041
+    },
+    {
+      "name": "GREMSAL",
+      "source": "freedmr",
+      "tg": 7065
+    },
+    {
+      "name": "GREMHR",
+      "source": "freedmr",
+      "tg": 7085
+    },
+    {
+      "name": "GREMNIC",
+      "source": "freedmr",
+      "tg": 7105
+    },
+    {
+      "name": "GREMCRC",
+      "source": "freedmr",
+      "tg": 7125
+    },
+    {
+      "name": "Red Multiprotocolo Delta Victor",
+      "source": "freedmr",
+      "tg": 7220
+    },
+    {
+      "name": "Grupo Yankee Lima",
+      "source": "freedmr",
+      "tg": 7222
+    },
+    {
+      "name": "Conferencia N\u00e1utica",
+      "source": "freedmr",
+      "tg": 7224
+    },
+    {
+      "name": "Estaci\u00f3n Digital Voice Dolores",
+      "source": "freedmr",
+      "tg": 7228
+    },
+    {
+      "name": "G.A.D.T.M.",
+      "source": "freedmr",
+      "tg": 7229
+    },
+    {
+      "name": "Norte",
+      "source": "freedmr",
+      "tg": 7241
+    },
+    {
+      "name": "Nordeste",
+      "source": "freedmr",
+      "tg": 7242
+    },
+    {
+      "name": "Centro-Oeste",
+      "source": "freedmr",
+      "tg": 7243
+    },
+    {
+      "name": "Sudeste",
+      "source": "freedmr",
+      "tg": 7244
+    },
+    {
+      "name": "Sul",
+      "source": "freedmr",
+      "tg": 7245
+    },
+    {
+      "name": "CE0 Zona0 Chile Insular",
+      "source": "freedmr",
+      "tg": 7300
+    },
+    {
+      "name": "CE1 Zona1 Arica - Atacama",
+      "source": "freedmr",
+      "tg": 7301
+    },
+    {
+      "name": "CE2 Zona2 Coquimbo -Valparaiso",
+      "source": "freedmr",
+      "tg": 7302
+    },
+    {
+      "name": "CE3 Zona3 Metropolitana",
+      "source": "freedmr",
+      "tg": 7303
+    },
+    {
+      "name": "CE4 Zona4 O'Higgins - \u00d1uble",
+      "source": "freedmr",
+      "tg": 7304
+    },
+    {
+      "name": "CE5 Zona5 BioBio",
+      "source": "freedmr",
+      "tg": 7305
+    },
+    {
+      "name": "CE6 Zona6 Araucania y Los Rios",
+      "source": "freedmr",
+      "tg": 7306
+    },
+    {
+      "name": "CE7 Zona7 Los Lagos - Aysen",
+      "source": "freedmr",
+      "tg": 7307
+    },
+    {
+      "name": "CE8 Zona8 Magallanes",
+      "source": "freedmr",
+      "tg": 7308
+    },
+    {
+      "name": "CE9 Zona9 U.Esperanza - Antartica",
+      "source": "freedmr",
+      "tg": 7309
+    },
+    {
+      "name": "Radio Aficionados Unidos",
+      "source": "freedmr",
+      "tg": 7320
+    },
+    {
+      "name": "(YV1) Zona 1",
+      "source": "freedmr",
+      "tg": 7341
+    },
+    {
+      "name": "(YV2) Zona 2",
+      "source": "freedmr",
+      "tg": 7342
+    },
+    {
+      "name": "(YV3) Zona 3",
+      "source": "freedmr",
+      "tg": 7343
+    },
+    {
+      "name": "(YV4) Zona 4",
+      "source": "freedmr",
+      "tg": 7344
+    },
+    {
+      "name": "(YV5) Zona 5",
+      "source": "freedmr",
+      "tg": 7345
+    },
+    {
+      "name": "(YV6) Zona 6",
+      "source": "freedmr",
+      "tg": 7346
+    },
+    {
+      "name": "(YV7) Zona 7",
+      "source": "freedmr",
+      "tg": 7347
+    },
+    {
+      "name": "(YV8) Zona 8",
+      "source": "freedmr",
+      "tg": 7348
+    },
+    {
+      "name": "(YV9) Zona 9",
+      "source": "freedmr",
+      "tg": 7349
+    },
+    {
+      "name": "Ecuador HC3 Loja",
+      "source": "freedmr",
+      "tg": 7401
+    },
+    {
+      "name": "RADE ECUADOR",
+      "source": "freedmr",
+      "tg": 7406
+    },
+    {
+      "name": "Uruguay Link",
+      "source": "freedmr",
+      "tg": 7487
+    },
+    {
+      "name": "Tac 1 JOTA YOTA",
+      "source": "freedmr",
+      "tg": 9071
+    },
+    {
+      "name": "Tac 2 JOTA YOTA",
+      "source": "freedmr",
+      "tg": 9072
+    },
+    {
+      "name": "Tac 3 JOTA YOTA",
+      "source": "freedmr",
+      "tg": 9073
+    },
+    {
+      "name": "Tac 4 JOTA YOTA",
+      "source": "freedmr",
+      "tg": 9074
+    },
+    {
+      "name": "Tac 5 JOTA YOTA",
+      "source": "freedmr",
+      "tg": 9075
+    },
+    {
+      "name": "M17-M17 Module C",
+      "source": "freedmr",
+      "tg": 9517
+    },
+    {
+      "name": "ECHO",
+      "source": "freedmr",
+      "tg": 9990
+    },
+    {
+      "name": "Aether Hellas Net",
+      "source": "freedmr",
+      "tg": 20200
+    },
+    {
+      "name": "GR KERKYRA DV - YSF/NXDN 20281",
+      "source": "freedmr",
+      "tg": 20281
+    },
+    {
+      "name": "Nederlands-Gateway",
+      "source": "freedmr",
+      "tg": 20400
+    },
+    {
+      "name": "Nederlands-Drenthe",
+      "source": "freedmr",
+      "tg": 20401
+    },
+    {
+      "name": "Nederlands-Flevoland",
+      "source": "freedmr",
+      "tg": 20402
+    },
+    {
+      "name": "Nederlands-Friesland",
+      "source": "freedmr",
+      "tg": 20403
+    },
+    {
+      "name": "Nederlands-Gelderland",
+      "source": "freedmr",
+      "tg": 20404
+    },
+    {
+      "name": "Nederlands-Groningen",
+      "source": "freedmr",
+      "tg": 20405
+    },
+    {
+      "name": "Nederlands-Limburg",
+      "source": "freedmr",
+      "tg": 20406
+    },
+    {
+      "name": "Nederlands-Noord Brabant",
+      "source": "freedmr",
+      "tg": 20407
+    },
+    {
+      "name": "Nederlands-Noord Holland",
+      "source": "freedmr",
+      "tg": 20408
+    },
+    {
+      "name": "Nederlands-Overijssel",
+      "source": "freedmr",
+      "tg": 20409
+    },
+    {
+      "name": "Nederlands-Zuid Holland",
+      "source": "freedmr",
+      "tg": 20410
+    },
+    {
+      "name": "Nederlands-Utrecht",
+      "source": "freedmr",
+      "tg": 20411
+    },
+    {
+      "name": "YSF_France",
+      "source": "freedmr",
+      "tg": 20800
+    },
+    {
+      "name": "F5KGA Radio Club",
+      "source": "freedmr",
+      "tg": 20838
+    },
+    {
+      "name": "RADIO MONTA\u00d1A PIRINEOS",
+      "source": "freedmr",
+      "tg": 21470
+    },
+    {
+      "name": "NAVARLIK RADIO EMERGENCIAS NAVARRA",
+      "source": "freedmr",
+      "tg": 21475
+    },
+    {
+      "name": "MP FreeDMR IT",
+      "source": "freedmr",
+      "tg": 22200
+    },
+    {
+      "name": "Lazio",
+      "source": "freedmr",
+      "tg": 22201
+    },
+    {
+      "name": "Sardegna",
+      "source": "freedmr",
+      "tg": 22202
+    },
+    {
+      "name": "Umbria",
+      "source": "freedmr",
+      "tg": 22203
+    },
+    {
+      "name": "Liguria",
+      "source": "freedmr",
+      "tg": 22211
+    },
+    {
+      "name": "Piemonte",
+      "source": "freedmr",
+      "tg": 22212
+    },
+    {
+      "name": "Valle D'Aosta",
+      "source": "freedmr",
+      "tg": 22213
+    },
+    {
+      "name": "M.Protocollo",
+      "source": "freedmr",
+      "tg": 22214
+    },
+    {
+      "name": "Multi Protocollo",
+      "source": "freedmr",
+      "tg": 22215
+    },
+    {
+      "name": "Multi Protocollo",
+      "source": "freedmr",
+      "tg": 22216
+    },
+    {
+      "name": "ASL node 501841",
+      "source": "freedmr",
+      "tg": 22217
+    },
+    {
+      "name": "ASL Node 547491",
+      "source": "freedmr",
+      "tg": 22218
+    },
+    {
+      "name": "2007-DXGROUP",
+      "source": "freedmr",
+      "tg": 22219
+    },
+    {
+      "name": "ItalyNet Conference",
+      "source": "freedmr",
+      "tg": 22220
+    },
+    {
+      "name": "Lombardia",
+      "source": "freedmr",
+      "tg": 22221
+    },
+    {
+      "name": "Friuli Venezia Giulia",
+      "source": "freedmr",
+      "tg": 22231
+    },
+    {
+      "name": "Trentino-Alto Adige",
+      "source": "freedmr",
+      "tg": 22232
+    },
+    {
+      "name": "Veneto",
+      "source": "freedmr",
+      "tg": 22233
+    },
+    {
+      "name": "Emilia Romagna",
+      "source": "freedmr",
+      "tg": 22241
+    },
+    {
+      "name": "Toscana",
+      "source": "freedmr",
+      "tg": 22251
+    },
+    {
+      "name": "Abruzzo",
+      "source": "freedmr",
+      "tg": 22261
+    },
+    {
+      "name": "Marche",
+      "source": "freedmr",
+      "tg": 22262
+    },
+    {
+      "name": "Tg Roseto",
+      "source": "freedmr",
+      "tg": 22267
+    },
+    {
+      "name": "Puglia",
+      "source": "freedmr",
+      "tg": 22271
+    },
+    {
+      "name": "IT C4FM BAT",
+      "source": "freedmr",
+      "tg": 22273
+    },
+    {
+      "name": "TRANI (BT) Conference",
+      "source": "freedmr",
+      "tg": 22276
+    },
+    {
+      "name": "Basilicata",
+      "source": "freedmr",
+      "tg": 22281
+    },
+    {
+      "name": "Calabria",
+      "source": "freedmr",
+      "tg": 22282
+    },
+    {
+      "name": "Campania",
+      "source": "freedmr",
+      "tg": 22283
+    },
+    {
+      "name": "Molise",
+      "source": "freedmr",
+      "tg": 22284
+    },
+    {
+      "name": "Sicilia",
+      "source": "freedmr",
+      "tg": 22291
+    },
+    {
+      "name": "UA 1",
+      "source": "freedmr",
+      "tg": 22801
+    },
+    {
+      "name": "UA 2",
+      "source": "freedmr",
+      "tg": 22802
+    },
+    {
+      "name": "UA 3",
+      "source": "freedmr",
+      "tg": 22803
+    },
+    {
+      "name": "UA 4",
+      "source": "freedmr",
+      "tg": 22804
+    },
+    {
+      "name": "Geneve",
+      "source": "freedmr",
+      "tg": 22812
+    },
+    {
+      "name": "Alpes Vaudoises",
+      "source": "freedmr",
+      "tg": 22813
+    },
+    {
+      "name": "Alpes Valaisannes",
+      "source": "freedmr",
+      "tg": 22814
+    },
+    {
+      "name": "Neuchatel",
+      "source": "freedmr",
+      "tg": 22815
+    },
+    {
+      "name": "Fribourg",
+      "source": "freedmr",
+      "tg": 22817
+    },
+    {
+      "name": "Poschiavo",
+      "source": "freedmr",
+      "tg": 22877
+    },
+    {
+      "name": "Dial-a-Node FreeDMR UK AllStar 29177",
+      "source": "freedmr",
+      "tg": 23427
+    },
+    {
+      "name": "Yorkshire Net UK",
+      "source": "freedmr",
+      "tg": 23450
+    },
+    {
+      "name": "East Anglia",
+      "source": "freedmr",
+      "tg": 23490
+    },
+    {
+      "name": "South West",
+      "source": "freedmr",
+      "tg": 23500
+    },
+    {
+      "name": "Sidmouth Amateur Radio Society",
+      "source": "freedmr",
+      "tg": 23501
+    },
+    {
+      "name": "Southern England - YSF Bridge",
+      "source": "freedmr",
+      "tg": 23503
+    },
+    {
+      "name": "South East",
+      "source": "freedmr",
+      "tg": 23510
+    },
+    {
+      "name": "North West",
+      "source": "freedmr",
+      "tg": 23520
+    },
+    {
+      "name": "ASL Bridge",
+      "source": "freedmr",
+      "tg": 23522
+    },
+    {
+      "name": "Extended Freedom Network",
+      "source": "freedmr",
+      "tg": 23525
+    },
+    {
+      "name": "Yorkshire",
+      "source": "freedmr",
+      "tg": 23530
+    },
+    {
+      "name": "N. Ireland Chat",
+      "source": "freedmr",
+      "tg": 23540
+    },
+    {
+      "name": "Scotland Chat",
+      "source": "freedmr",
+      "tg": 23550
+    },
+    {
+      "name": "Scotland East",
+      "source": "freedmr",
+      "tg": 23557
+    },
+    {
+      "name": "Scotland Highland & Islands",
+      "source": "freedmr",
+      "tg": 23558
+    },
+    {
+      "name": "Scotland West",
+      "source": "freedmr",
+      "tg": 23559
+    },
+    {
+      "name": "North East",
+      "source": "freedmr",
+      "tg": 23560
+    },
+    {
+      "name": "Wales Chat",
+      "source": "freedmr",
+      "tg": 23570
+    },
+    {
+      "name": "West Midland",
+      "source": "freedmr",
+      "tg": 23580
+    },
+    {
+      "name": "East Midlands",
+      "source": "freedmr",
+      "tg": 23590
+    },
+    {
+      "name": "OZ-DMR News & Chat",
+      "source": "freedmr",
+      "tg": 23595
+    },
+    {
+      "name": "Norway chat 1",
+      "source": "freedmr",
+      "tg": 24201
+    },
+    {
+      "name": "Norway chat 2",
+      "source": "freedmr",
+      "tg": 24202
+    },
+    {
+      "name": "Norway chat 3",
+      "source": "freedmr",
+      "tg": 24203
+    },
+    {
+      "name": "Norway chat 4",
+      "source": "freedmr",
+      "tg": 24204
+    },
+    {
+      "name": "Norway chat 5",
+      "source": "freedmr",
+      "tg": 24205
+    },
+    {
+      "name": "Finland Chat 1",
+      "source": "freedmr",
+      "tg": 24401
+    },
+    {
+      "name": "Finland Chat 2",
+      "source": "freedmr",
+      "tg": 24402
+    },
+    {
+      "name": "Finland Chat 3",
+      "source": "freedmr",
+      "tg": 24403
+    },
+    {
+      "name": "Finland Chat 4",
+      "source": "freedmr",
+      "tg": 24404
+    },
+    {
+      "name": "Finland Chat 5",
+      "source": "freedmr",
+      "tg": 24405
+    },
+    {
+      "name": "Techniczna",
+      "source": "freedmr",
+      "tg": 26000
+    },
+    {
+      "name": "TAC1",
+      "source": "freedmr",
+      "tg": 26200
+    },
+    {
+      "name": "DE-Kusel",
+      "source": "freedmr",
+      "tg": 26257
+    },
+    {
+      "name": "DE-RAMSES",
+      "source": "freedmr",
+      "tg": 26281
+    },
+    {
+      "name": "DE-Franken",
+      "source": "freedmr",
+      "tg": 26284
+    },
+    {
+      "name": "DE-Jura",
+      "source": "freedmr",
+      "tg": 26285
+    },
+    {
+      "name": "DE-Neumarkt",
+      "source": "freedmr",
+      "tg": 26290
+    },
+    {
+      "name": "TAC2",
+      "source": "freedmr",
+      "tg": 26299
+    },
+    {
+      "name": "BG HamNet",
+      "source": "freedmr",
+      "tg": 28415
+    },
+    {
+      "name": "N. A. TAC 1",
+      "source": "freedmr",
+      "tg": 31001
+    },
+    {
+      "name": "N. A. TAC 2",
+      "source": "freedmr",
+      "tg": 31002
+    },
+    {
+      "name": "N. A. TAC 3",
+      "source": "freedmr",
+      "tg": 31003
+    },
+    {
+      "name": "N. A. TAC 4",
+      "source": "freedmr",
+      "tg": 31004
+    },
+    {
+      "name": "N. A. TAC 5",
+      "source": "freedmr",
+      "tg": 31005
+    },
+    {
+      "name": "N. A. TAC 6",
+      "source": "freedmr",
+      "tg": 31006
+    },
+    {
+      "name": "N. A. TAC 7",
+      "source": "freedmr",
+      "tg": 31007
+    },
+    {
+      "name": "N. A. TAC 8",
+      "source": "freedmr",
+      "tg": 31008
+    },
+    {
+      "name": "N. A. TAC 9",
+      "source": "freedmr",
+      "tg": 31009
+    },
+    {
+      "name": "Alabama Link",
+      "source": "freedmr",
+      "tg": 31010
+    },
+    {
+      "name": "California Link",
+      "source": "freedmr",
+      "tg": 31060
+    },
+    {
+      "name": "CA TAC",
+      "source": "freedmr",
+      "tg": 31061
+    },
+    {
+      "name": "NorCal",
+      "source": "freedmr",
+      "tg": 31068
+    },
+    {
+      "name": "Bay Area Digital - California",
+      "source": "freedmr",
+      "tg": 31069
+    },
+    {
+      "name": "US-Miami",
+      "source": "freedmr",
+      "tg": 31120
+    },
+    {
+      "name": "Georgia Digital",
+      "source": "freedmr",
+      "tg": 31138
+    },
+    {
+      "name": "WESDIG Western US Digital Group",
+      "source": "freedmr",
+      "tg": 31177
+    },
+    {
+      "name": "Mid-South Link",
+      "source": "freedmr",
+      "tg": 31210
+    },
+    {
+      "name": "La Gran Familia",
+      "source": "freedmr",
+      "tg": 31226
+    },
+    {
+      "name": "ZOMBIE Alert USA / XLX240B",
+      "source": "freedmr",
+      "tg": 31260
+    },
+    {
+      "name": "NA Talk Box",
+      "source": "freedmr",
+      "tg": 31290
+    },
+    {
+      "name": "South Jersey",
+      "source": "freedmr",
+      "tg": 31341
+    },
+    {
+      "name": "North Jersey",
+      "source": "freedmr",
+      "tg": 31342
+    },
+    {
+      "name": "NY-NJ-PA TriState",
+      "source": "freedmr",
+      "tg": 31360
+    },
+    {
+      "name": "Upstate-NY",
+      "source": "freedmr",
+      "tg": 31361
+    },
+    {
+      "name": "NY-Metro",
+      "source": "freedmr",
+      "tg": 31362
+    },
+    {
+      "name": "Monroe County",
+      "source": "freedmr",
+      "tg": 31369
+    },
+    {
+      "name": "East NC",
+      "source": "freedmr",
+      "tg": 31373
+    },
+    {
+      "name": "Southern Tier NY",
+      "source": "freedmr",
+      "tg": 31376
+    },
+    {
+      "name": "OBX",
+      "source": "freedmr",
+      "tg": 31377
+    },
+    {
+      "name": "Piedmont Triad",
+      "source": "freedmr",
+      "tg": 31379
+    },
+    {
+      "name": "AI Voice Assistant",
+      "source": "freedmr",
+      "tg": 31411
+    },
+    {
+      "name": "N1RCW multi mode link",
+      "source": "freedmr",
+      "tg": 31452
+    },
+    {
+      "name": "N1RCW Multi-Mode Network .",
+      "source": "freedmr",
+      "tg": 31458
+    },
+    {
+      "name": "Canton Area Radio Emerg. Serv",
+      "source": "freedmr",
+      "tg": 31480
+    },
+    {
+      "name": "NC4ES Chat 1",
+      "source": "freedmr",
+      "tg": 31601
+    },
+    {
+      "name": "NC4ES Chat 2",
+      "source": "freedmr",
+      "tg": 31602
+    },
+    {
+      "name": "NC4ES AUXCOMM",
+      "source": "freedmr",
+      "tg": 31603
+    },
+    {
+      "name": "NC4ES RF Link",
+      "source": "freedmr",
+      "tg": 31604
+    },
+    {
+      "name": "NC4ES EHPC",
+      "source": "freedmr",
+      "tg": 31605
+    },
+    {
+      "name": "XPR Pinoy Network",
+      "source": "freedmr",
+      "tg": 31611
+    },
+    {
+      "name": "PR10",
+      "source": "freedmr",
+      "tg": 33010
+    },
+    {
+      "name": "PR11",
+      "source": "freedmr",
+      "tg": 33011
+    },
+    {
+      "name": "PR12",
+      "source": "freedmr",
+      "tg": 33012
+    },
+    {
+      "name": "PR13",
+      "source": "freedmr",
+      "tg": 33013
+    },
+    {
+      "name": "PR14",
+      "source": "freedmr",
+      "tg": 33014
+    },
+    {
+      "name": "PR15",
+      "source": "freedmr",
+      "tg": 33015
+    },
+    {
+      "name": "PR16",
+      "source": "freedmr",
+      "tg": 33016
+    },
+    {
+      "name": "PRNet",
+      "source": "freedmr",
+      "tg": 33017
+    },
+    {
+      "name": "PR018",
+      "source": "freedmr",
+      "tg": 33018
+    },
+    {
+      "name": "PR019",
+      "source": "freedmr",
+      "tg": 33019
+    },
+    {
+      "name": "PR020",
+      "source": "freedmr",
+      "tg": 33020
+    },
+    {
+      "name": "Hispanos",
+      "source": "freedmr",
+      "tg": 33041
+    },
+    {
+      "name": "Experimentation",
+      "source": "freedmr",
+      "tg": 33455
+    },
+    {
+      "name": "CN 46002 Second Talkgroup",
+      "source": "freedmr",
+      "tg": 46002
+    },
+    {
+      "name": "CN 46021 Talkgroup of Shanghai",
+      "source": "freedmr",
+      "tg": 46021
+    },
+    {
+      "name": "CN 46028 Talkgroup of Sichuan",
+      "source": "freedmr",
+      "tg": 46028
+    },
+    {
+      "name": "Taiwan",
+      "source": "freedmr",
+      "tg": 46600
+    },
+    {
+      "name": "Australia - Nets",
+      "source": "freedmr",
+      "tg": 50500
+    },
+    {
+      "name": "Australia - Chat 1",
+      "source": "freedmr",
+      "tg": 50501
+    },
+    {
+      "name": "Australia - Chat 2",
+      "source": "freedmr",
+      "tg": 50502
+    },
+    {
+      "name": "Australia - Chat 3",
+      "source": "freedmr",
+      "tg": 50503
+    },
+    {
+      "name": "VK-OzHUB",
+      "source": "freedmr",
+      "tg": 50524
+    },
+    {
+      "name": "ANZEL EchoLink Network",
+      "source": "freedmr",
+      "tg": 50556
+    },
+    {
+      "name": "OZ-DMR News & Chat",
+      "source": "freedmr",
+      "tg": 50595
+    },
+    {
+      "name": "DX8WMG MOARC",
+      "source": "freedmr",
+      "tg": 51500
+    },
+    {
+      "name": "Cavite ACE",
+      "source": "freedmr",
+      "tg": 51502
+    },
+    {
+      "name": "DX1CC CAVCOM",
+      "source": "freedmr",
+      "tg": 51507
+    },
+    {
+      "name": "DX1E Elite Hamster Club",
+      "source": "freedmr",
+      "tg": 51510
+    },
+    {
+      "name": "DZ1REC Radio Engineering Circle",
+      "source": "freedmr",
+      "tg": 51516
+    },
+    {
+      "name": "Ilocos Region Ham Radio Operators",
+      "source": "freedmr",
+      "tg": 51525
+    },
+    {
+      "name": "HARP USA",
+      "source": "freedmr",
+      "tg": 51526
+    },
+    {
+      "name": "KAPIHAN Network",
+      "source": "freedmr",
+      "tg": 51547
+    },
+    {
+      "name": "PAREDN",
+      "source": "freedmr",
+      "tg": 51568
+    },
+    {
+      "name": "DX8H HARC GenSan",
+      "source": "freedmr",
+      "tg": 51595
+    },
+    {
+      "name": "FreeDMR PHIL",
+      "source": "freedmr",
+      "tg": 51598
+    },
+    {
+      "name": "Thailand Regian 1",
+      "source": "freedmr",
+      "tg": 52010
+    },
+    {
+      "name": "Thailand Regian 2",
+      "source": "freedmr",
+      "tg": 52020
+    },
+    {
+      "name": "Thailand Regian 3",
+      "source": "freedmr",
+      "tg": 52030
+    },
+    {
+      "name": "Thailand Regian 4",
+      "source": "freedmr",
+      "tg": 52040
+    },
+    {
+      "name": "Thailand Regian 5",
+      "source": "freedmr",
+      "tg": 52050
+    },
+    {
+      "name": "Thailand Regian 6",
+      "source": "freedmr",
+      "tg": 52060
+    },
+    {
+      "name": "Thailand Regian 7",
+      "source": "freedmr",
+      "tg": 52070
+    },
+    {
+      "name": "Thailand Regian 8",
+      "source": "freedmr",
+      "tg": 52080
+    },
+    {
+      "name": "Thailand Regian 9",
+      "source": "freedmr",
+      "tg": 52090
+    },
+    {
+      "name": "Branch 11",
+      "source": "freedmr",
+      "tg": 53011
+    },
+    {
+      "name": "Nparc Branch 27",
+      "source": "freedmr",
+      "tg": 53027
+    },
+    {
+      "name": "Whangarei Amateur Radio Club",
+      "source": "freedmr",
+      "tg": 53028
+    },
+    {
+      "name": "XLX299-K",
+      "source": "freedmr",
+      "tg": 53029
+    },
+    {
+      "name": "ANZEL Echolink Network",
+      "source": "freedmr",
+      "tg": 53056
+    },
+    {
+      "name": "Hawkes Bay",
+      "source": "freedmr",
+      "tg": 53067
+    },
+    {
+      "name": "R.O.A.R (Rotarians)",
+      "source": "freedmr",
+      "tg": 53080
+    },
+    {
+      "name": "DVNZ-UK",
+      "source": "freedmr",
+      "tg": 53085
+    },
+    {
+      "name": "Caribbean-TG969",
+      "source": "freedmr",
+      "tg": 53096
+    },
+    {
+      "name": "DMR-MAROC",
+      "source": "freedmr",
+      "tg": 60401
+    },
+    {
+      "name": "EL Jadida",
+      "source": "freedmr",
+      "tg": 60410
+    },
+    {
+      "name": "Zona YS2",
+      "source": "freedmr",
+      "tg": 70602
+    },
+    {
+      "name": "Zona YS3",
+      "source": "freedmr",
+      "tg": 70603
+    },
+    {
+      "name": "Sao Paulo",
+      "source": "freedmr",
+      "tg": 72411
+    },
+    {
+      "name": "Rio de Janeiro",
+      "source": "freedmr",
+      "tg": 72421
+    },
+    {
+      "name": "Espirito Santo",
+      "source": "freedmr",
+      "tg": 72427
+    },
+    {
+      "name": "Minas Gerais",
+      "source": "freedmr",
+      "tg": 72431
+    },
+    {
+      "name": "Parana",
+      "source": "freedmr",
+      "tg": 72441
+    },
+    {
+      "name": "Santa Catarina",
+      "source": "freedmr",
+      "tg": 72448
+    },
+    {
+      "name": "Rio Grande do Sul",
+      "source": "freedmr",
+      "tg": 72451
+    },
+    {
+      "name": "Brasilia",
+      "source": "freedmr",
+      "tg": 72461
+    },
+    {
+      "name": "Goias",
+      "source": "freedmr",
+      "tg": 72462
+    },
+    {
+      "name": "Tocantins",
+      "source": "freedmr",
+      "tg": 72463
+    },
+    {
+      "name": "Mato Grosso",
+      "source": "freedmr",
+      "tg": 72465
+    },
+    {
+      "name": "Mato Grosso do Sul",
+      "source": "freedmr",
+      "tg": 72467
+    },
+    {
+      "name": "Acre",
+      "source": "freedmr",
+      "tg": 72468
+    },
+    {
+      "name": "Rondonia",
+      "source": "freedmr",
+      "tg": 72469
+    },
+    {
+      "name": "Bahia",
+      "source": "freedmr",
+      "tg": 72471
+    },
+    {
+      "name": "Sergipe",
+      "source": "freedmr",
+      "tg": 72479
+    },
+    {
+      "name": "Pernambuco",
+      "source": "freedmr",
+      "tg": 72481
+    },
+    {
+      "name": "Alagoas",
+      "source": "freedmr",
+      "tg": 72482
+    },
+    {
+      "name": "Paraiba",
+      "source": "freedmr",
+      "tg": 72483
+    },
+    {
+      "name": "Rio Grande do Norte",
+      "source": "freedmr",
+      "tg": 72484
+    },
+    {
+      "name": "Ceara",
+      "source": "freedmr",
+      "tg": 72485
+    },
+    {
+      "name": "Piaui",
+      "source": "freedmr",
+      "tg": 72486
+    },
+    {
+      "name": "Desbravadores",
+      "source": "freedmr",
+      "tg": 72490
+    },
+    {
+      "name": "Para",
+      "source": "freedmr",
+      "tg": 72491
+    },
+    {
+      "name": "Amazonas",
+      "source": "freedmr",
+      "tg": 72492
+    },
+    {
+      "name": "Roraima",
+      "source": "freedmr",
+      "tg": 72495
+    },
+    {
+      "name": "Amapa",
+      "source": "freedmr",
+      "tg": 72496
+    },
+    {
+      "name": "Maranhao",
+      "source": "freedmr",
+      "tg": 72498
+    },
+    {
+      "name": "Caldero Net",
+      "source": "freedmr",
+      "tg": 73230
+    },
+    {
+      "name": "EMERGENCY",
+      "source": "freedmr",
+      "tg": 74800
+    },
+    {
+      "name": "Montevideo",
+      "source": "freedmr",
+      "tg": 74801
+    },
+    {
+      "name": "Montevideo",
+      "source": "freedmr",
+      "tg": 74802
+    },
+    {
+      "name": "Artigas",
+      "source": "freedmr",
+      "tg": 74803
+    },
+    {
+      "name": "Canelones",
+      "source": "freedmr",
+      "tg": 74804
+    },
+    {
+      "name": "Cerro Largo",
+      "source": "freedmr",
+      "tg": 74805
+    },
+    {
+      "name": "Colonia",
+      "source": "freedmr",
+      "tg": 74806
+    },
+    {
+      "name": "Durazno",
+      "source": "freedmr",
+      "tg": 74807
+    },
+    {
+      "name": "Flores",
+      "source": "freedmr",
+      "tg": 74808
+    },
+    {
+      "name": "Florida",
+      "source": "freedmr",
+      "tg": 74809
+    },
+    {
+      "name": "Lavalleja",
+      "source": "freedmr",
+      "tg": 74810
+    },
+    {
+      "name": "Maldonado",
+      "source": "freedmr",
+      "tg": 74811
+    },
+    {
+      "name": "Paysand\u00fa",
+      "source": "freedmr",
+      "tg": 74812
+    },
+    {
+      "name": "Rio Negro",
+      "source": "freedmr",
+      "tg": 74813
+    },
+    {
+      "name": "Rivera",
+      "source": "freedmr",
+      "tg": 74814
+    },
+    {
+      "name": "Rocha",
+      "source": "freedmr",
+      "tg": 74815
+    },
+    {
+      "name": "Salto",
+      "source": "freedmr",
+      "tg": 74816
+    },
+    {
+      "name": "San Jos\u00e9",
+      "source": "freedmr",
+      "tg": 74817
+    },
+    {
+      "name": "Soriano",
+      "source": "freedmr",
+      "tg": 74818
+    },
+    {
+      "name": "Tacuaremb\u00f3",
+      "source": "freedmr",
+      "tg": 74819
+    },
+    {
+      "name": "Treinta y Tres",
+      "source": "freedmr",
+      "tg": 74820
+    },
+    {
+      "name": "Nederlands-Emergency",
+      "source": "freedmr",
+      "tg": 204112
+    },
+    {
+      "name": "Cluster RAD",
+      "source": "freedmr",
+      "tg": 222958
+    },
+    {
+      "name": "Echolink Sicily Conference",
+      "source": "freedmr",
+      "tg": 222994
+    },
+    {
+      "name": "Multi Bridge",
+      "source": "freedmr",
+      "tg": 222995
+    },
+    {
+      "name": "Chojnice",
+      "source": "freedmr",
+      "tg": 260201
+    },
+    {
+      "name": "ChojniceII",
+      "source": "freedmr",
+      "tg": 260202
+    },
+    {
+      "name": "Bydgoszcz",
+      "source": "freedmr",
+      "tg": 260203
+    },
+    {
+      "name": "Bia\u0142ystok",
+      "source": "freedmr",
+      "tg": 260401
+    },
+    {
+      "name": "Warszawa",
+      "source": "freedmr",
+      "tg": 260501
+    },
+    {
+      "name": "Kadzid\u0142o",
+      "source": "freedmr",
+      "tg": 260525
+    },
+    {
+      "name": "Wroc\u0142aw",
+      "source": "freedmr",
+      "tg": 260601
+    },
+    {
+      "name": "\u0141\u00f3d\u017a",
+      "source": "freedmr",
+      "tg": 260701
+    },
+    {
+      "name": "Kutno",
+      "source": "freedmr",
+      "tg": 260778
+    },
+    {
+      "name": "Tarn\u00f3w",
+      "source": "freedmr",
+      "tg": 260901
+    },
+    {
+      "name": "Krak\u00f3w",
+      "source": "freedmr",
+      "tg": 260902
+    },
+    {
+      "name": "Zakopane",
+      "source": "freedmr",
+      "tg": 260903
+    },
+    {
+      "name": "Silesia",
+      "source": "freedmr",
+      "tg": 260909
+    },
+    {
+      "name": "Jastrz\u0119bie Zdr\u00f3j",
+      "source": "freedmr",
+      "tg": 260911
+    },
+    {
+      "name": "Orzesze",
+      "source": "freedmr",
+      "tg": 260928
+    },
+    {
+      "name": "South East Bulgaria",
+      "source": "freedmr",
+      "tg": 284016
+    },
+    {
+      "name": "San Diego",
+      "source": "freedmr",
+      "tg": 310014
+    },
+    {
+      "name": "KC2ABV REPEATER SYSTEM",
+      "source": "freedmr",
+      "tg": 310188
+    },
+    {
+      "name": "Worldwide Network",
+      "source": "freedmr",
+      "tg": 316501
+    },
+    {
+      "name": "YSF16512 US-WA-PNW",
+      "source": "freedmr",
+      "tg": 316601
+    },
+    {
+      "name": "Emcomm Morocco",
+      "source": "freedmr",
+      "tg": 604112
+    },
+    {
+      "name": "YN-Emergencias",
+      "source": "freedmr",
+      "tg": 710911
+    },
+    {
+      "name": "Emergencia Panama",
+      "source": "freedmr",
+      "tg": 714911
+    },
+    {
+      "name": "ARG-Emergencias",
+      "source": "freedmr",
+      "tg": 722911
     }
   ]
 }

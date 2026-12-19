@@ -1,18 +1,1515 @@
 {
   "api_version": "v1",
-  "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
+  "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/ Talkgroup list provided by Ham United \u2014 https://hamunited.com/",
   "client_refresh_days": 7,
-  "count": 0,
-  "generated": "2026-09-18",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "count": 299,
+  "generated": "2026-12-19",
+  "license": "mixed \u2014 see per-row license and NOTICE",
+  "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
   "network": "dmr",
+  "rights": "hamcall-db's own contributions (schema, selection, derived fields) and all DVRef-sourced rows are CC BY 4.0. Rows from the XLX registry and Pi-Star host files are factual listings whose publishers state no licence; they are redistributed as facts and no rights are granted beyond those the upstream provides.",
   "schema_version": 1,
   "source": {
     "name": "DVRef",
     "url": "https://dvref.com/api/v2/dmr/networks/ham-united-3102/talkgroups/"
   },
   "system": "ham-united-3102",
-  "talkgroups": []
+  "talkgroups": [
+    {
+      "name": "HU-DMR Main",
+      "source": "hamunited",
+      "tg": 1
+    },
+    {
+      "name": "Worldwide",
+      "source": "hamunited",
+      "tg": 91
+    },
+    {
+      "name": "North America",
+      "source": "hamunited",
+      "tg": 110
+    },
+    {
+      "name": "TGIF 116",
+      "source": "hamunited",
+      "tg": 116
+    },
+    {
+      "name": "Greece DV",
+      "source": "hamunited",
+      "tg": 202
+    },
+    {
+      "name": "Nederlands - National",
+      "source": "hamunited",
+      "tg": 204
+    },
+    {
+      "name": "Belgium - National",
+      "source": "hamunited",
+      "tg": 206
+    },
+    {
+      "name": "Monaco",
+      "source": "hamunited",
+      "tg": 212
+    },
+    {
+      "name": "Andorra",
+      "source": "hamunited",
+      "tg": 213
+    },
+    {
+      "name": "National Spain",
+      "source": "hamunited",
+      "tg": 214
+    },
+    {
+      "name": "Hungary",
+      "source": "hamunited",
+      "tg": 216
+    },
+    {
+      "name": "Bosnia and Herzegovina",
+      "source": "hamunited",
+      "tg": 218
+    },
+    {
+      "name": "Croatia",
+      "source": "hamunited",
+      "tg": 219
+    },
+    {
+      "name": "Serbia",
+      "source": "hamunited",
+      "tg": 220
+    },
+    {
+      "name": "Italy",
+      "source": "hamunited",
+      "tg": 222
+    },
+    {
+      "name": "Romania National",
+      "source": "hamunited",
+      "tg": 226
+    },
+    {
+      "name": "Switzerland",
+      "source": "hamunited",
+      "tg": 228
+    },
+    {
+      "name": "Czech Republic",
+      "source": "hamunited",
+      "tg": 230
+    },
+    {
+      "name": "Slovakia",
+      "source": "hamunited",
+      "tg": 231
+    },
+    {
+      "name": "Austria",
+      "source": "hamunited",
+      "tg": 232
+    },
+    {
+      "name": "DMRplus UK Wide",
+      "source": "hamunited",
+      "tg": 235
+    },
+    {
+      "name": "Denmark",
+      "source": "hamunited",
+      "tg": 238
+    },
+    {
+      "name": "Sweden Call",
+      "source": "hamunited",
+      "tg": 240
+    },
+    {
+      "name": "Norway call",
+      "source": "hamunited",
+      "tg": 242
+    },
+    {
+      "name": "Finland",
+      "source": "hamunited",
+      "tg": 244
+    },
+    {
+      "name": "Hitachi Digieater",
+      "source": "hamunited",
+      "tg": 245
+    },
+    {
+      "name": "Lithuania",
+      "source": "hamunited",
+      "tg": 246
+    },
+    {
+      "name": "Latvia",
+      "source": "hamunited",
+      "tg": 247
+    },
+    {
+      "name": "Estonia",
+      "source": "hamunited",
+      "tg": 248
+    },
+    {
+      "name": "Russian Federation",
+      "source": "hamunited",
+      "tg": 250
+    },
+    {
+      "name": "Ukraine",
+      "source": "hamunited",
+      "tg": 255
+    },
+    {
+      "name": "Belarus",
+      "source": "hamunited",
+      "tg": 257
+    },
+    {
+      "name": "Moldova",
+      "source": "hamunited",
+      "tg": 259
+    },
+    {
+      "name": "Poland HBlink",
+      "source": "hamunited",
+      "tg": 260
+    },
+    {
+      "name": "DL National",
+      "source": "hamunited",
+      "tg": 262
+    },
+    {
+      "name": "Gibraltar",
+      "source": "hamunited",
+      "tg": 266
+    },
+    {
+      "name": "Portugal Nacional",
+      "source": "hamunited",
+      "tg": 268
+    },
+    {
+      "name": "Luxembourg",
+      "source": "hamunited",
+      "tg": 270
+    },
+    {
+      "name": "Ireland",
+      "source": "hamunited",
+      "tg": 272
+    },
+    {
+      "name": "Iceland",
+      "source": "hamunited",
+      "tg": 274
+    },
+    {
+      "name": "Albania",
+      "source": "hamunited",
+      "tg": 276
+    },
+    {
+      "name": "Malta",
+      "source": "hamunited",
+      "tg": 278
+    },
+    {
+      "name": "Cyprus DV",
+      "source": "hamunited",
+      "tg": 280
+    },
+    {
+      "name": "Georgia",
+      "source": "hamunited",
+      "tg": 282
+    },
+    {
+      "name": "Armenia",
+      "source": "hamunited",
+      "tg": 283
+    },
+    {
+      "name": "BG National",
+      "source": "hamunited",
+      "tg": 284
+    },
+    {
+      "name": "Turkey",
+      "source": "hamunited",
+      "tg": 286
+    },
+    {
+      "name": "Faroe Islands",
+      "source": "hamunited",
+      "tg": 288
+    },
+    {
+      "name": "San Marino",
+      "source": "hamunited",
+      "tg": 292
+    },
+    {
+      "name": "Slovenia",
+      "source": "hamunited",
+      "tg": 293
+    },
+    {
+      "name": "Macedonia",
+      "source": "hamunited",
+      "tg": 294
+    },
+    {
+      "name": "Liechtenstein",
+      "source": "hamunited",
+      "tg": 295
+    },
+    {
+      "name": "Montenegro",
+      "source": "hamunited",
+      "tg": 297
+    },
+    {
+      "name": "Canada Wide",
+      "source": "hamunited",
+      "tg": 302
+    },
+    {
+      "name": "USA",
+      "source": "hamunited",
+      "tg": 310
+    },
+    {
+      "name": "TAC 311",
+      "source": "hamunited",
+      "tg": 311
+    },
+    {
+      "name": "TAC 312",
+      "source": "hamunited",
+      "tg": 312
+    },
+    {
+      "name": "TAC 313",
+      "source": "hamunited",
+      "tg": 313
+    },
+    {
+      "name": "TAC 314",
+      "source": "hamunited",
+      "tg": 314
+    },
+    {
+      "name": "TAC 315",
+      "source": "hamunited",
+      "tg": 315
+    },
+    {
+      "name": "TAC 316",
+      "source": "hamunited",
+      "tg": 316
+    },
+    {
+      "name": "TAC 317",
+      "source": "hamunited",
+      "tg": 317
+    },
+    {
+      "name": "TAC 318",
+      "source": "hamunited",
+      "tg": 318
+    },
+    {
+      "name": "TAC 319",
+      "source": "hamunited",
+      "tg": 319
+    },
+    {
+      "name": "QuadNet Array",
+      "source": "hamunited",
+      "tg": 320
+    },
+    {
+      "name": "Quadnet Tech Chat",
+      "source": "hamunited",
+      "tg": 321
+    },
+    {
+      "name": "Astronomy Event Channel",
+      "source": "hamunited",
+      "tg": 322
+    },
+    {
+      "name": "Southeast Link",
+      "source": "hamunited",
+      "tg": 323
+    },
+    {
+      "name": "Fireside Chat",
+      "source": "hamunited",
+      "tg": 326
+    },
+    {
+      "name": "National",
+      "source": "hamunited",
+      "tg": 330
+    },
+    {
+      "name": "United States Virgin Islands",
+      "source": "hamunited",
+      "tg": 332
+    },
+    {
+      "name": "Mexico National",
+      "source": "hamunited",
+      "tg": 334
+    },
+    {
+      "name": "Jamaica",
+      "source": "hamunited",
+      "tg": 338
+    },
+    {
+      "name": "Barbados",
+      "source": "hamunited",
+      "tg": 342
+    },
+    {
+      "name": "Antigua and Barbuda",
+      "source": "hamunited",
+      "tg": 344
+    },
+    {
+      "name": "Cayman Islands",
+      "source": "hamunited",
+      "tg": 346
+    },
+    {
+      "name": "British Virgin Islands",
+      "source": "hamunited",
+      "tg": 348
+    },
+    {
+      "name": "Bermuda",
+      "source": "hamunited",
+      "tg": 350
+    },
+    {
+      "name": "Grenada",
+      "source": "hamunited",
+      "tg": 352
+    },
+    {
+      "name": "Montserrat",
+      "source": "hamunited",
+      "tg": 354
+    },
+    {
+      "name": "Saint Kitts and Nevis",
+      "source": "hamunited",
+      "tg": 356
+    },
+    {
+      "name": "Saint Lucia",
+      "source": "hamunited",
+      "tg": 358
+    },
+    {
+      "name": "Saint Vincent and the Grenadines",
+      "source": "hamunited",
+      "tg": 360
+    },
+    {
+      "name": "Aruba",
+      "source": "hamunited",
+      "tg": 363
+    },
+    {
+      "name": "Bahamas",
+      "source": "hamunited",
+      "tg": 364
+    },
+    {
+      "name": "Anguilla",
+      "source": "hamunited",
+      "tg": 365
+    },
+    {
+      "name": "Dominica",
+      "source": "hamunited",
+      "tg": 366
+    },
+    {
+      "name": "Cuba",
+      "source": "hamunited",
+      "tg": 368
+    },
+    {
+      "name": "Fusion Radio Group",
+      "source": "hamunited",
+      "tg": 369
+    },
+    {
+      "name": "DR National",
+      "source": "hamunited",
+      "tg": 370
+    },
+    {
+      "name": "Haiti",
+      "source": "hamunited",
+      "tg": 372
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "source": "hamunited",
+      "tg": 374
+    },
+    {
+      "name": "Turks and Caicos Islands",
+      "source": "hamunited",
+      "tg": 376
+    },
+    {
+      "name": "Azerbaijan",
+      "source": "hamunited",
+      "tg": 400
+    },
+    {
+      "name": "Kazakhstan",
+      "source": "hamunited",
+      "tg": 401
+    },
+    {
+      "name": "India",
+      "source": "hamunited",
+      "tg": 404
+    },
+    {
+      "name": "Hamlife",
+      "source": "hamunited",
+      "tg": 409
+    },
+    {
+      "name": "DMR Net",
+      "source": "hamunited",
+      "tg": 410
+    },
+    {
+      "name": "afghanistan",
+      "source": "hamunited",
+      "tg": 412
+    },
+    {
+      "name": "Sri Lanka",
+      "source": "hamunited",
+      "tg": 413
+    },
+    {
+      "name": "Myanmar",
+      "source": "hamunited",
+      "tg": 414
+    },
+    {
+      "name": "Lebanon",
+      "source": "hamunited",
+      "tg": 415
+    },
+    {
+      "name": "Jordan",
+      "source": "hamunited",
+      "tg": 416
+    },
+    {
+      "name": "Syria",
+      "source": "hamunited",
+      "tg": 417
+    },
+    {
+      "name": "Iraq",
+      "source": "hamunited",
+      "tg": 418
+    },
+    {
+      "name": "Kuwait",
+      "source": "hamunited",
+      "tg": 419
+    },
+    {
+      "name": "Special K XLX303K",
+      "source": "hamunited",
+      "tg": 420
+    },
+    {
+      "name": "Oman",
+      "source": "hamunited",
+      "tg": 422
+    },
+    {
+      "name": "United Arab Emirates",
+      "source": "hamunited",
+      "tg": 424
+    },
+    {
+      "name": "Israel",
+      "source": "hamunited",
+      "tg": 425
+    },
+    {
+      "name": "Bahrain",
+      "source": "hamunited",
+      "tg": 426
+    },
+    {
+      "name": "Qatar",
+      "source": "hamunited",
+      "tg": 427
+    },
+    {
+      "name": "Mongolia",
+      "source": "hamunited",
+      "tg": 428
+    },
+    {
+      "name": "Nepal",
+      "source": "hamunited",
+      "tg": 429
+    },
+    {
+      "name": "Iran",
+      "source": "hamunited",
+      "tg": 432
+    },
+    {
+      "name": "Uzbekistan",
+      "source": "hamunited",
+      "tg": 434
+    },
+    {
+      "name": "Tajikistan",
+      "source": "hamunited",
+      "tg": 436
+    },
+    {
+      "name": "Kyrgyzstan",
+      "source": "hamunited",
+      "tg": 437
+    },
+    {
+      "name": "Turkmenistan",
+      "source": "hamunited",
+      "tg": 438
+    },
+    {
+      "name": "Call-QSY",
+      "source": "hamunited",
+      "tg": 440
+    },
+    {
+      "name": "Korea South",
+      "source": "hamunited",
+      "tg": 450
+    },
+    {
+      "name": "Vietnam",
+      "source": "hamunited",
+      "tg": 452
+    },
+    {
+      "name": "Hong Kong",
+      "source": "hamunited",
+      "tg": 454
+    },
+    {
+      "name": "Macau",
+      "source": "hamunited",
+      "tg": 455
+    },
+    {
+      "name": "Cambodia",
+      "source": "hamunited",
+      "tg": 456
+    },
+    {
+      "name": "Laos",
+      "source": "hamunited",
+      "tg": 457
+    },
+    {
+      "name": "China",
+      "source": "hamunited",
+      "tg": 460
+    },
+    {
+      "name": "Taiwan",
+      "source": "hamunited",
+      "tg": 466
+    },
+    {
+      "name": "Bangladesh",
+      "source": "hamunited",
+      "tg": 470
+    },
+    {
+      "name": "Maldives",
+      "source": "hamunited",
+      "tg": 472
+    },
+    {
+      "name": "Welcome 500",
+      "source": "hamunited",
+      "tg": 500
+    },
+    {
+      "name": "Malaysia",
+      "source": "hamunited",
+      "tg": 502
+    },
+    {
+      "name": "Australia - National Calling",
+      "source": "hamunited",
+      "tg": 505
+    },
+    {
+      "name": "Indonesia",
+      "source": "hamunited",
+      "tg": 510
+    },
+    {
+      "name": "East Timor",
+      "source": "hamunited",
+      "tg": 514
+    },
+    {
+      "name": "Philippines",
+      "source": "hamunited",
+      "tg": 515
+    },
+    {
+      "name": "RadioSC",
+      "source": "hamunited",
+      "tg": 517
+    },
+    {
+      "name": "Thailand Nation Wide",
+      "source": "hamunited",
+      "tg": 520
+    },
+    {
+      "name": "Singapore",
+      "source": "hamunited",
+      "tg": 525
+    },
+    {
+      "name": "Brunei",
+      "source": "hamunited",
+      "tg": 528
+    },
+    {
+      "name": "ZL National",
+      "source": "hamunited",
+      "tg": 530
+    },
+    {
+      "name": "Nauru",
+      "source": "hamunited",
+      "tg": 536
+    },
+    {
+      "name": "Papua New Guinea",
+      "source": "hamunited",
+      "tg": 537
+    },
+    {
+      "name": "Tonga",
+      "source": "hamunited",
+      "tg": 539
+    },
+    {
+      "name": "Solomon Islands",
+      "source": "hamunited",
+      "tg": 540
+    },
+    {
+      "name": "Vanuatu",
+      "source": "hamunited",
+      "tg": 541
+    },
+    {
+      "name": "Fiji",
+      "source": "hamunited",
+      "tg": 542
+    },
+    {
+      "name": "American Samoa",
+      "source": "hamunited",
+      "tg": 544
+    },
+    {
+      "name": "Kiribati",
+      "source": "hamunited",
+      "tg": 545
+    },
+    {
+      "name": "Cook Islands",
+      "source": "hamunited",
+      "tg": 548
+    },
+    {
+      "name": "Samoa",
+      "source": "hamunited",
+      "tg": 549
+    },
+    {
+      "name": "Micronesia Federated",
+      "source": "hamunited",
+      "tg": 550
+    },
+    {
+      "name": "Marshall Islands",
+      "source": "hamunited",
+      "tg": 551
+    },
+    {
+      "name": "Palau",
+      "source": "hamunited",
+      "tg": 552
+    },
+    {
+      "name": "Tuvalu",
+      "source": "hamunited",
+      "tg": 553
+    },
+    {
+      "name": "Egypt",
+      "source": "hamunited",
+      "tg": 602
+    },
+    {
+      "name": "Algeria",
+      "source": "hamunited",
+      "tg": 603
+    },
+    {
+      "name": "Morocco-National",
+      "source": "hamunited",
+      "tg": 604
+    },
+    {
+      "name": "Tunisia",
+      "source": "hamunited",
+      "tg": 605
+    },
+    {
+      "name": "Libya",
+      "source": "hamunited",
+      "tg": 606
+    },
+    {
+      "name": "Gambia",
+      "source": "hamunited",
+      "tg": 607
+    },
+    {
+      "name": "Senegal",
+      "source": "hamunited",
+      "tg": 608
+    },
+    {
+      "name": "Mauritania",
+      "source": "hamunited",
+      "tg": 609
+    },
+    {
+      "name": "Mali",
+      "source": "hamunited",
+      "tg": 610
+    },
+    {
+      "name": "Guinea",
+      "source": "hamunited",
+      "tg": 611
+    },
+    {
+      "name": "Burkina Faso",
+      "source": "hamunited",
+      "tg": 613
+    },
+    {
+      "name": "Togo",
+      "source": "hamunited",
+      "tg": 615
+    },
+    {
+      "name": "Benin",
+      "source": "hamunited",
+      "tg": 616
+    },
+    {
+      "name": "Mauritius",
+      "source": "hamunited",
+      "tg": 617
+    },
+    {
+      "name": "Liberia",
+      "source": "hamunited",
+      "tg": 618
+    },
+    {
+      "name": "Sierra Leone",
+      "source": "hamunited",
+      "tg": 619
+    },
+    {
+      "name": "Ghana",
+      "source": "hamunited",
+      "tg": 620
+    },
+    {
+      "name": "Nigeria",
+      "source": "hamunited",
+      "tg": 621
+    },
+    {
+      "name": "Chad",
+      "source": "hamunited",
+      "tg": 622
+    },
+    {
+      "name": "Central African Republic",
+      "source": "hamunited",
+      "tg": 623
+    },
+    {
+      "name": "Cameroon",
+      "source": "hamunited",
+      "tg": 624
+    },
+    {
+      "name": "MCC VENEZUELA - EUROPELINK",
+      "source": "hamunited",
+      "tg": 734
+    },
+    {
+      "name": "Ham Radio Life",
+      "source": "hamunited",
+      "tg": 756
+    },
+    {
+      "name": "UK Chatter Box",
+      "source": "hamunited",
+      "tg": 2350
+    },
+    {
+      "name": "CQ UK",
+      "source": "hamunited",
+      "tg": 2351
+    },
+    {
+      "name": "Chat 2",
+      "source": "hamunited",
+      "tg": 2352
+    },
+    {
+      "name": "Chat 4",
+      "source": "hamunited",
+      "tg": 2354
+    },
+    {
+      "name": "Chat 5",
+      "source": "hamunited",
+      "tg": 2355
+    },
+    {
+      "name": "Wales",
+      "source": "hamunited",
+      "tg": 2356
+    },
+    {
+      "name": "Kernow & Jersey",
+      "source": "hamunited",
+      "tg": 2359
+    },
+    {
+      "name": "Ontario",
+      "source": "hamunited",
+      "tg": 3023
+    },
+    {
+      "name": "USA",
+      "source": "hamunited",
+      "tg": 3100
+    },
+    {
+      "name": "Alaska Statewide",
+      "source": "hamunited",
+      "tg": 3102
+    },
+    {
+      "name": "Louisiana Statewide",
+      "source": "hamunited",
+      "tg": 3122
+    },
+    {
+      "name": "Massachusetts Statewide",
+      "source": "hamunited",
+      "tg": 3125
+    },
+    {
+      "name": "Rhode Island Statewide",
+      "source": "hamunited",
+      "tg": 3144
+    },
+    {
+      "name": "Vermont Statewide",
+      "source": "hamunited",
+      "tg": 3150
+    },
+    {
+      "name": "Unified Radios",
+      "source": "hamunited",
+      "tg": 3161
+    },
+    {
+      "name": "USA Southeast",
+      "source": "hamunited",
+      "tg": 3165
+    },
+    {
+      "name": "Mid Atlantic Regional",
+      "source": "hamunited",
+      "tg": 3173
+    },
+    {
+      "name": "DX-LINK System",
+      "source": "hamunited",
+      "tg": 3177
+    },
+    {
+      "name": "New England Wide",
+      "source": "hamunited",
+      "tg": 3181
+    },
+    {
+      "name": "Mexico",
+      "source": "hamunited",
+      "tg": 3340
+    },
+    {
+      "name": "Saint Max",
+      "source": "hamunited",
+      "tg": 3814
+    },
+    {
+      "name": "Disconnet",
+      "source": "hamunited",
+      "tg": 4000
+    },
+    {
+      "name": "Chiriqui Link Panama",
+      "source": "hamunited",
+      "tg": 7144
+    },
+    {
+      "name": "Blue-Net",
+      "source": "hamunited",
+      "tg": 7220
+    },
+    {
+      "name": "Jesus Saves",
+      "source": "hamunited",
+      "tg": 7770
+    },
+    {
+      "name": "ECR",
+      "source": "hamunited",
+      "tg": 9050
+    },
+    {
+      "name": "APRS",
+      "source": "hamunited",
+      "tg": 9059
+    },
+    {
+      "name": "M17-M17 Module C",
+      "source": "hamunited",
+      "tg": 9517
+    },
+    {
+      "name": "Parrot",
+      "source": "hamunited",
+      "tg": 9990
+    },
+    {
+      "name": "Emergency Radio Long Island",
+      "source": "hamunited",
+      "tg": 11710
+    },
+    {
+      "name": "Link",
+      "source": "hamunited",
+      "tg": 14054
+    },
+    {
+      "name": "Greek Chat",
+      "source": "hamunited",
+      "tg": 20285
+    },
+    {
+      "name": "LA CAMPA",
+      "source": "hamunited",
+      "tg": 21472
+    },
+    {
+      "name": "FreeSTAR UK",
+      "source": "hamunited",
+      "tg": 23426
+    },
+    {
+      "name": "Yorkshire Net UK",
+      "source": "hamunited",
+      "tg": 23450
+    },
+    {
+      "name": "Christ With US",
+      "source": "hamunited",
+      "tg": 23458
+    },
+    {
+      "name": "Southern Fusion YSF",
+      "source": "hamunited",
+      "tg": 23503
+    },
+    {
+      "name": "TGIF 116",
+      "source": "hamunited",
+      "tg": 23516
+    },
+    {
+      "name": "HubNet UK",
+      "source": "hamunited",
+      "tg": 23525
+    },
+    {
+      "name": "Yorkshire",
+      "source": "hamunited",
+      "tg": 23530
+    },
+    {
+      "name": "South Wales Digital",
+      "source": "hamunited",
+      "tg": 23566
+    },
+    {
+      "name": "CQ North West UK",
+      "source": "hamunited",
+      "tg": 23569
+    },
+    {
+      "name": "JH9ZAK Group",
+      "source": "hamunited",
+      "tg": 24230
+    },
+    {
+      "name": "NZ3C VE Net",
+      "source": "hamunited",
+      "tg": 27534
+    },
+    {
+      "name": "Louisiana Nationwide",
+      "source": "hamunited",
+      "tg": 28100
+    },
+    {
+      "name": "Texas Chat",
+      "source": "hamunited",
+      "tg": 30236
+    },
+    {
+      "name": "Alabama Link",
+      "source": "hamunited",
+      "tg": 31010
+    },
+    {
+      "name": "K4NWS-ALERT",
+      "source": "hamunited",
+      "tg": 31013
+    },
+    {
+      "name": "Little Rock Metro",
+      "source": "hamunited",
+      "tg": 31051
+    },
+    {
+      "name": "W5JDW LINK",
+      "source": "hamunited",
+      "tg": 31052
+    },
+    {
+      "name": "Hell on the Border/YSF-74132",
+      "source": "hamunited",
+      "tg": 31053
+    },
+    {
+      "name": "SoCal Digitalk",
+      "source": "hamunited",
+      "tg": 31061
+    },
+    {
+      "name": "LDARC- Analog",
+      "source": "hamunited",
+      "tg": 31062
+    },
+    {
+      "name": "Hemet Multimode",
+      "source": "hamunited",
+      "tg": 31065
+    },
+    {
+      "name": "MCRC CHAT",
+      "source": "hamunited",
+      "tg": 31066
+    },
+    {
+      "name": "Colorado Digital",
+      "source": "hamunited",
+      "tg": 31088
+    },
+    {
+      "name": "Gulf of America Radio",
+      "source": "hamunited",
+      "tg": 31128
+    },
+    {
+      "name": "CSRA Talk",
+      "source": "hamunited",
+      "tg": 31134
+    },
+    {
+      "name": "Illinois Link",
+      "source": "hamunited",
+      "tg": 31171
+    },
+    {
+      "name": "Louisiana Tac",
+      "source": "hamunited",
+      "tg": 31220
+    },
+    {
+      "name": "Louisiana Tac",
+      "source": "hamunited",
+      "tg": 31222
+    },
+    {
+      "name": "LA Region 6 ARES",
+      "source": "hamunited",
+      "tg": 31223
+    },
+    {
+      "name": "World Wide Chat",
+      "source": "hamunited",
+      "tg": 31226
+    },
+    {
+      "name": "VOIPWX",
+      "source": "hamunited",
+      "tg": 31228
+    },
+    {
+      "name": "UFB New England",
+      "source": "hamunited",
+      "tg": 31230
+    },
+    {
+      "name": "NA Talk Box",
+      "source": "hamunited",
+      "tg": 31290
+    },
+    {
+      "name": "Law Enforcement Officers WorldWide",
+      "source": "hamunited",
+      "tg": 31291
+    },
+    {
+      "name": "International Radio Network",
+      "source": "hamunited",
+      "tg": 31320
+    },
+    {
+      "name": "Secret Squirrel",
+      "source": "hamunited",
+      "tg": 31330
+    },
+    {
+      "name": "South Jersey",
+      "source": "hamunited",
+      "tg": 31341
+    },
+    {
+      "name": "NY-NJ-PA TriState",
+      "source": "hamunited",
+      "tg": 31360
+    },
+    {
+      "name": "85 Ragchew Net",
+      "source": "hamunited",
+      "tg": 31364
+    },
+    {
+      "name": "Monroe County",
+      "source": "hamunited",
+      "tg": 31369
+    },
+    {
+      "name": "USWX ALERT",
+      "source": "hamunited",
+      "tg": 31393
+    },
+    {
+      "name": "Palmetto DMR",
+      "source": "hamunited",
+      "tg": 31451
+    },
+    {
+      "name": "South Carolina WX Alerts",
+      "source": "hamunited",
+      "tg": 31452
+    },
+    {
+      "name": "Phoenix",
+      "source": "hamunited",
+      "tg": 31453
+    },
+    {
+      "name": "Bluffton SC Area Chat",
+      "source": "hamunited",
+      "tg": 31454
+    },
+    {
+      "name": "S.D. Digital",
+      "source": "hamunited",
+      "tg": 31466
+    },
+    {
+      "name": "Tyler Net",
+      "source": "hamunited",
+      "tg": 31470
+    },
+    {
+      "name": "Texas Chat",
+      "source": "hamunited",
+      "tg": 31483
+    },
+    {
+      "name": "Texas - MRN",
+      "source": "hamunited",
+      "tg": 31486
+    },
+    {
+      "name": "Houston Texas",
+      "source": "hamunited",
+      "tg": 31487
+    },
+    {
+      "name": "Texas-DFW",
+      "source": "hamunited",
+      "tg": 31488
+    },
+    {
+      "name": "Scanner Junkies",
+      "source": "hamunited",
+      "tg": 31517
+    },
+    {
+      "name": "DUN Wisconsin",
+      "source": "hamunited",
+      "tg": 31551
+    },
+    {
+      "name": "N. Alabama 650 Group",
+      "source": "hamunited",
+      "tg": 31650
+    },
+    {
+      "name": "America Link",
+      "source": "hamunited",
+      "tg": 31656
+    },
+    {
+      "name": "TGIF-Main",
+      "source": "hamunited",
+      "tg": 31665
+    },
+    {
+      "name": "Starfleet ARG-Terk Talk",
+      "source": "hamunited",
+      "tg": 31701
+    },
+    {
+      "name": "DX-LINK System",
+      "source": "hamunited",
+      "tg": 31777
+    },
+    {
+      "name": "KD2QQV A1 USA NE Regional Connect",
+      "source": "hamunited",
+      "tg": 31823
+    },
+    {
+      "name": "Florida Panhandle",
+      "source": "hamunited",
+      "tg": 31850
+    },
+    {
+      "name": "DC-MD-VA",
+      "source": "hamunited",
+      "tg": 31910
+    },
+    {
+      "name": "Southeast Emergency Network",
+      "source": "hamunited",
+      "tg": 31911
+    },
+    {
+      "name": "US-CT-RI",
+      "source": "hamunited",
+      "tg": 31997
+    },
+    {
+      "name": "DOMINICA-GW",
+      "source": "hamunited",
+      "tg": 32117
+    },
+    {
+      "name": "Dog House",
+      "source": "hamunited",
+      "tg": 36940
+    },
+    {
+      "name": "Dog House",
+      "source": "hamunited",
+      "tg": 39460
+    },
+    {
+      "name": "Southeast Link",
+      "source": "hamunited",
+      "tg": 43389
+    },
+    {
+      "name": "Waffle Group",
+      "source": "hamunited",
+      "tg": 44544
+    },
+    {
+      "name": "Netoholics Network",
+      "source": "hamunited",
+      "tg": 67498
+    },
+    {
+      "name": "HUBNet REM52Hz",
+      "source": "hamunited",
+      "tg": 73237
+    },
+    {
+      "name": "CUMBRIA CQ",
+      "source": "hamunited",
+      "tg": 89134
+    },
+    {
+      "name": "Computer Geeks",
+      "source": "hamunited",
+      "tg": 91997
+    },
+    {
+      "name": "W4NQ Troy, AL",
+      "source": "hamunited",
+      "tg": 310108
+    },
+    {
+      "name": "North Alabama Digital Group",
+      "source": "hamunited",
+      "tg": 310122
+    },
+    {
+      "name": "Somos Latinos USA",
+      "source": "hamunited",
+      "tg": 311311
+    },
+    {
+      "name": "US D-Friends",
+      "source": "hamunited",
+      "tg": 311520
+    },
+    {
+      "name": "SWLA-LINK",
+      "source": "hamunited",
+      "tg": 311995
+    },
+    {
+      "name": "Rougarou",
+      "source": "hamunited",
+      "tg": 312201
+    },
+    {
+      "name": "Dwarn",
+      "source": "hamunited",
+      "tg": 312202
+    },
+    {
+      "name": "Cross Band Campers",
+      "source": "hamunited",
+      "tg": 312203
+    },
+    {
+      "name": "BARG",
+      "source": "hamunited",
+      "tg": 312212
+    },
+    {
+      "name": "KV4S",
+      "source": "hamunited",
+      "tg": 312264
+    },
+    {
+      "name": "Utah High Desert",
+      "source": "hamunited",
+      "tg": 313040
+    },
+    {
+      "name": "Tennesee-TEN",
+      "source": "hamunited",
+      "tg": 314710
+    },
+    {
+      "name": "Utah Ragchew-1",
+      "source": "hamunited",
+      "tg": 314900
+    },
+    {
+      "name": "Utah Ragchew 2",
+      "source": "hamunited",
+      "tg": 314901
+    },
+    {
+      "name": "Empire Connect",
+      "source": "hamunited",
+      "tg": 968054
+    },
+    {
+      "name": "New England Digital",
+      "source": "hamunited",
+      "tg": 3208773
+    }
+  ]
 }

@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 481,
-  "generated": "2026-12-18",
+  "count": 483,
+  "generated": "2026-12-19",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1425,6 +1425,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "dmrbrescia.it"
+    },
+    {
+      "country": "IT",
+      "dashboard": "http://nxdn.iz2qcp.it:8084",
+      "dial": {
+        "host": "nxdn.iz2qcp.it",
+        "kind": "nxdn",
+        "port": 41403
+      },
+      "id": "22228",
+      "license": "CC-BY-4.0",
+      "name": "RF Only",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "IZ2QCP"
     },
     {
       "country": "IT",
@@ -3867,19 +3882,19 @@
     },
     {
       "country": "TR",
-      "dashboard": "https://nxdn.ta2kw.keenetic.pro",
-      "description": "<p>Talkgroup 28677 NXDN YALOVA T&Uuml;RK\u0130YE<br><br>DMR T&Uuml;RK\u0130YE<br><br></p>",
+      "dashboard": "https://xlxylv.ta2kw.keenetic.pro",
+      "description": "<p><strong><br>URFYLV YALOVA T&Uuml;RK\u0130YE<br><br>DMR T&Uuml;RK\u0130YE<br></strong></p>",
       "dial": {
-        "host": "nxdn.ta2kw.keenetic.pro",
+        "host": "xlxylv.ta2kw.keenetic.pro",
         "kind": "nxdn",
         "port": 41400
       },
       "id": "28677",
       "license": "CC-BY-4.0",
-      "name": "NXDN YALOVA T\u00dcRK\u0130YE",
+      "name": "URFYLV",
       "network": "nxdn",
       "source": "dvref",
-      "sponsor": "NXDN YALOVA T\u00dcRK\u0130YE"
+      "sponsor": "DMR T\u00dcRK\u0130YE"
     },
     {
       "country": "TR",
@@ -6300,6 +6315,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "2007 DX GRoup"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://45.33.22.225:4000/",
+      "dial": {
+        "host": "45.33.22.225",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "65123",
+      "license": "CC-BY-4.0",
+      "name": "TEXAS-MRN NXDN",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "Murphy Radio Network (MRN)"
     },
     {
       "country": "IT",

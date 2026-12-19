@@ -671,7 +671,8 @@
             "examples": [
               "xlx",
               "dvref",
-              "dextra"
+              "dextra",
+              "curated"
             ],
             "type": "string"
           },
@@ -801,6 +802,13 @@
             "description": "Display name, as upstream words it.",
             "examples": [
               "235 Alive"
+            ],
+            "type": "string"
+          },
+          "source": {
+            "description": "Which list this row came from: `dvref`, `tgif`, or a network's own list.",
+            "examples": [
+              "dvref"
             ],
             "type": "string"
           },

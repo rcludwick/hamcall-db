@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 198,
-  "generated": "2026-12-18",
+  "count": 199,
+  "generated": "2026-12-19",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -3710,6 +3710,28 @@
       "sponsor": "Mimmo",
       "system": "tg22267",
       "talkgroups": "reflectors/dmr/tg22267/talkgroups.json"
+    },
+    {
+      "dashboard": "https://tgif.network/",
+      "dial": {
+        "host": "tgif.network",
+        "kind": "mmdvm",
+        "port": 62031,
+        "requires": [
+          "dmr_id",
+          "password"
+        ],
+        "system": "tgif",
+        "talkgroups_url": "https://api.tgif.network/dmr/talkgroups/json"
+      },
+      "id": "tgif-server-tgif",
+      "license": "CC-BY-4.0",
+      "name": "TGIF",
+      "network": "dmr",
+      "source": "curated",
+      "sponsor": "TGIF Network",
+      "system": "tgif",
+      "talkgroups": "reflectors/dmr/tgif/talkgroups.json"
     },
     {
       "country": "US",

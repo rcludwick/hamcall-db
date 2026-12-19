@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 532,
-  "generated": "2026-12-18",
+  "count": 533,
+  "generated": "2026-12-19",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -3589,19 +3589,19 @@
     },
     {
       "country": "TR",
-      "dashboard": "https://p25.ta2kw.keenetic.pro",
-      "description": "<p>Talkgroup 28677 P25 YALOVA T&Uuml;RK\u0130YE<br><br>DMR T&Uuml;RK\u0130YE</p>",
+      "dashboard": "https://xlxylv.ta2kw.keenetic.pro",
+      "description": "<p><strong><br>URFYLV YALOVA T&Uuml;RK\u0130YE<br><br>DMR T&Uuml;RK\u0130YE<br></strong></p>",
       "dial": {
-        "host": "p25.ta2kw.keenetic.pro",
+        "host": "xlxylv.ta2kw.keenetic.pro",
         "kind": "p25",
         "port": 41000
       },
       "id": "28677",
       "license": "CC-BY-4.0",
-      "name": "P25 YALOVA T\u00dcRK\u0130YE",
+      "name": "URFYLV",
       "network": "p25",
       "source": "dvref",
-      "sponsor": "P25 YALOVA T\u00dcRK\u0130YE"
+      "sponsor": "DMR T\u00dcRK\u0130YE"
     },
     {
       "country": "TR",
@@ -6913,6 +6913,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "KF7KGN - UHDARC"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://45.33.22.225:4000/",
+      "dial": {
+        "host": "45.33.22.225",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "65123",
+      "license": "CC-BY-4.0",
+      "name": "MRN P25 Reflector",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "Murphy  Radio Network (MRN)"
     },
     {
       "country": "US",

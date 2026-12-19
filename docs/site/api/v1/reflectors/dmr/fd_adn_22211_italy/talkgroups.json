@@ -1,18 +1,4040 @@
 {
   "api_version": "v1",
-  "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
+  "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/ Talkgroup list provided by ADN Systems \u2014 https://adn.systems/",
   "client_refresh_days": 7,
-  "count": 0,
-  "generated": "2026-09-15",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "count": 804,
+  "generated": "2026-12-19",
+  "license": "mixed \u2014 see per-row license and NOTICE",
+  "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
   "network": "dmr",
+  "rights": "hamcall-db's own contributions (schema, selection, derived fields) and all DVRef-sourced rows are CC BY 4.0. Rows from the XLX registry and Pi-Star host files are factual listings whose publishers state no licence; they are redistributed as facts and no rights are granted beyond those the upstream provides.",
   "schema_version": 1,
   "source": {
     "name": "DVRef",
     "url": "https://dvref.com/api/v2/dmr/networks/fd_adn_22211_italy/talkgroups/"
   },
   "system": "fd_adn_22211_italy",
-  "talkgroups": []
+  "talkgroups": [
+    {
+      "name": "Worldwide",
+      "source": "adn",
+      "tg": 91
+    },
+    {
+      "name": "National Greece",
+      "source": "adn",
+      "tg": 202
+    },
+    {
+      "name": "Nederlands",
+      "source": "adn",
+      "tg": 204
+    },
+    {
+      "name": "Belgium-National",
+      "source": "adn",
+      "tg": 206
+    },
+    {
+      "name": "France DMR+",
+      "source": "adn",
+      "tg": 208
+    },
+    {
+      "name": "Monaco",
+      "source": "adn",
+      "tg": 212
+    },
+    {
+      "name": "Principat Andorra - URF213 - ALL MODE",
+      "source": "adn",
+      "tg": 213
+    },
+    {
+      "name": "National Spain",
+      "source": "adn",
+      "tg": 214
+    },
+    {
+      "name": "Hungary",
+      "source": "adn",
+      "tg": 216
+    },
+    {
+      "name": "Bosnia and Herzegovina",
+      "source": "adn",
+      "tg": 218
+    },
+    {
+      "name": "Croatia",
+      "source": "adn",
+      "tg": 219
+    },
+    {
+      "name": "Serbia",
+      "source": "adn",
+      "tg": 220
+    },
+    {
+      "name": "Italy",
+      "source": "adn",
+      "tg": 222
+    },
+    {
+      "name": "Romania",
+      "source": "adn",
+      "tg": 226
+    },
+    {
+      "name": "Switzerland",
+      "source": "adn",
+      "tg": 228
+    },
+    {
+      "name": "Czech Republic",
+      "source": "adn",
+      "tg": 230
+    },
+    {
+      "name": "Slovakia",
+      "source": "adn",
+      "tg": 231
+    },
+    {
+      "name": "Austria",
+      "source": "adn",
+      "tg": 232
+    },
+    {
+      "name": "United Kingdom",
+      "source": "adn",
+      "tg": 234
+    },
+    {
+      "name": "United Kingdom",
+      "source": "adn",
+      "tg": 235
+    },
+    {
+      "name": "Denmark",
+      "source": "adn",
+      "tg": 238
+    },
+    {
+      "name": "Sweden",
+      "source": "adn",
+      "tg": 240
+    },
+    {
+      "name": "Norway",
+      "source": "adn",
+      "tg": 242
+    },
+    {
+      "name": "Finland",
+      "source": "adn",
+      "tg": 244
+    },
+    {
+      "name": "Lithuania",
+      "source": "adn",
+      "tg": 246
+    },
+    {
+      "name": "Latvia",
+      "source": "adn",
+      "tg": 247
+    },
+    {
+      "name": "Estonia",
+      "source": "adn",
+      "tg": 248
+    },
+    {
+      "name": "Russian Federation",
+      "source": "adn",
+      "tg": 250
+    },
+    {
+      "name": "Ukraine",
+      "source": "adn",
+      "tg": 255
+    },
+    {
+      "name": "Belarus",
+      "source": "adn",
+      "tg": 257
+    },
+    {
+      "name": "Moldova",
+      "source": "adn",
+      "tg": 259
+    },
+    {
+      "name": "Poland",
+      "source": "adn",
+      "tg": 260
+    },
+    {
+      "name": "Germany",
+      "source": "adn",
+      "tg": 262
+    },
+    {
+      "name": "Gibraltar",
+      "source": "adn",
+      "tg": 266
+    },
+    {
+      "name": "Portugal Nacional",
+      "source": "adn",
+      "tg": 268
+    },
+    {
+      "name": "Luxembourg",
+      "source": "adn",
+      "tg": 270
+    },
+    {
+      "name": "Ireland",
+      "source": "adn",
+      "tg": 272
+    },
+    {
+      "name": "Iceland",
+      "source": "adn",
+      "tg": 274
+    },
+    {
+      "name": "Albania",
+      "source": "adn",
+      "tg": 276
+    },
+    {
+      "name": "Malta",
+      "source": "adn",
+      "tg": 278
+    },
+    {
+      "name": "Cyprus",
+      "source": "adn",
+      "tg": 280
+    },
+    {
+      "name": "Georgia",
+      "source": "adn",
+      "tg": 282
+    },
+    {
+      "name": "Armenia",
+      "source": "adn",
+      "tg": 283
+    },
+    {
+      "name": "National Bulgaria",
+      "source": "adn",
+      "tg": 284
+    },
+    {
+      "name": "T\u00fcrkiye",
+      "source": "adn",
+      "tg": 286
+    },
+    {
+      "name": "Faroe Islands",
+      "source": "adn",
+      "tg": 288
+    },
+    {
+      "name": "San Marino",
+      "source": "adn",
+      "tg": 292
+    },
+    {
+      "name": "Slovenia",
+      "source": "adn",
+      "tg": 293
+    },
+    {
+      "name": "Republic of North Macedonia",
+      "source": "adn",
+      "tg": 294
+    },
+    {
+      "name": "Liechtenstein",
+      "source": "adn",
+      "tg": 295
+    },
+    {
+      "name": "Montenegro",
+      "source": "adn",
+      "tg": 297
+    },
+    {
+      "name": "Canada",
+      "source": "adn",
+      "tg": 302
+    },
+    {
+      "name": "United States of America",
+      "source": "adn",
+      "tg": 310
+    },
+    {
+      "name": "Guam",
+      "source": "adn",
+      "tg": 311
+    },
+    {
+      "name": "United States of America",
+      "source": "adn",
+      "tg": 316
+    },
+    {
+      "name": "Puerto Rico Net",
+      "source": "adn",
+      "tg": 330
+    },
+    {
+      "name": "United States Virgin Islands",
+      "source": "adn",
+      "tg": 332
+    },
+    {
+      "name": "Mexico Nacional",
+      "source": "adn",
+      "tg": 334
+    },
+    {
+      "name": "Jamaica",
+      "source": "adn",
+      "tg": 338
+    },
+    {
+      "name": "Barbados",
+      "source": "adn",
+      "tg": 342
+    },
+    {
+      "name": "Antigua and Barbuda",
+      "source": "adn",
+      "tg": 344
+    },
+    {
+      "name": "Cayman Islands",
+      "source": "adn",
+      "tg": 346
+    },
+    {
+      "name": "British Virgin Islands",
+      "source": "adn",
+      "tg": 348
+    },
+    {
+      "name": "Bermuda",
+      "source": "adn",
+      "tg": 350
+    },
+    {
+      "name": "Grenada",
+      "source": "adn",
+      "tg": 352
+    },
+    {
+      "name": "Montserrat",
+      "source": "adn",
+      "tg": 354
+    },
+    {
+      "name": "Saint Kitts and Nevis",
+      "source": "adn",
+      "tg": 356
+    },
+    {
+      "name": "Saint Lucia",
+      "source": "adn",
+      "tg": 358
+    },
+    {
+      "name": "Saint Vincent and the Grenadines",
+      "source": "adn",
+      "tg": 360
+    },
+    {
+      "name": "Aruba",
+      "source": "adn",
+      "tg": 363
+    },
+    {
+      "name": "Bahamas",
+      "source": "adn",
+      "tg": 364
+    },
+    {
+      "name": "Anguilla",
+      "source": "adn",
+      "tg": 365
+    },
+    {
+      "name": "Dominica",
+      "source": "adn",
+      "tg": 366
+    },
+    {
+      "name": "Cuba",
+      "source": "adn",
+      "tg": 368
+    },
+    {
+      "name": "Dominican Republic National",
+      "source": "adn",
+      "tg": 370
+    },
+    {
+      "name": "Haiti",
+      "source": "adn",
+      "tg": 372
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "source": "adn",
+      "tg": 374
+    },
+    {
+      "name": "Turks and Caicos Islands",
+      "source": "adn",
+      "tg": 376
+    },
+    {
+      "name": "Azerbaijan",
+      "source": "adn",
+      "tg": 400
+    },
+    {
+      "name": "Kazakhstan",
+      "source": "adn",
+      "tg": 401
+    },
+    {
+      "name": "Bhutan",
+      "source": "adn",
+      "tg": 402
+    },
+    {
+      "name": "India",
+      "source": "adn",
+      "tg": 404
+    },
+    {
+      "name": "Pakistan",
+      "source": "adn",
+      "tg": 410
+    },
+    {
+      "name": "Afghanistan",
+      "source": "adn",
+      "tg": 412
+    },
+    {
+      "name": "Sri Lanka",
+      "source": "adn",
+      "tg": 413
+    },
+    {
+      "name": "Myanmar",
+      "source": "adn",
+      "tg": 414
+    },
+    {
+      "name": "Lebanon",
+      "source": "adn",
+      "tg": 415
+    },
+    {
+      "name": "Jordan",
+      "source": "adn",
+      "tg": 416
+    },
+    {
+      "name": "Syria",
+      "source": "adn",
+      "tg": 417
+    },
+    {
+      "name": "Iraq",
+      "source": "adn",
+      "tg": 418
+    },
+    {
+      "name": "Kuwait",
+      "source": "adn",
+      "tg": 419
+    },
+    {
+      "name": "Saudi Arabia",
+      "source": "adn",
+      "tg": 420
+    },
+    {
+      "name": "Oman",
+      "source": "adn",
+      "tg": 422
+    },
+    {
+      "name": "United Arab Emirates",
+      "source": "adn",
+      "tg": 424
+    },
+    {
+      "name": "Israel",
+      "source": "adn",
+      "tg": 425
+    },
+    {
+      "name": "Bahrain",
+      "source": "adn",
+      "tg": 426
+    },
+    {
+      "name": "Qatar",
+      "source": "adn",
+      "tg": 427
+    },
+    {
+      "name": "Mongolia",
+      "source": "adn",
+      "tg": 428
+    },
+    {
+      "name": "Nepal",
+      "source": "adn",
+      "tg": 429
+    },
+    {
+      "name": "Iran",
+      "source": "adn",
+      "tg": 432
+    },
+    {
+      "name": "Uzbekistan",
+      "source": "adn",
+      "tg": 434
+    },
+    {
+      "name": "Tajikistan",
+      "source": "adn",
+      "tg": 436
+    },
+    {
+      "name": "Kyrgyzstan",
+      "source": "adn",
+      "tg": 437
+    },
+    {
+      "name": "Turkmenistan",
+      "source": "adn",
+      "tg": 438
+    },
+    {
+      "name": "Japan",
+      "source": "adn",
+      "tg": 440
+    },
+    {
+      "name": "South Korea",
+      "source": "adn",
+      "tg": 450
+    },
+    {
+      "name": "Vietnam",
+      "source": "adn",
+      "tg": 452
+    },
+    {
+      "name": "Hong Kong",
+      "source": "adn",
+      "tg": 454
+    },
+    {
+      "name": "Macau",
+      "source": "adn",
+      "tg": 455
+    },
+    {
+      "name": "Cambodia",
+      "source": "adn",
+      "tg": 456
+    },
+    {
+      "name": "Laos",
+      "source": "adn",
+      "tg": 457
+    },
+    {
+      "name": "China",
+      "source": "adn",
+      "tg": 460
+    },
+    {
+      "name": "Taiwan",
+      "source": "adn",
+      "tg": 466
+    },
+    {
+      "name": "Korea North",
+      "source": "adn",
+      "tg": 467
+    },
+    {
+      "name": "Bangladesh",
+      "source": "adn",
+      "tg": 470
+    },
+    {
+      "name": "Maldives",
+      "source": "adn",
+      "tg": 472
+    },
+    {
+      "name": "Malaysia",
+      "source": "adn",
+      "tg": 502
+    },
+    {
+      "name": "Australia",
+      "source": "adn",
+      "tg": 505
+    },
+    {
+      "name": "Indonesia",
+      "source": "adn",
+      "tg": 510
+    },
+    {
+      "name": "East Timor",
+      "source": "adn",
+      "tg": 514
+    },
+    {
+      "name": "Philippines",
+      "source": "adn",
+      "tg": 515
+    },
+    {
+      "name": "Thailand",
+      "source": "adn",
+      "tg": 520
+    },
+    {
+      "name": "Singapore",
+      "source": "adn",
+      "tg": 525
+    },
+    {
+      "name": "Brunei",
+      "source": "adn",
+      "tg": 528
+    },
+    {
+      "name": "New Zealand",
+      "source": "adn",
+      "tg": 530
+    },
+    {
+      "name": "Nauru",
+      "source": "adn",
+      "tg": 536
+    },
+    {
+      "name": "Papua New Guinea",
+      "source": "adn",
+      "tg": 537
+    },
+    {
+      "name": "Tonga",
+      "source": "adn",
+      "tg": 539
+    },
+    {
+      "name": "Solomon Islands",
+      "source": "adn",
+      "tg": 540
+    },
+    {
+      "name": "Vanuatu",
+      "source": "adn",
+      "tg": 541
+    },
+    {
+      "name": "Fiji",
+      "source": "adn",
+      "tg": 542
+    },
+    {
+      "name": "American Samoa",
+      "source": "adn",
+      "tg": 544
+    },
+    {
+      "name": "Kiribati",
+      "source": "adn",
+      "tg": 545
+    },
+    {
+      "name": "Cook Islands",
+      "source": "adn",
+      "tg": 548
+    },
+    {
+      "name": "Samoa",
+      "source": "adn",
+      "tg": 549
+    },
+    {
+      "name": "Micronesia Federated",
+      "source": "adn",
+      "tg": 550
+    },
+    {
+      "name": "Marshall Islands",
+      "source": "adn",
+      "tg": 551
+    },
+    {
+      "name": "Palau",
+      "source": "adn",
+      "tg": 552
+    },
+    {
+      "name": "Tuvalu",
+      "source": "adn",
+      "tg": 553
+    },
+    {
+      "name": "Egypt",
+      "source": "adn",
+      "tg": 602
+    },
+    {
+      "name": "Algeria",
+      "source": "adn",
+      "tg": 603
+    },
+    {
+      "name": "Morocco-National",
+      "source": "adn",
+      "tg": 604
+    },
+    {
+      "name": "Tunisia",
+      "source": "adn",
+      "tg": 605
+    },
+    {
+      "name": "Libya",
+      "source": "adn",
+      "tg": 606
+    },
+    {
+      "name": "Gambia",
+      "source": "adn",
+      "tg": 607
+    },
+    {
+      "name": "Senegal",
+      "source": "adn",
+      "tg": 608
+    },
+    {
+      "name": "Mauritania",
+      "source": "adn",
+      "tg": 609
+    },
+    {
+      "name": "Mali",
+      "source": "adn",
+      "tg": 610
+    },
+    {
+      "name": "Guinea",
+      "source": "adn",
+      "tg": 611
+    },
+    {
+      "name": "Burkina Faso",
+      "source": "adn",
+      "tg": 613
+    },
+    {
+      "name": "Niger",
+      "source": "adn",
+      "tg": 614
+    },
+    {
+      "name": "Togo",
+      "source": "adn",
+      "tg": 615
+    },
+    {
+      "name": "Benin",
+      "source": "adn",
+      "tg": 616
+    },
+    {
+      "name": "Mauritius",
+      "source": "adn",
+      "tg": 617
+    },
+    {
+      "name": "Liberia",
+      "source": "adn",
+      "tg": 618
+    },
+    {
+      "name": "Sierra Leone",
+      "source": "adn",
+      "tg": 619
+    },
+    {
+      "name": "Ghana",
+      "source": "adn",
+      "tg": 620
+    },
+    {
+      "name": "Nigeria",
+      "source": "adn",
+      "tg": 621
+    },
+    {
+      "name": "Chad",
+      "source": "adn",
+      "tg": 622
+    },
+    {
+      "name": "Central African Republic",
+      "source": "adn",
+      "tg": 623
+    },
+    {
+      "name": "Cameroon",
+      "source": "adn",
+      "tg": 624
+    },
+    {
+      "name": "Cape Verde",
+      "source": "adn",
+      "tg": 625
+    },
+    {
+      "name": "Sao Tome and Principe",
+      "source": "adn",
+      "tg": 626
+    },
+    {
+      "name": "Equatorial Guinea",
+      "source": "adn",
+      "tg": 627
+    },
+    {
+      "name": "Gabon",
+      "source": "adn",
+      "tg": 628
+    },
+    {
+      "name": "Angola",
+      "source": "adn",
+      "tg": 631
+    },
+    {
+      "name": "Guinea-Bissau",
+      "source": "adn",
+      "tg": 632
+    },
+    {
+      "name": "Seychelles",
+      "source": "adn",
+      "tg": 633
+    },
+    {
+      "name": "Sudan",
+      "source": "adn",
+      "tg": 634
+    },
+    {
+      "name": "Rwanda",
+      "source": "adn",
+      "tg": 635
+    },
+    {
+      "name": "Ethiopia",
+      "source": "adn",
+      "tg": 636
+    },
+    {
+      "name": "Somalia",
+      "source": "adn",
+      "tg": 637
+    },
+    {
+      "name": "Djibouti",
+      "source": "adn",
+      "tg": 638
+    },
+    {
+      "name": "Kenya",
+      "source": "adn",
+      "tg": 639
+    },
+    {
+      "name": "Tanzania",
+      "source": "adn",
+      "tg": 640
+    },
+    {
+      "name": "Uganda",
+      "source": "adn",
+      "tg": 641
+    },
+    {
+      "name": "Burundi",
+      "source": "adn",
+      "tg": 642
+    },
+    {
+      "name": "Mozambique",
+      "source": "adn",
+      "tg": 643
+    },
+    {
+      "name": "Madagascar",
+      "source": "adn",
+      "tg": 646
+    },
+    {
+      "name": "R\u00e9union island",
+      "source": "adn",
+      "tg": 647
+    },
+    {
+      "name": "Namibia",
+      "source": "adn",
+      "tg": 649
+    },
+    {
+      "name": "Malawi",
+      "source": "adn",
+      "tg": 650
+    },
+    {
+      "name": "Lesotho",
+      "source": "adn",
+      "tg": 651
+    },
+    {
+      "name": "Botswana",
+      "source": "adn",
+      "tg": 652
+    },
+    {
+      "name": "Eswatini",
+      "source": "adn",
+      "tg": 653
+    },
+    {
+      "name": "Comoros",
+      "source": "adn",
+      "tg": 654
+    },
+    {
+      "name": "South Africa",
+      "source": "adn",
+      "tg": 655
+    },
+    {
+      "name": "Eritrea",
+      "source": "adn",
+      "tg": 657
+    },
+    {
+      "name": "Belize",
+      "source": "adn",
+      "tg": 702
+    },
+    {
+      "name": "Guatemala",
+      "source": "adn",
+      "tg": 704
+    },
+    {
+      "name": "El Salvador",
+      "source": "adn",
+      "tg": 706
+    },
+    {
+      "name": "Honduras",
+      "source": "adn",
+      "tg": 708
+    },
+    {
+      "name": "YN-Nacional",
+      "source": "adn",
+      "tg": 710
+    },
+    {
+      "name": "Costa Rica",
+      "source": "adn",
+      "tg": 712
+    },
+    {
+      "name": "Panama",
+      "source": "adn",
+      "tg": 714
+    },
+    {
+      "name": "Peru",
+      "source": "adn",
+      "tg": 716
+    },
+    {
+      "name": "Argentina",
+      "source": "adn",
+      "tg": 722
+    },
+    {
+      "name": "Brasil National",
+      "source": "adn",
+      "tg": 724
+    },
+    {
+      "name": "CHILE - Nacional",
+      "source": "adn",
+      "tg": 730
+    },
+    {
+      "name": "Colombia",
+      "source": "adn",
+      "tg": 732
+    },
+    {
+      "name": "Venezuela",
+      "source": "adn",
+      "tg": 734
+    },
+    {
+      "name": "Bolivia",
+      "source": "adn",
+      "tg": 736
+    },
+    {
+      "name": "Guyana",
+      "source": "adn",
+      "tg": 738
+    },
+    {
+      "name": "Ecuador",
+      "source": "adn",
+      "tg": 740
+    },
+    {
+      "name": "Paraguay",
+      "source": "adn",
+      "tg": 744
+    },
+    {
+      "name": "Suriname",
+      "source": "adn",
+      "tg": 746
+    },
+    {
+      "name": "Uruguay",
+      "source": "adn",
+      "tg": 748
+    },
+    {
+      "name": "JOTA/JOTI",
+      "source": "adn",
+      "tg": 907
+    },
+    {
+      "name": "Francophonie",
+      "source": "adn",
+      "tg": 937
+    },
+    {
+      "name": "POTA",
+      "source": "adn",
+      "tg": 970
+    },
+    {
+      "name": "SOTA",
+      "source": "adn",
+      "tg": 973
+    },
+    {
+      "name": "Central Greece",
+      "source": "adn",
+      "tg": 2021
+    },
+    {
+      "name": "Central & West Macedonia",
+      "source": "adn",
+      "tg": 2022
+    },
+    {
+      "name": "Peloponnese",
+      "source": "adn",
+      "tg": 2023
+    },
+    {
+      "name": "Thessaly",
+      "source": "adn",
+      "tg": 2024
+    },
+    {
+      "name": "Dodecanese Islands",
+      "source": "adn",
+      "tg": 2025
+    },
+    {
+      "name": "Epirus",
+      "source": "adn",
+      "tg": 2026
+    },
+    {
+      "name": "Thrace and East Macedonia",
+      "source": "adn",
+      "tg": 2027
+    },
+    {
+      "name": "All Greek islands",
+      "source": "adn",
+      "tg": 2028
+    },
+    {
+      "name": "Crete",
+      "source": "adn",
+      "tg": 2029
+    },
+    {
+      "name": "Belgium-Vlaanderen",
+      "source": "adn",
+      "tg": 2061
+    },
+    {
+      "name": "Belgium-Wallonie",
+      "source": "adn",
+      "tg": 2062
+    },
+    {
+      "name": "Belgium-East",
+      "source": "adn",
+      "tg": 2063
+    },
+    {
+      "name": "Belgium-On Demand",
+      "source": "adn",
+      "tg": 2064
+    },
+    {
+      "name": "Belgium-On Demand",
+      "source": "adn",
+      "tg": 2065
+    },
+    {
+      "name": "Belgium-On Demand",
+      "source": "adn",
+      "tg": 2066
+    },
+    {
+      "name": "Belgium-On Demand",
+      "source": "adn",
+      "tg": 2067
+    },
+    {
+      "name": "Belgium-On Demand",
+      "source": "adn",
+      "tg": 2068
+    },
+    {
+      "name": "Belgium-On Demand",
+      "source": "adn",
+      "tg": 2069
+    },
+    {
+      "name": "France Urgence",
+      "source": "adn",
+      "tg": 2080
+    },
+    {
+      "name": "France - Ile de France",
+      "source": "adn",
+      "tg": 2081
+    },
+    {
+      "name": "France Sud-Est",
+      "source": "adn",
+      "tg": 2082
+    },
+    {
+      "name": "France Nord-Est",
+      "source": "adn",
+      "tg": 2083
+    },
+    {
+      "name": "France Est",
+      "source": "adn",
+      "tg": 2084
+    },
+    {
+      "name": "France Sud-Ouest",
+      "source": "adn",
+      "tg": 2085
+    },
+    {
+      "name": "TG Technique National",
+      "source": "adn",
+      "tg": 2087
+    },
+    {
+      "name": "French Overseas Islands",
+      "source": "adn",
+      "tg": 2089
+    },
+    {
+      "name": "ZONE 1 EA",
+      "source": "adn",
+      "tg": 2141
+    },
+    {
+      "name": "ZONE 2 EA",
+      "source": "adn",
+      "tg": 2142
+    },
+    {
+      "name": "ZONE 3 EA",
+      "source": "adn",
+      "tg": 2143
+    },
+    {
+      "name": "ZONE 4 EA",
+      "source": "adn",
+      "tg": 2144
+    },
+    {
+      "name": "ZONE 5 EA",
+      "source": "adn",
+      "tg": 2145
+    },
+    {
+      "name": "ZONE 6 EA",
+      "source": "adn",
+      "tg": 2146
+    },
+    {
+      "name": "ZONE 7 EA",
+      "source": "adn",
+      "tg": 2147
+    },
+    {
+      "name": "ZONE 8 EA",
+      "source": "adn",
+      "tg": 2148
+    },
+    {
+      "name": "ZONE 9 EA",
+      "source": "adn",
+      "tg": 2149
+    },
+    {
+      "name": "Romania District YO2",
+      "source": "adn",
+      "tg": 2262
+    },
+    {
+      "name": "Romania District YO3",
+      "source": "adn",
+      "tg": 2263
+    },
+    {
+      "name": "Romania District YO4",
+      "source": "adn",
+      "tg": 2264
+    },
+    {
+      "name": "Romania District YO5",
+      "source": "adn",
+      "tg": 2265
+    },
+    {
+      "name": "Romania District YO6",
+      "source": "adn",
+      "tg": 2266
+    },
+    {
+      "name": "Romania District YO7",
+      "source": "adn",
+      "tg": 2267
+    },
+    {
+      "name": "Romania District YO8",
+      "source": "adn",
+      "tg": 2268
+    },
+    {
+      "name": "Swiss German",
+      "source": "adn",
+      "tg": 2280
+    },
+    {
+      "name": "Suisse Romande",
+      "source": "adn",
+      "tg": 2281
+    },
+    {
+      "name": "Valais",
+      "source": "adn",
+      "tg": 2282
+    },
+    {
+      "name": "Bern Capital",
+      "source": "adn",
+      "tg": 2283
+    },
+    {
+      "name": "Basilea",
+      "source": "adn",
+      "tg": 2284
+    },
+    {
+      "name": "Argovia / Swiss central",
+      "source": "adn",
+      "tg": 2285
+    },
+    {
+      "name": "Ticino",
+      "source": "adn",
+      "tg": 2286
+    },
+    {
+      "name": "Grigioni",
+      "source": "adn",
+      "tg": 2287
+    },
+    {
+      "name": "Zurich",
+      "source": "adn",
+      "tg": 2288
+    },
+    {
+      "name": "Oriental Swiss",
+      "source": "adn",
+      "tg": 2289
+    },
+    {
+      "name": "Regional SP1",
+      "source": "adn",
+      "tg": 2601
+    },
+    {
+      "name": "Regional SP2",
+      "source": "adn",
+      "tg": 2602
+    },
+    {
+      "name": "Regional SP3",
+      "source": "adn",
+      "tg": 2603
+    },
+    {
+      "name": "Regional SP4",
+      "source": "adn",
+      "tg": 2604
+    },
+    {
+      "name": "Regional SP5",
+      "source": "adn",
+      "tg": 2605
+    },
+    {
+      "name": "Regional SP6",
+      "source": "adn",
+      "tg": 2606
+    },
+    {
+      "name": "Regional SP7",
+      "source": "adn",
+      "tg": 2607
+    },
+    {
+      "name": "Regional SP8",
+      "source": "adn",
+      "tg": 2608
+    },
+    {
+      "name": "Regional SP9",
+      "source": "adn",
+      "tg": 2609
+    },
+    {
+      "name": "Sachsen-Anhalt/Mecklenburg-Vorpommern",
+      "source": "adn",
+      "tg": 2620
+    },
+    {
+      "name": "Berlin/Brandenburg",
+      "source": "adn",
+      "tg": 2621
+    },
+    {
+      "name": "Hamburg/Schleswig-Holstein",
+      "source": "adn",
+      "tg": 2622
+    },
+    {
+      "name": "Niedersachsen/Bremen",
+      "source": "adn",
+      "tg": 2623
+    },
+    {
+      "name": "Nordrhein-Westfalen",
+      "source": "adn",
+      "tg": 2624
+    },
+    {
+      "name": "Rheinland-Pfalz/Saarland",
+      "source": "adn",
+      "tg": 2625
+    },
+    {
+      "name": "Hessen",
+      "source": "adn",
+      "tg": 2626
+    },
+    {
+      "name": "Baden-Wuerttemberg",
+      "source": "adn",
+      "tg": 2627
+    },
+    {
+      "name": "Bayern",
+      "source": "adn",
+      "tg": 2628
+    },
+    {
+      "name": "Sachsen/Thueringen",
+      "source": "adn",
+      "tg": 2629
+    },
+    {
+      "name": "Portugal Norte",
+      "source": "adn",
+      "tg": 2681
+    },
+    {
+      "name": "Portugal Centro",
+      "source": "adn",
+      "tg": 2682
+    },
+    {
+      "name": "Portugal Capital",
+      "source": "adn",
+      "tg": 2683
+    },
+    {
+      "name": "Portugal Alentejo",
+      "source": "adn",
+      "tg": 2684
+    },
+    {
+      "name": "Portugal Algarve",
+      "source": "adn",
+      "tg": 2685
+    },
+    {
+      "name": "Azores Is.",
+      "source": "adn",
+      "tg": 2686
+    },
+    {
+      "name": "Madeira Is.",
+      "source": "adn",
+      "tg": 2687
+    },
+    {
+      "name": "Echolink \u2022 ETRLINK",
+      "source": "adn",
+      "tg": 2688
+    },
+    {
+      "name": "AllStarLink Azores",
+      "source": "adn",
+      "tg": 2689
+    },
+    {
+      "name": "Sofia Region",
+      "source": "adn",
+      "tg": 2842
+    },
+    {
+      "name": "Plovdiv Region",
+      "source": "adn",
+      "tg": 2843
+    },
+    {
+      "name": "Haskovo Region",
+      "source": "adn",
+      "tg": 2847
+    },
+    {
+      "name": "Varna Region",
+      "source": "adn",
+      "tg": 2849
+    },
+    {
+      "name": "USA Nationwide",
+      "source": "adn",
+      "tg": 3100
+    },
+    {
+      "name": "Alabama",
+      "source": "adn",
+      "tg": 3101
+    },
+    {
+      "name": "Alaska",
+      "source": "adn",
+      "tg": 3102
+    },
+    {
+      "name": "Arizona",
+      "source": "adn",
+      "tg": 3104
+    },
+    {
+      "name": "Arkansas",
+      "source": "adn",
+      "tg": 3105
+    },
+    {
+      "name": "California",
+      "source": "adn",
+      "tg": 3106
+    },
+    {
+      "name": "Colorado",
+      "source": "adn",
+      "tg": 3108
+    },
+    {
+      "name": "Connecticut",
+      "source": "adn",
+      "tg": 3109
+    },
+    {
+      "name": "Delaware",
+      "source": "adn",
+      "tg": 3110
+    },
+    {
+      "name": "District of Columbia",
+      "source": "adn",
+      "tg": 3111
+    },
+    {
+      "name": "Florida",
+      "source": "adn",
+      "tg": 3112
+    },
+    {
+      "name": "Georgia",
+      "source": "adn",
+      "tg": 3113
+    },
+    {
+      "name": "Hawai",
+      "source": "adn",
+      "tg": 3115
+    },
+    {
+      "name": "Idaho",
+      "source": "adn",
+      "tg": 3116
+    },
+    {
+      "name": "Illinois",
+      "source": "adn",
+      "tg": 3117
+    },
+    {
+      "name": "Indiana",
+      "source": "adn",
+      "tg": 3118
+    },
+    {
+      "name": "Iowa",
+      "source": "adn",
+      "tg": 3119
+    },
+    {
+      "name": "Kansas",
+      "source": "adn",
+      "tg": 3120
+    },
+    {
+      "name": "Kentucky",
+      "source": "adn",
+      "tg": 3121
+    },
+    {
+      "name": "Louisiana",
+      "source": "adn",
+      "tg": 3122
+    },
+    {
+      "name": "Maine",
+      "source": "adn",
+      "tg": 3123
+    },
+    {
+      "name": "Maryland",
+      "source": "adn",
+      "tg": 3124
+    },
+    {
+      "name": "Massachusetts",
+      "source": "adn",
+      "tg": 3125
+    },
+    {
+      "name": "Michigan",
+      "source": "adn",
+      "tg": 3126
+    },
+    {
+      "name": "Minnesota",
+      "source": "adn",
+      "tg": 3127
+    },
+    {
+      "name": "Mississippi",
+      "source": "adn",
+      "tg": 3128
+    },
+    {
+      "name": "Missouri",
+      "source": "adn",
+      "tg": 3129
+    },
+    {
+      "name": "Montana",
+      "source": "adn",
+      "tg": 3130
+    },
+    {
+      "name": "Nebraska",
+      "source": "adn",
+      "tg": 3131
+    },
+    {
+      "name": "Nevada",
+      "source": "adn",
+      "tg": 3132
+    },
+    {
+      "name": "New Hampshire",
+      "source": "adn",
+      "tg": 3133
+    },
+    {
+      "name": "New Jersey",
+      "source": "adn",
+      "tg": 3134
+    },
+    {
+      "name": "New Mexico",
+      "source": "adn",
+      "tg": 3135
+    },
+    {
+      "name": "New York",
+      "source": "adn",
+      "tg": 3136
+    },
+    {
+      "name": "North Carolina",
+      "source": "adn",
+      "tg": 3137
+    },
+    {
+      "name": "North Dakota",
+      "source": "adn",
+      "tg": 3138
+    },
+    {
+      "name": "Oklahoma",
+      "source": "adn",
+      "tg": 3140
+    },
+    {
+      "name": "Oregon",
+      "source": "adn",
+      "tg": 3141
+    },
+    {
+      "name": "Pennsylvania",
+      "source": "adn",
+      "tg": 3142
+    },
+    {
+      "name": "Puerto Rico",
+      "source": "adn",
+      "tg": 3143
+    },
+    {
+      "name": "Rhode Island",
+      "source": "adn",
+      "tg": 3144
+    },
+    {
+      "name": "South Carolina",
+      "source": "adn",
+      "tg": 3145
+    },
+    {
+      "name": "South Dakota",
+      "source": "adn",
+      "tg": 3146
+    },
+    {
+      "name": "Tennessee",
+      "source": "adn",
+      "tg": 3147
+    },
+    {
+      "name": "Texas",
+      "source": "adn",
+      "tg": 3148
+    },
+    {
+      "name": "Utah",
+      "source": "adn",
+      "tg": 3149
+    },
+    {
+      "name": "Vermont",
+      "source": "adn",
+      "tg": 3150
+    },
+    {
+      "name": "Virginia",
+      "source": "adn",
+      "tg": 3151
+    },
+    {
+      "name": "Virgin Islands",
+      "source": "adn",
+      "tg": 3152
+    },
+    {
+      "name": "Washington",
+      "source": "adn",
+      "tg": 3153
+    },
+    {
+      "name": "West Virginia",
+      "source": "adn",
+      "tg": 3154
+    },
+    {
+      "name": "Wisconsin",
+      "source": "adn",
+      "tg": 3155
+    },
+    {
+      "name": "Wyoming",
+      "source": "adn",
+      "tg": 3156
+    },
+    {
+      "name": "KO4SJB AllStarLink",
+      "source": "adn",
+      "tg": 3158
+    },
+    {
+      "name": "KO4SJB Allstar Bridge 63205",
+      "source": "adn",
+      "tg": 3159
+    },
+    {
+      "name": "DMR Friends - English/Spanish Multisystem - Technical & Learning",
+      "source": "adn",
+      "tg": 3165
+    },
+    {
+      "name": "ADN Systems Chat",
+      "source": "adn",
+      "tg": 3167
+    },
+    {
+      "name": "Hispanos Network",
+      "source": "adn",
+      "tg": 3300
+    },
+    {
+      "name": "Bacalao Net",
+      "source": "adn",
+      "tg": 3306
+    },
+    {
+      "name": "Cross Connect",
+      "source": "adn",
+      "tg": 3340
+    },
+    {
+      "name": "XE1 Zone",
+      "source": "adn",
+      "tg": 3341
+    },
+    {
+      "name": "XE2 Zone",
+      "source": "adn",
+      "tg": 3342
+    },
+    {
+      "name": "XE3 Zone",
+      "source": "adn",
+      "tg": 3343
+    },
+    {
+      "name": "El Kiosko",
+      "source": "adn",
+      "tg": 3700
+    },
+    {
+      "name": "DR Zone 1",
+      "source": "adn",
+      "tg": 3701
+    },
+    {
+      "name": "DR Zone 2",
+      "source": "adn",
+      "tg": 3702
+    },
+    {
+      "name": "DR Zone 3",
+      "source": "adn",
+      "tg": 3703
+    },
+    {
+      "name": "DR Zone 4",
+      "source": "adn",
+      "tg": 3704
+    },
+    {
+      "name": "DR Zone 5",
+      "source": "adn",
+      "tg": 3705
+    },
+    {
+      "name": "Es Kiosko",
+      "source": "adn",
+      "tg": 3706
+    },
+    {
+      "name": "DR Zone 7",
+      "source": "adn",
+      "tg": 3707
+    },
+    {
+      "name": "DR Zone 8",
+      "source": "adn",
+      "tg": 3708
+    },
+    {
+      "name": "Palestine",
+      "source": "adn",
+      "tg": 4251
+    },
+    {
+      "name": "Reserved",
+      "source": "adn",
+      "tg": 5201
+    },
+    {
+      "name": "CHAT 2- ASL2462 - AllStar Bridge",
+      "source": "adn",
+      "tg": 5202
+    },
+    {
+      "name": "Andaman sea quake Alert Surveillance radius 1200km. from Lat7.86664Long98.27361",
+      "source": "adn",
+      "tg": 5203
+    },
+    {
+      "name": "Weather Imformation",
+      "source": "adn",
+      "tg": 5204
+    },
+    {
+      "name": "Interpreter ENTH",
+      "source": "adn",
+      "tg": 5205
+    },
+    {
+      "name": "Cross Mode DMR ANALOGUE",
+      "source": "adn",
+      "tg": 6041
+    },
+    {
+      "name": "GREMSAL",
+      "source": "adn",
+      "tg": 7065
+    },
+    {
+      "name": "GREMHR",
+      "source": "adn",
+      "tg": 7085
+    },
+    {
+      "name": "Zona YN2",
+      "source": "adn",
+      "tg": 7102
+    },
+    {
+      "name": "Zona YN3",
+      "source": "adn",
+      "tg": 7103
+    },
+    {
+      "name": "Zona YN4",
+      "source": "adn",
+      "tg": 7104
+    },
+    {
+      "name": "C4FM-XLX436-B",
+      "source": "adn",
+      "tg": 7105
+    },
+    {
+      "name": "GREMCRC",
+      "source": "adn",
+      "tg": 7125
+    },
+    {
+      "name": "Chiriqui Link Panam\u00e1",
+      "source": "adn",
+      "tg": 7144
+    },
+    {
+      "name": "GREMPA",
+      "source": "adn",
+      "tg": 7145
+    },
+    {
+      "name": "UPRA",
+      "source": "adn",
+      "tg": 7146
+    },
+    {
+      "name": "Grupo Digital C4FM Panam\u00e1",
+      "source": "adn",
+      "tg": 7147
+    },
+    {
+      "name": "Radio Club Panama",
+      "source": "adn",
+      "tg": 7148
+    },
+    {
+      "name": "LIRAZO",
+      "source": "adn",
+      "tg": 7149
+    },
+    {
+      "name": "Red Multiprotocolo Delta Victor",
+      "source": "adn",
+      "tg": 7220
+    },
+    {
+      "name": "Conferencia N\u00e1utica",
+      "source": "adn",
+      "tg": 7224
+    },
+    {
+      "name": "GADTM",
+      "source": "adn",
+      "tg": 7229
+    },
+    {
+      "name": "Refletores P25 / NXDN",
+      "source": "adn",
+      "tg": 7240
+    },
+    {
+      "name": "Norte",
+      "source": "adn",
+      "tg": 7241
+    },
+    {
+      "name": "Nordeste",
+      "source": "adn",
+      "tg": 7242
+    },
+    {
+      "name": "Centro-Oeste",
+      "source": "adn",
+      "tg": 7243
+    },
+    {
+      "name": "Sudeste",
+      "source": "adn",
+      "tg": 7244
+    },
+    {
+      "name": "Sul",
+      "source": "adn",
+      "tg": 7245
+    },
+    {
+      "name": "CE0 Zona0 Chile Insular",
+      "source": "adn",
+      "tg": 7300
+    },
+    {
+      "name": "CE1 Zona1 Arica - Atacama",
+      "source": "adn",
+      "tg": 7301
+    },
+    {
+      "name": "CE2 Zona2 Coquimbo -Valparaiso",
+      "source": "adn",
+      "tg": 7302
+    },
+    {
+      "name": "CE3 Zona3 Metropolitana",
+      "source": "adn",
+      "tg": 7303
+    },
+    {
+      "name": "CE4 Zona4 O'Higgins - \u00d1uble",
+      "source": "adn",
+      "tg": 7304
+    },
+    {
+      "name": "CE5 Zona5 BioBio",
+      "source": "adn",
+      "tg": 7305
+    },
+    {
+      "name": "CE6 Zona6 Araucania y Los Rios",
+      "source": "adn",
+      "tg": 7306
+    },
+    {
+      "name": "CE7 Zona7 Los Lagos - Aysen",
+      "source": "adn",
+      "tg": 7307
+    },
+    {
+      "name": "CE8 Zona8 Magallanes",
+      "source": "adn",
+      "tg": 7308
+    },
+    {
+      "name": "CE9 Zona9 U.Esperanza - Antartica",
+      "source": "adn",
+      "tg": 7309
+    },
+    {
+      "name": "Colombia - TAC Zona 0",
+      "source": "adn",
+      "tg": 7320
+    },
+    {
+      "name": "Colombia - TAC Zona 1",
+      "source": "adn",
+      "tg": 7321
+    },
+    {
+      "name": "Colombia - TAC Zona 2",
+      "source": "adn",
+      "tg": 7322
+    },
+    {
+      "name": "Colombia - TAC Zona 3",
+      "source": "adn",
+      "tg": 7323
+    },
+    {
+      "name": "Colombia - TAC Zona 4",
+      "source": "adn",
+      "tg": 7324
+    },
+    {
+      "name": "Colombia - TAC Zona 5",
+      "source": "adn",
+      "tg": 7325
+    },
+    {
+      "name": "Colombia - TAC Zona 6",
+      "source": "adn",
+      "tg": 7326
+    },
+    {
+      "name": "Colombia - TAC Zona 7",
+      "source": "adn",
+      "tg": 7327
+    },
+    {
+      "name": "Colombia - TAC Zona 8",
+      "source": "adn",
+      "tg": 7328
+    },
+    {
+      "name": "Colombia - TAC Zona 9",
+      "source": "adn",
+      "tg": 7329
+    },
+    {
+      "name": "(YV1) Zona 1",
+      "source": "adn",
+      "tg": 7341
+    },
+    {
+      "name": "(YV3) Zona 2",
+      "source": "adn",
+      "tg": 7342
+    },
+    {
+      "name": "(YV3) Zona 3",
+      "source": "adn",
+      "tg": 7343
+    },
+    {
+      "name": "(YV4) Zona 4",
+      "source": "adn",
+      "tg": 7344
+    },
+    {
+      "name": "(YV5) Zona 5",
+      "source": "adn",
+      "tg": 7345
+    },
+    {
+      "name": "(YV6) Zona 6",
+      "source": "adn",
+      "tg": 7346
+    },
+    {
+      "name": "(YV7) Zona 7",
+      "source": "adn",
+      "tg": 7347
+    },
+    {
+      "name": "(YV8) Zona 8",
+      "source": "adn",
+      "tg": 7348
+    },
+    {
+      "name": "(YV9) Zona 9",
+      "source": "adn",
+      "tg": 7349
+    },
+    {
+      "name": "Ecuador HC3 Loja",
+      "source": "adn",
+      "tg": 7401
+    },
+    {
+      "name": "RADE ECUADOR",
+      "source": "adn",
+      "tg": 7406
+    },
+    {
+      "name": "JOTA/JOTI",
+      "source": "adn",
+      "tg": 9071
+    },
+    {
+      "name": "JOTA/JOTI",
+      "source": "adn",
+      "tg": 9072
+    },
+    {
+      "name": "JOTA/JOTI - Escuteiros Lus\u00f3fonos",
+      "source": "adn",
+      "tg": 9075
+    },
+    {
+      "name": "*ARCA*",
+      "source": "adn",
+      "tg": 9140
+    },
+    {
+      "name": "ECHO",
+      "source": "adn",
+      "tg": 9990
+    },
+    {
+      "name": "Hellenic Chat",
+      "source": "adn",
+      "tg": 20210
+    },
+    {
+      "name": "Digital Hub GR",
+      "source": "adn",
+      "tg": 20215
+    },
+    {
+      "name": "HamTech GR",
+      "source": "adn",
+      "tg": 20217
+    },
+    {
+      "name": "ASL Node 51830",
+      "source": "adn",
+      "tg": 20218
+    },
+    {
+      "name": "Hellas-Node _YSF-ID17810",
+      "source": "adn",
+      "tg": 20220
+    },
+    {
+      "name": "Central & West Macedonia 1",
+      "source": "adn",
+      "tg": 20221
+    },
+    {
+      "name": "Hellas-Node _ASL 58931NXDNP25",
+      "source": "adn",
+      "tg": 20222
+    },
+    {
+      "name": "Hellas-Node_M17-222",
+      "source": "adn",
+      "tg": 20228
+    },
+    {
+      "name": "Cyprus YSF",
+      "source": "adn",
+      "tg": 20280
+    },
+    {
+      "name": "DMRBot AI",
+      "source": "adn",
+      "tg": 20299
+    },
+    {
+      "name": "Belgium-Multi Protocols",
+      "source": "adn",
+      "tg": 20600
+    },
+    {
+      "name": "Belgium-Namur",
+      "source": "adn",
+      "tg": 20601
+    },
+    {
+      "name": "Belgium-Luxembourg",
+      "source": "adn",
+      "tg": 20602
+    },
+    {
+      "name": "Belgium-Hainaut",
+      "source": "adn",
+      "tg": 20603
+    },
+    {
+      "name": "Belgium-Brussels",
+      "source": "adn",
+      "tg": 20604
+    },
+    {
+      "name": "Belgium-Brabant Wallon",
+      "source": "adn",
+      "tg": 20605
+    },
+    {
+      "name": "Belgium-Vlaams Brabant",
+      "source": "adn",
+      "tg": 20606
+    },
+    {
+      "name": "Belgium-Limburg",
+      "source": "adn",
+      "tg": 20607
+    },
+    {
+      "name": "Belgium-Antwerpen",
+      "source": "adn",
+      "tg": 20608
+    },
+    {
+      "name": "Belgium-Oost-Vlaanderen",
+      "source": "adn",
+      "tg": 20609
+    },
+    {
+      "name": "Belgium-West-Vlaanderen",
+      "source": "adn",
+      "tg": 20610
+    },
+    {
+      "name": "Belgium-Waasland",
+      "source": "adn",
+      "tg": 20612
+    },
+    {
+      "name": "Belgium-XLX210 P",
+      "source": "adn",
+      "tg": 20613
+    },
+    {
+      "name": "Belgium-Reserved",
+      "source": "adn",
+      "tg": 20617
+    },
+    {
+      "name": "Belgium-ASL509411-YSFBelgium #99",
+      "source": "adn",
+      "tg": 20618
+    },
+    {
+      "name": "Belgium DMR-YSF Bot #90",
+      "source": "adn",
+      "tg": 20690
+    },
+    {
+      "name": "Belgium-Francophonie",
+      "source": "adn",
+      "tg": 20698
+    },
+    {
+      "name": "YSF France",
+      "source": "adn",
+      "tg": 20800
+    },
+    {
+      "name": "Corse",
+      "source": "adn",
+      "tg": 20820
+    },
+    {
+      "name": "Is\u00e8re",
+      "source": "adn",
+      "tg": 20838
+    },
+    {
+      "name": "Loir-et-Cher",
+      "source": "adn",
+      "tg": 20841
+    },
+    {
+      "name": "Loire-Atlanique",
+      "source": "adn",
+      "tg": 20844
+    },
+    {
+      "name": "Linux French Group YSF Gateway",
+      "source": "adn",
+      "tg": 20859
+    },
+    {
+      "name": "Pas-de-Calais",
+      "source": "adn",
+      "tg": 20862
+    },
+    {
+      "name": "Lyon Metropole",
+      "source": "adn",
+      "tg": 20869
+    },
+    {
+      "name": "Pays de la Loire",
+      "source": "adn",
+      "tg": 20872
+    },
+    {
+      "name": "Paris Capitale",
+      "source": "adn",
+      "tg": 20875
+    },
+    {
+      "name": "Seine-Maritime",
+      "source": "adn",
+      "tg": 20876
+    },
+    {
+      "name": "Yvelines",
+      "source": "adn",
+      "tg": 20878
+    },
+    {
+      "name": "Limousin",
+      "source": "adn",
+      "tg": 20887
+    },
+    {
+      "name": "Hauts-de-Seine",
+      "source": "adn",
+      "tg": 20892
+    },
+    {
+      "name": "Reseau ARA Auv. Rhone-Alpes",
+      "source": "adn",
+      "tg": 20898
+    },
+    {
+      "name": "France Multi-Protocoles",
+      "source": "adn",
+      "tg": 20899
+    },
+    {
+      "name": "G.A.R.D.E - Grupo Actividades Radio Digital Espa\u00f1a",
+      "source": "adn",
+      "tg": 21408
+    },
+    {
+      "name": "URE SEC.COMARCAL S.FERNANDO CADIZ",
+      "source": "adn",
+      "tg": 21411
+    },
+    {
+      "name": "Vallatell\u00f3n",
+      "source": "adn",
+      "tg": 21412
+    },
+    {
+      "name": "CC.AA. MADRID",
+      "source": "adn",
+      "tg": 21428
+    },
+    {
+      "name": "EA8RCB Amigos Radio Aldea",
+      "source": "adn",
+      "tg": 21435
+    },
+    {
+      "name": "U.R.S (Union Radioaficionados Sevilla)",
+      "source": "adn",
+      "tg": 21441
+    },
+    {
+      "name": "CERT-SPAIN",
+      "source": "adn",
+      "tg": 21460
+    },
+    {
+      "name": "Radioenlaces HAM",
+      "source": "adn",
+      "tg": 21462
+    },
+    {
+      "name": "GaliciaON",
+      "source": "adn",
+      "tg": 21463
+    },
+    {
+      "name": "Radiolinks",
+      "source": "adn",
+      "tg": 21464
+    },
+    {
+      "name": "ADER",
+      "source": "adn",
+      "tg": 21465
+    },
+    {
+      "name": "EL TALLER - Badalona (Barna)",
+      "source": "adn",
+      "tg": 21466
+    },
+    {
+      "name": "RADIO LA PANDILLA, BCN-SPAIN",
+      "source": "adn",
+      "tg": 21469
+    },
+    {
+      "name": "RADIO MONTA\u00d1A PIRINEOS",
+      "source": "adn",
+      "tg": 21470
+    },
+    {
+      "name": "CAMINO DE SANTIAGO",
+      "source": "adn",
+      "tg": 21471
+    },
+    {
+      "name": "Net Start",
+      "source": "adn",
+      "tg": 21472
+    },
+    {
+      "name": "NAVARLIK RADIO EMERGENCIAS NAVARRA",
+      "source": "adn",
+      "tg": 21475
+    },
+    {
+      "name": "RADIOENLACES CHARLI SIERRA 26",
+      "source": "adn",
+      "tg": 21477
+    },
+    {
+      "name": "ChatGPT ADN Systems EA",
+      "source": "adn",
+      "tg": 21490
+    },
+    {
+      "name": "Mike Delta Victor DX Group",
+      "source": "adn",
+      "tg": 21492
+    },
+    {
+      "name": "Radioaficionados ARAGON",
+      "source": "adn",
+      "tg": 21499
+    },
+    {
+      "name": "Lazio",
+      "source": "adn",
+      "tg": 22201
+    },
+    {
+      "name": "Sardegna",
+      "source": "adn",
+      "tg": 22202
+    },
+    {
+      "name": "Umbria",
+      "source": "adn",
+      "tg": 22203
+    },
+    {
+      "name": "Digital Network",
+      "source": "adn",
+      "tg": 22208
+    },
+    {
+      "name": "Liguria",
+      "source": "adn",
+      "tg": 22211
+    },
+    {
+      "name": "Piemonte",
+      "source": "adn",
+      "tg": 22212
+    },
+    {
+      "name": "Valle D'Aosta",
+      "source": "adn",
+      "tg": 22213
+    },
+    {
+      "name": "Multi Protocollo",
+      "source": "adn",
+      "tg": 22214
+    },
+    {
+      "name": "Multi Protocollo",
+      "source": "adn",
+      "tg": 22215
+    },
+    {
+      "name": "Multi Protocollo",
+      "source": "adn",
+      "tg": 22216
+    },
+    {
+      "name": "Multi Protocollo",
+      "source": "adn",
+      "tg": 22217
+    },
+    {
+      "name": "Multi Protocollo",
+      "source": "adn",
+      "tg": 22218
+    },
+    {
+      "name": "ItalyNet Conf Echolink",
+      "source": "adn",
+      "tg": 22220
+    },
+    {
+      "name": "Lombardia",
+      "source": "adn",
+      "tg": 22221
+    },
+    {
+      "name": "Friuli Venezia Giulia",
+      "source": "adn",
+      "tg": 22231
+    },
+    {
+      "name": "Trentino-Alto Adige",
+      "source": "adn",
+      "tg": 22232
+    },
+    {
+      "name": "Veneto",
+      "source": "adn",
+      "tg": 22233
+    },
+    {
+      "name": "Emilia Romagna",
+      "source": "adn",
+      "tg": 22241
+    },
+    {
+      "name": "Toscana",
+      "source": "adn",
+      "tg": 22251
+    },
+    {
+      "name": "Abruzzo",
+      "source": "adn",
+      "tg": 22261
+    },
+    {
+      "name": "Marche",
+      "source": "adn",
+      "tg": 22262
+    },
+    {
+      "name": "Abruzzo Radio",
+      "source": "adn",
+      "tg": 22266
+    },
+    {
+      "name": "TG Roseto",
+      "source": "adn",
+      "tg": 22267
+    },
+    {
+      "name": "IT Francavilla",
+      "source": "adn",
+      "tg": 22269
+    },
+    {
+      "name": "Puglia",
+      "source": "adn",
+      "tg": 22271
+    },
+    {
+      "name": "IT C4FM BAT MultiProtocollo",
+      "source": "adn",
+      "tg": 22273
+    },
+    {
+      "name": "TRANI Conf ASL556990 Echo I7IGX R XLX718E TGIF 76125 HoIP25003",
+      "source": "adn",
+      "tg": 22276
+    },
+    {
+      "name": "Basilicata",
+      "source": "adn",
+      "tg": 22281
+    },
+    {
+      "name": "Calabria",
+      "source": "adn",
+      "tg": 22282
+    },
+    {
+      "name": "Campania",
+      "source": "adn",
+      "tg": 22283
+    },
+    {
+      "name": "Molise",
+      "source": "adn",
+      "tg": 22284
+    },
+    {
+      "name": "Sicilia",
+      "source": "adn",
+      "tg": 22291
+    },
+    {
+      "name": "Info Traffico Italia",
+      "source": "adn",
+      "tg": 22298
+    },
+    {
+      "name": "UA 1",
+      "source": "adn",
+      "tg": 22801
+    },
+    {
+      "name": "UA 2",
+      "source": "adn",
+      "tg": 22802
+    },
+    {
+      "name": "UA 3",
+      "source": "adn",
+      "tg": 22803
+    },
+    {
+      "name": "UA 4",
+      "source": "adn",
+      "tg": 22804
+    },
+    {
+      "name": "HB9-BM-WIRESX (Node 27628)",
+      "source": "adn",
+      "tg": 22810
+    },
+    {
+      "name": "VAUD WIRESX HB9VD-ROOM (Node 27095) YSF",
+      "source": "adn",
+      "tg": 22811
+    },
+    {
+      "name": "Geneve",
+      "source": "adn",
+      "tg": 22812
+    },
+    {
+      "name": "Alpes Vaudoises",
+      "source": "adn",
+      "tg": 22813
+    },
+    {
+      "name": "Alpes Valaisannes",
+      "source": "adn",
+      "tg": 22814
+    },
+    {
+      "name": "Neuchatel",
+      "source": "adn",
+      "tg": 22815
+    },
+    {
+      "name": "Fribourg",
+      "source": "adn",
+      "tg": 22817
+    },
+    {
+      "name": "XLX229 modulo D",
+      "source": "adn",
+      "tg": 22822
+    },
+    {
+      "name": "XLX229 modulo G",
+      "source": "adn",
+      "tg": 22823
+    },
+    {
+      "name": "AllStar 538450",
+      "source": "adn",
+      "tg": 22824
+    },
+    {
+      "name": "Multiprotocollo CH WIRES-X (room 44156)und YSF (room 47247",
+      "source": "adn",
+      "tg": 22825
+    },
+    {
+      "name": "WIRESX HB9T (Node 47052)",
+      "source": "adn",
+      "tg": 22826
+    },
+    {
+      "name": "Poschiavo",
+      "source": "adn",
+      "tg": 22877
+    },
+    {
+      "name": "DMR 2 YSF TG20269",
+      "source": "adn",
+      "tg": 24010
+    },
+    {
+      "name": "DMR 2 NXDN ID:202",
+      "source": "adn",
+      "tg": 24011
+    },
+    {
+      "name": "DMR 2 P25 ID:202",
+      "source": "adn",
+      "tg": 24012
+    },
+    {
+      "name": "DMR 2 M17 ID:202",
+      "source": "adn",
+      "tg": 24013
+    },
+    {
+      "name": "DMR 2 ASL Node: 509830",
+      "source": "adn",
+      "tg": 24014
+    },
+    {
+      "name": "DMR 2 XLXQRZ",
+      "source": "adn",
+      "tg": 24015
+    },
+    {
+      "name": "CQ Zone Net!",
+      "source": "adn",
+      "tg": 24060
+    },
+    {
+      "name": "Ida-Viru county",
+      "source": "adn",
+      "tg": 24804
+    },
+    {
+      "name": "Narva city",
+      "source": "adn",
+      "tg": 24814
+    },
+    {
+      "name": "Techniczna PL",
+      "source": "adn",
+      "tg": 26000
+    },
+    {
+      "name": "Regional - Warminsko-Mazurskie",
+      "source": "adn",
+      "tg": 26041
+    },
+    {
+      "name": "Regional - WWL",
+      "source": "adn",
+      "tg": 26052
+    },
+    {
+      "name": "YSF 00134 - Bridge - Kurpie",
+      "source": "adn",
+      "tg": 26059
+    },
+    {
+      "name": "Regional - Lodzkie",
+      "source": "adn",
+      "tg": 26071
+    },
+    {
+      "name": "Regional - Starachowice",
+      "source": "adn",
+      "tg": 26076
+    },
+    {
+      "name": "Regional - Kutno",
+      "source": "adn",
+      "tg": 26078
+    },
+    {
+      "name": "Regional - Bytom",
+      "source": "adn",
+      "tg": 26097
+    },
+    {
+      "name": "Regional - Silesia",
+      "source": "adn",
+      "tg": 26099
+    },
+    {
+      "name": "TAC1",
+      "source": "adn",
+      "tg": 26200
+    },
+    {
+      "name": "DE-Kusel",
+      "source": "adn",
+      "tg": 26257
+    },
+    {
+      "name": "DE-RAMSES",
+      "source": "adn",
+      "tg": 26281
+    },
+    {
+      "name": "DE-Franken",
+      "source": "adn",
+      "tg": 26284
+    },
+    {
+      "name": "DE-Jura",
+      "source": "adn",
+      "tg": 26285
+    },
+    {
+      "name": "DE-Neumarkt",
+      "source": "adn",
+      "tg": 26290
+    },
+    {
+      "name": "TAC2",
+      "source": "adn",
+      "tg": 26299
+    },
+    {
+      "name": "TETRA Portugal",
+      "source": "adn",
+      "tg": 26810
+    },
+    {
+      "name": "EchoLink \u2022 LUSOFONA",
+      "source": "adn",
+      "tg": 26811
+    },
+    {
+      "name": "EchoLink \u2022 LUSO-USA",
+      "source": "adn",
+      "tg": 26812
+    },
+    {
+      "name": "M17-RLX C",
+      "source": "adn",
+      "tg": 26817
+    },
+    {
+      "name": "VoxDMR - TalkGroup",
+      "source": "adn",
+      "tg": 26820
+    },
+    {
+      "name": "Bridge BG United TG28410",
+      "source": "adn",
+      "tg": 28410
+    },
+    {
+      "name": "Southwest Bulgaria",
+      "source": "adn",
+      "tg": 28430
+    },
+    {
+      "name": "DMR BOT",
+      "source": "adn",
+      "tg": 28499
+    },
+    {
+      "name": "T\u00fcrk Konferans Echolink",
+      "source": "adn",
+      "tg": 28600
+    },
+    {
+      "name": "Adana",
+      "source": "adn",
+      "tg": 28601
+    },
+    {
+      "name": "Afyonkarahisar",
+      "source": "adn",
+      "tg": 28603
+    },
+    {
+      "name": "Ankara",
+      "source": "adn",
+      "tg": 28606
+    },
+    {
+      "name": "Antalya",
+      "source": "adn",
+      "tg": 28607
+    },
+    {
+      "name": "Ayd\u0131n",
+      "source": "adn",
+      "tg": 28609
+    },
+    {
+      "name": "\u00c7ank\u0131r\u0131",
+      "source": "adn",
+      "tg": 28618
+    },
+    {
+      "name": "\u0130zmir",
+      "source": "adn",
+      "tg": 28635
+    },
+    {
+      "name": "Kastamonu",
+      "source": "adn",
+      "tg": 28637
+    },
+    {
+      "name": "Kayseri",
+      "source": "adn",
+      "tg": 28638
+    },
+    {
+      "name": "Konya",
+      "source": "adn",
+      "tg": 28642
+    },
+    {
+      "name": "Malatya GA",
+      "source": "adn",
+      "tg": 28644
+    },
+    {
+      "name": "Mu\u011fla",
+      "source": "adn",
+      "tg": 28648
+    },
+    {
+      "name": "Ordu",
+      "source": "adn",
+      "tg": 28652
+    },
+    {
+      "name": "Samsun",
+      "source": "adn",
+      "tg": 28655
+    },
+    {
+      "name": "U\u015fak",
+      "source": "adn",
+      "tg": 28664
+    },
+    {
+      "name": "Bart\u0131n",
+      "source": "adn",
+      "tg": 28674
+    },
+    {
+      "name": "D\u00fczce",
+      "source": "adn",
+      "tg": 28681
+    },
+    {
+      "name": "Genel \u00c7a\u011fr\u0131",
+      "source": "adn",
+      "tg": 28690
+    },
+    {
+      "name": "N. A. TAC 1",
+      "source": "adn",
+      "tg": 31001
+    },
+    {
+      "name": "N. A. TAC 2",
+      "source": "adn",
+      "tg": 31002
+    },
+    {
+      "name": "N. A. TAC 3",
+      "source": "adn",
+      "tg": 31003
+    },
+    {
+      "name": "N. A. TAC 4",
+      "source": "adn",
+      "tg": 31004
+    },
+    {
+      "name": "N. A. TAC 5",
+      "source": "adn",
+      "tg": 31005
+    },
+    {
+      "name": "N. A. TAC 6",
+      "source": "adn",
+      "tg": 31006
+    },
+    {
+      "name": "N. A. TAC 7",
+      "source": "adn",
+      "tg": 31007
+    },
+    {
+      "name": "N. A. TAC 8",
+      "source": "adn",
+      "tg": 31008
+    },
+    {
+      "name": "N. A. TAC 9",
+      "source": "adn",
+      "tg": 31009
+    },
+    {
+      "name": "Alabama Link",
+      "source": "adn",
+      "tg": 31010
+    },
+    {
+      "name": "FCC",
+      "source": "adn",
+      "tg": 31111
+    },
+    {
+      "name": "LA GRAN FAMILIA",
+      "source": "adn",
+      "tg": 31226
+    },
+    {
+      "name": "85 Ragchew Net",
+      "source": "adn",
+      "tg": 31364
+    },
+    {
+      "name": "N1RCW multi mode link",
+      "source": "adn",
+      "tg": 31452
+    },
+    {
+      "name": "Latin American Group",
+      "source": "adn",
+      "tg": 31600
+    },
+    {
+      "name": "Somos Latinos",
+      "source": "adn",
+      "tg": 33014
+    },
+    {
+      "name": "Alpha & Omega Technology Group",
+      "source": "adn",
+      "tg": 33016
+    },
+    {
+      "name": "Puerto Rico Ragchew",
+      "source": "adn",
+      "tg": 33017
+    },
+    {
+      "name": "Tornado Ham Radio School",
+      "source": "adn",
+      "tg": 33018
+    },
+    {
+      "name": "KP4BW",
+      "source": "adn",
+      "tg": 33019
+    },
+    {
+      "name": "Durango",
+      "source": "adn",
+      "tg": 33410
+    },
+    {
+      "name": "Jalisco",
+      "source": "adn",
+      "tg": 33414
+    },
+    {
+      "name": "Nuevo Leon",
+      "source": "adn",
+      "tg": 33419
+    },
+    {
+      "name": "Durango Mexico-Elite-Group",
+      "source": "adn",
+      "tg": 33420
+    },
+    {
+      "name": "Yucat\u00e1n",
+      "source": "adn",
+      "tg": 33431
+    },
+    {
+      "name": "Experimentacion",
+      "source": "adn",
+      "tg": 33455
+    },
+    {
+      "name": "Jota Mx",
+      "source": "adn",
+      "tg": 33457
+    },
+    {
+      "name": "Red Digital Cubana",
+      "source": "adn",
+      "tg": 36891
+    },
+    {
+      "name": "KP4BW ADN",
+      "source": "adn",
+      "tg": 37015
+    },
+    {
+      "name": "DR Net",
+      "source": "adn",
+      "tg": 37022
+    },
+    {
+      "name": "Skynet",
+      "source": "adn",
+      "tg": 37030
+    },
+    {
+      "name": "Amerinet",
+      "source": "adn",
+      "tg": 37040
+    },
+    {
+      "name": "REPDOM",
+      "source": "adn",
+      "tg": 37050
+    },
+    {
+      "name": "Thailand Regian 1",
+      "source": "adn",
+      "tg": 52010
+    },
+    {
+      "name": "Thailand Regian 2",
+      "source": "adn",
+      "tg": 52020
+    },
+    {
+      "name": "Thailand Regian 3",
+      "source": "adn",
+      "tg": 52030
+    },
+    {
+      "name": "Thailand Regian 4",
+      "source": "adn",
+      "tg": 52040
+    },
+    {
+      "name": "Thailand Regian 5",
+      "source": "adn",
+      "tg": 52050
+    },
+    {
+      "name": "Thailand Regian 6",
+      "source": "adn",
+      "tg": 52060
+    },
+    {
+      "name": "Thailand Regian 7",
+      "source": "adn",
+      "tg": 52070
+    },
+    {
+      "name": "Thailand Regian 8",
+      "source": "adn",
+      "tg": 52080
+    },
+    {
+      "name": "TG-52090ASL-513091",
+      "source": "adn",
+      "tg": 52090
+    },
+    {
+      "name": "ASL",
+      "source": "adn",
+      "tg": 52091
+    },
+    {
+      "name": "DMR-MAROC",
+      "source": "adn",
+      "tg": 60401
+    },
+    {
+      "name": "EL Jadida",
+      "source": "adn",
+      "tg": 60410
+    },
+    {
+      "name": "Open IA",
+      "source": "adn",
+      "tg": 64799
+    },
+    {
+      "name": "Zona YS1",
+      "source": "adn",
+      "tg": 70601
+    },
+    {
+      "name": "Zona YS2",
+      "source": "adn",
+      "tg": 70602
+    },
+    {
+      "name": "Zona YS3",
+      "source": "adn",
+      "tg": 70603
+    },
+    {
+      "name": "Eventos 1",
+      "source": "adn",
+      "tg": 70604
+    },
+    {
+      "name": "Eventos 2",
+      "source": "adn",
+      "tg": 70605
+    },
+    {
+      "name": "AllstarLink 25190Echolink",
+      "source": "adn",
+      "tg": 71010
+    },
+    {
+      "name": "Club Bravo Eco Panam\u00e1",
+      "source": "adn",
+      "tg": 71401
+    },
+    {
+      "name": "Test",
+      "source": "adn",
+      "tg": 71442
+    },
+    {
+      "name": "DmrBot IA",
+      "source": "adn",
+      "tg": 71490
+    },
+    {
+      "name": "Earthquakes Worldwide Monitor",
+      "source": "adn",
+      "tg": 71491
+    },
+    {
+      "name": "Weather Panama",
+      "source": "adn",
+      "tg": 71492
+    },
+    {
+      "name": "Sao Paulo",
+      "source": "adn",
+      "tg": 72411
+    },
+    {
+      "name": "Refletor YSF / C4FM",
+      "source": "adn",
+      "tg": 72420
+    },
+    {
+      "name": "Rio de Janeiro",
+      "source": "adn",
+      "tg": 72421
+    },
+    {
+      "name": "Espirito Santo",
+      "source": "adn",
+      "tg": 72427
+    },
+    {
+      "name": "Minas Gerais",
+      "source": "adn",
+      "tg": 72431
+    },
+    {
+      "name": "Parana",
+      "source": "adn",
+      "tg": 72441
+    },
+    {
+      "name": "Santa Catarina",
+      "source": "adn",
+      "tg": 72448
+    },
+    {
+      "name": "Rio Grande do Sul",
+      "source": "adn",
+      "tg": 72451
+    },
+    {
+      "name": "Brasilia",
+      "source": "adn",
+      "tg": 72461
+    },
+    {
+      "name": "Goias",
+      "source": "adn",
+      "tg": 72462
+    },
+    {
+      "name": "Tocantins",
+      "source": "adn",
+      "tg": 72463
+    },
+    {
+      "name": "Mato Grosso",
+      "source": "adn",
+      "tg": 72465
+    },
+    {
+      "name": "Mato Grosso do Sul",
+      "source": "adn",
+      "tg": 72467
+    },
+    {
+      "name": "Acre",
+      "source": "adn",
+      "tg": 72468
+    },
+    {
+      "name": "Rondonia",
+      "source": "adn",
+      "tg": 72469
+    },
+    {
+      "name": "Bahia",
+      "source": "adn",
+      "tg": 72471
+    },
+    {
+      "name": "Sergipe",
+      "source": "adn",
+      "tg": 72479
+    },
+    {
+      "name": "Pernambuco",
+      "source": "adn",
+      "tg": 72481
+    },
+    {
+      "name": "Alagoas",
+      "source": "adn",
+      "tg": 72482
+    },
+    {
+      "name": "Paraiba",
+      "source": "adn",
+      "tg": 72483
+    },
+    {
+      "name": "Rio Grande do Norte",
+      "source": "adn",
+      "tg": 72484
+    },
+    {
+      "name": "Ceara",
+      "source": "adn",
+      "tg": 72485
+    },
+    {
+      "name": "Piaui",
+      "source": "adn",
+      "tg": 72486
+    },
+    {
+      "name": "Para",
+      "source": "adn",
+      "tg": 72491
+    },
+    {
+      "name": "Amazonas",
+      "source": "adn",
+      "tg": 72492
+    },
+    {
+      "name": "Roraima",
+      "source": "adn",
+      "tg": 72495
+    },
+    {
+      "name": "Amapa",
+      "source": "adn",
+      "tg": 72496
+    },
+    {
+      "name": "Maranhao",
+      "source": "adn",
+      "tg": 72498
+    },
+    {
+      "name": "Chile TG73010 WrX81510 YSF51028 CL-Link Network",
+      "source": "adn",
+      "tg": 73010
+    },
+    {
+      "name": "La Serena-Coquimbo-VHF",
+      "source": "adn",
+      "tg": 73021
+    },
+    {
+      "name": "Valparaiso-VHF",
+      "source": "adn",
+      "tg": 73022
+    },
+    {
+      "name": "Valparaiso-UHF",
+      "source": "adn",
+      "tg": 73023
+    },
+    {
+      "name": "Los Andes-VHF",
+      "source": "adn",
+      "tg": 73024
+    },
+    {
+      "name": "Santiago-UHF",
+      "source": "adn",
+      "tg": 73031
+    },
+    {
+      "name": "Activa2",
+      "source": "adn",
+      "tg": 73040
+    },
+    {
+      "name": "Pelluhue-VHF",
+      "source": "adn",
+      "tg": 73041
+    },
+    {
+      "name": "Constitucion-VHF",
+      "source": "adn",
+      "tg": 73042
+    },
+    {
+      "name": "Chillan-VHF",
+      "source": "adn",
+      "tg": 73043
+    },
+    {
+      "name": "Chillan-UHF",
+      "source": "adn",
+      "tg": 73044
+    },
+    {
+      "name": "San Fernando VHF",
+      "source": "adn",
+      "tg": 73045
+    },
+    {
+      "name": "San Fernando UHF",
+      "source": "adn",
+      "tg": 73046
+    },
+    {
+      "name": "Concepcion-VHF",
+      "source": "adn",
+      "tg": 73051
+    },
+    {
+      "name": "Los Angeles-VHF",
+      "source": "adn",
+      "tg": 73052
+    },
+    {
+      "name": "Los Angeles-UHF",
+      "source": "adn",
+      "tg": 73053
+    },
+    {
+      "name": "Yumbel",
+      "source": "adn",
+      "tg": 73059
+    },
+    {
+      "name": "Villarrica-Pucon VHF",
+      "source": "adn",
+      "tg": 73061
+    },
+    {
+      "name": "Villarrica-Pucon UHF",
+      "source": "adn",
+      "tg": 73062
+    },
+    {
+      "name": "CE4YLC Yankee Lima Chile",
+      "source": "adn",
+      "tg": 73088
+    },
+    {
+      "name": "CO-REM52HZ",
+      "source": "adn",
+      "tg": 73237
+    },
+    {
+      "name": "Radioaficionados Unidos R.A.U. - HK4RAU",
+      "source": "adn",
+      "tg": 73241
+    },
+    {
+      "name": "Liga Ibagu\u00e9 de Radioaficionados - LIRA",
+      "source": "adn",
+      "tg": 73261
+    },
+    {
+      "name": "Red Serv. Dig RVR / YSF 73411",
+      "source": "adn",
+      "tg": 73411
+    },
+    {
+      "name": "ARV Secc. Raf. Urdaneta",
+      "source": "adn",
+      "tg": 73419
+    },
+    {
+      "name": "Net Digital Venezuela / YSF 73440",
+      "source": "adn",
+      "tg": 73440
+    },
+    {
+      "name": "RCV REPORTE DIGITAL AA",
+      "source": "adn",
+      "tg": 73441
+    },
+    {
+      "name": "RCV Net Digital Los Teques",
+      "source": "adn",
+      "tg": 73451
+    },
+    {
+      "name": "CDN / ARV YV5RV",
+      "source": "adn",
+      "tg": 73455
+    },
+    {
+      "name": "ARV Sant.de Leon de CCS / YSF73458",
+      "source": "adn",
+      "tg": 73458
+    },
+    {
+      "name": "GRUPO DX RORAIMA",
+      "source": "adn",
+      "tg": 73461
+    },
+    {
+      "name": "ARV WARAO DEL DELTA",
+      "source": "adn",
+      "tg": 73481
+    },
+    {
+      "name": "EVENTO ESPECIAL",
+      "source": "adn",
+      "tg": 73490
+    },
+    {
+      "name": "CARCHI-IMBABURA-PICHINCHA",
+      "source": "adn",
+      "tg": 74001
+    },
+    {
+      "name": "GUAYAS LOS RIOS",
+      "source": "adn",
+      "tg": 74002
+    },
+    {
+      "name": "LOJA - EL ORO",
+      "source": "adn",
+      "tg": 74003
+    },
+    {
+      "name": "MANBI - ESMERALDAS",
+      "source": "adn",
+      "tg": 74004
+    },
+    {
+      "name": "CHIMBORAZO- CA\u00d1AR-AZUAY",
+      "source": "adn",
+      "tg": 74005
+    },
+    {
+      "name": "COTOPAXI- TUNGURAHUA - BOLIVAR",
+      "source": "adn",
+      "tg": 74006
+    },
+    {
+      "name": "ZAMORA CHINCHIPE- MORONA SANTIAGO-NAPO- PASTAZA- SUCUMBIOS",
+      "source": "adn",
+      "tg": 74007
+    },
+    {
+      "name": "GALAPAGOS",
+      "source": "adn",
+      "tg": 74008
+    },
+    {
+      "name": "JOTA/JOTI - YV",
+      "source": "adn",
+      "tg": 90710
+    },
+    {
+      "name": "D-APRS Greece",
+      "source": "adn",
+      "tg": 202999
+    },
+    {
+      "name": "Belgium-Emergency",
+      "source": "adn",
+      "tg": 206112
+    },
+    {
+      "name": "France Urgence",
+      "source": "adn",
+      "tg": 208112
+    },
+    {
+      "name": "Salon des Radio-Club",
+      "source": "adn",
+      "tg": 208173
+    },
+    {
+      "name": "DSTAR France",
+      "source": "adn",
+      "tg": 208933
+    },
+    {
+      "name": "Guadeloupe",
+      "source": "adn",
+      "tg": 208971
+    },
+    {
+      "name": "XLX976",
+      "source": "adn",
+      "tg": 208976
+    },
+    {
+      "name": "Test Openai YSFADN",
+      "source": "adn",
+      "tg": 208992
+    },
+    {
+      "name": "EMERGENCY",
+      "source": "adn",
+      "tg": 213112
+    },
+    {
+      "name": "NODUS LINK",
+      "source": "adn",
+      "tg": 213666
+    },
+    {
+      "name": "\ud83c\udde6\ud83c\udde9 D-APRS \ud83c\udde6\ud83c\udde9",
+      "source": "adn",
+      "tg": 213999
+    },
+    {
+      "name": "ARSA-CNP",
+      "source": "adn",
+      "tg": 214091
+    },
+    {
+      "name": "EMERGENCY",
+      "source": "adn",
+      "tg": 214112
+    },
+    {
+      "name": "D-Friends",
+      "source": "adn",
+      "tg": 214113
+    },
+    {
+      "name": "Radioaficionados de Mollet",
+      "source": "adn",
+      "tg": 214310
+    },
+    {
+      "name": "RadioClub EA3SPAIN",
+      "source": "adn",
+      "tg": 214316
+    },
+    {
+      "name": "Radioclub Ochentero",
+      "source": "adn",
+      "tg": 214380
+    },
+    {
+      "name": "RexLink",
+      "source": "adn",
+      "tg": 214480
+    },
+    {
+      "name": "RadioX Network",
+      "source": "adn",
+      "tg": 214520
+    },
+    {
+      "name": "Belgrade",
+      "source": "adn",
+      "tg": 220011
+    },
+    {
+      "name": "Serbia 027",
+      "source": "adn",
+      "tg": 220027
+    },
+    {
+      "name": "Kraljevo",
+      "source": "adn",
+      "tg": 220036
+    },
+    {
+      "name": "Chat",
+      "source": "adn",
+      "tg": 220088
+    },
+    {
+      "name": "Romagna Network",
+      "source": "adn",
+      "tg": 222054
+    },
+    {
+      "name": "D-Star Italia",
+      "source": "adn",
+      "tg": 222222
+    },
+    {
+      "name": "LoRa Community",
+      "source": "adn",
+      "tg": 222990
+    },
+    {
+      "name": "ADN_Italy_Open-AI",
+      "source": "adn",
+      "tg": 222991
+    },
+    {
+      "name": "TG- Allert_ EQ",
+      "source": "adn",
+      "tg": 222992
+    },
+    {
+      "name": "Multi Protocollo IT-Multi_Net",
+      "source": "adn",
+      "tg": 222995
+    },
+    {
+      "name": "DMR-GW Meshcore",
+      "source": "adn",
+      "tg": 222998
+    },
+    {
+      "name": "D-APRS ADN SYSTEMS ITALIA",
+      "source": "adn",
+      "tg": 222999
+    },
+    {
+      "name": "EmComm Suisse (Emergency Communication)",
+      "source": "adn",
+      "tg": 228112
+    },
+    {
+      "name": "Emergency",
+      "source": "adn",
+      "tg": 248112
+    },
+    {
+      "name": "S.A.R. 1 Narva area",
+      "source": "adn",
+      "tg": 248991
+    },
+    {
+      "name": "S.A.R. 2 Narva area",
+      "source": "adn",
+      "tg": 248992
+    },
+    {
+      "name": "Emergency Service",
+      "source": "adn",
+      "tg": 284112
+    },
+    {
+      "name": "Group for Testing",
+      "source": "adn",
+      "tg": 284284
+    },
+    {
+      "name": "Zlatica Region",
+      "source": "adn",
+      "tg": 284728
+    },
+    {
+      "name": "Meshtastic BG",
+      "source": "adn",
+      "tg": 284868
+    },
+    {
+      "name": "D-APRS",
+      "source": "adn",
+      "tg": 284999
+    },
+    {
+      "name": "Acil Afet",
+      "source": "adn",
+      "tg": 286112
+    },
+    {
+      "name": "Turk Preppers",
+      "source": "adn",
+      "tg": 286500
+    },
+    {
+      "name": "D-APRS",
+      "source": "adn",
+      "tg": 286999
+    },
+    {
+      "name": "WNY-Digital",
+      "source": "adn",
+      "tg": 310441
+    },
+    {
+      "name": "East Coast Reflector",
+      "source": "adn",
+      "tg": 310905
+    },
+    {
+      "name": "Somos Latinos USA",
+      "source": "adn",
+      "tg": 311311
+    },
+    {
+      "name": "DC - MD - VA XLX910",
+      "source": "adn",
+      "tg": 312455
+    },
+    {
+      "name": "Elizabeth, NJ Schools",
+      "source": "adn",
+      "tg": 313444
+    },
+    {
+      "name": "KG4TRV RPT D-Friends",
+      "source": "adn",
+      "tg": 314569
+    },
+    {
+      "name": "Sabor A Pueblo",
+      "source": "adn",
+      "tg": 315043
+    },
+    {
+      "name": "US Ragchew Unlimited",
+      "source": "adn",
+      "tg": 316487
+    },
+    {
+      "name": "Worldwide Network",
+      "source": "adn",
+      "tg": 316501
+    },
+    {
+      "name": "P.R. Jueyero Isla",
+      "source": "adn",
+      "tg": 330116
+    },
+    {
+      "name": "EMERGENCIA",
+      "source": "adn",
+      "tg": 334911
+    },
+    {
+      "name": "EmComm Morocco EMERGENCY",
+      "source": "adn",
+      "tg": 604112
+    },
+    {
+      "name": "Emergencias YS",
+      "source": "adn",
+      "tg": 706911
+    },
+    {
+      "name": "TG de Contacto",
+      "source": "adn",
+      "tg": 710411
+    },
+    {
+      "name": "Emergencias",
+      "source": "adn",
+      "tg": 710911
+    },
+    {
+      "name": "Emergencia Panama",
+      "source": "adn",
+      "tg": 714911
+    },
+    {
+      "name": "D-APRS",
+      "source": "adn",
+      "tg": 714999
+    },
+    {
+      "name": "Emergencias",
+      "source": "adn",
+      "tg": 722911
+    },
+    {
+      "name": "D-APRS ADN Systems BRASIL",
+      "source": "adn",
+      "tg": 724999
+    },
+    {
+      "name": "Conferencia Sur CL",
+      "source": "adn",
+      "tg": 730049
+    },
+    {
+      "name": "*REDCHILE* Echolink",
+      "source": "adn",
+      "tg": 730170
+    },
+    {
+      "name": "JOTA CE3BSC",
+      "source": "adn",
+      "tg": 730197
+    },
+    {
+      "name": "Zona DMR CL",
+      "source": "adn",
+      "tg": 730444
+    },
+    {
+      "name": "ADRA",
+      "source": "adn",
+      "tg": 730737
+    },
+    {
+      "name": "EMCOMM - Emergencias Colombia",
+      "source": "adn",
+      "tg": 732911
+    },
+    {
+      "name": "D.V.A.",
+      "source": "adn",
+      "tg": 734511
+    },
+    {
+      "name": "TECH LINK",
+      "source": "adn",
+      "tg": 734734
+    },
+    {
+      "name": "EMCOMM YV",
+      "source": "adn",
+      "tg": 734911
+    },
+    {
+      "name": "D-APRS VENEZUELA",
+      "source": "adn",
+      "tg": 734999
+    },
+    {
+      "name": "EMERGENCIAS",
+      "source": "adn",
+      "tg": 740911
+    },
+    {
+      "name": "D-APRS",
+      "source": "adn",
+      "tg": 900999
+    },
+    {
+      "name": "73",
+      "source": "adn",
+      "tg": 2200073
+    },
+    {
+      "name": "ADN T\u00fcrkiye Test",
+      "source": "adn",
+      "tg": 2862399
+    },
+    {
+      "name": "Atak",
+      "source": "adn",
+      "tg": 2862825
+    },
+    {
+      "name": "DODROPIN Network",
+      "source": "adn",
+      "tg": 3167355
+    },
+    {
+      "name": "CB-Talk",
+      "source": "adn",
+      "tg": 22027065
+    }
+  ]
 }
