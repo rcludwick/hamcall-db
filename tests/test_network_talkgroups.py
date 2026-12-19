@@ -124,3 +124,28 @@ def test_download_fetches_once_into_work_dir(tmp_path: Path) -> None:
     second = src.download(tmp_path)
     assert first == second and first.name == "talkgroups-dvsph.json"
     assert calls == [src.url]
+
+
+class _StubEntries(NetworkTalkgroupSource):
+    key = "stub"
+    source_name = "Stub"
+    min_rows = 1
+
+    def __init__(self, entries: list[tuple[object, object]]) -> None:
+        super().__init__()
+        self._entries = entries
+
+    def entries(self, path: Path):  # type: ignore[override]
+        return self._entries
+
+
+def test_odd_unicode_digit_id_is_skipped() -> None:
+    src = _StubEntries([("²", "Superscript"), ("91", "Worldwide")])
+    rows = src.parse(Path("unused"), system="s")
+    assert [(r.tg, r.name) for r in rows] == [(91, "Worldwide")]
+
+
+def test_inner_html_tags_are_stripped_from_names() -> None:
+    src = _StubEntries([("91", '<a href="x">Name</a>')])
+    rows = src.parse(Path("unused"), system="s")
+    assert [(r.tg, r.name) for r in rows] == [(91, "Name")]

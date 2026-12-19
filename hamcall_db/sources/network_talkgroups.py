@@ -105,8 +105,9 @@ def _number(value: object) -> int | None:
         return None
     if isinstance(value, int):
         return value if value > 0 else None
-    if isinstance(value, str) and value.strip().isdigit():
-        number = int(value.strip())
+    text = value.strip() if isinstance(value, str) else ""
+    if text.isascii() and text.isdecimal():
+        number = int(text)
         return number if number > 0 else None
     return None
 
@@ -114,4 +115,4 @@ def _number(value: object) -> int | None:
 def _tidy(value: object) -> str:
     if not isinstance(value, str):
         return ""
-    return re.sub(r"\s+", " ", html.unescape(value)).strip()
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", "", value))).strip()

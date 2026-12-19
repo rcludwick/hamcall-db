@@ -383,7 +383,8 @@ written before `source` existed has none, and a client should read it as
 A network's own rows carry no stated licence. A file that holds any of them is
 labelled with the mixed licence and adds `rights`, even when every row in it
 is a network's own, because a file's label has only two values: CC BY 4.0 or
-mixed. Each such row's own licence is `none-stated`.
+mixed. A row's licence follows from its `source`: DVRef rows are CC BY 4.0, all
+others have none stated.
 
 The envelope is the reflector envelope with `network` always `dmr` and
 `system` added. The schema is `TalkgroupCollection`, which requires

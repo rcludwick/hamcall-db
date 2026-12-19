@@ -237,7 +237,8 @@ _TALKGROUP_SCHEMA: dict[str, pl.DataType] = {
 def write_dmr_talkgroups_parquet(talkgroups: Iterable[TalkgroupRecord], out_path: Path) -> int:
     """Write `TalkgroupRecord`s to `out_path` as Parquet. Returns the row count.
 
-    SEPARATE CC BY 4.0 artifact (hamcall-db-reflectors-dmr-talkgroups-YYYY-MM-DD.parquet):
+    SEPARATE artifact (hamcall-db-reflectors-dmr-talkgroups-YYYY-MM-DD.parquet), labelled
+    mixed: DVRef rows are CC BY 4.0, TGIF and network rows have no stated licence:
     one row per (system, tg). `synced_at` is per ROW rather than per file because the
     build refreshes a rotating slice of networks a night, so two rows in the same file
     are routinely months apart in when their network last changed — a single file-level

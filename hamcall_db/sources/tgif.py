@@ -99,7 +99,8 @@ def _number(value: object) -> int | None:
         return None
     if isinstance(value, int):
         return value if value > 0 else None
-    if isinstance(value, str) and value.strip().isdigit():
-        number = int(value.strip())
+    text = value.strip() if isinstance(value, str) else ""
+    if text.isascii() and text.isdecimal():
+        number = int(text)
         return number if number > 0 else None
     return None

@@ -159,3 +159,9 @@ def test_an_empty_tgif_answer_keeps_the_published_list(
 
     _build(out, tmp_path, monkeypatch, _EmptyTgif)
     assert path.read_bytes() == before
+
+
+def test_parse_skips_unicode_digit_id(tmp_path: Path) -> None:
+    path = tmp_path / "t.json"
+    path.write_text(json.dumps([{"id": "²", "name": "Odd"}, {"id": "91", "name": "World"}]))
+    assert [(r.tg, r.name) for r in TgifTalkgroupSource().parse(path)] == [(91, "World")]

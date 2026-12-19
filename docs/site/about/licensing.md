@@ -101,7 +101,7 @@ Its rows come from several upstreams, and only DVRef licenses its data:
   27). Their rows have `source` set to `tgif`, `hamunited`, `adn`, `freedmr`,
   `cumbriacq` or `dvsph`.
 
-A fourth upstream, the Pi-Star DPlus and DCS host files, adds REF and DCS
+One more upstream, the Pi-Star DPlus and DCS host files, adds REF and DCS
 names to existing D-Star rows as `aliases` and adds no rows. It publishes no
 licence either. A row carrying those names is marked
 `alias_source: "pistar"` (NOTICE 14).

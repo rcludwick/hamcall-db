@@ -31,7 +31,6 @@ _ENTRY = re.compile(
     r"(?:(?!</li>).)*?<bdi>(.*?)</bdi>",
     re.DOTALL,
 )
-_TAG = re.compile(r"<[^>]*>")
 
 
 class FreedmrTalkgroupSource(NetworkTalkgroupSource):
@@ -47,4 +46,4 @@ class FreedmrTalkgroupSource(NetworkTalkgroupSource):
 
     def entries(self, path: Path) -> Iterable[tuple[object, object]]:
         text = path.read_text(encoding="utf-8")
-        return [(m.group(1), _TAG.sub("", m.group(2))) for m in _ENTRY.finditer(text)]
+        return [(m.group(1), m.group(2)) for m in _ENTRY.finditer(text)]
