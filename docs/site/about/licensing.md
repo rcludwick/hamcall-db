@@ -89,7 +89,10 @@ Its rows come from three upstreams, and only one of them licenses its data:
 
 - **DVRef** places its reflector data under CC BY 4.0, commercial use
   included. That covers every row with `source: "dvref"` (the M17, YSF, NXDN,
-  P25, URF and DMR rows) and the DMR talkgroup files (NOTICE 11).
+  P25, URF and DMR rows) and the DVRef-sourced DMR talkgroup rows
+  (NOTICE 11). A talkgroup file holding only DVRef rows is CC BY 4.0. TGIF's
+  own list and five other networks' own lists (NOTICE 22 to 27) state no
+  licence, so a file holding any of those rows is labelled mixed.
 - The **XLX registry** publishes no licence (NOTICE 12). Its rows have
   `source: "xlx"`.
 - The **Pi-Star DExtra host file** publishes no licence (NOTICE 13). Its rows

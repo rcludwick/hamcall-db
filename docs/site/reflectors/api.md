@@ -383,7 +383,9 @@ written before `source` existed has none, and a client should read it as
 A network's own rows carry no stated licence. A file that holds any of them is
 labelled with the mixed licence and adds `rights`, even when every row in it
 is a network's own, because a file's label has only two values: CC BY 4.0 or
-mixed. Each such row's own licence is `none-stated`. The envelope is the reflector envelope with
+mixed. Each such row's own licence is `none-stated`.
+
+The envelope is the reflector envelope with
 `network` always `dmr` and `system` added; the schema is `TalkgroupCollection`,
 which requires `schema_version`, `network`, `system`, `generated`, `count` and
 `talkgroups`.
@@ -540,7 +542,7 @@ A file's own `license` is `"CC BY 4.0"` when every row in it is CC BY.
 Otherwise it is the mixed label and the file adds `rights`. On 2026-11-13,
 `dstar.json`, `reflectors.json` and `index.json` were mixed and the other
 network files and the DVRef-only talkgroup files were CC BY 4.0. A
-talkgroup file that holds a network's own rows is mixed too. Every data file carries
+talkgroup file that holds TGIF's list or a network's own rows is mixed too. Every data file carries
 `attribution` and `modifications` so the terms stay with the data; the manifest
 carries `modifications` and `rights` but not `attribution`.
 

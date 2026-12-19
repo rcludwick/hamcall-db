@@ -184,7 +184,7 @@ its own `license` field (`SOURCE_LICENSES` in `hamcall_db/reflectors.py`):
 
 | Rows | `source` | `license` | Meaning |
 |---|---|---|---|
-| M17, YSF, NXDN, P25, URF, DMR and the talkgroup files | `dvref` | `CC-BY-4.0` | CC BY 4.0: commercial use allowed, with attribution and a statement of changes |
+| M17, YSF, NXDN, P25, URF, DMR and the talkgroup rows from DVRef | `dvref` | `CC-BY-4.0` | CC BY 4.0: commercial use allowed, with attribution and a statement of changes |
 | D-Star rows from the XLX registry | `xlx` | `none-stated` | The registry publishes no licence; the rows are redistributed as facts with attribution |
 | Standalone XRF rows from Pi-Star | `dextra` | `none-stated` | Pi-Star publishes no licence; treated the same way |
 
