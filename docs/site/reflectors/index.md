@@ -86,7 +86,9 @@ does not recognise should show the entry and never dial it
 ## Where the rows come from
 
 Three upstreams supply rows, and a fourth adds names to existing rows
-(NOTICE sources 11 to 14):
+(NOTICE sources 11 to 14). The DMR talkgroup files also take rows from TGIF
+and five networks' own lists (NOTICE sources 22 to 27, listed on the
+[sources page](../about/sources.md)). The four reflector upstreams are:
 
 - **DVRef** ([dvref.com](https://dvref.com/), API at
   `https://dvref.com/api/v2/`) supplies every network except D-Star. DVRef

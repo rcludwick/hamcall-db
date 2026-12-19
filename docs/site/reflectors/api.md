@@ -385,10 +385,9 @@ labelled with the mixed licence and adds `rights`, even when every row in it
 is a network's own, because a file's label has only two values: CC BY 4.0 or
 mixed. Each such row's own licence is `none-stated`.
 
-The envelope is the reflector envelope with
-`network` always `dmr` and `system` added; the schema is `TalkgroupCollection`,
-which requires `schema_version`, `network`, `system`, `generated`, `count` and
-`talkgroups`.
+The envelope is the reflector envelope with `network` always `dmr` and
+`system` added. The schema is `TalkgroupCollection`, which requires
+`schema_version`, `network`, `system`, `generated`, `count` and `talkgroups`.
 
 Find the files through the manifest rather than by building URLs.
 `networks.dmr.talkgroups` maps each mirrored network to its `url`, `count`,

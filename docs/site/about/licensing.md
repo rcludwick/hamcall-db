@@ -85,18 +85,21 @@ refreshed nightly. It was also released as Parquet and SQLite files in the
 nightly. That release carries its own
 [`LICENSE-CC-BY`](https://github.com/rcludwick/hamcall-db/blob/main/LICENSE-CC-BY).
 
-Its rows come from three upstreams, and only one of them licenses its data:
+Its rows come from several upstreams, and only DVRef licenses its data:
 
 - **DVRef** places its reflector data under CC BY 4.0, commercial use
   included. That covers every row with `source: "dvref"` (the M17, YSF, NXDN,
   P25, URF and DMR rows) and the DVRef-sourced DMR talkgroup rows
-  (NOTICE 11). A talkgroup file holding only DVRef rows is CC BY 4.0. TGIF's
-  own list and five other networks' own lists (NOTICE 22 to 27) state no
-  licence, so a file holding any of those rows is labelled mixed.
+  (NOTICE 11). A talkgroup file holding only DVRef rows is CC BY 4.0. A file
+  holding any TGIF or network rows is labelled mixed.
 - The **XLX registry** publishes no licence (NOTICE 12). Its rows have
   `source: "xlx"`.
 - The **Pi-Star DExtra host file** publishes no licence (NOTICE 13). Its rows
   have `source: "dextra"`.
+- **TGIF and five other DMR networks** (Ham United, ADN Systems, FreeDMR,
+  Cumbria CQ and DVSPh) publish talkgroup lists and no licence (NOTICE 22 to
+  27). Their rows have `source` set to `tgif`, `hamunited`, `adn`, `freedmr`,
+  `cumbriacq` or `dvsph`.
 
 A fourth upstream, the Pi-Star DPlus and DCS host files, adds REF and DCS
 names to existing D-Star rows as `aliases` and adds no rows. It publishes no
@@ -137,8 +140,8 @@ The other single licence fails too. Calling the callsign dataset CC BY would
 grant commercial use of ISED data, which ISED's terms do not allow (NOTICE 2).
 
 So the reflector files are separate: their own files, their own
-`LICENSE-CC-BY`, their own entries in NOTICE (11 to 14). NOTICE says they must
-never be merged into the CC BY-NC artifacts.
+`LICENSE-CC-BY`, their own entries in NOTICE (11 to 14 and 22 to 27). NOTICE
+says they must never be merged into the CC BY-NC artifacts.
 
 The OpenStreetMap park grids are kept apart for a different reason. ODbL is
 share-alike: a database that combines ODbL data with other data and is
@@ -214,7 +217,7 @@ CC BY-NC also asks you to credit this project and link the
 [licence](https://creativecommons.org/licenses/by-nc/4.0/).
 
 **Reflector directory.** Reproduce each line that applies to the rows you
-redistribute, or all four if you redistribute the files whole
+redistribute, or all of them if you redistribute the files whole
 (`LICENSE-CC-BY`):
 
 > Reflector data provided by DVRef &mdash; https://dvref.com/
@@ -228,8 +231,20 @@ redistribute, or all four if you redistribute the files whole
 > REF and DCS reflector names from the Pi-Star DPlus and DCS host files
 > (http://www.pistar.uk/downloads/), which compile them from
 > dstargateway.org and xreflector.net DNS.
+>
+> Talkgroup list provided by TGIF Network &mdash; https://tgif.network/
+>
+> Talkgroup list provided by Ham United &mdash; https://hamunited.com/
+>
+> Talkgroup list provided by ADN Systems &mdash; https://adn.systems/
+>
+> Talkgroup list provided by FreeDMR &mdash; https://console.freedmr.uk/
+>
+> Talkgroup list provided by Cumbria CQ &mdash; https://dmr.cumbriacq.com/
+>
+> Talkgroup list provided by DVSPh &mdash; https://dvsph.net/
 
-Only the DVRef line is a CC BY 4.0 obligation. The other three credit sources
+Only the DVRef line is a CC BY 4.0 obligation. The other lines credit sources
 that state no licence. They are given as a courtesy, and so a reader can tell
 where each row came from.
 

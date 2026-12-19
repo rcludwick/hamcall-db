@@ -189,8 +189,9 @@ reflectors, the internet servers that radios and hotspots link to. It is
 published as JSON under
 [`api/v1/`](https://rcludwick.github.io/hamcall-db/api/v1/index.json) and is
 described on the [reflector directory page](../reflectors/index.md). Four
-upstreams feed it. Three of them supply rows; the fourth adds names to
-existing rows.
+upstreams feed its reflector rows. Three of them supply rows; the fourth adds
+names to existing rows. Six more lists feed the DMR talkgroup files, described
+below.
 
 | Source | Networks | Rows (2026-11-13) | Row `license` | NOTICE |
 |---|---|--:|---|:-:|
@@ -230,13 +231,13 @@ manifest about four lists a night had been refreshed, so a list can be weeks
 old ([API reference](../reflectors/api.md#dmr-talkgroup-files)). On 2026-11-13
 `index.json` listed 130 networks and 1,837 talkgroups in the mirror.
 
-**TGIF and five networks' own talkgroup lists.** DVRef does not list every talkgroup
-on every DMR network, so the build also fetches the list that each of six
-networks publishes about itself, once a night. TGIF is not on DVRef at all, so
-its file is TGIF's list alone, fetched from
-`https://api.tgif.network/dmr/talkgroups/json`. For the other five, a network's rows are added to
-that network's talkgroup files, and only for talkgroups DVRef lacks. Each row's
-`source` names where it came from
+**TGIF and five networks' own talkgroup lists.** DVRef does not list every
+talkgroup on every DMR network, so the build also fetches the list that each of
+six networks publishes about itself, once a night. TGIF is not on DVRef at all,
+so its file is TGIF's list alone, fetched from
+`https://api.tgif.network/dmr/talkgroups/json`. For the other five, a
+network's rows are added to that network's talkgroup files, and only for
+talkgroups DVRef lacks. Each row's `source` names where it came from
 ([API reference](../reflectors/api.md#dmr-talkgroup-files)). None of the six
 states a licence, so the rows are labelled `none-stated`, a file holding any of
 them is labelled mixed, and each is credited in NOTICE (sources 22 to 27).
