@@ -29,3 +29,5 @@ def _no_tgif_network(monkeypatch: pytest.MonkeyPatch) -> None:
     ``TgifTalkgroupSource`` again with its own stand-in.
     """
     monkeypatch.setattr(reflectors_build, "TgifTalkgroupSource", OfflineTgif)
+    # Likewise the five networks' own lists; a test that wants one patches a stand-in in.
+    monkeypatch.setattr(reflectors_build, "NETWORK_TALKGROUP_SOURCES", ())

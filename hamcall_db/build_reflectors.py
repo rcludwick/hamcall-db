@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable, Mapping, Sequence
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from functools import partial
 from pathlib import Path
@@ -45,9 +46,11 @@ import typer
 from hamcall_db.reflectors import (
     ATTRIBUTION_SEPARATOR,
     NETWORK_DIR,
+    ROW_LICENSE_CC_BY,
     ReflectorRecord,
     TalkgroupRecord,
     merge_by_id,
+    merge_talkgroups,
     network_document,
     read_talkgroup_documents,
     read_talkgroup_fetched,
@@ -76,6 +79,8 @@ from hamcall_db.sources.dvref import (
     DvrefThrottled,
 )
 from hamcall_db.sources.dvref import ATTRIBUTION as DVREF_ATTRIBUTION
+from hamcall_db.sources.network_talkgroup_registry import NETWORK_TALKGROUP_SOURCES
+from hamcall_db.sources.network_talkgroups import NetworkTalkgroupSource
 from hamcall_db.sources.tgif import TGIF_SOURCE_NAME, TGIF_SYSTEM, TgifTalkgroupSource
 from hamcall_db.sources.xlx import XLX_LIST_URL, XlxSource
 from hamcall_db.sqlite_writer import write_dmr_talkgroups_sqlite, write_reflectors_sqlite
@@ -323,6 +328,123 @@ def _refresh_own_talkgroups(
     return changed, failed
 
 
+def _network_sources_by_slug() -> dict[str, type[NetworkTalkgroupSource]]:
+    """Each DMR slug whose list a network publishes itself, mapped to that network's source.
+
+    Read from the module attribute at call time, so a test can substitute the sources.
+    """
+    return {slug: source for source in NETWORK_TALKGROUP_SOURCES for slug in source.systems}
+
+
+def _labelled_talkgroup_document(
+    system: str,
+    rows: Sequence[TalkgroupRecord],
+    *,
+    published: dict[str, object] | None,
+    source_url: str | None,
+    dvref_attribution: str | None,
+    network: type[NetworkTalkgroupSource] | None,
+    generated: str,
+) -> dict[str, object]:
+    """A DVRef mirror file, with the network's own rows credited when it contributed some.
+
+    A file that holds a network's own rows says so in three places: each such row's
+    ``source``, the attribution (DVRef's line, then the network's), and the file
+    licence, which turns "mixed" because the network states none. ``source`` and
+    ``source_url`` keep naming DVRef, which is where the rest of the list came from.
+    """
+    mine = [r for r in rows if network is not None and r.source == network.key]
+    if source_url is None:
+        source = published.get("source") if published else None
+        url = source.get("url") if isinstance(source, dict) else None
+        source_url = (
+            url if isinstance(url, str) else f"{API_ROOT}/dmr/networks/{system}/talkgroups/"
+        )
+    if dvref_attribution is None:
+        previous = published.get("attribution") if published else None
+        dvref_attribution = previous if isinstance(previous, str) else DVREF_ATTRIBUTION
+    if network is None or not mine:
+        return talkgroup_document(
+            system,
+            rows,
+            source_name=DVREF_SOURCE_NAME,
+            source_url=source_url,
+            attribution=dvref_attribution,
+            generated=generated,
+        )
+    # An earlier night already appended the network's credit; do not append it twice.
+    dvref_attribution = dvref_attribution.removesuffix(f" {network.attribution}")
+    licences = [network.license]
+    if len(mine) < len(rows):
+        licences.insert(0, ROW_LICENSE_CC_BY)
+    return talkgroup_document(
+        system,
+        rows,
+        source_name=DVREF_SOURCE_NAME,
+        source_url=source_url,
+        attribution=f"{dvref_attribution} {network.attribution}",
+        generated=generated,
+        row_licenses=licences,
+    )
+
+
+def _refresh_network_talkgroups(
+    systems: Sequence[str],
+    documents: dict[str, dict[str, object]],
+    work_dir: Path,
+    *,
+    today: date,
+) -> tuple[list[str], list[str]]:
+    """Merge each network's own talkgroup list into its published file.
+
+    One request per network a night, outside DVRef's budget, so there is no rotation and
+    ``fetched`` (DVRef's rotation state) is never touched. A network's one list applies
+    to each of its slugs. It fills in the talkgroups DVRef lacks; where both carry the
+    same number, DVRef's row stays. Every row DVRef supplied (published ``source`` is
+    not this network's key) is kept. A failed or
+    hollow fetch changes nothing, and an unchanged result writes nothing.
+    """
+    changed: list[str] = []
+    failed: list[str] = []
+    for source_cls in NETWORK_TALKGROUP_SOURCES:
+        slugs = [s for s in source_cls.systems if s in systems]
+        if not slugs:
+            continue
+        key = source_cls.key
+        source = source_cls()
+        try:
+            parsed = source.parse(
+                source.download(work_dir), system=slugs[0], synced_at=today.isoformat()
+            )
+        except Exception as exc:  # noqa: BLE001 - one network must not sink the build
+            typer.echo(f"WARNING: {key}/talkgroups failed ({exc})", err=True)
+            failed.append(f"{key}/talkgroups")
+            continue
+        for slug in slugs:
+            published = documents.get(slug)
+            dvref_rows = [
+                r
+                for r in (talkgroups_from_document(published) if published else [])
+                if r.source != key
+            ]
+            merged = merge_talkgroups(
+                dvref_rows, [replace(r, system=slug) for r in parsed], own_wins=True
+            )
+            if _unchanged(published, merged):
+                continue
+            documents[slug] = _labelled_talkgroup_document(
+                slug,
+                merged,
+                published=published,
+                source_url=None,
+                dvref_attribution=None,
+                network=source_cls,
+                generated=today.isoformat(),
+            )
+            changed.append(slug)
+    return changed, failed
+
+
 def _refresh_talkgroups(
     systems: Sequence[str],
     documents: dict[str, dict[str, object]],
@@ -331,6 +453,7 @@ def _refresh_talkgroups(
     *,
     today: date,
     make_source: Callable[[str], DvrefDmrTalkgroupSource] | None = None,
+    network_sources: Mapping[str, type[NetworkTalkgroupSource]] | None = None,
 ) -> tuple[list[str], list[str]]:
     """Refetch tonight's slice of talkgroup lists, updating ``documents`` in place.
 
@@ -354,6 +477,8 @@ def _refresh_talkgroups(
     # Resolved here rather than as a default argument so the module attribute is what
     # binds — which is what lets a test substitute the whole endpoint.
     build_source = make_source or DvrefDmrTalkgroupSource
+    # Networks that also publish their own list: those rows are kept when DVRef's refresh.
+    by_slug = _network_sources_by_slug() if network_sources is None else network_sources
 
     for system in talkgroup_slice(systems, fetched, today=today):
         source = build_source(system)
@@ -395,15 +520,21 @@ def _refresh_talkgroups(
         # under ``<work>/<today>/`` so the two agree in production, and only ``today``
         # can be pinned by a caller.
         fetched[system] = today.isoformat()
-        if _unchanged(documents.get(system), rows):
+        network = by_slug.get(system)
+        published = documents.get(system)
+        if network is not None and published:
+            kept = [r for r in talkgroups_from_document(published) if r.source == network.key]
+            rows = merge_talkgroups(rows, kept, own_wins=True)
+        if _unchanged(published, rows):
             continue
 
-        documents[system] = talkgroup_document(
+        documents[system] = _labelled_talkgroup_document(
             system,
             rows,
-            source_name=DVREF_SOURCE_NAME,
+            published=published,
             source_url=source.url,
-            attribution=source.attribution,
+            dvref_attribution=source.attribution,
+            network=network,
             # The date the CONTENT moved, which is the only thing that should ever
             # rewrite this file.
             generated=fetched[system],
@@ -570,6 +701,12 @@ def build(
         )
         failed.extend(own_failures)
         typer.echo(f"own talkgroup lists: {', '.join(own_systems)}; {len(changed)} changed")
+    changed, network_failures = _refresh_network_talkgroups(
+        dmr_systems, talkgroup_documents, day_dir / "talkgroups", today=today
+    )
+    failed.extend(network_failures)
+    if changed:
+        typer.echo(f"network talkgroup lists: {len(changed)} files changed")
 
     # The mirror's path travels ON the server row, so a client follows a link instead of
     # assembling a path and hoping. Only where a mirror exists: 111 networks are covered
