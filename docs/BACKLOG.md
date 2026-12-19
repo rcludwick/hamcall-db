@@ -394,3 +394,23 @@ releases for reproducibility, so pruning needs to be predictable and documented 
 should say what is guaranteed to still exist and for how long).
 
 Until this ships, nothing is deleted — dated releases accrue indefinitely.
+
+### hdb-tg-shrink — Refuse a network talkgroup list that shrinks sharply
+*LOW · hardening · cx:1*
+
+**Why:** the network talkgroup refresh (`_refresh_network_talkgroups` in
+`build_reflectors.py`) only refuses a page below an absolute `min_rows` (300 for ADN
+and FreeDMR). A truncated page with 301 rows would quietly drop about 500 talkgroups
+from ADN's 11 files for a night. DVRef's lists behave the same (only an empty answer
+is refused). Found in the 2026-12-18 final review.
+
+**Spec:** refuse a fetch whose row count falls below half the network's rows already
+published; log it as a failed source and keep last night's rows.
+
+### hdb-tg-more-networks — Talkgroup lists for nc4es, uruguaynet and red-argentina
+*LOW · data · cx:2*
+
+**Why:** the 2026-12-18 network-list work filled 21 DMR networks from their own lists
+but left these three out (no list found that could be parsed and credited). Recheck
+for a public list with a stated or absent licence, add a parser under
+`hamcall_db/sources/`, register it, and credit it in NOTICE.

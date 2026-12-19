@@ -227,8 +227,9 @@ def write_reflectors_parquet(reflectors: Iterable[ReflectorRecord], out_path: Pa
 # DMR talkgroups (hdb-refl-dmrtg): a CHILD table of the reflector directory, in its own
 # file for the same reason the park grids are — one row per (system, tg), which does not
 # fit beside one row per server without multiplying the server rows by every talkgroup
-# its network publishes. All DVRef data, so CC BY 4.0 throughout, and the same
-# absolute bar on mixing either into the CC BY-NC artifacts.
+# its network publishes. DVRef rows are CC BY 4.0; TGIF and network rows state no
+# licence, so the file is mixed, with the same absolute bar on mixing it into the
+# CC BY-NC artifacts.
 _TALKGROUP_SCHEMA: dict[str, pl.DataType] = {
     col: (pl.Int64 if col == "tg" else pl.Utf8) for col in TALKGROUP_SCHEMA_COLUMNS
 }
