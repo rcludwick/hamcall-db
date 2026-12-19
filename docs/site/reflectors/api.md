@@ -358,8 +358,32 @@ SystemX file, with `talkgroups` cut to three of its 21 rows:
 }
 ```
 
-Each row has `tg`, the talkgroup number, and `name` when upstream gives one.
-Rows are sorted by `tg`. The envelope is the reflector envelope with
+Each row has `tg`, the talkgroup number, `name` when upstream gives one, and
+`source`, which says which list the row came from. Rows are sorted by `tg`.
+
+`source` takes one of seven values:
+
+| `source` | Where the row came from |
+|---|---|
+| `dvref` | DVRef's list for the network. |
+| `tgif` | TGIF's own list, in the TGIF file. |
+| `hamunited` | Ham United's own list. |
+| `adn` | ADN Systems' own list. |
+| `freedmr` | FreeDMR's own list. |
+| `cumbriacq` | Cumbria CQ's own list. |
+| `dvsph` | DVSPh's own list. |
+
+Five networks publish a list of their own: Ham United, ADN Systems, FreeDMR,
+Cumbria CQ and DVSPh. The build merges each into the files for those networks'
+systems. When DVRef and a network list the same talkgroup, the DVRef row is
+kept, so a network's own rows only add talkgroups that DVRef lacks. A row
+written before `source` existed has none, and a client should read it as
+`dvref` (as `tgif` in the TGIF file).
+
+A network's own rows carry no stated licence. A file that holds any of them is
+labelled with the mixed licence and adds `rights`, even when every row in it
+is a network's own, because a file's label has only two values: CC BY 4.0 or
+mixed. Each such row's own licence is `none-stated`. The envelope is the reflector envelope with
 `network` always `dmr` and `system` added; the schema is `TalkgroupCollection`,
 which requires `schema_version`, `network`, `system`, `generated`, `count` and
 `talkgroups`.
@@ -515,7 +539,8 @@ was 3,045 and 951 rows.
 A file's own `license` is `"CC BY 4.0"` when every row in it is CC BY.
 Otherwise it is the mixed label and the file adds `rights`. On 2026-11-13,
 `dstar.json`, `reflectors.json` and `index.json` were mixed and the other
-network files and the talkgroup files were CC BY 4.0. Every data file carries
+network files and the DVRef-only talkgroup files were CC BY 4.0. A
+talkgroup file that holds a network's own rows is mixed too. Every data file carries
 `attribution` and `modifications` so the terms stay with the data; the manifest
 carries `modifications` and `rights` but not `attribution`.
 

@@ -230,6 +230,26 @@ manifest about four lists a night had been refreshed, so a list can be weeks
 old ([API reference](../reflectors/api.md#dmr-talkgroup-files)). On 2026-11-13
 `index.json` listed 130 networks and 1,837 talkgroups in the mirror.
 
+**Five networks' own talkgroup lists.** DVRef does not list every talkgroup
+on every DMR network, so the build also fetches the list that each of five
+networks publishes about itself, once a night. A network's rows are added to
+that network's talkgroup files, and only for talkgroups DVRef lacks. Each row's
+`source` names where it came from
+([API reference](../reflectors/api.md#dmr-talkgroup-files)). None of the five
+states a licence, so the rows are labelled `none-stated`, a file holding any of
+them is labelled mixed, and each is credited in NOTICE (sources 23 to 27).
+
+| Network | Systems covered | Credit line |
+|---|---|---|
+| Ham United ([hamunited.com](https://hamunited.com/)) | `ham-united-3101` to `ham-united-3104`, `ham-united-hytera`, `ham-united-motorola` | Talkgroup list provided by Ham United |
+| ADN Systems ([adn.systems](https://adn.systems/)) | eleven systems, such as `adn-systems-espana` and `adn-united-kingdom` | Talkgroup list provided by ADN Systems |
+| FreeDMR ([console.freedmr.uk](https://console.freedmr.uk/)) | `freedmr-network`, `freedmr-reunion` | Talkgroup list provided by FreeDMR |
+| Cumbria CQ ([dmr.cumbriacq.com](https://dmr.cumbriacq.com/)) | `cumbriacq-dmr-master` | Talkgroup list provided by Cumbria CQ |
+| DVSPh ([dvsph.net](https://dvsph.net/)) | `ipsc2-dvsph` | Talkgroup list provided by DVSPh |
+
+DVSPh's API names a licence page, `dvsph.net/api/license`, which returned 404
+when checked on 2026-12-18.
+
 **XLX registry.** Luc Engelmann, LX1IQ, runs the registry where XLX
 reflectors register themselves. It is the source of record for D-Star
 (`hamcall_db/sources/xlx.py`). It publishes no licence, so its rows are

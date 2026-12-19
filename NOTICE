@@ -22,9 +22,9 @@ The licenses in play cover different things:
   * OSM PARK GRIDS (source 8) are a separate ODbL release (see LICENSE-ODbL),
     published only when there are OSM-derived rows.
 
-  * REFLECTOR DIRECTORY (sources 11-14 and 22) is a separate dataset under
+  * REFLECTOR DIRECTORY (sources 11-14 and 22-27) is a separate dataset under
     CC BY 4.0 for this project's contributions and DVRef-sourced rows, with per-row
-    licence labels (see LICENSE-CC-BY and the section after source 22).
+    licence labels (see LICENSE-CC-BY and the section after source 27).
     Rows labelled `source: "curated"` are hand-kept by this project
     (hamcall_db/data/curated_reflectors.json): servers no upstream directory
     lists, such as the TGIF DMR master, each checked against the operator's
@@ -482,7 +482,7 @@ Combined dataset terms
 
 The CC BY-NC published dataset (the callsign current/history Parquet + SQLite,
 the POTA parks table, and the US pota_park_grids set — i.e. everything EXCEPT
-the separate OSM file, source 8, and the reflector directory, sources 11-14 and 22) is
+the separate OSM file, source 8, and the reflector directory, sources 11-14 and 22-27) is
 a derived work that combines sources 1-7 and 15-20. Anyone who redistributes it must
 comply with the union of these terms, which means:
 
@@ -634,7 +634,92 @@ issue on this repository.
 
    ACCESS: fetched once a night, with this project's User-Agent.
 
-   THE REFLECTOR DIRECTORY IS A SEPARATE DATASET (sources 11-14 and 22)
+23. Ham United — DMR talkgroup list (published in the reflector directory; no upstream licence)
+   Coverage: The talkgroups on Ham United's networks, number and name only, for
+             ham-united-3101, ham-united-3102, ham-united-3103,
+             ham-united-3104, ham-united-hytera and ham-united-motorola.
+             Only talkgroups DVRef (source 11) lacks are added.
+   Maintainer: Ham United (https://hamunited.com/).
+   Source:   https://hamunited.com/?page=talkgroups, an HTML page. No token.
+   License:  None published (checked 2026-12-18). Used under the
+             project policy for openly published data above, with
+             attribution; each row's own licence is none-stated, and a file
+             holding any of these rows is labelled mixed, not CC BY.
+   Required attribution statement:
+
+       Talkgroup list provided by Ham United — https://hamunited.com/
+
+   ACCESS: fetched once a night, with this project's User-Agent.
+
+24. ADN Systems — DMR talkgroup list (published in the reflector directory; no upstream licence)
+   Coverage: The talkgroups on ADN Systems' networks, number and name only, for
+             adn-systems-espana, adn-systems-switzerland, fd_adn_22211_italy,
+             fd_adn_22212, fd_adn_2221_italy, adn-france-digital,
+             adn-systems-chile, adn-systems-colombia, adn-united-kingdom,
+             tg22267 and el-verdadero-radio-aficionado. Only talkgroups
+             DVRef (source 11) lacks are added.
+   Maintainer: ADN Systems (https://adn.systems/).
+   Source:   http://2141.adn.systems:8090/index.php?p=wwtg, an HTML page. No token.
+   License:  None published (checked 2026-12-18). Used under the
+             project policy for openly published data above, with
+             attribution; each row's own licence is none-stated, and a file
+             holding any of these rows is labelled mixed, not CC BY.
+   Required attribution statement:
+
+       Talkgroup list provided by ADN Systems — https://adn.systems/
+
+   ACCESS: fetched once a night, with this project's User-Agent.
+
+25. FreeDMR — DMR talkgroup list (published in the reflector directory; no upstream licence)
+   Coverage: The talkgroups on FreeDMR, number and name only, for freedmr-network
+             and freedmr-reunion. Only talkgroups DVRef (source 11) lacks are
+             added.
+   Maintainer: FreeDMR (https://console.freedmr.uk/).
+   Source:   https://console.freedmr.uk/talkgroups/, an HTML page. No token.
+   License:  None published (checked 2026-12-18). Used under the
+             project policy for openly published data above, with
+             attribution; each row's own licence is none-stated, and a file
+             holding any of these rows is labelled mixed, not CC BY.
+   Required attribution statement:
+
+       Talkgroup list provided by FreeDMR — https://console.freedmr.uk/
+
+   ACCESS: fetched once a night, with this project's User-Agent.
+
+26. Cumbria CQ — DMR talkgroup list (published in the reflector directory; no upstream licence)
+   Coverage: The talkgroups on the Cumbria CQ DMR master, number and name only, for
+             cumbriacq-dmr-master. Only talkgroups DVRef (source 11) lacks are
+             added.
+   Maintainer: Cumbria CQ (https://dmr.cumbriacq.com/).
+   Source:   https://dmr.cumbriacq.com/api/talkgroup_ids.json, a JSON file. No token.
+   License:  None published (checked 2026-12-18). Used under the
+             project policy for openly published data above, with
+             attribution; each row's own licence is none-stated, and a file
+             holding any of these rows is labelled mixed, not CC BY.
+   Required attribution statement:
+
+       Talkgroup list provided by Cumbria CQ — https://dmr.cumbriacq.com/
+
+   ACCESS: fetched once a night, with this project's User-Agent.
+
+27. DVSPh — DMR talkgroup list (published in the reflector directory; no upstream licence)
+   Coverage: The talkgroups on the DVSPh IPSC2 network, number and name only, for
+             ipsc2-dvsph. Only talkgroups DVRef (source 11) lacks are added.
+   Maintainer: DVSPh (https://dvsph.net/).
+   Source:   https://dvsph.net/api/TalkGroups.json, a JSON file. No token.
+   License:  None published (checked 2026-12-18). The API names a
+             licence page (https://dvsph.net/api/license); it returned 404 when
+             checked on 2026-12-18. Used under the
+             project policy for openly published data above, with
+             attribution; each row's own licence is none-stated, and a file
+             holding any of these rows is labelled mixed, not CC BY.
+   Required attribution statement:
+
+       Talkgroup list provided by DVSPh — https://dvsph.net/
+
+   ACCESS: fetched once a night, with this project's User-Agent.
+
+   THE REFLECTOR DIRECTORY IS A SEPARATE DATASET (sources 11-14 and 22-27)
    --------------------------------------------------------------------
    The reflector artifacts — hamcall-db-reflectors-YYYY-MM-DD.parquet, the
    matching .db (table: reflectors), and the static JSON API under site/api/v1/
@@ -647,6 +732,11 @@ issue on this repository.
    publishers state no licence; they are redistributed as facts and no rights
    are granted beyond those the upstream provides. Each reflector row carries
    a per-row license field; the TGIF talkgroup file is labelled mixed.
+
+   Five networks' own talkgroup lists (sources 23-27) are merged into those
+   networks' talkgroup files, so those files are labelled mixed, and each
+   talkgroup row's `source` says where it came from. DVRef's row wins when
+   both list the same talkgroup.
 
    Keeping it apart is a license requirement, not a filing preference.
    DVRef's data is CC BY 4.0, and CC BY 4.0 section 2(a)(5)(B) forbids imposing
@@ -667,7 +757,7 @@ part of this combined CC BY-NC dataset: it is licensed under ODbL (see the
 LICENSE-ODbL file and source 8 above) and must be redistributed under its own
 terms. Do not co-locate or merge it into the CC BY-NC artifacts.
 
-The SEPARATE reflector directory (sources 11-14 and 22) is likewise NOT part of this
+The SEPARATE reflector directory (sources 11-14 and 22-27) is likewise NOT part of this
 combined CC BY-NC dataset (see the section above and the LICENSE-CC-BY file).
 Merging it into the CC BY-NC artifacts would violate CC BY 4.0's prohibition on
 adding restrictions. Do not co-locate or merge it into the CC BY-NC artifacts.
