@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 179,
-  "generated": "2026-12-19",
+  "count": 181,
+  "generated": "2026-12-20",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1482,6 +1482,27 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "WG5EEK"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://dash.2rf.uk",
+      "dial": {
+        "callsign": "M17-2RF",
+        "host": "57.128.190.202",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "port": 17002
+      },
+      "id": "M17-2RF",
+      "license": "CC-BY-4.0",
+      "name": "2RF.UK Network",
+      "network": "m17",
+      "source": "dvref"
     },
     {
       "country": "FR",
@@ -4132,10 +4153,10 @@
     {
       "country": "MX",
       "dashboard": "https://m17.xe1e.net",
-      "description": "<p><strong>M17 Reflector Mexico&nbsp;&nbsp;</strong></p>\r\n<p><strong>Module X&nbsp; -&nbsp; Gateway to AllStar 60088 and 61734, DMR FreeDMR, TGIF, ADN Systems, SystemX, all same TG 3340, Echolink XE1E-R, IRLP Ref 0114.</strong></p>\r\n<p><strong>Module A, B and C&nbsp; -&nbsp; General use</strong></p>\r\n<p><strong>Module D&nbsp; -&nbsp; Experimentation</strong></p>",
+      "description": "<p><strong>M17 Reflector Mexico&nbsp;&nbsp;</strong></p>\r\n<p><strong>Module X&nbsp; -&nbsp; Gateway to AllStar 60088 and 61734, DMR FreeDMR, TGIF, ADN Systems, SystemX, all same TG 3340, Echolink XE1E-R, IRLP Ref 0114 and Fusion YSF-03340.</strong></p>\r\n<p><strong>Module A, B and C&nbsp; -&nbsp; General use</strong></p>\r\n<p><strong>Module D&nbsp; -&nbsp; Experimentation</strong></p>",
       "dial": {
         "callsign": "M17-MEX",
-        "host": "m17.xe1e.net",
+        "host": "160.34.217.165",
         "kind": "m17",
         "modules": [
           "A",
@@ -4148,7 +4169,7 @@
       },
       "id": "M17-MEX",
       "license": "CC-BY-4.0",
-      "name": "M17-MEX",
+      "name": "M-17-MEX  Server in Mexico.",
       "network": "m17",
       "source": "dvref",
       "sponsor": "XE1E"
@@ -4792,6 +4813,25 @@
       "name": "K0SPY MUTLI PROTOCOL MATRIX",
       "network": "m17",
       "source": "dvref"
+    },
+    {
+      "country": "RU",
+      "dashboard": "http://89.221.227.9/mref/",
+      "dial": {
+        "callsign": "M17-STV",
+        "host": "89.221.227.9",
+        "kind": "m17",
+        "modules": [
+          "A"
+        ],
+        "port": 17000
+      },
+      "id": "M17-STV",
+      "license": "CC-BY-4.0",
+      "name": "KAVKAZ",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "Club RO7T"
     },
     {
       "country": "IT",

@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 160,
-  "generated": "2026-12-19",
+  "count": 161,
+  "generated": "2026-12-20",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -832,7 +832,7 @@
     {
       "country": "TR",
       "dashboard": "https://xlx286.dmrturkiye.com",
-      "description": "<p>T&Uuml;RK\u0130YE URF286 Multi-Mode Reflector &bull; D-STAR &bull; DMR &bull; YSF &bull; NXDN &bull; P25 &bull; M17 &bull; D Transcoder Module<br><br></p>",
+      "description": "<p><strong>T&Uuml;RK\u0130YE URF286 Multi-Mode Reflector &bull; D-STAR &bull; DMR &bull; YSF &bull; NXDN &bull; P25 &bull; M17 &bull; D Transcoder Module - ICOM-Terminal support</strong><br><br><strong>DMR T&Uuml;RK\u0130YE</strong><br><br></p>",
       "dial": {
         "host": "xlx286.dmrturkiye.com",
         "kind": "urf",
@@ -1050,6 +1050,20 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "KL7ET"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://xlx.devrandom.org",
+      "dial": {
+        "host": "xlx.devrandom.org",
+        "kind": "urf"
+      },
+      "id": "330",
+      "license": "CC-BY-4.0",
+      "name": "WW8TF Network Reflector",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "Wayne Technical Fanatics"
     },
     {
       "country": "US",
@@ -2786,7 +2800,7 @@
       "country": "ES",
       "description": "<div>Radioclub AREX M17 reflector hosted by EB4FOG.</div>\r\n<div>Open for amateur radio experimentation and M17 networking.</div>",
       "dial": {
-        "host": "eb4fogo.ddns.net",
+        "host": "143.47.45.133",
         "kind": "urf"
       },
       "id": "URX",
@@ -2844,7 +2858,7 @@
     {
       "country": "TR",
       "dashboard": "https://xlxylv.ta2kw.keenetic.pro",
-      "description": "<p><strong><br>URFYLV YALOVA T&Uuml;RK\u0130YE<br><br>DMR T&Uuml;RK\u0130YE<br></strong></p>",
+      "description": "<p><strong><br>T&Uuml;RK\u0130YE URFYLV Multi-Mode Reflector &bull; D-STAR &bull; DMR &bull; YSF &bull; NXDN &bull; P25 &bull; M17 &bull; D Transcoder Module - ICOM-Terminal support<br><br>DMR T&Uuml;RK\u0130YE<br></strong></p>",
       "dial": {
         "host": "xlxylv.ta2kw.keenetic.pro",
         "kind": "urf",

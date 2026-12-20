@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 483,
-  "generated": "2026-12-19",
+  "count": 486,
+  "generated": "2026-12-20",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1140,7 +1140,7 @@
       "country": "ES",
       "description": "<p>Enlace al sistema dmr de acceso del radioclub arex</p>",
       "dial": {
-        "host": "eb4fogo.ddns.net",
+        "host": "143.47.45.133",
         "kind": "nxdn",
         "port": 41400
       },
@@ -1932,6 +1932,20 @@
     },
     {
       "country": "GB",
+      "dashboard": "https://dash.2rf.uk",
+      "dial": {
+        "host": "57.128.190.202",
+        "kind": "nxdn",
+        "port": 41402
+      },
+      "id": "23402",
+      "license": "CC-BY-4.0",
+      "name": "2RF.UK Network",
+      "network": "nxdn",
+      "source": "dvref"
+    },
+    {
+      "country": "GB",
       "dashboard": "https://400club.freestar.network/",
       "dial": {
         "host": "400club.freestar.network",
@@ -2096,6 +2110,21 @@
       "name": "NXDN Scotland",
       "network": "nxdn",
       "source": "dvref"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://dvsph-multi.dvsph.net",
+      "dial": {
+        "host": "dvsph-multi.dvsph.net",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "23556",
+      "license": "CC-BY-4.0",
+      "name": "DVSPh",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "DVSPh"
     },
     {
       "country": "GB",
@@ -3883,7 +3912,7 @@
     {
       "country": "TR",
       "dashboard": "https://xlxylv.ta2kw.keenetic.pro",
-      "description": "<p><strong><br>URFYLV YALOVA T&Uuml;RK\u0130YE<br><br>DMR T&Uuml;RK\u0130YE<br></strong></p>",
+      "description": "<p><strong><br>T&Uuml;RK\u0130YE URFYLV Multi-Mode Reflector &bull; D-STAR &bull; DMR &bull; YSF &bull; NXDN &bull; P25 &bull; M17 &bull; D Transcoder Module - ICOM-Terminal support<br><br>DMR T&Uuml;RK\u0130YE<br></strong></p>",
       "dial": {
         "host": "xlxylv.ta2kw.keenetic.pro",
         "kind": "nxdn",
@@ -6176,6 +6205,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "Who Cares ARG"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://67.205.135.215:4000/",
+      "dial": {
+        "host": "67.205.135.215",
+        "kind": "nxdn",
+        "port": 41040
+      },
+      "id": "609",
+      "license": "CC-BY-4.0",
+      "name": "Southern NJ Area",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "The FB DMR Network Team"
     },
     {
       "country": "US",

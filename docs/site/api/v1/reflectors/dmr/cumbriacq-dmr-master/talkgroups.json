@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/ Talkgroup list provided by Cumbria CQ \u2014 https://dmr.cumbriacq.com/",
   "client_refresh_days": 7,
-  "count": 22,
-  "generated": "2026-12-19",
+  "count": 21,
+  "generated": "2026-12-20",
   "license": "mixed \u2014 see per-row license and NOTICE",
   "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -82,19 +82,14 @@
       "tg": 23530
     },
     {
-      "name": "Cumbria CQ",
-      "source": "cumbriacq",
+      "name": "CumbriaCQ",
+      "source": "dvref",
       "tg": 23534
     },
     {
       "name": "ScotMulti",
       "source": "cumbriacq",
       "tg": 23551
-    },
-    {
-      "name": "CumbriaCQ",
-      "source": "dvref",
-      "tg": 89134
     },
     {
       "name": "GB3CU",

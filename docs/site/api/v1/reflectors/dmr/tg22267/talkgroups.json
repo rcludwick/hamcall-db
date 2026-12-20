@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/ Talkgroup list provided by ADN Systems \u2014 https://adn.systems/",
   "client_refresh_days": 7,
-  "count": 805,
-  "generated": "2026-12-19",
+  "count": 812,
+  "generated": "2026-12-20",
   "license": "mixed \u2014 see per-row license and NOTICE",
   "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1677,6 +1677,11 @@
       "tg": 3138
     },
     {
+      "name": "Ohio",
+      "source": "adn",
+      "tg": 3139
+    },
+    {
       "name": "Oklahoma",
       "source": "adn",
       "tg": 3140
@@ -3072,9 +3077,34 @@
       "tg": 31226
     },
     {
+      "name": "NW7RG TG",
+      "source": "adn",
+      "tg": 31304
+    },
+    {
       "name": "85 Ragchew Net",
       "source": "adn",
       "tg": 31364
+    },
+    {
+      "name": "Ohio TAC",
+      "source": "adn",
+      "tg": 31390
+    },
+    {
+      "name": "SWOH TG",
+      "source": "adn",
+      "tg": 31394
+    },
+    {
+      "name": "Ohio Packet TG",
+      "source": "adn",
+      "tg": 31395
+    },
+    {
+      "name": "SWOH WX Network",
+      "source": "adn",
+      "tg": 31397
     },
     {
       "name": "N1RCW multi mode link",
@@ -3880,6 +3910,11 @@
       "name": "DC - MD - VA XLX910",
       "source": "adn",
       "tg": 312455
+    },
+    {
+      "name": "ARN / ARRL News Broadcast",
+      "source": "adn",
+      "tg": 313200
     },
     {
       "name": "Elizabeth, NJ Schools",

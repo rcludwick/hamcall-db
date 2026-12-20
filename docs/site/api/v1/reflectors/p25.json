@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 533,
-  "generated": "2026-12-19",
+  "count": 535,
+  "generated": "2026-12-20",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1398,9 +1398,9 @@
     },
     {
       "country": "ES",
-      "dashboard": "https://eb4fogo.ddns.net",
+      "dashboard": "http://143.47.45.133:8087/",
       "dial": {
-        "host": "eb4fogo.ddns.net",
+        "host": "143.47.45.133",
         "kind": "p25",
         "port": 41000
       },
@@ -1857,6 +1857,20 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "g7usp"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://dash.2rf.uk",
+      "dial": {
+        "host": "57.128.190.202",
+        "kind": "p25",
+        "port": 41002
+      },
+      "id": "23402",
+      "license": "CC-BY-4.0",
+      "name": "2RF.UK Network",
+      "network": "p25",
+      "source": "dvref"
     },
     {
       "country": "GB",
@@ -3590,7 +3604,7 @@
     {
       "country": "TR",
       "dashboard": "https://xlxylv.ta2kw.keenetic.pro",
-      "description": "<p><strong><br>URFYLV YALOVA T&Uuml;RK\u0130YE<br><br>DMR T&Uuml;RK\u0130YE<br></strong></p>",
+      "description": "<p><strong><br>T&Uuml;RK\u0130YE URFYLV Multi-Mode Reflector &bull; D-STAR &bull; DMR &bull; YSF &bull; NXDN &bull; P25 &bull; M17 &bull; D Transcoder Module - ICOM-Terminal support<br><br>DMR T&Uuml;RK\u0130YE<br></strong></p>",
       "dial": {
         "host": "xlxylv.ta2kw.keenetic.pro",
         "kind": "p25",
@@ -3663,6 +3677,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://p25cbridge.net",
+      "dial": {
+        "host": "p25cbridge.net",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "30000",
+      "license": "CC-BY-4.0",
+      "name": "Ham Chat",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "DMR-SE"
     },
     {
       "country": "US",
