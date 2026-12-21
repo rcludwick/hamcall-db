@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1780,
-  "generated": "2026-12-20",
+  "count": 1783,
+  "generated": "2026-12-21",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1755,6 +1755,19 @@
       "id": "00161",
       "license": "CC-BY-4.0",
       "name": "CLUBFM",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "host": "108.80.237.74",
+        "kind": "ysf",
+        "port": 42002
+      },
+      "id": "00167",
+      "license": "CC-BY-4.0",
+      "name": "Ghost YSF Ref",
       "network": "ysf",
       "source": "dvref"
     },
@@ -4390,6 +4403,21 @@
       "sponsor": "MW0AXD"
     },
     {
+      "country": "ES",
+      "description": "XLX946 Balears",
+      "dial": {
+        "host": "83.49.129.138",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "00946",
+      "license": "CC-BY-4.0",
+      "name": "ULLASTRE",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "EB6GB"
+    },
+    {
       "country": "LU",
       "dashboard": "http://xlx950.epf.lu/",
       "description": "XLX developer",
@@ -5512,7 +5540,7 @@
       "dial": {
         "host": "dmr1.ddns.info",
         "kind": "ysf",
-        "port": 42001
+        "port": 42002
       },
       "id": "03115",
       "license": "CC-BY-4.0",
@@ -13604,6 +13632,21 @@
       "sponsor": "LZ1GSP"
     },
     {
+      "country": "ES",
+      "dashboard": "http://172.233.100.232/",
+      "description": "Sierra Madrid",
+      "dial": {
+        "host": "172.233.100.232",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "28410",
+      "license": "CC-BY-4.0",
+      "name": "SIERRA-MAD",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
       "country": "US",
       "description": "SouthernStates",
       "dial": {
@@ -15584,7 +15627,7 @@
       "country": "US",
       "description": "SOMOS LATINOS",
       "dial": {
-        "host": "66.168.193.157",
+        "host": "24.197.171.26",
         "kind": "ysf",
         "port": 42080
       },
@@ -16038,6 +16081,22 @@
       "name": "WP3D Florida",
       "network": "ysf",
       "source": "dvref"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://m17mke.ddns.net/",
+      "description": "URFMKE",
+      "dial": {
+        "host": "m17mke.ddns.net",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "31414",
+      "license": "CC-BY-4.0",
+      "name": "URFMKE",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "N9KRG"
     },
     {
       "country": "ES",
@@ -17034,7 +17093,7 @@
     {
       "country": "FR",
       "dashboard": "https://dashboard.f4mzi.fr/ysf/",
-      "description": "Linux-french",
+      "description": "Linux-France",
       "dial": {
         "host": "dashboard.f4mzi.fr",
         "kind": "ysf",
@@ -17788,22 +17847,6 @@
       "name": "KF0ZYR",
       "network": "ysf",
       "source": "dvref"
-    },
-    {
-      "country": "US",
-      "dashboard": "http://m17mke.ddns.net/",
-      "description": "URFMKE",
-      "dial": {
-        "host": "m17mke.ddns.net",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "41417",
-      "license": "CC-BY-4.0",
-      "name": "URFMKE",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "N9KRG"
     },
     {
       "country": "IT",
@@ -27007,6 +27050,7 @@
     },
     {
       "country": "IT",
+      "description": "-",
       "dial": {
         "host": "81.56.72.184",
         "kind": "ysf",

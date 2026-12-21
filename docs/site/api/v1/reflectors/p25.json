@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 535,
-  "generated": "2026-12-20",
+  "count": 539,
+  "generated": "2026-12-21",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -90,6 +90,22 @@
     },
     {
       "country": "AU",
+      "dashboard": "https://p25.rfrevolution.com.au",
+      "description": "<p>P25.rfrevolution.com.au</p>",
+      "dial": {
+        "host": "p25.rfrevolution.com.au",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "1016",
+      "license": "CC-BY-4.0",
+      "name": "P25 South Australia",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "RF Revolution"
+    },
+    {
+      "country": "AU",
       "dashboard": "https://sfarg-p25.vkradio.com",
       "dial": {
         "host": "112.213.34.65",
@@ -134,6 +150,22 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "DVSwitch"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://p25.k5hdm.net",
+      "description": "<p>TAC 10202&nbsp;<strong>P25 - K5HDM - Austin, TX</strong></p>",
+      "dial": {
+        "host": "10202.k5hdm.net",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "10202",
+      "license": "CC-BY-4.0",
+      "name": "K5HDM TAC 10202 Austin",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "K5HDM"
     },
     {
       "country": "US",
@@ -1282,7 +1314,7 @@
       },
       "id": "20859",
       "license": "CC-BY-4.0",
-      "name": "LinuxFR P25 Reflector",
+      "name": "Linux France P25 Reflector",
       "network": "p25",
       "source": "dvref"
     },
@@ -1459,7 +1491,7 @@
     {
       "country": "US",
       "dashboard": "http://xlx217.dynamic-dns.net:8363",
-      "description": "<p>Minimalist multimode XLX reflector supporting D-STAR, DMR, M17, NXDN, P25, and YSF.</p>\r\n<p style=\"padding-left: 40px;\">Module A has full transcoding</p>\r\n<p style=\"padding-left: 40px;\">All other modules are mode specific</p>",
+      "description": "<p>Minimalist multimode XLX reflector supporting D-STAR, DMR, M17, NXDN, P25, and YSF.</p>\r\n<p style=\"padding-left: 40px;\">Module B has full transcoding</p>\r\n<p style=\"padding-left: 40px;\">All other modules are mode specific</p>",
       "dial": {
         "host": "xlx217.dynamic-dns.net",
         "kind": "p25",
@@ -1471,6 +1503,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "N3BBF"
+    },
+    {
+      "country": "US",
+      "description": "<p>Bridge to the Chaverim XLX218 reflector.</p>",
+      "dial": {
+        "host": "dmr1.ddns.info",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "218",
+      "license": "CC-BY-4.0",
+      "name": "Chaverim Multimode Reflector P25 Bridge",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "Chaverim"
     },
     {
       "country": "US",
@@ -2053,6 +2100,19 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "LY4NS"
+    },
+    {
+      "country": "GB",
+      "dial": {
+        "host": "ukragchew.co.uk",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "247",
+      "license": "CC-BY-4.0",
+      "name": "UK RAGCHEW",
+      "network": "p25",
+      "source": "dvref"
     },
     {
       "country": "LV",
@@ -3680,21 +3740,6 @@
     },
     {
       "country": "US",
-      "dashboard": "http://p25cbridge.net",
-      "dial": {
-        "host": "p25cbridge.net",
-        "kind": "p25",
-        "port": 41000
-      },
-      "id": "30000",
-      "license": "CC-BY-4.0",
-      "name": "Ham Chat",
-      "network": "p25",
-      "source": "dvref",
-      "sponsor": "DMR-SE"
-    },
-    {
-      "country": "US",
       "dashboard": "http://xlx043.pauldingares.com",
       "dial": {
         "host": "147.182.219.238",
@@ -4064,7 +4109,7 @@
       "dial": {
         "host": "dmr1.ddns.info",
         "kind": "p25",
-        "port": 41001
+        "port": 41002
       },
       "id": "3115",
       "license": "CC-BY-4.0",
@@ -4406,6 +4451,22 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "WA9BD"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://m17mke.ddns.net/",
+      "description": "<p>Milwaukee, Wisconsin Universal Digital Voice Reflector. Module D provides cross-mode digital voice communications between M17, DMR, YSF, P25 and NXDN using software-based transcoding. Open to all licensed amateur radio operators worldwide.</p>\r\n<p>Operated by N9KRG.</p>",
+      "dial": {
+        "host": "m17mke.ddns.net",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "31414",
+      "license": "CC-BY-4.0",
+      "name": "URFMKE",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "N9KRG"
     },
     {
       "country": "US",
@@ -5432,22 +5493,6 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "Mike Giovannucci N1OMJ"
-    },
-    {
-      "country": "US",
-      "dashboard": "http://m17mke.ddns.net/",
-      "description": "<p>Milwaukee, Wisconsin Universal Digital Voice Reflector. Module D provides cross-mode digital voice communications between M17, DMR, YSF, P25 and NXDN using software-based transcoding. Open to all licensed amateur radio operators worldwide.</p>\r\n<p>Operated by N9KRG.</p>",
-      "dial": {
-        "host": "m17mke.ddns.net",
-        "kind": "p25",
-        "port": 41000
-      },
-      "id": "41417",
-      "license": "CC-BY-4.0",
-      "name": "URFMKE",
-      "network": "p25",
-      "source": "dvref",
-      "sponsor": "N9KRG"
     },
     {
       "country": "US",
@@ -6911,6 +6956,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "FR1LC johann"
+    },
+    {
+      "country": "US",
+      "description": "<p>RagChew P25 Hub - US Ragchew Network P25 talkgroup 6487, hosted in King, North Carolina, USA. Sponsored by KQ4CCM.</p>",
+      "dial": {
+        "host": "ragchew-p25.duckdns.org",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "6487",
+      "license": "CC-BY-4.0",
+      "name": "RagChew P25 Hub",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "KQ4CCM / US Ragchew Network"
     },
     {
       "country": "AU",

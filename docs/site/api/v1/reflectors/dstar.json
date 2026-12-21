@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "XLX reflector data from the XLX registry maintained by Luc Engelmann, LX1IQ (http://xlxapi.rlx.lu/).\nStandalone XRF reflector data from the Pi-Star DExtra host file (http://www.pistar.uk/downloads/DExtra_Hosts.txt).\nREF and DCS reflector names from the Pi-Star DPlus and DCS host files (http://www.pistar.uk/downloads/), which compile them from dstargateway.org and xreflector.net DNS.",
   "client_refresh_days": 7,
-  "count": 968,
-  "generated": "2026-12-20",
+  "count": 977,
+  "generated": "2026-12-21",
   "license": "mixed \u2014 see per-row license and NOTICE",
   "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2165,7 +2165,7 @@
         "DCS101"
       ],
       "country": "Coggeshall, GB",
-      "dashboard": "http://xlx101.ddns.net:8080/db/",
+      "dashboard": "http://xlx101.ddns.net:8080/",
       "description": "Derek G0WJD",
       "dial": {
         "callsign": "XRF101",
@@ -3902,7 +3902,7 @@
       "description": "FLEX RADIO NETWORK: ALLSTAR, ECHOLINK, DMR, YSF, D-STAR, P25, NXDN AND M17",
       "dial": {
         "callsign": "XRF186",
-        "host": "45.63.57.4",
+        "host": "45.77.68.55",
         "kind": "dextra",
         "port": 30001
       },
@@ -4530,6 +4530,28 @@
     {
       "alias_source": "pistar",
       "aliases": [
+        "XRF217",
+        "REF217",
+        "DCS217"
+      ],
+      "country": "US",
+      "dashboard": "http://192.168.1.177:8363",
+      "description": "Minimalist URFD-NG testbed reflector",
+      "dial": {
+        "callsign": "XRF217",
+        "host": "71.114.76.141",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX217",
+      "license": "none-stated",
+      "name": "XLX217",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
         "XRF218",
         "REF218",
         "DCS218"
@@ -5105,8 +5127,8 @@
         "DCS245"
       ],
       "country": "Japan",
-      "dashboard": "http://xlx245.sub.h-sol.jp/",
-      "description": "Hitachi Digipeater (DMR-SFR)",
+      "dashboard": "https://xlx245.sub.h-sol.jp/index.php",
+      "description": "Hitachi DMR-SFR",
       "dial": {
         "callsign": "XRF245",
         "host": "153.164.33.128",
@@ -5895,7 +5917,7 @@
       "description": "XLX288 / YSF IT-URF288 #22250",
       "dial": {
         "callsign": "XRF288",
-        "host": "79.42.5.62",
+        "host": "95.235.136.178",
         "kind": "dextra",
         "port": 30001
       },
@@ -6023,8 +6045,8 @@
         "DCS296"
       ],
       "country": "Japan",
-      "dashboard": "https://xlx296.h-sol.jp/index.php",
-      "description": "Hitachi Digipeater (DMR-SFR)",
+      "dashboard": "https://xlx296.h-sol.jp/",
+      "description": "Hitachi DMR-SFR",
       "dial": {
         "callsign": "XRF296",
         "host": "153.127.50.48",
@@ -6407,6 +6429,28 @@
       "id": "XLX314",
       "license": "none-stated",
       "name": "XLX314",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF315",
+        "REF315",
+        "DCS315"
+      ],
+      "country": "USA",
+      "dashboard": "http://64.177.123.35:8081/",
+      "description": "Wisconsin/Illinois Digital Crossmode Reflector",
+      "dial": {
+        "callsign": "XRF315",
+        "host": "64.177.123.35",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX315",
+      "license": "none-stated",
+      "name": "XLX315",
       "network": "dstar",
       "source": "xlx"
     },
@@ -7240,6 +7284,28 @@
       "id": "XLX363",
       "license": "none-stated",
       "name": "XLX363",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF365",
+        "REF365",
+        "DCS365"
+      ],
+      "country": "SPAIN",
+      "dashboard": "https://ealink.es/db",
+      "description": "XLX Reflector hosted by EALINK (System Operator EA4FVB).",
+      "dial": {
+        "callsign": "XRF365",
+        "host": "195.181.214.182",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX365",
+      "license": "none-stated",
+      "name": "XLX365",
       "network": "dstar",
       "source": "xlx"
     },
@@ -8256,18 +8322,12 @@
       "source": "xlx"
     },
     {
-      "alias_source": "pistar",
-      "aliases": [
-        "XRF420",
-        "REF420",
-        "DCS420"
-      ],
       "country": "Canada",
       "dashboard": "https://xlx.ve2sus.com",
       "description": "VE2SUS REF420 ve2sus.com",
       "dial": {
         "callsign": "XRF420",
-        "host": "198.58.195.202",
+        "host": "173.246.29.165",
         "kind": "dextra",
         "port": 30001
       },
@@ -10350,8 +10410,8 @@
         "DCS545"
       ],
       "country": "USA",
-      "dashboard": "http://xlx545.pennlinkgroup.com/xlx/",
-      "description": "info.pennlinkgroup.com - G3 Terminal Services - DSTAR/DMR/Fusion/P25/NXDN (module B)",
+      "dashboard": "http://xlx545.pennlinkgroup.com/xlxd/",
+      "description": "info.pennlinkgroup.com - G3 Terminal Serices - DMR/DSTAR/Fusion/P25/NXDN - Module B",
       "dial": {
         "callsign": "XRF545",
         "host": "3.215.215.169",
@@ -10590,7 +10650,7 @@
       ],
       "country": "Great Britain",
       "dashboard": "http://xlx564.ddns.net",
-      "description": "DSTAR (B) YSF (C) DMR (D) XLX564 Reflector,",
+      "description": "XLX564 Multiprotocol Reflector by G1ZRN, info: [email removed]",
       "dial": {
         "callsign": "XRF564",
         "host": "217.155.217.4",
@@ -11061,6 +11121,22 @@
       "id": "XLX5BA",
       "license": "none-stated",
       "name": "XLX5BA",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "country": "Greece",
+      "dashboard": "http://xlx.freedmr.gr",
+      "description": "FreeDMR Greece Multiprotocol Reflector with TRANSCODER",
+      "dial": {
+        "callsign": "XRF600",
+        "host": "109.178.15.110",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX600",
+      "license": "none-stated",
+      "name": "XLX600",
       "network": "dstar",
       "source": "xlx"
     },
@@ -12123,6 +12199,50 @@
     {
       "alias_source": "pistar",
       "aliases": [
+        "XRF693",
+        "REF693",
+        "DCS693"
+      ],
+      "country": "USA",
+      "dashboard": "https://qq-net.kf8car.ampr.org",
+      "description": "XLX693 - QQ-NET",
+      "dial": {
+        "callsign": "XRF693",
+        "host": "44.27.131.126",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX693",
+      "license": "none-stated",
+      "name": "XLX693",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF694",
+        "REF694",
+        "DCS694"
+      ],
+      "country": "USA",
+      "dashboard": "https://dvref.novars.space",
+      "description": "NOVARS Multiprotocol Digital Voice Reflector",
+      "dial": {
+        "callsign": "XRF694",
+        "host": "216.82.35.115",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX694",
+      "license": "none-stated",
+      "name": "XLX694",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
         "XRF697",
         "REF697",
         "DCS697"
@@ -12543,7 +12663,7 @@
       ],
       "country": "USA",
       "dashboard": "http://xlx721.dyndns.org",
-      "description": "KY Digital Voice. DSTAR DCS721A - DMR TG3121232 - Fusion YSF51149 - ASL 68042",
+      "description": "KY Digital Voice. DSTAR DCS721A - DMR TG3121232 - Fusion YSF51149",
       "dial": {
         "callsign": "XRF721",
         "host": "184.56.185.241",
@@ -14076,8 +14196,8 @@
         "DCS822"
       ],
       "country": "Thailand",
-      "dashboard": "https://xlx821.dstarthailand.com",
-      "description": "XLX821 Thailand Multi Protocol Reflector",
+      "dashboard": "https://xlx822.dstarthailand.com",
+      "description": "XLX822 Thailand reflector hosted for All friends",
       "dial": {
         "callsign": "XRF822",
         "host": "141.98.17.18",
@@ -14405,8 +14525,8 @@
         "DCS845"
       ],
       "country": "USA",
-      "dashboard": "https://xlx845.pota.review/dashboard",
-      "description": "Sponsored by POTA News and Reviews https://pota.review",
+      "dashboard": "https://xlx845.pota.review",
+      "description": "Sponsored by POTA News and Review https://pota.review",
       "dial": {
         "callsign": "XRF845",
         "host": "71.174.60.28",
@@ -14804,7 +14924,7 @@
       "description": "Sanyo Packet Doukoukai",
       "dial": {
         "callsign": "XRF893",
-        "host": "124.85.103.60",
+        "host": "153.233.238.45",
         "kind": "dextra",
         "port": 30001
       },
@@ -14931,11 +15051,11 @@
         "DCS8AS"
       ],
       "country": "Thailand",
-      "dashboard": "http://digital.dyndns.org:9600/",
+      "dashboard": "https://digital.dyndns.org",
       "description": "HS8AS Surat Thani multiprotocol reflector",
       "dial": {
         "callsign": "XRF8AS",
-        "host": "124.120.43.171",
+        "host": "124.120.42.89",
         "kind": "dextra",
         "port": 30001
       },
@@ -15708,6 +15828,28 @@
       "id": "XLX936",
       "license": "none-stated",
       "name": "XLX936",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF937",
+        "REF937",
+        "DCS937"
+      ],
+      "country": "Russia",
+      "dashboard": "http://xlx.rc3c.ru:8070",
+      "description": "Russian DV HAMs Network. DSTAR / DMR",
+      "dial": {
+        "callsign": "XRF937",
+        "host": "81.25.49.85",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX937",
+      "license": "none-stated",
+      "name": "XLX937",
       "network": "dstar",
       "source": "xlx"
     },
@@ -16743,6 +16885,28 @@
     {
       "alias_source": "pistar",
       "aliases": [
+        "XRFAHN",
+        "REFAHN",
+        "DCSAHN"
+      ],
+      "country": "GREECE",
+      "dashboard": "http://svham.eu:82",
+      "description": "URF076 DExtra D-Star Multiprotocol Reflector \u2013 SysOp by SV4JYD (Hellas). [email removed]",
+      "dial": {
+        "callsign": "XRFAHN",
+        "host": "157.173.36.81",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLXAHN",
+      "license": "none-stated",
+      "name": "XLXAHN",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
         "XRFALD",
         "REFALD",
         "DCSALD"
@@ -16935,28 +17099,6 @@
       "id": "XLXBSL",
       "license": "none-stated",
       "name": "XLXBSL",
-      "network": "dstar",
-      "source": "xlx"
-    },
-    {
-      "alias_source": "pistar",
-      "aliases": [
-        "XRFBUL",
-        "REFBUL",
-        "DCSBUL"
-      ],
-      "country": "Switzerland",
-      "dashboard": "http://xlxbul.net",
-      "description": "XLXBUL Multiprotocol Reflector by HB9HER, info: [email removed]",
-      "dial": {
-        "callsign": "XRFBUL",
-        "host": "109.203.45.102",
-        "kind": "dextra",
-        "port": 30001
-      },
-      "id": "XLXBUL",
-      "license": "none-stated",
-      "name": "XLXBUL",
       "network": "dstar",
       "source": "xlx"
     },
@@ -17271,6 +17413,28 @@
     {
       "alias_source": "pistar",
       "aliases": [
+        "XRFDV1",
+        "REFDV1",
+        "DCSDV1"
+      ],
+      "country": "Scotland",
+      "dashboard": "https://xlxDV1.m0xyn.radio/reflectors",
+      "description": "DVSPh",
+      "dial": {
+        "callsign": "XRFDV1",
+        "host": "185.219.142.236",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLXDV1",
+      "license": "none-stated",
+      "name": "XLXDV1",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
         "XRFE2H",
         "REFE2H",
         "DCSE2H"
@@ -17456,7 +17620,7 @@
       "description": "R2 Vitoria-Gasteiz Multiprotocol",
       "dial": {
         "callsign": "XRFEUS",
-        "host": "88.9.252.100",
+        "host": "88.11.121.85",
         "kind": "dextra",
         "port": 30001
       },
@@ -17913,7 +18077,7 @@
         "DCSITR"
       ],
       "country": "ITALY",
-      "dashboard": "http://xlxitr.ddns.net",
+      "dashboard": "http://xlxitr.ddns.net:8090",
       "description": "XLXITR Multiprotocol Reflector by IU2KUL, info: [email removed]",
       "dial": {
         "callsign": "XRFITR",
@@ -19803,7 +19967,7 @@
       ],
       "country": "T\u00dcRK\u0130YE",
       "dashboard": "https://xlxylv.ta2kw.keenetic.pro",
-      "description": "XLXYLV Multiprotocol Reflector DMR - YSF - D-STAR ICOM-Terminal support",
+      "description": "URFYLV Multi-Mode Reflector \u2022 D-STAR \u2022 DMR \u2022 YSF \u2022 NXDN \u2022 P25 \u2022 M17 ICOM-Terminal support",
       "dial": {
         "callsign": "XRFYLV",
         "host": "95.7.188.47",
@@ -20013,7 +20177,7 @@
     {
       "dial": {
         "callsign": "XRF014",
-        "host": "104.21.21.239",
+        "host": "172.67.201.108",
         "kind": "dextra",
         "port": 30001
       },
@@ -20290,7 +20454,7 @@
     {
       "dial": {
         "callsign": "XRF321",
-        "host": "172.67.163.225",
+        "host": "104.21.57.126",
         "kind": "dextra",
         "port": 30001
       },
@@ -20310,6 +20474,24 @@
       "id": "XRF335",
       "license": "none-stated",
       "name": "XRF335",
+      "network": "dstar",
+      "source": "dextra"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "REF420",
+        "DCS420"
+      ],
+      "dial": {
+        "callsign": "XRF420",
+        "host": "198.58.195.202",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XRF420",
+      "license": "none-stated",
+      "name": "XRF420",
       "network": "dstar",
       "source": "dextra"
     },

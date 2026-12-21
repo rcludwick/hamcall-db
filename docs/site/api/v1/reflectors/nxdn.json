@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 486,
-  "generated": "2026-12-20",
+  "count": 489,
+  "generated": "2026-12-21",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -660,6 +660,22 @@
     },
     {
       "country": "AU",
+      "dashboard": "https://p25.rfrevolution.com.au",
+      "description": "<p>NXDN Service</p>",
+      "dial": {
+        "host": "p25.rfrevolution.com.au",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "1700",
+      "license": "CC-BY-4.0",
+      "name": "NXDN South Australia",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "RF Revolution"
+    },
+    {
+      "country": "AU",
       "dashboard": "https://sfarg-nxdn.vkradio.com",
       "dial": {
         "host": "112.213.34.65",
@@ -1054,7 +1070,7 @@
       },
       "id": "20859",
       "license": "CC-BY-4.0",
-      "name": "LinuxFR NXDN Reflector",
+      "name": "Linux France NXDN Reflector",
       "network": "nxdn",
       "source": "dvref"
     },
@@ -1214,7 +1230,7 @@
     {
       "country": "US",
       "dashboard": "http://xlx217.dynamic-dns.net:8363",
-      "description": "<p>Minimalist multimode XLX reflector supporting D-STAR, DMR, M17, NXDN, P25, and YSF.</p>\r\n<p style=\"padding-left: 40px;\">Module A has full transcoding</p>\r\n<p style=\"padding-left: 40px;\">All other modules are mode specific</p>",
+      "description": "<p>Minimalist multimode XLX reflector supporting D-STAR, DMR, M17, NXDN, P25, and YSF.</p>\r\n<p style=\"padding-left: 40px;\">Module B has full transcoding</p>\r\n<p style=\"padding-left: 40px;\">All other modules are mode specific</p>",
       "dial": {
         "host": "xlx217.dynamic-dns.net",
         "kind": "nxdn",
@@ -1226,6 +1242,22 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "N3BBF"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://xlx218.chaverimradio.com",
+      "description": "<p>NXDN Bridge to the Chaverim XLX218 reflector.</p>",
+      "dial": {
+        "host": "dmr1.ddns.info",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "218",
+      "license": "CC-BY-4.0",
+      "name": "Chaverim NXDN Bridge",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "Chaverim"
     },
     {
       "country": "US",
@@ -4238,7 +4270,7 @@
       "dial": {
         "host": "dmr1.ddns.info",
         "kind": "nxdn",
-        "port": 41401
+        "port": 41402
       },
       "id": "3115",
       "license": "CC-BY-4.0",
@@ -4560,6 +4592,22 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "RCWA"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://m17mke.ddns.net/",
+      "description": "<p>Milwaukee, Wisconsin Universal Digital Voice Reflector. Module D provides cross-mode digital voice communications between M17, DMR, YSF, P25 and NXDN using software-based transcoding. Open to all licensed amateur radio operators worldwide.</p>\r\n<p>Operated by N9KRG.</p>",
+      "dial": {
+        "host": "m17mke.ddns.net",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "31414",
+      "license": "CC-BY-4.0",
+      "name": "URFMKE",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "N9KRG"
     },
     {
       "country": "US",
@@ -5184,22 +5232,6 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "VA3UV"
-    },
-    {
-      "country": "US",
-      "dashboard": "http://m17mke.ddns.net/",
-      "description": "<p>Milwaukee, Wisconsin Universal Digital Voice Reflector. Module D provides cross-mode digital voice communications between M17, DMR, YSF, P25 and NXDN using software-based transcoding. Open to all licensed amateur radio operators worldwide.</p>\r\n<p>Operated by N9KRG.</p>",
-      "dial": {
-        "host": "m17mke.ddns.net",
-        "kind": "nxdn",
-        "port": 41400
-      },
-      "id": "41417",
-      "license": "CC-BY-4.0",
-      "name": "URFMKE",
-      "network": "nxdn",
-      "source": "dvref",
-      "sponsor": "N9KRG"
     },
     {
       "country": "US",
@@ -6068,6 +6100,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "VK5ZSH"
+    },
+    {
+      "country": "US",
+      "description": "<p>This is the Kilowatt Amateur Radio Club NXDN reflector it's linked to our repeater K0KWC&nbsp;</p>",
+      "dial": {
+        "host": "k0kwc-53594.duckdns.org",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "53594",
+      "license": "CC-BY-4.0",
+      "name": "Kilowatt Amateur Radio Club (K0KWC)",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "Kilowatt Amateur Radio Club"
     },
     {
       "country": "US",

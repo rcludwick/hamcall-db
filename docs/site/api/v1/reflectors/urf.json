@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 161,
-  "generated": "2026-12-20",
+  "count": 162,
+  "generated": "2026-12-21",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -582,7 +582,7 @@
     {
       "country": "US",
       "dashboard": "http://xlx217.dynamic-dns.net:8363",
-      "description": "<p>Minimalist multimode XLX reflector supporting D-STAR, DMR, M17, NXDN, P25, and YSF.</p>\r\n<p style=\"padding-left: 40px;\">Module A has full transcoding</p>\r\n<p style=\"padding-left: 40px;\">All other modules are mode specific</p>",
+      "description": "<p>Minimalist multimode XLX reflector supporting D-STAR, DMR, M17, NXDN, P25, and YSF.</p>\r\n<p style=\"padding-left: 40px;\">Module B has full transcoding</p>\r\n<p style=\"padding-left: 40px;\">All other modules are mode specific</p>",
       "dial": {
         "host": "xlx217.dynamic-dns.net",
         "kind": "urf",
@@ -671,8 +671,29 @@
     },
     {
       "country": "GR",
+      "dashboard": "http://xlx251.sv2hwl.gr/",
+      "description": "<p>2021_ADN_SYSTEMS_GREECE</p>\r\n<hr>\r\n<p>https://sv2hwl.gr/</p>",
+      "dial": {
+        "host": "xlx251.sv2hwl.gr",
+        "kind": "urf",
+        "modules": [
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      },
+      "id": "251",
+      "license": "CC-BY-4.0",
+      "name": "Multi-XLX251-ADN.Systems.Greece",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "2021_ADN_SYSTEMS_GREECE"
+    },
+    {
+      "country": "GR",
       "dashboard": "http://xlx252.sv2hwl.gr/",
-      "description": "<p>2021_ADN_SYSTEMS_GREECE</p>",
+      "description": "<p>2021_ADN_SYSTEMS_GREECE</p>\r\n<p>https://sv2hwl.gr/</p>",
       "dial": {
         "host": "xlx252.sv2hwl.gr",
         "kind": "urf"
