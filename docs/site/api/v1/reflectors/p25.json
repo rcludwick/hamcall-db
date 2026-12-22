@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 539,
-  "generated": "2026-12-21",
+  "count": 540,
+  "generated": "2026-12-22",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -91,7 +91,7 @@
     {
       "country": "AU",
       "dashboard": "https://p25.rfrevolution.com.au",
-      "description": "<p>P25.rfrevolution.com.au</p>",
+      "description": "<p>RF Revolution REVNET</p>",
       "dial": {
         "host": "p25.rfrevolution.com.au",
         "kind": "p25",
@@ -99,7 +99,7 @@
       },
       "id": "1016",
       "license": "CC-BY-4.0",
-      "name": "P25 South Australia",
+      "name": "URF308",
       "network": "p25",
       "source": "dvref",
       "sponsor": "RF Revolution"
@@ -1491,7 +1491,7 @@
     {
       "country": "US",
       "dashboard": "http://xlx217.dynamic-dns.net:8363",
-      "description": "<p>Minimalist multimode XLX reflector supporting D-STAR, DMR, M17, NXDN, P25, and YSF.</p>\r\n<p style=\"padding-left: 40px;\">Module B has full transcoding</p>\r\n<p style=\"padding-left: 40px;\">All other modules are mode specific</p>",
+      "description": "<p>Minimalist multimode XLX reflector supporting D-STAR, DMR, M17, NXDN, P25, YSF and AllStar.&nbsp;</p>\r\n<p style=\"padding-left: 40px;\">Module B has full transcoding</p>\r\n<p style=\"padding-left: 40px;\">All other modules are mode specific</p>",
       "dial": {
         "host": "xlx217.dynamic-dns.net",
         "kind": "p25",
@@ -2085,6 +2085,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "n8dmh"
+    },
+    {
+      "country": "JP",
+      "dashboard": "https://xlx245.sub.h-sol.jp/",
+      "dial": {
+        "host": "xlx245.sub.h-sol.jp",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "245",
+      "license": "CC-BY-4.0",
+      "name": "URF245",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "JS1YTG"
     },
     {
       "country": "LT",
@@ -6959,7 +6974,8 @@
     },
     {
       "country": "US",
-      "description": "<p>RagChew P25 Hub - US Ragchew Network P25 talkgroup 6487, hosted in King, North Carolina, USA. Sponsored by KQ4CCM.</p>",
+      "dashboard": "http://ragchew-p25.duckdns.org:8077/",
+      "description": "<p>Cross-mode hub: P25 TG 6487 bridged to TGIF DMR 6487, AllStar 60568, and EchoLink 219957 (KQ4CCM-L). Live monitor: http://ragchew-p25.duckdns.org:8077/ &mdash; all licensed operators welcome.</p>",
       "dial": {
         "host": "ragchew-p25.duckdns.org",
         "kind": "p25",
@@ -7698,10 +7714,9 @@
     },
     {
       "country": "US",
-      "dashboard": "http://p25.ncvafusion.org/",
       "description": "<p>Part of the NC VA Fusion Network www.ncvafusion.org</p>",
       "dial": {
-        "host": "139.144.62.35",
+        "host": "74.207.225.34",
         "kind": "p25",
         "port": 41000
       },

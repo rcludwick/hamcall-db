@@ -1,22 +1,22 @@
 {
   "api_version": "v1",
   "client_refresh_days": 7,
-  "count": 4331,
+  "count": 4337,
   "endpoints": {
     "all": "reflectors.json",
     "allstar": "allstar.json",
     "network": "reflectors/{network}.json",
     "openapi": "openapi.json"
   },
-  "expires_hint": "2026-12-28",
-  "generated": "2026-12-21",
+  "expires_hint": "2026-12-29",
+  "generated": "2026-12-22",
   "license": "mixed \u2014 see per-row license and NOTICE",
   "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
   "networks": {
     "dmr": {
       "count": 199,
-      "generated": "2026-12-21",
+      "generated": "2026-12-22",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -43,8 +43,8 @@
         },
         "46002": {
           "count": 1,
-          "fetched": "2026-12-17",
-          "generated": "2026-09-23",
+          "fetched": "2026-12-22",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/46002/talkgroups.json"
         },
         "58906": {
@@ -60,9 +60,9 @@
           "url": "reflectors/dmr/871/talkgroups.json"
         },
         "adn-france-digital": {
-          "count": 813,
-          "fetched": "2026-12-19",
-          "generated": "2026-12-20",
+          "count": 812,
+          "fetched": "2026-12-22",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/adn-france-digital/talkgroups.json"
         },
         "adn-hauts-de-france": {
@@ -72,27 +72,27 @@
           "url": "reflectors/dmr/adn-hauts-de-france/talkgroups.json"
         },
         "adn-systems-chile": {
-          "count": 811,
+          "count": 810,
           "fetched": "2026-12-20",
-          "generated": "2026-12-20",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/adn-systems-chile/talkgroups.json"
         },
         "adn-systems-colombia": {
-          "count": 811,
+          "count": 810,
           "fetched": "2026-12-20",
-          "generated": "2026-12-20",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/adn-systems-colombia/talkgroups.json"
         },
         "adn-systems-espana": {
-          "count": 811,
+          "count": 810,
           "fetched": "2026-12-08",
-          "generated": "2026-12-20",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/adn-systems-espana/talkgroups.json"
         },
         "adn-systems-switzerland": {
-          "count": 811,
+          "count": 810,
           "fetched": "2026-12-08",
-          "generated": "2026-12-20",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/adn-systems-switzerland/talkgroups.json"
         },
         "adn-ukraine": {
@@ -102,9 +102,9 @@
           "url": "reflectors/dmr/adn-ukraine/talkgroups.json"
         },
         "adn-united-kingdom": {
-          "count": 817,
+          "count": 816,
           "fetched": "2026-12-20",
-          "generated": "2026-12-20",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/adn-united-kingdom/talkgroups.json"
         },
         "amcomm": {
@@ -193,7 +193,7 @@
         },
         "dmr-070": {
           "count": 1,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-12-19",
           "url": "reflectors/dmr/dmr-070/talkgroups.json"
         },
@@ -240,9 +240,9 @@
           "url": "reflectors/dmr/dx6cn/talkgroups.json"
         },
         "el-verdadero-radio-aficionado": {
-          "count": 812,
+          "count": 811,
           "fetched": "2026-12-21",
-          "generated": "2026-12-20",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/el-verdadero-radio-aficionado/talkgroups.json"
         },
         "extended-freedom-network": {
@@ -258,21 +258,21 @@
           "url": "reflectors/dmr/fb-dmr-network/talkgroups.json"
         },
         "fd_adn_22211_italy": {
-          "count": 811,
+          "count": 810,
           "fetched": "2026-12-10",
-          "generated": "2026-12-20",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/fd_adn_22211_italy/talkgroups.json"
         },
         "fd_adn_22212": {
-          "count": 811,
+          "count": 810,
           "fetched": "2026-12-10",
-          "generated": "2026-12-20",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/fd_adn_22212/talkgroups.json"
         },
         "fd_adn_2221_italy": {
-          "count": 811,
+          "count": 810,
           "fetched": "2026-12-11",
-          "generated": "2026-12-20",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/fd_adn_2221_italy/talkgroups.json"
         },
         "fi-dmrlink": {
@@ -349,7 +349,7 @@
         },
         "hamradiolink": {
           "count": 11,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-12-19",
           "url": "reflectors/dmr/hamradiolink/talkgroups.json"
         },
@@ -397,7 +397,7 @@
         },
         "hb_fr_hblink4": {
           "count": 2,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-12-19",
           "url": "reflectors/dmr/hb_fr_hblink4/talkgroups.json"
         },
@@ -451,43 +451,43 @@
         },
         "indiana-w9ils": {
           "count": 2,
-          "fetched": "2026-12-17",
-          "generated": "2026-09-21",
+          "fetched": "2026-12-22",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/indiana-w9ils/talkgroups.json"
         },
         "indonesia-tg-51075": {
           "count": 0,
-          "fetched": "2026-12-17",
+          "fetched": "2026-12-22",
           "generated": "2026-09-22",
           "url": "reflectors/dmr/indonesia-tg-51075/talkgroups.json"
         },
         "international-radio-network": {
           "count": 0,
-          "fetched": "2026-12-17",
+          "fetched": "2026-12-22",
           "generated": "2026-09-22",
           "url": "reflectors/dmr/international-radio-network/talkgroups.json"
         },
         "ipsc2": {
           "count": 12,
-          "fetched": "2026-12-18",
-          "generated": "2026-09-23",
+          "fetched": "2026-12-22",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/ipsc2/talkgroups.json"
         },
         "ipsc2-db0feu": {
           "count": 0,
-          "fetched": "2026-12-18",
+          "fetched": "2026-12-22",
           "generated": "2026-09-23",
           "url": "reflectors/dmr/ipsc2-db0feu/talkgroups.json"
         },
         "ipsc2-dig-italia": {
           "count": 0,
-          "fetched": "2026-12-18",
+          "fetched": "2026-12-22",
           "generated": "2026-09-23",
           "url": "reflectors/dmr/ipsc2-dig-italia/talkgroups.json"
         },
         "ipsc2-dk": {
           "count": 0,
-          "fetched": "2026-12-18",
+          "fetched": "2026-12-22",
           "generated": "2026-09-24",
           "url": "reflectors/dmr/ipsc2-dk/talkgroups.json"
         },
@@ -499,19 +499,19 @@
         },
         "ipsc2-dl-nord": {
           "count": 0,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-09-24",
           "url": "reflectors/dmr/ipsc2-dl-nord/talkgroups.json"
         },
         "ipsc2-dl-rptr": {
           "count": 0,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-09-24",
           "url": "reflectors/dmr/ipsc2-dl-rptr/talkgroups.json"
         },
         "ipsc2-dmr-dl": {
           "count": 0,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-09-25",
           "url": "reflectors/dmr/ipsc2-dmr-dl/talkgroups.json"
         },
@@ -523,79 +523,79 @@
         },
         "ipsc2-france-3": {
           "count": 13,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-12-19",
           "url": "reflectors/dmr/ipsc2-france-3/talkgroups.json"
         },
         "ipsc2-new-zealand": {
           "count": 0,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-09-25",
           "url": "reflectors/dmr/ipsc2-new-zealand/talkgroups.json"
         },
         "ipsc2-poland": {
           "count": 0,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-09-26",
           "url": "reflectors/dmr/ipsc2-poland/talkgroups.json"
         },
         "ipsc2-portugal": {
           "count": 6,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-12-19",
           "url": "reflectors/dmr/ipsc2-portugal/talkgroups.json"
         },
         "ipsc2-sweden": {
           "count": 1,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-12-19",
           "url": "reflectors/dmr/ipsc2-sweden/talkgroups.json"
         },
         "ipsc3": {
-          "count": 1191,
-          "fetched": "2026-12-19",
-          "generated": "2026-12-19",
+          "count": 1195,
+          "fetched": "2026-12-22",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/ipsc3/talkgroups.json"
         },
         "it-multinet-sr1-access-systems": {
           "count": 1,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-12-19",
           "url": "reflectors/dmr/it-multinet-sr1-access-systems/talkgroups.json"
         },
         "lark": {
           "count": 2,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-12-19",
           "url": "reflectors/dmr/lark/talkgroups.json"
         },
         "mntrbo": {
           "count": 35,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-12-19",
           "url": "reflectors/dmr/mntrbo/talkgroups.json"
         },
         "nc4es-cluster": {
           "count": 0,
-          "fetched": "2026-12-16",
+          "fetched": "2026-12-22",
           "generated": "2026-11-18",
           "url": "reflectors/dmr/nc4es-cluster/talkgroups.json"
         },
         "nedmr": {
           "count": 2,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-12-19",
           "url": "reflectors/dmr/nedmr/talkgroups.json"
         },
         "new-england-dmr": {
           "count": 9,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-12-19",
           "url": "reflectors/dmr/new-england-dmr/talkgroups.json"
         },
         "nrl": {
           "count": 2,
-          "fetched": "2026-12-19",
+          "fetched": "2026-12-22",
           "generated": "2026-12-19",
           "url": "reflectors/dmr/nrl/talkgroups.json"
         },
@@ -648,15 +648,15 @@
           "url": "reflectors/dmr/systemx/talkgroups.json"
         },
         "tg22267": {
-          "count": 812,
+          "count": 811,
           "fetched": "2026-12-19",
-          "generated": "2026-12-20",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/tg22267/talkgroups.json"
         },
         "tgif": {
-          "count": 3354,
-          "fetched": "2026-12-21",
-          "generated": "2026-12-21",
+          "count": 3355,
+          "fetched": "2026-12-22",
+          "generated": "2026-12-22",
           "url": "reflectors/dmr/tgif/talkgroups.json"
         },
         "the-dive-155": {
@@ -868,7 +868,7 @@
     },
     "dstar": {
       "count": 977,
-      "generated": "2026-12-21",
+      "generated": "2026-12-22",
       "license": "mixed \u2014 see per-row license and NOTICE",
       "source": {
         "name": "XLX registry (LX1IQ) + Pi-Star DExtra hosts + Pi-Star DPlus/DCS names",
@@ -877,8 +877,8 @@
       "url": "reflectors/dstar.json"
     },
     "m17": {
-      "count": 182,
-      "generated": "2026-12-21",
+      "count": 184,
+      "generated": "2026-12-22",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -887,8 +887,8 @@
       "url": "reflectors/m17.json"
     },
     "nxdn": {
-      "count": 489,
-      "generated": "2026-12-21",
+      "count": 492,
+      "generated": "2026-12-22",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -897,8 +897,8 @@
       "url": "reflectors/nxdn.json"
     },
     "p25": {
-      "count": 539,
-      "generated": "2026-12-21",
+      "count": 540,
+      "generated": "2026-12-22",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -908,7 +908,7 @@
     },
     "urf": {
       "count": 162,
-      "generated": "2026-12-21",
+      "generated": "2026-12-22",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",
@@ -918,7 +918,7 @@
     },
     "ysf": {
       "count": 1783,
-      "generated": "2026-12-21",
+      "generated": "2026-12-22",
       "license": "CC BY 4.0",
       "source": {
         "name": "DVRef",

@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 1783,
-  "generated": "2026-12-21",
+  "generated": "2026-12-22",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1849,22 +1849,6 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "SQ5BUJ"
-    },
-    {
-      "country": "JP",
-      "dashboard": "https://xlx296.h-sol.jp/",
-      "description": "URF296",
-      "dial": {
-        "host": "xlx296.h-sol.jp",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "00186",
-      "license": "CC-BY-4.0",
-      "name": "URF296",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "JG1XWV"
     },
     {
       "country": "US",
@@ -5704,20 +5688,6 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "JH4UVQ"
-    },
-    {
-      "country": "GB",
-      "description": "Test reflector",
-      "dial": {
-        "host": "ysf.m0dwk.net",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "03617",
-      "license": "CC-BY-4.0",
-      "name": "M0DWK-YSF",
-      "network": "ysf",
-      "source": "dvref"
     },
     {
       "country": "US",
@@ -12132,6 +12102,19 @@
       "id": "24680",
       "license": "CC-BY-4.0",
       "name": "G6DSG",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
+      "country": "GB",
+      "dial": {
+        "host": "ukragchew.co.uk",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "24700",
+      "license": "CC-BY-4.0",
+      "name": "UK RAGCHEW",
       "network": "ysf",
       "source": "dvref"
     },
@@ -22999,6 +22982,22 @@
       "sponsor": "Alliance Amateur Radio Network (KE9EZI)"
     },
     {
+      "country": "US",
+      "dashboard": "https://dashboard.allianceamateur.org",
+      "description": "AARN Echo Test",
+      "dial": {
+        "host": "44.27.143.69",
+        "kind": "ysf",
+        "port": 42006
+      },
+      "id": "66489",
+      "license": "CC-BY-4.0",
+      "name": "AARN-ECHO",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "Alliance Amateur Radio Network (KE9EZI)"
+    },
+    {
       "country": "TH",
       "dashboard": "https://xlx818.hamnew.com/",
       "description": "XLX reflector",
@@ -24018,10 +24017,10 @@
     },
     {
       "country": "CL",
-      "dashboard": "http://44.31.61.75",
+      "dashboard": "https://rysfr.adn.systems",
       "description": "ADN Systems",
       "dial": {
-        "host": "44.31.61.75",
+        "host": "rysfr.adn.systems",
         "kind": "ysf",
         "port": 42000
       },
@@ -25338,7 +25337,6 @@
     },
     {
       "country": "US",
-      "dashboard": "http://ysf.ke4tzn.com/index.php",
       "description": "ENC Comms",
       "dial": {
         "host": "ysf.ke4tzn.com",

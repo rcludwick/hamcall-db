@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 182,
-  "generated": "2026-12-21",
+  "count": 184,
+  "generated": "2026-12-22",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1176,14 +1176,20 @@
     {
       "country": "US",
       "dashboard": "http://xlx217.dynamic-dns.net",
-      "description": "<p>Minimalist multimode XLX reflector supporting D-STAR, DMR, M17, NXDN, P25, YSF and AllStar. Full transcoding between modes is available on Module B. All other modules are mode specific.</p>",
+      "description": "<p>Minimalist multimode URFD-NG reflector supporting D-STAR, DMR, M17, NXDN, P25, YSF and AllStar. Full transcoding between modes is available on Module B. All other modules are mode specific.</p>",
       "dial": {
         "callsign": "M17-217",
         "host": "xlx217.dynamic-dns.net",
         "kind": "m17",
         "modules": [
           "B",
+          "C",
+          "D",
           "E",
+          "F",
+          "G",
+          "H",
+          "I",
           "J"
         ],
         "port": 17000
@@ -1448,13 +1454,17 @@
     {
       "country": "TR",
       "dashboard": "https://xlx286.dmrturkiye.com",
-      "description": "<p>286 M17 T&Uuml;RK\u0130YE</p>",
+      "description": "<p><span dir=\"auto\" style=\"vertical-align: inherit;\"><span dir=\"auto\" style=\"vertical-align: inherit;\">286 M17 T&Uuml;RK\u0130YE</span></span></p>",
       "dial": {
         "callsign": "M17-286",
         "host": "xlx286.dmrturkiye.com",
         "kind": "m17",
         "modules": [
-          "D"
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
         ],
         "port": 17000
       },
@@ -2446,6 +2456,24 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "VK4UE"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "callsign": "M17-822",
+        "host": "m17.ncvafusion.org",
+        "kind": "m17",
+        "modules": [
+          "A"
+        ],
+        "port": 17000
+      },
+      "id": "M17-822",
+      "license": "CC-BY-4.0",
+      "name": "NC VA Fusion M17",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "KE4TZN"
     },
     {
       "country": "AU",
@@ -4355,6 +4383,30 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "WB8OUE"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://dmr.nannery.pro",
+      "description": "OpenLink Universal multi-mode server (NC 440). Module D is linked to the NC440 cross-mode group.",
+      "dial": {
+        "callsign": "M17-OLU",
+        "host": "digital.kc2vrj.com",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "port": 17000
+      },
+      "id": "M17-OLU",
+      "license": "CC-BY-4.0",
+      "name": "OpenLink Universal NC 440",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "KC2VRJ"
     },
     {
       "country": "US",
