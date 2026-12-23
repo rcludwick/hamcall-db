@@ -6,6 +6,8 @@ be committed. The shapes mirror what filers actually type into the wrong field.
 
 from __future__ import annotations
 
+import time
+
 import pytest
 
 from hamcall_db.address_guard import (
@@ -245,3 +247,67 @@ def test_location_flags_part_led_by_house_number(value: str) -> None:
 )
 def test_location_spares_postcodes_frequencies_and_units(value: str) -> None:
     assert not location_has_street_address(value)
+
+
+# --- location_has_street_address: tags in front of the address --------------------
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "[Svx] 12 Example Road, Sampleton",
+        "<b>12 Example Road",
+        "(home) 12 Example Road",
+        "*NET* 12 Example Road",
+        "{x}12 Example Road",
+        "-- [Svx] (UHF) 12 Example Road",
+        "Sampleton, [Svx] 12 Example Road",
+        "**X** 12 Example Road",
+        "((x)) 12 Example Road",
+        "[[x]] 12 Example Road",
+        "<<x>> 12 Example Road",
+        "{{x}} 12 Example Road",
+        "[(x)] 12 Example Road",
+        "** 12 Example Road",
+        "** 12 Example Road **",
+    ],
+)
+def test_location_flags_an_address_behind_a_tag(value: str) -> None:
+    assert location_has_street_address(value)
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "[Svx] Sampleton",
+        "**X** Sampleton, 146.520 MHz",
+        "((x)) 2m Sampleton",
+        "[[x]] Grid EN31",
+    ],
+)
+def test_location_spares_a_tagged_location_with_no_address(value: str) -> None:
+    assert not location_has_street_address(value)
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "*" * 100_000,
+        "(" * 100_000,
+        "[" * 100_000,
+        "*" * 100_000 + "x",
+        "([{<*" * 20_000,
+        "(!" * 50_000,
+        "(x" * 50_000,
+        "*" + "!" * 100_000,
+        "[x] " * 25_000,
+    ],
+    ids=["stars", "parens", "brackets", "stars-x", "mixed", "open-punct", "open-word", "star", "tags"],
+)
+def test_location_guard_is_quick_on_hostile_input(value: str) -> None:
+    # Linear matching takes milliseconds here and quadratic takes minutes, so the
+    # bound is far from both and a loaded machine does not trip it. CPU time, so a
+    # parallel run waiting for a core does not count.
+    started = time.process_time()
+    location_has_street_address(value)
+    assert time.process_time() - started < 10

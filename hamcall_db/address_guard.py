@@ -189,13 +189,31 @@ def looks_like_street_address(value: str | None) -> bool:
     return any(word in STREET_TYPES for word in words[1:])
 
 
+# Tags and punctuation in front of a location ("[Svx] ", "**NET** ", "- "). They would
+# hide a house number or a status from checks that expect it first. Locations are
+# untrusted, so the pattern must stay linear: every quantifier is possessive, a run of
+# openers is taken whole whether or not it closes, and the text inside a tag cannot hold
+# another of its own brackets.
+_LEADING_TAGS = re.compile(
+    r"(?:\[++(?:[^\[\]]*+\]++)?|\(++(?:[^()]*+\)++)?|\{++(?:[^{}]*+\}++)?"
+    r"|<++(?:[^<>]*+>++)?|\*++(?:[^*]*+\*++)?|[\W_])*+"
+)
+
+
+def untagged(text: str) -> str:
+    """``text`` without the tags at the start of it and of each comma-separated part."""
+    parts = text[_LEADING_TAGS.match(text).end() :].split(",")
+    return ", ".join(part[_LEADING_TAGS.match(part).end() :] for part in parts)
+
+
 def location_has_street_address(value: str | None) -> bool:
     """True when a free-text location holds a street address anywhere in it.
 
     A location such as an AllStar node's often lists town, state and then the street:
     "Anytown, IA, 1431 Example St". The house number is not at the start of the whole
     value, so `looks_like_street_address` alone misses it. This checks the whole value
-    and then each comma-separated part on its own.
+    and then each comma-separated part on its own, both as typed and without the tags in
+    front ("[Svx] 12 Example Road").
 
     Two differences from the per-field backstop, both specific to a free-text location:
 
@@ -213,9 +231,13 @@ def location_has_street_address(value: str | None) -> bool:
     """
     if not value:
         return False
-    if looks_like_street_address(value):
+    return any(_text_has_address(form) for form in (value, untagged(value)))
+
+
+def _text_has_address(text: str) -> bool:
+    if looks_like_street_address(text):
         return True
-    return any(_part_is_address(part.strip()) for part in value.split(","))
+    return any(_part_is_address(part.strip()) for part in text.split(","))
 
 
 def _part_is_address(part: str) -> bool:

@@ -752,6 +752,19 @@ def test_openapi_carries_the_licence_and_attribution() -> None:
     assert reflectors.MODIFICATION_NOTE in info["description"]
 
 
+def test_openapi_top_level_terms_point_to_the_other_files_own() -> None:
+    description = reflectors.openapi_document()["info"]["description"]
+    scope = description.index("cover the reflector files only")
+    assert scope < description.index("Rights: ")
+    for name in ("allstar.json", "echolink.json", "satellites.json", "starlink.json"):
+        assert name in description[:description.index("Rights: ")]
+
+
+def test_published_openapi_matches_the_code() -> None:
+    published = Path(__file__).parent.parent / "docs/site/api/v1/openapi.json"
+    assert json.loads(published.read_text(encoding="utf-8")) == reflectors.openapi_document()
+
+
 def test_openapi_is_written_as_part_of_the_build(tmp_path: Path) -> None:
     write_api(tmp_path, _documents(), generated=NOW.date())
     written = json.loads((tmp_path / "openapi.json").read_text(encoding="utf-8"))

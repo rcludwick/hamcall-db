@@ -137,6 +137,9 @@ def test_connection_status_is_not_a_location(raw: str) -> None:
         "*SAMPLE* 12 Example Road",
         "-- [Svx] (UHF) 12 Example Road",
         "Town, [Svx] 12 Example Road",
+        "**X** 12 Example Road",
+        "((x)) 12 Example Road",
+        "[[x]] 12 Example Road",
     ],
 )
 def test_a_leading_tag_does_not_hide_a_street_address(raw: str) -> None:

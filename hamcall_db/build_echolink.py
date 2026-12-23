@@ -35,7 +35,7 @@ from typing import Annotated
 
 import typer
 
-from hamcall_db.address_guard import location_has_street_address
+from hamcall_db.address_guard import location_has_street_address, untagged
 from hamcall_db.reflectors import (
     API_VERSION,
     CLIENT_REFRESH_DAYS,
@@ -102,10 +102,6 @@ _CONNECTION_COUNT = re.compile(r"\s*(?:\[\s*\d*\s*(?:/\s*\d*)?\s*\]?|\(\s*\d*\s*
 # letter of "In" arrives in odd forms ("Ýn"), so any letter is accepted there.
 _STATUS = re.compile(r"\s*(?:\wn ?conf|connected to\b)", re.IGNORECASE)
 
-# Tags and punctuation in front of a location ("[Svx] ", "*NET* ", "- "). They would hide a
-# house number or a status from checks that expect it first.
-_LEADING_TAGS = re.compile(r"(?:\[[^\[\]]*\]|\([^()]*\)|\{[^{}]*\}|<[^<>]*>|\*[^*]*\*|[\W_])*")
-
 # Test seam: patched to avoid the network. None means urllib.
 FETCHER: Callable[[str], bytes] | None = None
 
@@ -135,14 +131,8 @@ def _plain(value: str) -> str:
     return " ".join(text.split())
 
 
-def _untagged(text: str) -> str:
-    """``text`` without the tags at the start of it and of each comma-separated part."""
-    parts = text[_LEADING_TAGS.match(text).end() :].split(",")
-    return ", ".join(part[_LEADING_TAGS.match(part).end() :] for part in parts)
-
-
 def _is_status(text: str) -> bool:
-    return any(_STATUS.match(form) for form in (text, _untagged(text)))
+    return any(_STATUS.match(form) for form in (text, untagged(text)))
 
 
 def _clean_location(value: str | None, report: dict[str, int]) -> str | None:
@@ -154,7 +144,7 @@ def _clean_location(value: str | None, report: dict[str, int]) -> str | None:
     report["count_removed"] += stripped != text
     if _is_status(stripped):
         return None
-    if any(location_has_street_address(form) for form in (stripped, _untagged(stripped))):
+    if location_has_street_address(stripped):
         report["address"] += 1
         return None
     redacted = redact_emails(stripped) or None

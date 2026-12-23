@@ -108,14 +108,18 @@ fi
 # Starlink from CelesTrak, whose usage policy allows one query per update, every
 # two hours. One request a run, never retried, and a rerun by hand inside two
 # hours makes none. The stamp is written first: no stamp, no request.
+# A skipped step puts its files back too: a killed run may have left unchecked ones.
+STARLINK=("$API/satellites/starlink.txt" "$API/satellites/starlink.json")
 if [ -n "$(find "$CELESTRAK_STAMP" -mmin -120 2>/dev/null)" ]; then
   echo "starlink: CelesTrak was asked less than 2 hours ago; skipping"
+  restore "${STARLINK[@]}"
 elif ! touch "$CELESTRAK_STAMP"; then
   echo "WARNING: cannot write $CELESTRAK_STAMP; skipping starlink" >&2
+  restore "${STARLINK[@]}"
 elif ! { timeout -k 30s 10m uv run hamcall-db-starlink --out "$API" \
          && uv run python deploy/vps/verify_satellites.py starlink; }; then
   echo "WARNING: starlink step failed; publishing without its update" >&2
-  restore "$API/satellites/starlink.txt" "$API/satellites/starlink.json"
+  restore "${STARLINK[@]}"
 fi
 
 if [ -z "$(git status --porcelain -- docs/site/api)" ]; then

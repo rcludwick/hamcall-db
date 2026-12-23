@@ -735,3 +735,11 @@ def test_the_fetcher_refuses_an_oversized_or_non_200_reply(monkeypatch) -> None:
             build_satellites._urllib_fetch("https://example.invalid/")
     monkeypatch.setattr(build_satellites.urllib.request, "urlopen", lambda *a, **k: _Reply(b"1234"))
     assert build_satellites._urllib_fetch("https://example.invalid/") == b"1234"
+
+
+def test_the_published_file_states_the_current_modifications() -> None:
+    # NOTICE section 30 says one satellite is kept per catalogue number; so must the file.
+    published = Path(__file__).parent.parent / "docs/site/api/v1/satellites/satellites.json"
+    modifications = json.loads(published.read_text(encoding="utf-8"))["modifications"]
+    assert "One satellite is kept per catalogue number." in modifications
+    assert modifications == build_satellites.MODIFICATIONS

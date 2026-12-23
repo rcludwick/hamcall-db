@@ -588,6 +588,23 @@ def test_build_sh_without_a_stamp_makes_no_request_and_goes_on(tmp_path):
     assert f"{API}/echolink.json" in job.published()
 
 
+@pytest.mark.parametrize("skip", ["asked lately", "no stamp"])
+def test_build_sh_a_skipped_starlink_step_puts_its_files_back(tmp_path, skip):
+    job = Nightly(tmp_path, [])
+    # Left by a run that was killed between the build and its check.
+    for path in STEP_FILES["starlink"]:
+        (job.repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (job.repo / path).write_text("unchecked\n", encoding="utf-8")
+    if skip == "asked lately":
+        job.stamp_age(0)
+        result = job.run()
+    else:
+        result = job.run(HDB_CELESTRAK_STAMP=str(tmp_path / "no-such-folder" / "stamp"))
+    assert result.returncode == 0, result.stderr
+    assert "hamcall-db-starlink" not in job.calls.read_text()
+    assert not set(STEP_FILES["starlink"]) & set(job.published())
+
+
 @pytest.mark.parametrize(
     "path",
     [

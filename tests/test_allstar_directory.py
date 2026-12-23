@@ -76,3 +76,21 @@ def test_sorted_numerically(text):
     numbers = [int(n.node) for n in parse_directory(text)]
     assert numbers == sorted(numbers)
     assert numbers[-1] == 46588
+
+
+@pytest.mark.parametrize(
+    "location",
+    [
+        "[Svx] 12 Example Road, Sampleton",
+        "<b>12 Example Road",
+        "(home) 12 Example Road",
+        "*NET* 12 Example Road",
+        "**X** 12 Example Road",
+        "((x)) 12 Example Road",
+        "[[x]] 12 Example Road",
+    ],
+)
+def test_a_leading_tag_does_not_hide_a_street_address(location):
+    nodes, report = parse_directory_report(f"2000|Q0AAA|Sample hub|{location}\n")
+    assert nodes[0].location is None
+    assert report["address"] == 1

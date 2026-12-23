@@ -116,7 +116,8 @@ MODIFICATIONS = (
     "service, or an unknown service with no frequency violation, a downlink in an "
     "amateur-satellite band and either an uplink in one or IARU coordination. Uplinks "
     "removed unless the transmitter is amateur and, for an unknown service, the uplink is in "
-    "such a band; fields reformatted; email addresses removed. Elements are unchanged."
+    "such a band; fields reformatted; email addresses removed. One satellite is kept per "
+    "catalogue number. Elements are unchanged."
 )
 
 _DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
