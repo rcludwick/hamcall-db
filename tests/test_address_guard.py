@@ -302,7 +302,7 @@ def test_location_spares_a_tagged_location_with_no_address(value: str) -> None:
         "*" + "!" * 100_000,
         "[x] " * 25_000,
     ],
-    ids=["stars", "parens", "brackets", "stars-x", "mixed", "open-punct", "open-word", "star", "tags"],
+    ids="stars parens brackets stars-x mixed open-punct open-word star tags".split(),
 )
 def test_location_guard_is_quick_on_hostile_input(value: str) -> None:
     # Linear matching takes milliseconds here and quadratic takes minutes, so the
