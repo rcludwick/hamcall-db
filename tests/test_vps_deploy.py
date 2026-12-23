@@ -2,11 +2,13 @@
 
 import copy
 import json
+import os
 import pathlib
 import re
 import shutil
 import subprocess
 import sys
+import time
 
 import pytest
 
@@ -93,7 +95,7 @@ def test_build_sh_isolates_allstar():
     block = re.search(r"if ! \{.*?\n\s*fi\n", text, re.S)
     assert block, "allstar step must sit inside an `if !` block"
     assert "hamcall-db-allstar" in block.group(0)
-    assert 'git checkout -q -- "$ALLSTAR"' in block.group(0)
+    assert 'restore "$API/allstar.json"' in block.group(0)
     assert text.index("hamcall-db-allstar") < text.index("git status --porcelain")
 
 
@@ -370,3 +372,244 @@ def test_verify_satellites_rejects_an_unknown_set(tmp_path):
 def test_verify_satellites_accepts_published_api():
     result = _run_verify_satellites(ROOT)
     assert result.returncode == 0, result.stderr
+
+
+# --- build.sh, run for real against a scratch repository -----------------------
+
+API = "docs/site/api/v1"
+REFLECTORS = f"{API}/index.json"
+STEP_FILES = {
+    "allstar": [f"{API}/allstar.json"],
+    "echolink": [f"{API}/echolink.json"],
+    "satellites": [
+        f"{API}/satellites/{name}" for name in ("satellites.json", "amateur.txt", "all.txt")
+    ],
+    "starlink": [f"{API}/satellites/{name}" for name in ("starlink.txt", "starlink.json")],
+}
+NEW_STEPS = ["echolink", "satellites", "starlink"]
+
+# Stands in for uv. A build command writes "new" into the files its step owns. FAIL_BUILD
+# names a step that writes them, plus the temp files of a killed build, and then fails;
+# FAIL_VERIFY names a step whose check fails.
+UV_STUB = (
+    f"""#!/usr/bin/env bash
+echo "uv $*" >> "$CALLS"
+[ "$1" = sync ] && exit 0
+shift
+if [ "$1" = python ]; then
+  case "$2 ${{3:-}}" in
+    *verify_allstar.py*) step=allstar ;;
+    *verify_echolink.py*) step=echolink ;;
+    *"verify_satellites.py satnogs") step=satellites ;;
+    *"verify_satellites.py starlink") step=starlink ;;
+    *verify.py*) exit 0 ;;
+    *) exit 64 ;;
+  esac
+  [ "${{FAIL_VERIFY:-}}" != "$step" ]
+  exit
+fi
+step=${{1#hamcall-db-}}
+case $step in
+  reflectors) files="{REFLECTORS}" ;;
+"""
+    + "".join(f'  {step}) files="{" ".join(files)}" ;;\n' for step, files in STEP_FILES.items())
+    + f"""  *) exit 64 ;;
+esac
+for file in $files; do mkdir -p "$(dirname "$file")"; echo new > "$file"; done
+if [ "${{FAIL_BUILD:-}}" = "$step" ]; then
+  mkdir -p {API}/satellites/.staging-x/new
+  echo junk > {API}/satellites/.staging-x/new/all.txt
+  echo junk > {API}/.echolink.json.abc123
+  exit 1
+fi
+"""
+)
+
+TIMEOUT_STUB = """#!/usr/bin/env bash
+echo "timeout $*" >> "$CALLS"
+[ "$1" = -k ] && shift 2
+shift
+exec "$@"
+"""
+
+
+def _git(cwd, *args):
+    result = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=True)
+    return result.stdout
+
+
+class Nightly:
+    """A scratch origin, the box's clone of it, and stand-ins for uv and timeout."""
+
+    def __init__(self, tmp_path, committed):
+        self.tmp = tmp_path
+        self.origin = tmp_path / "origin.git"
+        self.repo = tmp_path / "repo"
+        self.stamp = tmp_path / "celestrak.stamp"
+        self.calls = tmp_path / "calls"
+        self.env = {
+            **os.environ,
+            "HDB_REPO": str(self.repo),
+            "HDB_ENV": str(tmp_path / "env"),
+            "HDB_CELESTRAK_STAMP": str(self.stamp),
+            "HDB_BIN": str(tmp_path / "bin"),
+            "HDB_HOME": str(tmp_path),
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": str(tmp_path / "gitconfig"),
+            "CALLS": str(self.calls),
+        }
+        (tmp_path / "env").write_text("", encoding="utf-8")
+        (tmp_path / "gitconfig").write_text(
+            "[user]\nname = test\nemail = test@example.invalid\n", encoding="utf-8"
+        )
+        (tmp_path / "bin").mkdir()
+        for name, text in (("uv", UV_STUB), ("timeout", TIMEOUT_STUB)):
+            (tmp_path / "bin" / name).write_text(text, encoding="utf-8")
+            (tmp_path / "bin" / name).chmod(0o755)
+
+        _git(tmp_path, "init", "-q", "--bare", "-b", "main", str(self.origin))
+        _git(tmp_path, "clone", "-q", str(self.origin), str(self.repo))
+        _git(self.repo, "config", "user.name", "test")
+        _git(self.repo, "config", "user.email", "test@example.invalid")
+        shutil.copy(ROOT / ".gitignore", self.repo / ".gitignore")
+        for path in [REFLECTORS, *committed]:
+            (self.repo / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.repo / path).write_text("old\n", encoding="utf-8")
+        _git(self.repo, "add", "-A")
+        _git(self.repo, "commit", "-qm", "start")
+        _git(self.repo, "push", "-q", "origin", "HEAD:main")
+
+    def run(self, **env):
+        return subprocess.run(
+            ["bash", str(DEPLOY / "build.sh")],
+            cwd=self.tmp,
+            env=self.env | env,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+
+    def published(self):
+        """Every API file on origin's main, with its content."""
+        names = _git(self.origin, "ls-tree", "-r", "--name-only", "main", "docs/site/api")
+        return {n: _git(self.origin, "show", f"main:{n}").strip() for n in names.splitlines()}
+
+    def stamp_age(self, minutes):
+        self.stamp.touch()
+        then = time.time() - minutes * 60
+        os.utime(self.stamp, (then, then))
+
+
+ALL_STEP_FILES = [f for files in STEP_FILES.values() for f in files]
+
+
+def _expected(failed, *, committed):
+    expected = {REFLECTORS: "new"}
+    for step, files in STEP_FILES.items():
+        for path in files:
+            if step != failed:
+                expected[path] = "new"
+            elif committed:
+                expected[path] = "old"
+    return expected
+
+
+@pytest.mark.parametrize("committed", [True, False], ids=["tracked", "untracked"])
+def test_build_sh_publishes_every_step(tmp_path, committed):
+    job = Nightly(tmp_path, ALL_STEP_FILES if committed else [])
+    result = job.run()
+    assert result.returncode == 0, result.stderr
+    assert "WARNING" not in result.stderr
+    assert job.published() == _expected(None, committed=committed)
+
+
+@pytest.mark.parametrize("committed", [True, False], ids=["tracked", "untracked"])
+@pytest.mark.parametrize("how", ["FAIL_BUILD", "FAIL_VERIFY"])
+@pytest.mark.parametrize("step", list(STEP_FILES))
+def test_build_sh_a_failed_step_puts_back_only_its_own_files(tmp_path, step, how, committed):
+    job = Nightly(tmp_path, ALL_STEP_FILES if committed else [])
+    result = job.run(**{how: step})
+    assert result.returncode == 0, result.stderr
+    assert f"WARNING: {'satnogs' if step == 'satellites' else step} step failed" in result.stderr
+    # Exactly these: nothing else from the failed step, no temp file, no staging folder.
+    assert job.published() == _expected(step, committed=committed)
+
+
+def test_build_sh_restores_the_tracked_files_of_a_half_tracked_set(tmp_path):
+    tracked = f"{API}/satellites/satellites.json"
+    job = Nightly(tmp_path, [tracked])
+    assert job.run(FAIL_BUILD="satellites").returncode == 0
+    published = job.published()
+    assert published[tracked] == "old"
+    assert not set(STEP_FILES["satellites"][1:]) & set(published)
+
+
+def test_build_sh_puts_a_time_limit_on_the_new_builds(tmp_path):
+    job = Nightly(tmp_path, [])
+    assert job.run().returncode == 0
+    limited = [c for c in job.calls.read_text().splitlines() if c.startswith("timeout ")]
+    assert limited == [
+        f"timeout -k 30s 10m uv run hamcall-db-{step} --out {API}" for step in NEW_STEPS
+    ]
+
+
+@pytest.mark.parametrize(("age", "asked"), [(None, True), (130, True), (110, False), (0, False)])
+def test_build_sh_asks_celestrak_at_most_every_two_hours(tmp_path, age, asked):
+    job = Nightly(tmp_path, STEP_FILES["starlink"])
+    if age is not None:
+        job.stamp_age(age)
+    before = job.stamp.stat().st_mtime if age is not None else None
+    result = job.run()
+    assert result.returncode == 0, result.stderr
+    assert ("hamcall-db-starlink" in job.calls.read_text()) is asked
+    assert ("less than 2 hours ago" in result.stdout) is not asked
+    assert "WARNING" not in result.stderr
+    published = job.published()
+    assert {published[p] for p in STEP_FILES["starlink"]} == {"new" if asked else "old"}
+    assert published[f"{API}/echolink.json"] == "new"
+    if not asked:
+        assert job.stamp.stat().st_mtime == before
+
+
+def test_build_sh_stamps_before_a_request_that_fails(tmp_path):
+    job = Nightly(tmp_path, [])
+    assert job.run(FAIL_BUILD="starlink").returncode == 0
+    job.calls.unlink()
+    assert job.run().returncode == 0
+    assert "hamcall-db-starlink" not in job.calls.read_text()
+
+
+def test_build_sh_without_a_stamp_makes_no_request_and_goes_on(tmp_path):
+    job = Nightly(tmp_path, [])
+    result = job.run(HDB_CELESTRAK_STAMP=str(tmp_path / "no-such-folder" / "stamp"))
+    assert result.returncode == 0, result.stderr
+    assert "skipping starlink" in result.stderr
+    assert "hamcall-db-starlink" not in job.calls.read_text()
+    assert f"{API}/echolink.json" in job.published()
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        f"{API}/.echolink.json.k3j2_x9q",
+        f"{API}/.staging-ab12/new/echolink.json",
+        f"{API}/satellites/.staging-ab12/new/all.txt",
+        f"{API}/satellites/.staging-ab12/old/starlink.json",
+    ],
+)
+def test_leftovers_of_a_killed_build_are_ignored(path):
+    result = subprocess.run(["git", "check-ignore", "-q", "--no-index", path], cwd=ROOT)
+    assert result.returncode == 0, f"{path} would be committed"
+
+
+def test_no_published_api_file_is_ignored():
+    paths = [p.relative_to(ROOT).as_posix() for p in (ROOT / API).rglob("*") if p.is_file()]
+    paths += [*ALL_STEP_FILES, f"{API}/reflectors/dmr/some.json.net/talkgroups.json"]
+    result = subprocess.run(
+        ["git", "check-ignore", "--no-index", "--stdin"],
+        cwd=ROOT,
+        input="\n".join(paths),
+        capture_output=True,
+        text=True,
+    )
+    assert result.stdout == ""

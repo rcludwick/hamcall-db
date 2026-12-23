@@ -16,6 +16,12 @@ data/work/
 *.parquet
 *.zip
 
+# Left next to the published files by a build that was killed mid-write
+# (hamcall_db/build_echolink.py and publish.py). The nightly job runs
+# `git add docs/site/api`, which must not commit them.
+docs/site/api/**/.*.json.*
+docs/site/api/**/.staging-*/
+
 # OS / editor
 .DS_Store
 .idea/

@@ -26,12 +26,21 @@
 # ============================================================================
 set -euo pipefail
 
-REPO=/opt/hamcall-db/repo
-export PATH="/root/.local/bin:$PATH"
-export HOME=/root
+# The HDB_* variables are for tests/test_vps_deploy.py, which runs this script
+# against a scratch repository with stand-ins for uv and timeout. The service
+# sets none of them.
+REPO=${HDB_REPO:-/opt/hamcall-db/repo}
+ENV_FILE=${HDB_ENV:-/opt/hamcall-db/env}
+# When CelesTrak was last asked. Outside the repo and the work dir, so it
+# survives from one run to the next.
+CELESTRAK_STAMP=${HDB_CELESTRAK_STAMP:-/opt/hamcall-db/celestrak.stamp}
+export PATH="${HDB_BIN:-/root/.local/bin}:$PATH"
+export HOME=${HDB_HOME:-/root}
 
-# shellcheck disable=SC1091
-set -a; . /opt/hamcall-db/env; set +a
+set -a
+# shellcheck disable=SC1090
+. "$ENV_FILE"
+set +a
 
 cd "$REPO"
 git fetch -q origin main
@@ -52,12 +61,61 @@ uv run hamcall-db-reflectors --out docs/site/api/v1 --work-dir "$WORK" --dist /t
 # missing entirely means something worse went wrong and should not be pushed.
 uv run python deploy/vps/verify.py
 
-# AllStar directory: its own step, so a failure here never blocks the reflectors.
-ALLSTAR=docs/site/api/v1/allstar.json
-if ! { uv run hamcall-db-allstar --out docs/site/api/v1 --work-dir "$WORK" \
+# Everything below is optional. Each step has its own `if`, so a failure never
+# blocks the reflectors or another step, and puts back only its own files.
+API=docs/site/api/v1
+
+# The committed version of each file, or no file if it was never committed. One
+# path at a time: `git checkout` with several restores none if one is unknown.
+restore() {
+  local path
+  for path in "$@"; do
+    if git cat-file -e "HEAD:$path" 2>/dev/null; then
+      git checkout -q HEAD -- "$path"
+    else
+      rm -f -- "$path"
+    fi
+  done
+}
+
+# AllStar directory.
+if ! { uv run hamcall-db-allstar --out "$API" --work-dir "$WORK" \
        && uv run python deploy/vps/verify_allstar.py; }; then
   echo "WARNING: allstar step failed; publishing the reflectors without it" >&2
-  git checkout -q -- "$ALLSTAR" 2>/dev/null || rm -f "$ALLSTAR"
+  restore "$API/allstar.json"
+fi
+
+# The three steps below each normally take under two minutes. `timeout` allows
+# ten, so a server that trickles its answer can't eat the night; all three at
+# their limit still fit in the hour the service has beyond the 4-hour
+# talkgroup budget (TimeoutStartSec=5h).
+
+# EchoLink directory.
+if ! { timeout -k 30s 10m uv run hamcall-db-echolink --out "$API" \
+       && uv run python deploy/vps/verify_echolink.py; }; then
+  echo "WARNING: echolink step failed; publishing without its update" >&2
+  restore "$API/echolink.json"
+fi
+
+# Satellites from SatNOGS. Starlink shares the folder, so name each file.
+if ! { timeout -k 30s 10m uv run hamcall-db-satellites --out "$API" \
+       && uv run python deploy/vps/verify_satellites.py satnogs; }; then
+  echo "WARNING: satnogs step failed; publishing without its update" >&2
+  restore "$API/satellites/satellites.json" "$API/satellites/amateur.txt" \
+    "$API/satellites/all.txt"
+fi
+
+# Starlink from CelesTrak, whose usage policy allows one query per update, every
+# two hours. One request a run, never retried, and a rerun by hand inside two
+# hours makes none. The stamp is written first: no stamp, no request.
+if [ -n "$(find "$CELESTRAK_STAMP" -mmin -120 2>/dev/null)" ]; then
+  echo "starlink: CelesTrak was asked less than 2 hours ago; skipping"
+elif ! touch "$CELESTRAK_STAMP"; then
+  echo "WARNING: cannot write $CELESTRAK_STAMP; skipping starlink" >&2
+elif ! { timeout -k 30s 10m uv run hamcall-db-starlink --out "$API" \
+         && uv run python deploy/vps/verify_satellites.py starlink; }; then
+  echo "WARNING: starlink step failed; publishing without its update" >&2
+  restore "$API/satellites/starlink.txt" "$API/satellites/starlink.json"
 fi
 
 if [ -z "$(git status --porcelain -- docs/site/api)" ]; then
