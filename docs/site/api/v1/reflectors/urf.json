@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 162,
-  "generated": "2026-12-22",
+  "count": 164,
+  "generated": "2026-12-23",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -672,6 +672,20 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "JS1YTG"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://xlx.oz-dmr.network/",
+      "dial": {
+        "host": "xlx.oz-dmr.network",
+        "kind": "urf"
+      },
+      "id": "247",
+      "license": "CC-BY-4.0",
+      "name": "OZ-DMR NETWORK",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "OZ-DMR NETWORK"
     },
     {
       "country": "GR",
@@ -1558,6 +1572,20 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "BRAC A25"
+    },
+    {
+      "country": "GR",
+      "dashboard": "https://xlx.freedmr.gr/",
+      "dial": {
+        "host": "xlx.freedmr.gr",
+        "kind": "urf"
+      },
+      "id": "600",
+      "license": "CC-BY-4.0",
+      "name": "XLX600 - FreeDMR Greece",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "FreeDMR Greece"
     },
     {
       "country": "US",
@@ -2693,7 +2721,10 @@
       "dashboard": "https://cluster.nc4es.org",
       "dial": {
         "host": "cluster.nc4es.org",
-        "kind": "urf"
+        "kind": "urf",
+        "modules": [
+          "A"
+        ]
       },
       "id": "NC4",
       "license": "CC-BY-4.0",

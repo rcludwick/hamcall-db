@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 492,
-  "generated": "2026-12-22",
+  "count": 493,
+  "generated": "2026-12-23",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -375,6 +375,20 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "EA1RKF"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "host": "69.133.100.253",
+        "kind": "nxdn",
+        "port": 41401
+      },
+      "id": "1300",
+      "license": "CC-BY-4.0",
+      "name": "Stooges",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "WA9BD"
     },
     {
       "country": "US",
@@ -845,22 +859,6 @@
     },
     {
       "country": "GR",
-      "dashboard": "https://nxdn10.sv2hwl.gr/",
-      "description": "<p>GR-Hellas-ADN-NXDN</p>\r\n<hr>\r\n<p>https://live.sv2hwl.gr/</p>",
-      "dial": {
-        "host": "nxdn10.sv2hwl.gr",
-        "kind": "nxdn",
-        "port": 41400
-      },
-      "id": "20210",
-      "license": "CC-BY-4.0",
-      "name": "NXDN-2021.ADN.Systems.Greece",
-      "network": "nxdn",
-      "source": "dvref",
-      "sponsor": "2021_ADN_SYSTEMS_GREECE"
-    },
-    {
-      "country": "GR",
       "dashboard": "https://nxdn18.sv2hwl.gr/",
       "description": "<p>GR-Hellas-ADN-NXDN</p>",
       "dial": {
@@ -1169,6 +1167,22 @@
     },
     {
       "country": "ES",
+      "dashboard": "https://ea1fir-nxdn.duckdns.org",
+      "description": "<p>Un punto de encuentro para QSO&nbsp; y para la celebraci&oacute;n de actividades de radio digital.</p>",
+      "dial": {
+        "host": "ea1fir-nxdn.duckdns.org",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "21412",
+      "license": "CC-BY-4.0",
+      "name": "VALLATELL\u00d3N un punto de encuentro para QSO, QSL...",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "EA1FIR"
+    },
+    {
+      "country": "ES",
       "dashboard": "http://62.84.187.225",
       "description": "<p>Somos un grupo de amigos que tenemos pasi&oacute;n por la radio digital, sus numerosas modalidades, redes y servicios</p>",
       "dial": {
@@ -1384,10 +1398,10 @@
     },
     {
       "country": "IT",
-      "dashboard": "http://it-radiochat.ddns.net/",
+      "dashboard": "http://it-radiogroup.ddns.net/",
       "description": "<div class=\"col-10\">\r\n<div class=\"card\">\r\n<div class=\"card-header\">\r\n<h3>IT Radio Group - Network</h3>\r\n</div>\r\n<p>Network radioamatoriale multiprotocollo</p>\r\n<p>DMR = TG 22209 &lt;-&gt; YSF = #22209 &lt;-&gt; NXDN = TG 22209 &lt;-&gt; Room Wires-X = #06350</p>\r\n<p>Da un idea di IN3GID - IT9SKY - IZ2NBD - IU2KUL</p>\r\n</div>\r\n</div>",
       "dial": {
-        "host": "it-radiochat.ddns.net",
+        "host": "80.211.144.146",
         "kind": "nxdn",
         "port": 41400
       },

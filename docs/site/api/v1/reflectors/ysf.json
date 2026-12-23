@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1783,
-  "generated": "2026-12-22",
+  "count": 1784,
+  "generated": "2026-12-23",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -3321,21 +3321,6 @@
     },
     {
       "country": "GB",
-      "description": "YSF SX Chat",
-      "dial": {
-        "host": "roomtest.ddns.net",
-        "kind": "ysf",
-        "port": 42002
-      },
-      "id": "00555",
-      "license": "CC-BY-4.0",
-      "name": "Sussex Chat",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "G0SIF"
-    },
-    {
-      "country": "GB",
       "dashboard": "https://wf-link.ddns.net",
       "description": "URF429",
       "dial": {
@@ -6000,6 +5985,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "PennLink Group"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://ragchewhub.org",
+      "description": "TGIF: 6487",
+      "dial": {
+        "host": "ysf.ragchewhub.org",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "06487",
+      "license": "CC-BY-4.0",
+      "name": "RagChewYSFHub",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "US RagChew Network"
     },
     {
       "country": "NL",
@@ -10495,8 +10496,8 @@
     },
     {
       "country": "IT",
-      "dashboard": "http://it-radiochat.ddns.net",
-      "description": "Radio Group",
+      "dashboard": "http://it-radiogroup.ddns.net/",
+      "description": "IT Radio",
       "dial": {
         "host": "80.211.144.146",
         "kind": "ysf",
@@ -10504,7 +10505,7 @@
       },
       "id": "22209",
       "license": "CC-BY-4.0",
-      "name": "IT-Radio Grou",
+      "name": "IT-RadioGroup",
       "network": "ysf",
       "source": "dvref",
       "sponsor": "IT Radio Group YSF"
@@ -25769,10 +25770,9 @@
     },
     {
       "country": "US",
-      "dashboard": "https://dvswitch.n7mky.com",
       "description": "N7MKY YSF",
       "dial": {
-        "host": "dvswitch.n7mky.com",
+        "host": "160.2.131.44",
         "kind": "ysf",
         "port": 42000
       },
@@ -27577,6 +27577,20 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "UW0WU"
+    },
+    {
+      "country": "US",
+      "description": "Sub Radiomen",
+      "dial": {
+        "host": "47.216.42.23",
+        "kind": "ysf",
+        "port": 42002
+      },
+      "id": "99462",
+      "license": "CC-BY-4.0",
+      "name": "Sub-RMs",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "US",

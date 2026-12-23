@@ -2,19 +2,19 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/\nXLX reflector data from the XLX registry maintained by Luc Engelmann, LX1IQ (http://xlxapi.rlx.lu/).\nStandalone XRF reflector data from the Pi-Star DExtra host file (http://www.pistar.uk/downloads/DExtra_Hosts.txt).\nREF and DCS reflector names from the Pi-Star DPlus and DCS host files (http://www.pistar.uk/downloads/), which compile them from dstargateway.org and xreflector.net DNS.",
   "client_refresh_days": 7,
-  "count": 4337,
-  "generated": "2026-12-22",
+  "count": 4350,
+  "generated": "2026-12-23",
   "license": "mixed \u2014 see per-row license and NOTICE",
   "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
   "networks": {
     "dmr": 199,
-    "dstar": 977,
-    "m17": 184,
-    "nxdn": 492,
-    "p25": 540,
-    "urf": 162,
-    "ysf": 1783
+    "dstar": 983,
+    "m17": 186,
+    "nxdn": 493,
+    "p25": 541,
+    "urf": 164,
+    "ysf": 1784
   },
   "reflectors": [
     {
@@ -5332,8 +5332,10 @@
       "source": "xlx"
     },
     {
+      "alias_source": "pistar",
       "aliases": [
-        "XRF044"
+        "XRF044",
+        "DCS044"
       ],
       "country": "USA",
       "dashboard": "https://xlx044.heberspringslodging.com",
@@ -5357,8 +5359,8 @@
         "DCS045"
       ],
       "country": "USA",
-      "dashboard": "http://xlx045.pennlinkgroup.com/xlxd/",
-      "description": "Penn-Link - info.pennlinkgroup.com - DSTAR/DMR/YSF/P25/NXDN/Wires-X",
+      "dashboard": "http://urf045.pennlinkgroup.com:8082/urfd",
+      "description": "PennLink Group URF045",
       "dial": {
         "callsign": "XRF045",
         "host": "70.44.20.24",
@@ -6559,7 +6561,7 @@
         "DCS101"
       ],
       "country": "Coggeshall, GB",
-      "dashboard": "http://xlx101.ddns.net:8080/db/",
+      "dashboard": "http://xlx101.ddns.net:8080/",
       "description": "Derek G0WJD",
       "dial": {
         "callsign": "XRF101",
@@ -8249,7 +8251,7 @@
       ],
       "country": "Poland",
       "dashboard": "https://sq5buj.pl:81",
-      "description": "URF184B <> YSF00184 PL-GRODZISK <> NXDN#2605 <> P25#2605",
+      "description": "DMR URF184A (XLX184A) <> YSF#00184 PL-URFGRM <> NXDN#2605 <> P25#2605 <> D-Star XLX184A <> SVX SR5GM",
       "dial": {
         "callsign": "XRF184",
         "host": "83.238.162.244",
@@ -8296,7 +8298,7 @@
       "description": "FLEX RADIO NETWORK: ALLSTAR, ECHOLINK, DMR, YSF, D-STAR, P25, NXDN AND M17",
       "dial": {
         "callsign": "XRF186",
-        "host": "45.77.122.3",
+        "host": "45.76.70.28",
         "kind": "dextra",
         "port": 30001
       },
@@ -11206,8 +11208,8 @@
         "DCS334"
       ],
       "country": "United States of America",
-      "dashboard": "http://alabamalink.info/xlx",
-      "description": "D-Star XLX Multiprotocol Reflector, brought to you by KT4ROY",
+      "dashboard": "http://dstar.alabamalink.info",
+      "description": "Sponsored by the Alabama Link Group",
       "dial": {
         "callsign": "XRF334",
         "host": "96.47.95.121",
@@ -11464,8 +11466,6 @@
     {
       "alias_source": "pistar",
       "aliases": [
-        "XRF350",
-        "REF350",
         "DCS350"
       ],
       "country": "Kanazawa Japan",
@@ -11473,7 +11473,7 @@
       "description": "XLX VoIP Reflector by JA9DIJ",
       "dial": {
         "callsign": "XRF350",
-        "host": "153.227.57.57",
+        "host": "153.221.150.85",
         "kind": "dextra",
         "port": 30001
       },
@@ -12636,7 +12636,7 @@
       ],
       "country": "Canada",
       "dashboard": "https://xlx416.repeatme.ca",
-      "description": "FREE STAR* XLX416",
+      "description": "VA3UV - XLX416",
       "dial": {
         "callsign": "XRF416",
         "host": "192.46.223.219",
@@ -13596,6 +13596,28 @@
     {
       "alias_source": "pistar",
       "aliases": [
+        "XRF461",
+        "REF461",
+        "DCS461"
+      ],
+      "country": "United States",
+      "dashboard": "https://xlx461.kb0lsm.com/",
+      "description": "US-STJMO - St. Joseph, Missouri",
+      "dial": {
+        "callsign": "XRF461",
+        "host": "154.37.1.228",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX461",
+      "license": "none-stated",
+      "name": "XLX461",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
         "XRF462",
         "REF462",
         "DCS462"
@@ -13820,9 +13842,9 @@
         "REF479",
         "DCS479"
       ],
-      "country": "United States",
-      "dashboard": "http://imrs.amcomm.network",
-      "description": "AmComm Network IMRS",
+      "country": "USA",
+      "dashboard": "http://n9ink.net/db",
+      "description": "Welcome to Ozark Digital",
       "dial": {
         "callsign": "XRF479",
         "host": "198.58.106.10",
@@ -15547,6 +15569,30 @@
       "source": "xlx"
     },
     {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF5PK",
+        "REF5PK",
+        "REFBRA",
+        "DCS5PK",
+        "DCSBRA"
+      ],
+      "country": "Brazil",
+      "dashboard": "http://whre.be",
+      "description": "XLXReflector v2.7.2",
+      "dial": {
+        "callsign": "XRF5PK",
+        "host": "177.131.119.153",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX5PK",
+      "license": "none-stated",
+      "name": "XLX5PK",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
       "country": "Greece",
       "dashboard": "http://xlx.oz-dmr.network",
       "description": "FreeDMR Greece Multiprotocol Reflector with FULL Transcoding",
@@ -15739,12 +15785,6 @@
       "source": "xlx"
     },
     {
-      "alias_source": "pistar",
-      "aliases": [
-        "XRF620",
-        "REF620",
-        "DCS620"
-      ],
       "country": "japan",
       "dashboard": "http://xlx620.starfield.link/index.php",
       "description": "STARFIELD Amateur radio club",
@@ -16124,7 +16164,7 @@
       "description": "XLX647 : REF647, DMR TG52007, YSF 55191, M17-647 Operate by HS5BLO",
       "dial": {
         "callsign": "XRF647",
-        "host": "110.169.143.127",
+        "host": "110.169.142.219",
         "kind": "dextra",
         "port": 30001
       },
@@ -16296,7 +16336,7 @@
         "DCS666"
       ],
       "country": "Wales",
-      "dashboard": "http://95.179.179.175",
+      "dashboard": "https://xlx666.swdg.net",
       "description": "South Wales Digital Group",
       "dial": {
         "callsign": "XRF666",
@@ -16520,7 +16560,7 @@
       "description": "XLX VoIP Reflector by JA9DIJ",
       "dial": {
         "callsign": "XRF680",
-        "host": "153.216.117.160",
+        "host": "153.130.179.107",
         "kind": "dextra",
         "port": 30001
       },
@@ -19101,8 +19141,8 @@
         "DCS867"
       ],
       "country": "USA",
-      "dashboard": "http://70.8.147.24",
-      "description": "Multiprotocol -  Module C Linked to 146.610 Repeater in Pembroke,NH",
+      "dashboard": "http://xlx867.windgust.com/dark867",
+      "description": "XLX867 module C (DGID-12)linked to 146.610 repeater Pembroke NH",
       "dial": {
         "callsign": "XRF867",
         "host": "70.8.147.24",
@@ -19221,6 +19261,28 @@
       "id": "XLX880",
       "license": "none-stated",
       "name": "XLX880",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF881",
+        "REF881",
+        "DCS881"
+      ],
+      "country": "japan",
+      "dashboard": "\u2018http://adriken.dyndns.org/index.php",
+      "description": "your_comment",
+      "dial": {
+        "callsign": "XRF881",
+        "host": "180.44.72.82",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX881",
+      "license": "none-stated",
+      "name": "XLX881",
       "network": "dstar",
       "source": "xlx"
     },
@@ -20366,28 +20428,6 @@
     {
       "alias_source": "pistar",
       "aliases": [
-        "XRF943",
-        "REF943",
-        "DCS943"
-      ],
-      "country": "Canada",
-      "dashboard": "http://reflector.va3pdg.ca",
-      "description": "VA3PDG Peterborough Digital Gateway - Peterborough Amateur Radio Club www.ve3pbo.ca Digital Repeater Network Multimode Bridge",
-      "dial": {
-        "callsign": "XRF943",
-        "host": "15.235.72.7",
-        "kind": "dextra",
-        "port": 30001
-      },
-      "id": "XLX943",
-      "license": "none-stated",
-      "name": "XLX943",
-      "network": "dstar",
-      "source": "xlx"
-    },
-    {
-      "alias_source": "pistar",
-      "aliases": [
         "XRF944",
         "REF944",
         "DCS944"
@@ -20732,6 +20772,28 @@
       "id": "XLX965",
       "license": "none-stated",
       "name": "XLX965",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF966",
+        "REF966",
+        "DCS966"
+      ],
+      "country": "China",
+      "dashboard": "http://xlx966.i234.me:1509",
+      "description": "XLX966 for BG5CIA TEST ONLY",
+      "dial": {
+        "callsign": "XRF966",
+        "host": "220.185.86.75",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX966",
+      "license": "none-stated",
+      "name": "XLX966",
       "network": "dstar",
       "source": "xlx"
     },
@@ -21136,7 +21198,7 @@
         "DCS994"
       ],
       "country": "England",
-      "dashboard": "http://urf994.ddns.net",
+      "dashboard": "https://urf994.g3agm.radio/",
       "description": "G3AGMs Reflector",
       "dial": {
         "callsign": "XRF994",
@@ -21484,7 +21546,9 @@
       "alias_source": "pistar",
       "aliases": [
         "XRFBRA",
+        "REF5PK",
         "REFBRA",
+        "DCS5PK",
         "DCSBRA"
       ],
       "country": "Brazil",
@@ -21521,6 +21585,28 @@
       "id": "XLXBSL",
       "license": "none-stated",
       "name": "XLXBSL",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRFBUL",
+        "REFBUL",
+        "DCSBUL"
+      ],
+      "country": "Switzerland",
+      "dashboard": "http://xlxbul.net",
+      "description": "XLXBUL Multiprotocol Reflector by HB9HER, info: [email removed]",
+      "dial": {
+        "callsign": "XRFBUL",
+        "host": "109.203.45.102",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLXBUL",
+      "license": "none-stated",
+      "name": "XLXBUL",
       "network": "dstar",
       "source": "xlx"
     },
@@ -22830,10 +22916,10 @@
       ],
       "country": "United States",
       "dashboard": "https://urfdng.na9vy.us",
-      "description": "My URFD-NG Reflector",
+      "description": "NA9VY's URFD-NG reflector",
       "dial": {
         "callsign": "XRFNA9",
-        "host": "153.66.191.68",
+        "host": "153.66.189.163",
         "kind": "dextra",
         "port": 30001
       },
@@ -23900,28 +23986,6 @@
     {
       "alias_source": "pistar",
       "aliases": [
-        "XRFUTR",
-        "REFUTR",
-        "DCSUTR"
-      ],
-      "country": "The Netherlands",
-      "dashboard": "http://xlx.pi4utr.nl",
-      "description": "The XLX reflector of VERON A08 - PI4UTR",
-      "dial": {
-        "callsign": "XRFUTR",
-        "host": "80.61.203.125",
-        "kind": "dextra",
-        "port": 30001
-      },
-      "id": "XLXUTR",
-      "license": "none-stated",
-      "name": "XLXUTR",
-      "network": "dstar",
-      "source": "xlx"
-    },
-    {
-      "alias_source": "pistar",
-      "aliases": [
         "XRFV69",
         "REFV69",
         "DCSV69"
@@ -24900,6 +24964,23 @@
       "source": "dextra"
     },
     {
+      "alias_source": "pistar",
+      "aliases": [
+        "REF350"
+      ],
+      "dial": {
+        "callsign": "XRF350",
+        "host": "153.172.123.194",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XRF350",
+      "license": "none-stated",
+      "name": "XRF350",
+      "network": "dstar",
+      "source": "dextra"
+    },
+    {
       "dial": {
         "callsign": "XRF443",
         "host": "52.31.246.91",
@@ -24979,6 +25060,24 @@
       "id": "XRF600",
       "license": "none-stated",
       "name": "XRF600",
+      "network": "dstar",
+      "source": "dextra"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "REF620",
+        "DCS620"
+      ],
+      "dial": {
+        "callsign": "XRF620",
+        "host": "61.195.108.241",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XRF620",
+      "license": "none-stated",
+      "name": "XRF620",
       "network": "dstar",
       "source": "dextra"
     },
@@ -25153,6 +25252,23 @@
       "id": "XRF921",
       "license": "none-stated",
       "name": "XRF921",
+      "network": "dstar",
+      "source": "dextra"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "REF943"
+      ],
+      "dial": {
+        "callsign": "XRF943",
+        "host": "15.235.72.7",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XRF943",
+      "license": "none-stated",
+      "name": "XRF943",
       "network": "dstar",
       "source": "dextra"
     },
@@ -26816,6 +26932,25 @@
       "name": "M17 QQ",
       "network": "m17",
       "source": "dvref"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://cluster.nc4es.org",
+      "dial": {
+        "callsign": "M17-336",
+        "host": "cluster.nc4es.org",
+        "kind": "m17",
+        "modules": [
+          "A"
+        ],
+        "port": 17000
+      },
+      "id": "M17-336",
+      "license": "CC-BY-4.0",
+      "name": "NC4ES Cluster",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "NC4ES"
     },
     {
       "country": "US",
@@ -30531,6 +30666,30 @@
       "sponsor": "2E0LXY"
     },
     {
+      "country": "TR",
+      "dashboard": "https://xlxylv.ta2kw.keenetic.pro",
+      "description": "<p>M17-YLV YALOVA T&Uuml;RK\u0130YE</p>",
+      "dial": {
+        "callsign": "M17-YLV",
+        "host": "xlxylv.ta2kw.keenetic.pro",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "port": 17000
+      },
+      "id": "M17-YLV",
+      "license": "CC-BY-4.0",
+      "name": "M17 YALOVA",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "TA2KW"
+    },
+    {
       "country": "GR",
       "dashboard": "http://nxref.duckdns.org:8008/nxdn/",
       "dial": {
@@ -30896,6 +31055,20 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "EA1RKF"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "host": "69.133.100.253",
+        "kind": "nxdn",
+        "port": 41401
+      },
+      "id": "1300",
+      "license": "CC-BY-4.0",
+      "name": "Stooges",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "WA9BD"
     },
     {
       "country": "US",
@@ -31366,22 +31539,6 @@
     },
     {
       "country": "GR",
-      "dashboard": "https://nxdn10.sv2hwl.gr/",
-      "description": "<p>GR-Hellas-ADN-NXDN</p>\r\n<hr>\r\n<p>https://live.sv2hwl.gr/</p>",
-      "dial": {
-        "host": "nxdn10.sv2hwl.gr",
-        "kind": "nxdn",
-        "port": 41400
-      },
-      "id": "20210",
-      "license": "CC-BY-4.0",
-      "name": "NXDN-2021.ADN.Systems.Greece",
-      "network": "nxdn",
-      "source": "dvref",
-      "sponsor": "2021_ADN_SYSTEMS_GREECE"
-    },
-    {
-      "country": "GR",
       "dashboard": "https://nxdn18.sv2hwl.gr/",
       "description": "<p>GR-Hellas-ADN-NXDN</p>",
       "dial": {
@@ -31690,6 +31847,22 @@
     },
     {
       "country": "ES",
+      "dashboard": "https://ea1fir-nxdn.duckdns.org",
+      "description": "<p>Un punto de encuentro para QSO&nbsp; y para la celebraci&oacute;n de actividades de radio digital.</p>",
+      "dial": {
+        "host": "ea1fir-nxdn.duckdns.org",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "21412",
+      "license": "CC-BY-4.0",
+      "name": "VALLATELL\u00d3N un punto de encuentro para QSO, QSL...",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "EA1FIR"
+    },
+    {
+      "country": "ES",
       "dashboard": "http://62.84.187.225",
       "description": "<p>Somos un grupo de amigos que tenemos pasi&oacute;n por la radio digital, sus numerosas modalidades, redes y servicios</p>",
       "dial": {
@@ -31905,10 +32078,10 @@
     },
     {
       "country": "IT",
-      "dashboard": "http://it-radiochat.ddns.net/",
+      "dashboard": "http://it-radiogroup.ddns.net/",
       "description": "<div class=\"col-10\">\r\n<div class=\"card\">\r\n<div class=\"card-header\">\r\n<h3>IT Radio Group - Network</h3>\r\n</div>\r\n<p>Network radioamatoriale multiprotocollo</p>\r\n<p>DMR = TG 22209 &lt;-&gt; YSF = #22209 &lt;-&gt; NXDN = TG 22209 &lt;-&gt; Room Wires-X = #06350</p>\r\n<p>Da un idea di IN3GID - IT9SKY - IZ2NBD - IU2KUL</p>\r\n</div>\r\n</div>",
       "dial": {
-        "host": "it-radiochat.ddns.net",
+        "host": "80.211.144.146",
         "kind": "nxdn",
         "port": 41400
       },
@@ -38795,6 +38968,20 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "LU1DQU"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "host": "69.133.100.253",
+        "kind": "p25",
+        "port": 41001
+      },
+      "id": "1300",
+      "license": "CC-BY-4.0",
+      "name": "Stooges",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "WA9BD"
     },
     {
       "country": "US",
@@ -46885,6 +47072,20 @@
       "sponsor": "JS1YTG"
     },
     {
+      "country": "GB",
+      "dashboard": "https://xlx.oz-dmr.network/",
+      "dial": {
+        "host": "xlx.oz-dmr.network",
+        "kind": "urf"
+      },
+      "id": "247",
+      "license": "CC-BY-4.0",
+      "name": "OZ-DMR NETWORK",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "OZ-DMR NETWORK"
+    },
+    {
       "country": "GR",
       "dashboard": "http://xlx251.sv2hwl.gr/",
       "description": "<p>2021_ADN_SYSTEMS_GREECE</p>\r\n<hr>\r\n<p>https://sv2hwl.gr/</p>",
@@ -47769,6 +47970,20 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "BRAC A25"
+    },
+    {
+      "country": "GR",
+      "dashboard": "https://xlx.freedmr.gr/",
+      "dial": {
+        "host": "xlx.freedmr.gr",
+        "kind": "urf"
+      },
+      "id": "600",
+      "license": "CC-BY-4.0",
+      "name": "XLX600 - FreeDMR Greece",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "FreeDMR Greece"
     },
     {
       "country": "US",
@@ -48904,7 +49119,10 @@
       "dashboard": "https://cluster.nc4es.org",
       "dial": {
         "host": "cluster.nc4es.org",
-        "kind": "urf"
+        "kind": "urf",
+        "modules": [
+          "A"
+        ]
       },
       "id": "NC4",
       "license": "CC-BY-4.0",
@@ -52431,21 +52649,6 @@
     },
     {
       "country": "GB",
-      "description": "YSF SX Chat",
-      "dial": {
-        "host": "roomtest.ddns.net",
-        "kind": "ysf",
-        "port": 42002
-      },
-      "id": "00555",
-      "license": "CC-BY-4.0",
-      "name": "Sussex Chat",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "G0SIF"
-    },
-    {
-      "country": "GB",
       "dashboard": "https://wf-link.ddns.net",
       "description": "URF429",
       "dial": {
@@ -55110,6 +55313,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "PennLink Group"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://ragchewhub.org",
+      "description": "TGIF: 6487",
+      "dial": {
+        "host": "ysf.ragchewhub.org",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "06487",
+      "license": "CC-BY-4.0",
+      "name": "RagChewYSFHub",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "US RagChew Network"
     },
     {
       "country": "NL",
@@ -59605,8 +59824,8 @@
     },
     {
       "country": "IT",
-      "dashboard": "http://it-radiochat.ddns.net",
-      "description": "Radio Group",
+      "dashboard": "http://it-radiogroup.ddns.net/",
+      "description": "IT Radio",
       "dial": {
         "host": "80.211.144.146",
         "kind": "ysf",
@@ -59614,7 +59833,7 @@
       },
       "id": "22209",
       "license": "CC-BY-4.0",
-      "name": "IT-Radio Grou",
+      "name": "IT-RadioGroup",
       "network": "ysf",
       "source": "dvref",
       "sponsor": "IT Radio Group YSF"
@@ -74879,10 +75098,9 @@
     },
     {
       "country": "US",
-      "dashboard": "https://dvswitch.n7mky.com",
       "description": "N7MKY YSF",
       "dial": {
-        "host": "dvswitch.n7mky.com",
+        "host": "160.2.131.44",
         "kind": "ysf",
         "port": 42000
       },
@@ -76687,6 +76905,20 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "UW0WU"
+    },
+    {
+      "country": "US",
+      "description": "Sub Radiomen",
+      "dial": {
+        "host": "47.216.42.23",
+        "kind": "ysf",
+        "port": 42002
+      },
+      "id": "99462",
+      "license": "CC-BY-4.0",
+      "name": "Sub-RMs",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "US",

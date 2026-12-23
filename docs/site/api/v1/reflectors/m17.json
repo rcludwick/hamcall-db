@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 184,
-  "generated": "2026-12-22",
+  "count": 186,
+  "generated": "2026-12-23",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1591,6 +1591,25 @@
       "name": "M17 QQ",
       "network": "m17",
       "source": "dvref"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://cluster.nc4es.org",
+      "dial": {
+        "callsign": "M17-336",
+        "host": "cluster.nc4es.org",
+        "kind": "m17",
+        "modules": [
+          "A"
+        ],
+        "port": 17000
+      },
+      "id": "M17-336",
+      "license": "CC-BY-4.0",
+      "name": "NC4ES Cluster",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "NC4ES"
     },
     {
       "country": "US",
@@ -5304,6 +5323,30 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "2E0LXY"
+    },
+    {
+      "country": "TR",
+      "dashboard": "https://xlxylv.ta2kw.keenetic.pro",
+      "description": "<p>M17-YLV YALOVA T&Uuml;RK\u0130YE</p>",
+      "dial": {
+        "callsign": "M17-YLV",
+        "host": "xlxylv.ta2kw.keenetic.pro",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "port": 17000
+      },
+      "id": "M17-YLV",
+      "license": "CC-BY-4.0",
+      "name": "M17 YALOVA",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "TA2KW"
     }
   ],
   "schema_version": 1,

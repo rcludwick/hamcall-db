@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 540,
-  "generated": "2026-12-22",
+  "count": 541,
+  "generated": "2026-12-23",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -791,6 +791,20 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "LU1DQU"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "host": "69.133.100.253",
+        "kind": "p25",
+        "port": 41001
+      },
+      "id": "1300",
+      "license": "CC-BY-4.0",
+      "name": "Stooges",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "WA9BD"
     },
     {
       "country": "US",
