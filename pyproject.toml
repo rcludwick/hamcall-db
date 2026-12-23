@@ -41,6 +41,9 @@ hamcall-db-echolink = "hamcall_db.build_echolink:main"
 # Write the satellite files (CC BY-SA 4.0, their own folder) from SatNOGS:
 #   uv run hamcall-db-satellites --out docs/site/api/v1
 hamcall-db-satellites = "hamcall_db.build_satellites:main"
+# Write starlink.txt and starlink.json (no stated licence) from CelesTrak, one request:
+#   uv run hamcall-db-starlink --out docs/site/api/v1
+hamcall-db-starlink = "hamcall_db.build_starlink:main"
 
 [project.urls]
 Homepage = "https://github.com/rcludwick/hamcall-db"

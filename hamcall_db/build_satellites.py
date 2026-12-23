@@ -35,9 +35,7 @@ from __future__ import annotations
 import http.client
 import json
 import math
-import os
 import re
-import tempfile
 import urllib.request
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
@@ -48,6 +46,7 @@ from typing import Annotated
 import typer
 
 from hamcall_db.build_reflectors import SHRINK_GUARD
+from hamcall_db.publish import load_previous, replace_together
 from hamcall_db.reflectors import API_VERSION, SCHEMA_VERSION, redact_emails
 from hamcall_db.tle import epoch, pair_catalog_number, three_line_text
 
@@ -465,55 +464,6 @@ def satellites_document(
     }
 
 
-def _load_previous(path: Path) -> dict[str, object] | None:
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except OSError, ValueError:
-        return None
-    return payload if isinstance(payload, dict) else None
-
-
-def _read(path: Path) -> bytes | None:
-    try:
-        return path.read_bytes()
-    except FileNotFoundError:
-        return None
-
-
-def _replace_together(folder: Path, contents: Mapping[str, bytes]) -> None:
-    """Replace the files that differ, all of them or none.
-
-    Everything is first written to a staging folder, so a full disk is found before any
-    published file is touched. The files being replaced are kept there too, and put back
-    if a later rename fails. (A power cut between two renames is the one gap left.)
-    """
-    changed = [name for name, data in contents.items() if _read(folder / name) != data]
-    if not changed:
-        return
-    folder.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=folder, prefix=".staging-") as staging:
-        new, old = Path(staging, "new"), Path(staging, "old")
-        new.mkdir()
-        old.mkdir()
-        for name in changed:
-            (new / name).write_bytes(contents[name])
-            (new / name).chmod(0o644)
-            if (folder / name).exists():
-                os.link(folder / name, old / name)
-        done: list[str] = []
-        try:
-            for name in changed:
-                os.replace(new / name, folder / name)
-                done.append(name)
-        except BaseException:
-            for name in done:
-                if (old / name).exists():
-                    os.replace(old / name, folder / name)
-                else:
-                    (folder / name).unlink()
-            raise
-
-
 def _urllib_fetch(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": _USER_AGENT})
     with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT) as response:  # noqa: S310
@@ -553,7 +503,7 @@ def build(
     dropped: list[tuple[int, str]] = []
     selected, report = select_satellites(*downloads, today=day, dropped=dropped)
     rows = [s.row for s in selected]
-    previous = _load_previous(folder / JSON_FILE)
+    previous = load_previous(folder / JSON_FILE)
     document = satellites_document(rows, today=day, previous=previous)
     total, amateur = document["count"], document["amateur_count"]
     counts = ", ".join(f"{k}={v}" for k, v in report.items())
@@ -579,7 +529,7 @@ def build(
     entries = [(s.row["norad_id"], s.row["name"], s.line1, s.line2) for s in selected]
     amateurs = [e for e, s in zip(entries, selected, strict=True) if s.row["amateur"]]
     try:
-        _replace_together(
+        replace_together(
             folder,
             {
                 AMATEUR_FILE: three_line_text(amateurs).encode("ascii"),

@@ -1,5 +1,6 @@
 """Pin the my-vps nightly reflector job that lives in deploy/vps/."""
 
+import copy
 import json
 import pathlib
 import re
@@ -8,6 +9,8 @@ import subprocess
 import sys
 
 import pytest
+
+from hamcall_db.tle import three_line_text, tle_from_omm
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEPLOY = ROOT / "deploy" / "vps"
@@ -186,3 +189,176 @@ def test_verify_echolink_requires_all_three_types(tmp_path, shares):
     result = _run_verify_echolink(tmp_path)
     assert result.returncode == 1
     assert "refusing" in result.stderr
+
+
+VERIFY_SATELLITES = DEPLOY / "verify_satellites.py"
+
+
+def _run_verify_satellites(cwd, *args):
+    return subprocess.run(
+        [sys.executable, str(VERIFY_SATELLITES), *args], cwd=cwd, capture_output=True, text=True
+    )
+
+
+def _element_text(numbers):
+    entries = []
+    for number in numbers:
+        line1, line2 = tle_from_omm(
+            {
+                "OBJECT_ID": "2026-001A",
+                "EPOCH": "2026-12-22T00:00:00",
+                "MEAN_MOTION": "15.5",
+                "ECCENTRICITY": ".0001",
+                "INCLINATION": "53",
+                "RA_OF_ASC_NODE": "1",
+                "ARG_OF_PERICENTER": "2",
+                "MEAN_ANOMALY": "3",
+                "NORAD_CAT_ID": str(number),
+                "ELEMENT_SET_NO": "999",
+                "REV_AT_EPOCH": "1",
+                "BSTAR": "0",
+                "MEAN_MOTION_DOT": "0",
+                "MEAN_MOTION_DDOT": "0",
+            }
+        )
+        entries.append((number, f"SAT {number}", line1, line2))
+    return three_line_text(entries)
+
+
+def _satellite_files():
+    """A good set of all five files."""
+    rows = [
+        {
+            "norad_id": n,
+            "amateur": n <= 100,
+            "transmitters": [
+                {"amateur": n <= 100, "uplink_low": 1 if n <= 100 else None, "uplink_high": None}
+            ],
+        }
+        for n in range(1, 801)
+    ]
+    return {
+        "satellites.json": {
+            "api_version": "v1",
+            "license": "CC BY-SA 4.0",
+            "count": 800,
+            "amateur_count": 100,
+            "satellites": rows,
+        },
+        "all.txt": _element_text(range(1, 801)),
+        "amateur.txt": _element_text(range(1, 101)),
+        "starlink.json": {"api_version": "v1", "license": "none-stated", "count": 5000},
+        "starlink.txt": _element_text(range(100_000, 105_000)),
+    }
+
+
+@pytest.fixture(scope="module")
+def satellite_files():
+    return _satellite_files()
+
+
+def _write_satellites(tmp_path, files):
+    folder = tmp_path / "docs" / "site" / "api" / "v1" / "satellites"
+    folder.mkdir(parents=True)
+    for name, content in files.items():
+        text = content if isinstance(content, str) else json.dumps(content)
+        (folder / name).write_text(text, encoding="utf-8")
+
+
+def _damaged(files, name, change):
+    files = copy.deepcopy(files)
+    files[name] = change(files[name])
+    if files[name] is None:
+        del files[name]
+    return files
+
+
+@pytest.mark.parametrize("args", [(), ("satnogs",), ("starlink",)])
+def test_verify_satellites_accepts_absent_and_good(tmp_path, satellite_files, args):
+    assert _run_verify_satellites(tmp_path, *args).returncode == 0
+    _write_satellites(tmp_path, satellite_files)
+    result = _run_verify_satellites(tmp_path, *args)
+    assert result.returncode == 0, result.stderr
+    assert "satellites" in result.stdout
+
+
+def _set(key, value):
+    return lambda doc: doc | {key: value}
+
+
+def _bad_uplink(doc):
+    doc["satellites"][500]["transmitters"][0]["uplink_low"] = 145000000
+    return doc
+
+
+def _swap_checksum(text):
+    lines = text.splitlines()
+    lines[1] = lines[1][:-1] + str((int(lines[1][-1]) + 1) % 10)
+    return "\n".join(lines) + "\n"
+
+
+def _drop_entry(text):
+    return "".join(text.splitlines(keepends=True)[3:])
+
+
+SATNOGS_DAMAGE = [
+    ("satellites.json", lambda doc: None),
+    ("satellites.json", lambda doc: "{"),
+    ("satellites.json", lambda doc: "[]"),
+    ("satellites.json", _set("count", 801)),
+    ("satellites.json", _set("amateur_count", 99)),
+    ("satellites.json", _set("license", "none-stated")),
+    ("satellites.json", _set("satellites", "x")),
+    ("satellites.json", _bad_uplink),
+    ("all.txt", lambda text: None),
+    ("all.txt", _swap_checksum),
+    ("all.txt", _drop_entry),
+    ("all.txt", lambda text: text[:-20]),
+    ("amateur.txt", _drop_entry),
+    ("amateur.txt", lambda text: ""),
+]
+STARLINK_DAMAGE = [
+    ("starlink.json", lambda doc: None),
+    ("starlink.json", _set("count", 5001)),
+    ("starlink.json", _set("license", "CC BY-SA 4.0")),
+    ("starlink.txt", lambda text: None),
+    ("starlink.txt", _swap_checksum),
+    ("starlink.txt", _drop_entry),
+    ("starlink.txt", lambda text: text + "\n".join(text.splitlines()[:3]) + "\n"),
+]
+
+
+@pytest.mark.parametrize(
+    ("which", "other", "damage"),
+    [("satnogs", "starlink", d) for d in SATNOGS_DAMAGE]
+    + [("starlink", "satnogs", d) for d in STARLINK_DAMAGE],
+)
+def test_verify_satellites_rejects_damage_in_the_set_it_checks(
+    tmp_path, satellite_files, which, other, damage
+):
+    _write_satellites(tmp_path, _damaged(satellite_files, *damage))
+    for args in ((), (which,)):
+        result = _run_verify_satellites(tmp_path, *args)
+        assert result.returncode == 1
+        assert "refusing" in result.stderr
+        assert "Traceback" not in result.stderr
+    assert _run_verify_satellites(tmp_path, other).returncode == 0
+
+
+def test_verify_satellites_rejects_too_few_starlinks(tmp_path, satellite_files):
+    files = satellite_files | {
+        "starlink.json": satellite_files["starlink.json"] | {"count": 4999},
+        "starlink.txt": _drop_entry(satellite_files["starlink.txt"]),
+    }
+    _write_satellites(tmp_path, files)
+    result = _run_verify_satellites(tmp_path, "starlink")
+    assert result.returncode == 1 and "expected >= 5000" in result.stderr
+
+
+def test_verify_satellites_rejects_an_unknown_set(tmp_path):
+    assert _run_verify_satellites(tmp_path, "gps").returncode != 0
+
+
+def test_verify_satellites_accepts_published_api():
+    result = _run_verify_satellites(ROOT)
+    assert result.returncode == 0, result.stderr

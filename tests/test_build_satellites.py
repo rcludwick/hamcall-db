@@ -692,7 +692,7 @@ def test_a_failed_rename_leaves_the_previous_set_complete(
                 raise OSError("disk trouble")
         replace(src, dst)
 
-    monkeypatch.setattr(build_satellites.os, "replace", flaky)
+    monkeypatch.setattr(os, "replace", flaky)
     result = _run(tmp_path, date(2026, 12, 24))
     assert result.exit_code == 1
     assert len(renames) == failing
