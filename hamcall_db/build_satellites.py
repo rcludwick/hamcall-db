@@ -75,8 +75,12 @@ MAX_NAME = 100
 MAX_NAMES = 20
 MAX_WORD = 50  # service, type, mode
 MAX_DESCRIPTION = 500
+# Raw text is cut to this many times its limit before it is cleaned, because searching it
+# for email addresses slows with the square of its length.
+RAW_TEXT_FACTOR = 4
 # The amateur-satellite allocations in hertz, both ends included. A transmitter of unknown
-# service can only be counted as amateur if its frequencies fall inside these.
+# service can only be counted as amateur if its frequencies fall inside these. Left out on
+# purpose: 3400-3410 MHz, which is not allocated in every region, and 47 GHz and up.
 AMATEUR_SATELLITE_BANDS = (
     (7_000_000, 7_100_000),
     (14_000_000, 14_250_000),
@@ -126,8 +130,11 @@ _REPORT_KEYS = (
     "future_elements",
     "shared_number",
     "bad_transmitter",
+    "inactive_transmitter",
+    "no_downlink_transmitter",
     "unlisted_transmitters",
     "bad_elements",
+    "duplicate_elements",
     "unlisted_elements",
     "truncated",
     "temporary_number",
@@ -156,14 +163,29 @@ class _Elements:
     line2: str
 
 
+def _cut(value: str, limit: int) -> str:
+    """``value`` cut to about ``limit`` characters, without leaving part of a word.
+
+    The word the cut lands in is dropped whole, so half an email address can't be left
+    behind where the pattern would no longer recognise it.
+    """
+    if len(value) <= limit:
+        return value
+    end = limit + 1
+    while end and value[end - 1] not in " ," and value[end - 1].isprintable():
+        end -= 1
+    return value[:end]
+
+
 def _text(value: object, limit: int, report: dict[str, int]) -> str:
     """Untrusted text as one clean line of at most ``limit`` characters, or ValueError."""
     if not isinstance(value, str):
         raise ValueError("not text")
+    head = _cut(value, limit * RAW_TEXT_FACTOR)
     # Control, format and other unprintable characters (line breaks included) become spaces.
-    text = " ".join("".join(c if c.isprintable() else " " for c in value).split())
+    text = " ".join("".join(c if c.isprintable() else " " for c in head).split())
     text = redact_emails(text) or ""
-    report["truncated"] += len(text) > limit
+    report["truncated"] += len(head) < len(value) or len(text) > limit
     return text[:limit].rstrip()
 
 
@@ -284,6 +306,7 @@ def _elements_by_id(rows: Sequence[object], report: dict[str, int]) -> tuple[dic
             report["bad_elements"] += 1
             bad.add(sat_id)
             continue
+        report["duplicate_elements"] += sat_id in found
         if sat_id not in found or elements.epoch > found[sat_id].epoch:
             found[sat_id] = elements
     return found, bad
@@ -295,12 +318,16 @@ def select_satellites(
     elements: Sequence[object],
     *,
     today: date,
+    dropped: list[tuple[int, str]] | None = None,
 ) -> tuple[list[Satellite], dict[str, int]]:
     """Join the three downloads on ``sat_id``.
 
     Returns the satellites in catalogue number order and a count of everything left out.
     The number is the one in the element lines. SatNOGS gives some satellites a temporary
     number that differs from it, and using the lines' number keeps the files joinable.
+
+    Where two satellites have one number only one is kept. The number and name of each
+    other one is added to ``dropped``.
     """
     report = dict.fromkeys(_REPORT_KEYS, 0)
     listed = {sat_id for raw in satellites if (sat_id := _sat_id(raw))}
@@ -311,21 +338,27 @@ def select_satellites(
         if sat_id is None or not isinstance(raw.get("status"), str):
             report["bad_transmitter"] += 1
             continue
-        if raw["status"] != "active" or raw.get("downlink_low") is None:
+        if raw["status"] != "active":
+            report["inactive_transmitter"] += 1
+            continue
+        if raw.get("downlink_low") is None:
+            report["no_downlink_transmitter"] += 1
             continue
         if sat_id not in listed:
             report["unlisted_transmitters"] += 1
             continue
         try:
-            downlinks.setdefault(sat_id, []).append(_transmitter(raw, report))
+            transmitter = _transmitter(raw, report)
         except ValueError:
             report["bad_transmitter"] += 1
+            continue
+        downlinks.setdefault(sat_id, []).append(transmitter)
 
     orbits, bad_orbits = _elements_by_id(elements, report)
     report["unlisted_elements"] = len(orbits.keys() - listed)
 
     # Catalogue number -> (how good a claim it has, satellite).
-    chosen: dict[int, tuple[tuple[datetime, bool, str], Satellite]] = {}
+    chosen: dict[int, tuple[tuple[datetime, bool, bool, str], Satellite]] = {}
     seen: set[str] = set()
     for raw in satellites:
         sat_id = _sat_id(raw)
@@ -359,12 +392,11 @@ def select_satellites(
             report["bad_satellite"] += 1
             continue
         other = raw.get("names")
-        names = [
-            _text(part, MAX_NAME, report)
-            for part in re.split(r"[\r\n,]+", other if isinstance(other, str) else "")
-            if part.strip()
-        ]
-        report["truncated"] += len(names) > MAX_NAMES
+        other = other if isinstance(other, str) else ""
+        head = _cut(other, MAX_NAMES * MAX_NAME)
+        parts = [part for part in re.split(r"[\r\n,]+", head) if part.strip()]
+        report["truncated"] += len(head) < len(other) or len(parts) > MAX_NAMES
+        names = [_text(part, MAX_NAME, report) for part in parts[:MAX_NAMES]]
         rows = sorted(
             downlinks[sat_id],
             key=lambda t: (t["downlink_low"], json.dumps(t, sort_keys=True)),
@@ -373,18 +405,24 @@ def select_satellites(
             {
                 "norad_id": orbit.number,
                 "name": name,
-                "names": [n for n in names[:MAX_NAMES] if n],
+                "names": [n for n in names if n],
                 "amateur": any(t["amateur"] for t in rows),
                 "transmitters": rows,
             },
             orbit.line1,
             orbit.line2,
         )
-        # Fresher elements win; then the satellite whose own number this is.
-        claim = (orbit.epoch, raw.get("norad_cat_id") == orbit.number, sat_id)
-        if orbit.number in chosen:
+        # Fresher elements win, then the satellite whose own number this is, then an
+        # amateur one. The sat_id only makes the choice repeatable.
+        owns = raw.get("norad_cat_id") == orbit.number
+        claim = (orbit.epoch, owns, satellite.row["amateur"], sat_id)
+        rival = chosen.get(orbit.number)
+        if rival is not None:
             report["shared_number"] += 1
-            if claim < chosen[orbit.number][0]:
+            loser = satellite if claim < rival[0] else rival[1]
+            if dropped is not None:
+                dropped.append((orbit.number, loser.row["name"]))
+            if loser is satellite:
                 continue
         chosen[orbit.number] = (claim, satellite)
 
@@ -512,7 +550,8 @@ def build(
         typer.echo(f"SatNOGS failed, keeping {folder}: {exc}", err=True)
         raise typer.Exit(1) from exc
 
-    selected, report = select_satellites(*downloads, today=day)
+    dropped: list[tuple[int, str]] = []
+    selected, report = select_satellites(*downloads, today=day, dropped=dropped)
     rows = [s.row for s in selected]
     previous = _load_previous(folder / JSON_FILE)
     document = satellites_document(rows, today=day, previous=previous)
@@ -520,6 +559,8 @@ def build(
     counts = ", ".join(f"{k}={v}" for k, v in report.items())
     transmitters = sum(len(row["transmitters"]) for row in rows)
     typer.echo(f"Satellites: {total} ({amateur} amateur), {transmitters} transmitters; {counts}")
+    for number, name in sorted(dropped):
+        typer.echo(f"Shared number {number}: dropped {name}")
 
     for label, count, floor, key in (
         ("amateur", amateur, MIN_AMATEUR, "amateur_count"),

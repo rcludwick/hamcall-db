@@ -252,8 +252,8 @@ def test_a_bad_uplink_on_a_non_amateur_transmitter_is_not_published_or_refused(s
 
 def test_free_text_is_cleaned_capped_and_stripped_of_email() -> None:
     selected, report = _select(
-        [_sat("A", name="Evil\n1 00000U\x00" + "x" * 500, names="n" * 500)],
-        [_tx("A", description="ask a@example.com\r\nnow " + "y" * 2000)],
+        [_sat("A", name="Evil\n1 00000U\x00" + "x" * 300, names="n" * 300)],
+        [_tx("A", description="ask a@example.com\r\nnow " + "y" * 1000)],
         [_tle("A")],
     )
     row = selected[0].row
@@ -410,6 +410,116 @@ def test_the_amateur_service_is_amateur_wherever_it_is() -> None:
     selected, _ = _one(downlink_low=467674000, uplink_low=401250000, frequency_violation=True)
     transmitter = selected[0].row["transmitters"][0]
     assert transmitter["amateur"] is True and transmitter["uplink_low"] == 401250000
+
+
+# --- bad, oversized and duplicate rows ------------------------------------------
+
+
+def test_a_satellite_whose_only_transmitter_is_bad_is_not_published() -> None:
+    selected, report = _one(invert="no")
+    assert selected == []
+    assert report["bad_transmitter"] == 1
+    assert report["no_active_downlink"] == 1
+
+
+def test_a_download_of_only_bad_transmitters_is_refused(
+    tmp_path: Path, source, monkeypatch
+) -> None:
+    # No amateur floor, so only the total floor can refuse it.
+    monkeypatch.setattr(build_satellites, "MIN_AMATEUR", 0)
+    rows = json.loads(source["transmitters"])
+    source["transmitters"] = json.dumps([row | {"invert": "no"} for row in rows]).encode()
+    result = _run(tmp_path)
+    assert result.exit_code == 1, result.output
+    assert "Only 0 total satellites" in result.output
+    assert not (tmp_path / "satellites").exists()
+
+
+@pytest.fixture
+def bounded_redaction(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Fail at once if long text reaches the email pattern, which slows quadratically."""
+    redact = build_satellites.redact_emails
+
+    def checked(text: str) -> str:
+        assert len(text) <= 4 * build_satellites.MAX_DESCRIPTION + 1, len(text)
+        return redact(text)
+
+    monkeypatch.setattr(build_satellites, "redact_emails", checked)
+
+
+def test_a_huge_text_field_is_cut_before_it_is_searched(bounded_redaction) -> None:
+    selected, report = _one(description="a " + "b" * 5_000_000)
+    assert selected[0].row["transmitters"][0]["description"] == "a"
+    assert report["truncated"] == 1
+
+
+@pytest.mark.parametrize("kept", [4, 10, 11, 16, 21])
+def test_the_cut_never_publishes_half_an_email_address(kept: int) -> None:
+    # Runs of spaces shrink, so the raw cut can land well inside the published length.
+    cap = 4 * build_satellites.MAX_DESCRIPTION
+    description = "x" + " " * (cap - 1 - kept) + "john.smith@example.com and more"
+    selected, report = _one(description=description)
+    assert selected[0].row["transmitters"][0]["description"] == "x"
+    assert report["truncated"] == 1
+
+
+def test_a_huge_list_of_other_names_is_cut_before_it_is_split(monkeypatch) -> None:
+    text, calls = build_satellites._text, []
+    monkeypatch.setattr(build_satellites, "_text", lambda *a: calls.append(1) or text(*a))
+    selected, report = _select([_sat("A", names="ab," * 200_000)], [_tx("A")], [_tle("A")])
+    assert selected[0].row["names"] == ["ab"] * 20
+    assert len(calls) < 40
+    assert report["truncated"] >= 1
+
+
+def test_transmitters_that_are_inactive_or_have_no_downlink_are_counted() -> None:
+    _, report = _select(
+        [_sat("A")],
+        [_tx("A"), _tx("A", status="inactive"), _tx("A", downlink_low=None)],
+        [_tle("A")],
+    )
+    assert report["inactive_transmitter"] == 1
+    assert report["no_downlink_transmitter"] == 1
+
+
+@pytest.mark.parametrize("order", [1, -1])
+def test_a_second_element_row_is_counted_and_the_fresher_one_used(order: int) -> None:
+    tles = [_tle("A", day="26356.60000000"), _tle("A", day="26350.00000000")]
+    selected, report = _select([_sat("A")], [_tx("A")], tles[::order])
+    assert selected[0].line1 == tles[0]["tle1"]
+    assert report["duplicate_elements"] == 1
+
+
+@pytest.mark.parametrize(("amateur", "other"), [("A", "B"), ("B", "A")])
+def test_at_equal_age_and_claim_the_amateur_satellite_wins(amateur: str, other: str) -> None:
+    owners = [_sat("A", norad_cat_id=99001), _sat("B", norad_cat_id=99002)]
+    selected, _ = _select(
+        owners,
+        [_tx(amateur), _tx(other, service="Mobile")],
+        [_tle("A"), _tle("B")],
+    )
+    assert [s.row["name"] for s in selected] == [f"SAT {amateur}"]
+
+
+def test_owning_the_number_beats_being_amateur() -> None:
+    selected, _ = _select(
+        [_sat("A", norad_cat_id=90001), _sat("B", norad_cat_id=99001)],
+        [_tx("A", service="Mobile"), _tx("B")],
+        [_tle("A"), _tle("B")],
+    )
+    assert [s.row["name"] for s in selected] == ["SAT A"]
+
+
+def test_each_satellite_dropped_for_a_shared_number_is_named(tmp_path: Path, source) -> None:
+    for key, rows in (
+        ("satellites", [_sat("A"), _sat("B", norad_cat_id=99001)]),
+        ("transmitters", [_tx("A"), _tx("B")]),
+        ("tle", [_tle("A"), _tle("B")]),
+    ):
+        source[key] = json.dumps(rows).encode()
+    result = _run(tmp_path)
+    assert result.exit_code == 0, result.output
+    assert "Shared number 90001: dropped SAT B" in result.output
 
 
 # --- the command ----------------------------------------------------------------

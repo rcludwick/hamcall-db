@@ -1,5 +1,5 @@
 {
-  "amateur_count": 188,
+  "amateur_count": 190,
   "api_version": "v1",
   "attribution": "Satellite data from the SatNOGS database (https://db.satnogs.org/), Libre Space Foundation.",
   "client_refresh_days": 1,
@@ -26388,26 +26388,42 @@
       ]
     },
     {
-      "amateur": false,
-      "name": "Rassvet-1 2",
+      "amateur": true,
+      "name": "Sirius-SINP-3U",
       "names": [
-        "\u0420\u0430\u0441\u0441\u0432\u0435\u0442-1 2"
+        "R6DRF"
       ],
       "norad_id": 57170,
       "transmitters": [
         {
-          "amateur": false,
-          "baud": null,
-          "description": "Mode U - Transmitter",
-          "downlink_high": 637500000,
-          "downlink_low": 637500000,
-          "frequency_violation": false,
+          "amateur": true,
+          "baud": 1200,
+          "description": "Mode U - FSK 1K2",
+          "downlink_high": 436550000,
+          "downlink_low": 436550000,
+          "frequency_violation": true,
           "invert": false,
-          "mode": "FM",
-          "service": "Unknown",
+          "mode": "AFSK",
+          "service": "Amateur",
           "type": "Transmitter",
           "unconfirmed": false,
-          "updated": "2023-06-22",
+          "updated": "2023-07-07",
+          "uplink_high": null,
+          "uplink_low": null
+        },
+        {
+          "amateur": true,
+          "baud": null,
+          "description": "Mode U - OOK",
+          "downlink_high": 436550000,
+          "downlink_low": 436550000,
+          "frequency_violation": true,
+          "invert": false,
+          "mode": "CW",
+          "service": "Amateur",
+          "type": "Transmitter",
+          "unconfirmed": false,
+          "updated": "2023-08-07",
           "uplink_high": null,
           "uplink_low": null
         }
@@ -51330,26 +51346,24 @@
       ]
     },
     {
-      "amateur": false,
-      "name": "SENTINEL-1",
-      "names": [
-        "OSIRIS-A"
-      ],
+      "amateur": true,
+      "name": "Maveric",
+      "names": [],
       "norad_id": 69877,
       "transmitters": [
         {
-          "amateur": false,
-          "baud": 50000,
-          "description": "Mode U - Transmitter",
-          "downlink_high": 402000000,
-          "downlink_low": 402000000,
+          "amateur": true,
+          "baud": 9600,
+          "description": "Mode U - GMSK9k6 AX100",
+          "downlink_high": 437575000,
+          "downlink_low": 437575000,
           "frequency_violation": false,
           "invert": false,
-          "mode": "GMSK",
-          "service": "Unknown",
+          "mode": "FSK AX.100 Mode 5",
+          "service": "Amateur",
           "type": "Transmitter",
           "unconfirmed": false,
-          "updated": "2026-07-08",
+          "updated": "2026-07-11",
           "uplink_high": null,
           "uplink_low": null
         }
