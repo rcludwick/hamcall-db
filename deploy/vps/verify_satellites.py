@@ -85,6 +85,11 @@ def check_satnogs():
 
 def check_starlink():
     doc = document("starlink.json", "none-stated")
+    if not doc.get("attribution"):
+        refuse("starlink.json has no attribution")
+    # Satellite rows belong to the CC BY-SA satellites.json, never here.
+    if "satellites" in doc:
+        refuse("starlink.json holds satellite rows")
     found = len(numbers("starlink.txt"))
     if doc.get("count") != found:
         refuse(f"starlink.json count {doc.get('count')!r} != {found} entries")

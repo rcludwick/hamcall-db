@@ -154,10 +154,18 @@ def test_one_entry_per_number_and_the_fresher_epoch_wins(
 
 
 def test_a_hostile_name_stays_one_short_line(tmp_path: Path, source) -> None:
-    name = '"a\r\n1 99999U ' + "x" * 100 + '"'
+    name = "1 99999U " + "x" * 100
     source["reply"] = _csv(_row(ROWS[0], OBJECT_NAME=name), ROWS[1])
     assert _run(tmp_path).exit_code == 0
     assert [len(n) <= 24 for n, _ in _entries(tmp_path)] == [True, True]
+
+
+def test_email_addresses_are_removed_from_names(tmp_path: Path, source) -> None:
+    source["reply"] = _csv(_row(ROWS[0], OBJECT_NAME="ME a@example.com"), ROWS[1])
+    assert _run(tmp_path).exit_code == 0
+    text = (tmp_path / "satellites" / "starlink.txt").read_text("ascii")
+    assert "example.com" not in text
+    assert "ME [email removed]" in text
 
 
 @pytest.mark.parametrize(
@@ -171,6 +179,12 @@ def test_a_hostile_name_stays_one_short_line(tmp_path: Path, source) -> None:
         b"GP data has not updated since your last successful download.",
         b"\xff\xfe\x00",
         _csv('"' + "x" * 200_000),
+        # Cut off inside the last line, which would otherwise read as a shorter value.
+        FIXTURE.rstrip(b"\r\n"),
+        # A field holding a line break: a stray quote has swallowed rows.
+        _csv(_row(ROWS[0], OBJECT_NAME='"a\r\nb"'), *ROWS[1:]),
+        _csv(*ROWS[:2], _row(ROWS[2], BSTAR='"0\n0"')),
+        _csv(ROWS[0] + ',"a\nb"', *ROWS[1:]),
         _csv(*ROWS, header=HEADER.replace("BSTAR", "DRAG")),
     ],
 )

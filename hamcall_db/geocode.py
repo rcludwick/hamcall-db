@@ -72,6 +72,7 @@ _BA_NAMES = frozenset(
         "CAPITAL FEDERAL",
         "CIUDAD AUTONOMA BUENOS AIRES",
         "CIUDAD AUTONOMA DE BUENOS AIRES",
+        "CIUDAD DE BUENOS AIRES",
     }
 )
 
@@ -107,7 +108,9 @@ def norm_place(s: str | None) -> str:
     """Reduce a place name to plain A-Z, 0-9 and single spaces, for matching.
 
     Accents are dropped ("São Paulo" -> "SAO PAULO"). The Polish ``ł`` has no accent-free
-    decomposition in Unicode, so it is replaced by hand. A name in a non-Latin script
+    decomposition in Unicode, so it is replaced by hand. Other letters without one, such
+    as ``ø``, ``ß`` and ``æ``, are dropped ("Tromsø" -> "TROMS"). The grid table is built
+    with this same function, so both sides still match. A name in a non-Latin script
     comes out empty.
     """
     latin = (s or "").replace("ł", "l").replace("Ł", "L")

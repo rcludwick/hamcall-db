@@ -41,7 +41,7 @@ import typer
 
 from hamcall_db.build_reflectors import SHRINK_GUARD
 from hamcall_db.publish import load_previous, replace_together
-from hamcall_db.reflectors import API_VERSION, SCHEMA_VERSION
+from hamcall_db.reflectors import API_VERSION, SCHEMA_VERSION, redact_emails
 from hamcall_db.tle import epoch, pair_catalog_number, three_line_text, tle_from_omm
 
 URL = "https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=csv"
@@ -56,6 +56,7 @@ MAX_BYTES = 10_000_000
 MAX_UNPACKED_BYTES = 20_000_000
 # The real list has about 11,000.
 MIN_SATELLITES = 5000
+MAX_RAW_NAME = 200
 CLIENT_REFRESH_DAYS = 1
 
 _USER_AGENT = "hamcall-db/0"
@@ -70,7 +71,8 @@ LICENSE = "none-stated"
 RIGHTS = "CelesTrak states no licence for this data. Credit CelesTrak when you use it."
 MODIFICATIONS = (
     "Converted from CelesTrak's CSV to three-line element text, sorted by catalogue number, "
-    "one entry per number. Numbers from 100000 up are written in Alpha-5."
+    "one entry per number; email addresses removed from names. Numbers from 100000 up are "
+    "written in Alpha-5."
 )
 
 # Test seam: patched to avoid the network. None means urllib.
@@ -124,15 +126,23 @@ def _urllib_fetch(url: str) -> bytes:
 def parse_elements(data: bytes) -> tuple[list[tuple[int, str, str, str]], dict[str, int]]:
     """``(number, name, line1, line2)`` for each satellite in the CSV, and what was left out.
 
-    Raises ValueError or csv.Error when the reply as a whole is not the expected CSV. Where a
-    number appears twice, the entry with the fresher epoch is kept.
+    Raises ValueError or csv.Error when the reply as a whole is not the expected CSV: the
+    columns are missing, the last line has no line break (a cut reply), or a field holds a
+    line break (a stray quote has swallowed rows). Where a number appears twice, the entry
+    with the fresher epoch is kept. Email addresses are removed from names.
     """
+    if not data.endswith(b"\n"):
+        raise ValueError("reply is cut short: its last line has no line break")
     reader = csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline=""), restval=None)
     if not _COLUMNS <= set(reader.fieldnames or ()):
         raise ValueError("reply does not have the expected columns")
     report = {"bad_row": 0, "duplicate_number": 0}
     chosen: dict[int, tuple[datetime, str, str, str]] = {}
     for row in reader:
+        # Surplus values come as a list under None.
+        values = [v for v in (*row.values(), *(row.get(None) or ())) if isinstance(v, str)]
+        if any("\n" in value or "\r" in value for value in values):
+            raise ValueError("reply is damaged: a field holds a line break")
         try:
             # DictReader files surplus values under None: the columns have slipped.
             if None in row or row["OBJECT_NAME"] is None:
@@ -142,7 +152,10 @@ def parse_elements(data: bytes) -> tuple[list[tuple[int, str, str, str]], dict[s
         except ValueError:
             report["bad_row"] += 1
             continue
-        entry = (epoch(line1), line1, line2, row["OBJECT_NAME"])
+        # Cut first: the search slows with the square of the length, and only the first
+        # 24 characters of a name are published.
+        name = redact_emails(row["OBJECT_NAME"][:MAX_RAW_NAME]) or ""
+        entry = (epoch(line1), line1, line2, name)
         if number in chosen:
             report["duplicate_number"] += 1
             if entry < chosen[number]:

@@ -247,7 +247,12 @@ def _satellite_files():
         },
         "all.txt": _element_text(range(1, 801)),
         "amateur.txt": _element_text(range(1, 101)),
-        "starlink.json": {"api_version": "v1", "license": "none-stated", "count": 5000},
+        "starlink.json": {
+            "api_version": "v1",
+            "license": "none-stated",
+            "attribution": "Starlink orbital elements from CelesTrak.",
+            "count": 5000,
+        },
         "starlink.txt": _element_text(range(100_000, 105_000)),
     }
 
@@ -321,6 +326,9 @@ STARLINK_DAMAGE = [
     ("starlink.json", lambda doc: None),
     ("starlink.json", _set("count", 5001)),
     ("starlink.json", _set("license", "CC BY-SA 4.0")),
+    ("starlink.json", _set("attribution", "")),
+    ("starlink.json", lambda doc: {k: v for k, v in doc.items() if k != "attribution"}),
+    ("starlink.json", _set("satellites", [])),
     ("starlink.txt", lambda text: None),
     ("starlink.txt", _swap_checksum),
     ("starlink.txt", _drop_entry),

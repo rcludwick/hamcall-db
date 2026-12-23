@@ -2,7 +2,7 @@
 
 Covers the deterministic Maidenhead core plus the postal/city lookup geocoder that
 fills the merge() `geocode` hook. No network: all lookups come from the checked-in
-seed tables under hamcall_db/data/.
+table under hamcall_db/data/.
 """
 
 from __future__ import annotations
@@ -228,6 +228,7 @@ BA_CITY = "Ciudad Autónoma de Buenos Aires"
         ("Capital Federal", None),
         ("Ciudad Autonoma de Buenos Aires", BA_CITY),
         ("Ciudad Autonoma Buenos Aires", BA_CITY),
+        ("Ciudad de Buenos Aires", None),
         ("Capital", BA_CITY),
         ("Buenos Aires", BA_CITY),
     ],
