@@ -7,6 +7,8 @@ import shutil
 import subprocess
 import sys
 
+import pytest
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEPLOY = ROOT / "deploy" / "vps"
 VERIFY = DEPLOY / "verify.py"
@@ -110,3 +112,65 @@ def test_no_secrets_in_deploy():
     pattern = re.compile(r"(?i)dvref_api_token\s*=")
     for path in DEPLOY.iterdir():
         assert not pattern.search(path.read_text(encoding="utf-8")), path.name
+
+
+VERIFY_ECHOLINK = DEPLOY / "verify_echolink.py"
+
+
+def _run_verify_echolink(cwd):
+    return subprocess.run(
+        [sys.executable, str(VERIFY_ECHOLINK)], cwd=cwd, capture_output=True, text=True
+    )
+
+
+def _echolink_rows(n=3000):
+    return [{"node": str(i), "callsign": f"Q{i}AA-R", "type": "repeater"} for i in range(n)]
+
+
+def _write_echolink(tmp_path, stations, count=None):
+    api = tmp_path / "docs" / "site" / "api" / "v1"
+    api.mkdir(parents=True)
+    doc = {
+        "api_version": "v1",
+        "count": len(stations) if count is None else count,
+        "stations": stations,
+    }
+    (api / "echolink.json").write_text(json.dumps(doc), encoding="utf-8")
+
+
+def test_verify_echolink_accepts_absent(tmp_path):
+    assert _run_verify_echolink(tmp_path).returncode == 0
+
+
+def test_verify_echolink_accepts_real_shape(tmp_path):
+    rows = _echolink_rows()
+    rows[1] = {"node": "1", "callsign": "Q0AAA-L", "type": "link"}
+    rows[2] = {"node": "2", "callsign": "*SAMPLE*", "type": "conference"}
+    _write_echolink(tmp_path, rows)
+    result = _run_verify_echolink(tmp_path)
+    assert result.returncode == 0, result.stderr
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"node": "1", "callsign": "Q0USR", "type": "repeater"},
+        {"node": "1", "callsign": "Q0USR", "type": "user"},
+        {"node": "1", "callsign": "Q0AAA-L", "type": "repeater"},
+        {"node": "1x", "callsign": "Q0AAA-R", "type": "repeater"},
+    ],
+)
+def test_verify_echolink_rejects_a_bad_row(tmp_path, bad):
+    rows = _echolink_rows()
+    rows[5] = bad
+    _write_echolink(tmp_path, rows)
+    result = _run_verify_echolink(tmp_path)
+    assert result.returncode == 1
+    assert "refusing" in result.stderr
+    assert "Q0USR" not in result.stderr
+
+
+@pytest.mark.parametrize(("n", "count"), [(2999, None), (3000, 3001)])
+def test_verify_echolink_rejects_too_few_or_a_wrong_count(tmp_path, n, count):
+    _write_echolink(tmp_path, _echolink_rows(n), count)
+    assert _run_verify_echolink(tmp_path).returncode == 1

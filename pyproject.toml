@@ -35,6 +35,9 @@ hamcall-db-reflectors = "hamcall_db.build_reflectors:main"
 # Write the AllStarLink node directory (allstar.json) for astar:
 #   uv run hamcall-db-allstar --out docs/site/api/v1
 hamcall-db-allstar = "hamcall_db.build_allstar:main"
+# Merge EchoLink's repeaters, links and conferences into echolink.json:
+#   uv run hamcall-db-echolink --out docs/site/api/v1
+hamcall-db-echolink = "hamcall_db.build_echolink:main"
 
 [project.urls]
 Homepage = "https://github.com/rcludwick/hamcall-db"
