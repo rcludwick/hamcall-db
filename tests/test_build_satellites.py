@@ -64,6 +64,8 @@ def _tx(sat_id: str, **changes: object) -> dict:
         "invert": False,
         "status": "active",
         "frequency_violation": False,
+        "unconfirmed": False,
+        "iaru_coordination": "N/A",
         "updated": "2026-01-02T03:04:05.000000Z",
     } | changes
 
@@ -104,6 +106,8 @@ def test_a_row_has_exactly_the_published_fields() -> None:
                     "uplink_high": None,
                     "invert": False,
                     "frequency_violation": False,
+                    "amateur": True,
+                    "unconfirmed": False,
                     "updated": "2026-01-02",
                 }
             ],
@@ -112,7 +116,7 @@ def test_a_row_has_exactly_the_published_fields() -> None:
     assert isinstance(selected[0].row["transmitters"][0]["baud"], int)
 
 
-@pytest.mark.parametrize("service", ["Unknown", "Meteorological", "amateur"])
+@pytest.mark.parametrize("service", ["Meteorological", "Space Research", "amateur"])
 def test_uplinks_are_given_only_for_the_amateur_service(service: str) -> None:
     selected, _ = _one(service=service, uplink_high=146000000)
     row = selected[0].row
@@ -124,7 +128,7 @@ def test_uplinks_are_given_only_for_the_amateur_service(service: str) -> None:
 def test_one_amateur_transmitter_makes_the_satellite_amateur() -> None:
     selected, _ = _select(
         [_sat("A")],
-        [_tx("A", service="Unknown", downlink_low=100), _tx("A", downlink_low=200)],
+        [_tx("A", service="Mobile", downlink_low=100), _tx("A", downlink_low=200)],
         [_tle("A")],
     )
     assert selected[0].row["amateur"] is True
@@ -134,7 +138,7 @@ def test_one_amateur_transmitter_makes_the_satellite_amateur() -> None:
 def test_an_inactive_amateur_transmitter_does_not_count() -> None:
     selected, _ = _select(
         [_sat("A")],
-        [_tx("A", service="Unknown"), _tx("A", status="inactive")],
+        [_tx("A", service="Mobile"), _tx("A", status="inactive")],
         [_tle("A")],
     )
     assert selected[0].row["amateur"] is False
@@ -227,6 +231,8 @@ def test_at_equal_age_the_satellite_that_owns_the_number_wins(order: int) -> Non
         {"mode": 4},
         {"updated": "yesterday"},
         {"updated": None},
+        {"unconfirmed": "no"},
+        {"unconfirmed": None},
     ],
 )
 def test_a_bad_transmitter_is_skipped_and_counted(changes: dict) -> None:
@@ -237,8 +243,9 @@ def test_a_bad_transmitter_is_skipped_and_counted(changes: dict) -> None:
     assert report["bad_transmitter"] == 1
 
 
-def test_a_bad_uplink_on_a_non_amateur_transmitter_is_not_published_or_refused() -> None:
-    selected, report = _one(service="Unknown", uplink_low=-1)
+@pytest.mark.parametrize("service", ["Mobile", "Unknown"])
+def test_a_bad_uplink_on_a_non_amateur_transmitter_is_not_published_or_refused(service) -> None:
+    selected, report = _one(service=service, uplink_low=-1)
     assert selected[0].row["transmitters"][0]["uplink_low"] is None
     assert report["bad_transmitter"] == 0
 
@@ -272,6 +279,137 @@ def test_rows_that_are_not_objects_are_counted() -> None:
 def test_elements_for_an_unlisted_satellite_are_counted() -> None:
     _, report = _select([_sat("A")], [_tx("A")], [_tle("A"), _tle("Z", number=90002)])
     assert report["unlisted_elements"] == 1
+
+
+# --- which transmitters are amateur ----------------------------------------------
+
+
+def _real(name: str) -> dict:
+    """The published row of one satellite in the fixtures."""
+    sats, txs, tles = (
+        json.loads((FIXTURES / f"{n}.json").read_text(encoding="utf-8"))
+        for n in ("satellites", "transmitters", "tle")
+    )
+    selected, _ = _select(sats, txs, tles)
+    return next(s.row for s in selected if s.row["name"] == name)
+
+
+def _summary(row: dict) -> set[tuple]:
+    return {
+        (t["service"], t["downlink_low"], t["uplink_low"], t["amateur"])
+        for t in row["transmitters"]
+    }
+
+
+@pytest.mark.parametrize(
+    ("name", "transmitter"),
+    [
+        ("SAUDISAT 1C", ("Unknown", 436795000, 145850000, True)),
+        ("ISS", ("Unknown", 145825000, 145825000, True)),
+        ("TEVEL2-1", ("Unknown", 436400000, 145970000, True)),
+        # Coordinated, with no uplink at all.
+        ("TEVEL2-1", ("Unknown", 436400000, None, True)),
+    ],
+)
+def test_real_amateur_transmitters_labelled_unknown(name: str, transmitter: tuple) -> None:
+    row = _real(name)
+    assert row["amateur"] is True
+    assert transmitter in _summary(row)
+
+
+def test_a_real_frequency_violator_stays_non_amateur() -> None:
+    row = _real("KOYO")
+    assert row["amateur"] is False
+    assert _summary(row) == {
+        ("Unknown", 145825000, None, False),
+        ("Unknown", 435400000, None, False),
+    }
+
+
+def _unknown(**changes: object) -> tuple[bool, object, object]:
+    """(amateur, uplink_low, uplink_high) for a transmitter of unknown service."""
+    selected, report = _one(service="Unknown", **changes)
+    assert report["bad_transmitter"] == 0
+    row = selected[0].row
+    transmitter = row["transmitters"][0]
+    assert row["amateur"] is transmitter["amateur"]
+    assert transmitter["service"] == "Unknown"
+    return transmitter["amateur"], transmitter["uplink_low"], transmitter["uplink_high"]
+
+
+BANDS = [
+    (7_000_000, 7_100_000),
+    (14_000_000, 14_250_000),
+    (18_068_000, 18_168_000),
+    (21_000_000, 21_450_000),
+    (24_890_000, 24_990_000),
+    (28_000_000, 29_700_000),
+    (144_000_000, 146_000_000),
+    (435_000_000, 438_000_000),
+    (1_260_000_000, 1_270_000_000),
+    (2_400_000_000, 2_450_000_000),
+    (5_650_000_000, 5_670_000_000),
+    (5_830_000_000, 5_850_000_000),
+    (10_450_000_000, 10_500_000_000),
+    (24_000_000_000, 24_050_000_000),
+]
+
+
+@pytest.mark.parametrize(("low", "high"), BANDS)
+def test_band_edges_are_inside_and_one_hertz_past_them_is_not(low: int, high: int) -> None:
+    for edge in (low, high):
+        assert _unknown(downlink_low=edge, uplink_low=edge) == (True, edge, None)
+    for outside in (low - 1, high + 1):
+        assert _unknown(downlink_low=outside) == (False, None, None)
+        assert _unknown(uplink_low=outside) == (False, None, None)
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"uplink_low": None},
+        {"uplink_low": None, "uplink_high": 145990000},
+        {"downlink_low": 467674000, "iaru_coordination": "IARU Coordinated"},
+        {"uplink_low": None, "iaru_coordination": "IARU Uncoordinated"},
+        {"frequency_violation": True, "iaru_coordination": "IARU Coordinated"},
+        # The high end has to be in the same band as the low end.
+        {"downlink_high": 438000001},
+        {"downlink_high": 1_265_000_000},
+        {"uplink_high": 146000001},
+        {"uplink_high": 435000000},
+    ],
+)
+def test_what_keeps_an_unknown_transmitter_non_amateur(changes: dict) -> None:
+    assert _unknown(**changes) == (False, None, None)
+
+
+def test_a_range_inside_one_band_is_amateur() -> None:
+    assert _unknown(downlink_high=438000000, uplink_high=146000000) == (True, 145990000, 146000000)
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"uplink_low": None},
+        {"uplink_low": 401250000},
+        {"uplink_low": 145990000, "uplink_high": 150000000},
+    ],
+)
+def test_coordination_makes_it_amateur_but_hides_an_out_of_band_uplink(changes: dict) -> None:
+    assert _unknown(iaru_coordination="IARU Coordinated", **changes) == (True, None, None)
+
+
+@pytest.mark.parametrize("service", ["Meteorological", "Earth Exploration", "Mobile"])
+def test_another_service_in_a_ham_band_stays_non_amateur(service: str) -> None:
+    selected, _ = _one(service=service, iaru_coordination="IARU Coordinated")
+    transmitter = selected[0].row["transmitters"][0]
+    assert transmitter["amateur"] is False and transmitter["uplink_low"] is None
+
+
+def test_the_amateur_service_is_amateur_wherever_it_is() -> None:
+    selected, _ = _one(downlink_low=467674000, uplink_low=401250000, frequency_violation=True)
+    transmitter = selected[0].row["transmitters"][0]
+    assert transmitter["amateur"] is True and transmitter["uplink_low"] == 401250000
 
 
 # --- the command ----------------------------------------------------------------
@@ -326,9 +464,12 @@ def test_build_writes_the_three_files_from_three_requests(tmp_path: Path, source
     assert document["element_files"] == ["amateur.txt", "all.txt"]
     assert document["generated"] == "2026-12-23"
     rows = document["satellites"]
-    assert document["count"] == len(rows) == 6
-    assert document["amateur_count"] == 2
-    assert [r["norad_id"] for r in rows] == [7530, 25544, 27607, 33591, 58463, 101391]
+    assert document["count"] == len(rows) == 8
+    assert document["amateur_count"] == 4
+    assert [r["norad_id"] for r in rows] == [
+        *(7530, 25544, 27607, 33591),
+        *(58463, 63217, 69916, 101391),
+    ]
     assert "26356" not in files["satellites.json"].decode()
 
     for name, numbers in (

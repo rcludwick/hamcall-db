@@ -16,6 +16,10 @@ A satellite is included when SatNOGS says it is in orbit, has at least one trans
 marked active with a downlink frequency, and has elements at most ``MAX_AGE_DAYS`` old.
 Every transmitter listed for it is one of those active ones.
 
+SatNOGS labels many amateur transmitters' service ``Unknown`` (SO-50's and the ISS APRS
+digipeater's, for example). Each transmitter therefore gets its own ``amateur`` flag, worked
+out by `_amateur_uplink` and `_is_amateur`; ``service`` is published as SatNOGS wrote it.
+
 LICENSING: SatNOGS data is CC BY-SA 4.0 (see ``LICENSE-CC-BY-SA``). Share-alike means these
 files carry that licence and stay in their own folder; nothing else is merged into them.
 The text files may hold only element text, so ``satellites.json`` states it for all three.
@@ -71,6 +75,24 @@ MAX_NAME = 100
 MAX_NAMES = 20
 MAX_WORD = 50  # service, type, mode
 MAX_DESCRIPTION = 500
+# The amateur-satellite allocations in hertz, both ends included. A transmitter of unknown
+# service can only be counted as amateur if its frequencies fall inside these.
+AMATEUR_SATELLITE_BANDS = (
+    (7_000_000, 7_100_000),
+    (14_000_000, 14_250_000),
+    (18_068_000, 18_168_000),
+    (21_000_000, 21_450_000),
+    (24_890_000, 24_990_000),
+    (28_000_000, 29_700_000),
+    (144_000_000, 146_000_000),
+    (435_000_000, 438_000_000),
+    (1_260_000_000, 1_270_000_000),
+    (2_400_000_000, 2_450_000_000),
+    (5_650_000_000, 5_670_000_000),
+    (5_830_000_000, 5_850_000_000),
+    (10_450_000_000, 10_500_000_000),
+    (24_000_000_000, 24_050_000_000),
+)
 # Elements change daily, unlike the directories elsewhere in the API.
 CLIENT_REFRESH_DAYS = 1
 
@@ -87,8 +109,11 @@ RIGHTS = (
 )
 MODIFICATIONS = (
     "Only satellites in orbit with an active downlink and elements at most 30 days old, and "
-    "only their active transmitters. Uplinks removed except for the amateur service; "
-    "fields reformatted; email addresses removed. Elements are unchanged."
+    "only their active transmitters. Each transmitter has an added amateur flag: the amateur "
+    "service, or an unknown service with no frequency violation, a downlink in an "
+    "amateur-satellite band and either an uplink in one or IARU coordination. Uplinks "
+    "removed unless the transmitter is amateur and, for an unknown service, the uplink is in "
+    "such a band; fields reformatted; email addresses removed. Elements are unchanged."
 )
 
 _DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
@@ -173,10 +198,51 @@ def _updated(value: object) -> str:
     return date.fromisoformat(value[:10]).isoformat()
 
 
+def _in_amateur_band(low: int | None, high: int | None) -> bool:
+    """Whether ``low``, and ``high`` if there is one, are inside one amateur allocation."""
+    return low is not None and any(
+        start <= low <= end and (high is None or start <= high <= end)
+        for start, end in AMATEUR_SATELLITE_BANDS
+    )
+
+
+def _amateur_uplink(raw: Mapping[str, object]) -> tuple[int | None, int | None]:
+    """The uplink of an unknown-service transmitter if it is in an amateur band, else nulls.
+
+    An unusable value is treated like one outside the bands: it isn't published either way,
+    so it is no reason to drop the transmitter.
+    """
+    try:
+        low, high = _hertz(raw.get("uplink_low")), _hertz(raw.get("uplink_high"))
+    except ValueError:
+        return None, None
+    return (low, high) if _in_amateur_band(low, high) else (None, None)
+
+
+def _is_amateur(raw: Mapping[str, object], downlink: tuple[int | None, int | None]) -> bool:
+    """Whether a transmitter of unknown service is an amateur one all the same."""
+    return (
+        not raw.get("frequency_violation")
+        and _in_amateur_band(*downlink)
+        and (
+            _amateur_uplink(raw)[0] is not None
+            or raw.get("iaru_coordination") == "IARU Coordinated"
+        )
+    )
+
+
 def _transmitter(raw: Mapping[str, object], report: dict[str, int]) -> dict[str, object]:
     """The published form of one transmitter, or ValueError."""
     service = _text(raw.get("service"), MAX_WORD, report)
-    amateur = service == "Amateur"
+    downlink = _hertz(raw.get("downlink_low")), _hertz(raw.get("downlink_high"))
+    violation = _flag(raw.get("frequency_violation"))
+    if service == "Amateur":
+        amateur = True
+        uplink = _hertz(raw.get("uplink_low")), _hertz(raw.get("uplink_high"))
+    elif service == "Unknown" and _is_amateur(raw, downlink):
+        amateur, uplink = True, _amateur_uplink(raw)
+    else:
+        amateur, uplink = False, (None, None)
     mode = raw.get("mode")
     return {
         "description": _text(raw.get("description"), MAX_DESCRIPTION, report),
@@ -184,13 +250,15 @@ def _transmitter(raw: Mapping[str, object], report: dict[str, int]) -> dict[str,
         "type": _text(raw.get("type"), MAX_WORD, report),
         "mode": None if mode is None else _text(mode, MAX_WORD, report),
         "baud": _baud(raw.get("baud")),
-        "downlink_low": _hertz(raw.get("downlink_low")),
-        "downlink_high": _hertz(raw.get("downlink_high")),
-        # Uplinks are published for the amateur service only.
-        "uplink_low": _hertz(raw.get("uplink_low")) if amateur else None,
-        "uplink_high": _hertz(raw.get("uplink_high")) if amateur else None,
+        "downlink_low": downlink[0],
+        "downlink_high": downlink[1],
+        # Uplinks are published for amateur transmitters only.
+        "uplink_low": uplink[0],
+        "uplink_high": uplink[1],
         "invert": _flag(raw.get("invert")),
-        "frequency_violation": _flag(raw.get("frequency_violation")),
+        "frequency_violation": violation,
+        "amateur": amateur,
+        "unconfirmed": _flag(raw.get("unconfirmed")),
         "updated": _updated(raw.get("updated")),
     }
 
@@ -306,7 +374,7 @@ def select_satellites(
                 "norad_id": orbit.number,
                 "name": name,
                 "names": [n for n in names[:MAX_NAMES] if n],
-                "amateur": any(t["service"] == "Amateur" for t in rows),
+                "amateur": any(t["amateur"] for t in rows),
                 "transmitters": rows,
             },
             orbit.line1,
