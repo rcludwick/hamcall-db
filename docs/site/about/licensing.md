@@ -1,7 +1,7 @@
 # Licensing
 
-*Last reviewed: 2026-11-13. Counts on this page were read from the published
-files on that date.*
+*Last reviewed: 2026-12-22. Counts on this page were read from the published
+files on 2026-11-13.*
 
 Say you want to build an app that looks up a callsign in
 `hamcall-db-2026-11-13.parquet` and lists nearby reflectors from
@@ -27,6 +27,9 @@ NOTICE wins.
 | The reflector directory: rows from the XLX registry and the Pi-Star host files | No licence stated upstream; labelled `none-stated` | Not granted by this project |
 | The AllStar directory, [`api/v1/allstar.json`](https://rcludwick.github.io/hamcall-db/api/v1/allstar.json) | No licence stated; labelled `none-stated` | Not granted by this project |
 | Park grids derived from OpenStreetMap (the `latest-osm` release) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | Yes, with share-alike |
+| The [EchoLink directory](../echolink.md), `api/v1/echolink.json` | No licence stated; labelled `none-stated` | Not granted by this project |
+| [`satellites.json`, `amateur.txt` and `all.txt`](../satellites.md) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Yes, with share-alike |
+| [`starlink.txt` and `starlink.json`](../satellites.md) | No licence stated; labelled `none-stated` | Not granted by this project |
 
 The licences in that table, in plain terms:
 
@@ -37,6 +40,8 @@ The licences in that table, in plain terms:
   source, link the licence, and say what you changed.
 - **CC BY-NC 4.0** is the same with a non-commercial condition added (the
   NC). You may copy and change the data for non-commercial purposes only.
+- **CC BY-SA 4.0** is CC BY with a share-alike condition: what you adapt from
+  it, you must publish under CC BY-SA.
 - **ODbL 1.0** is the Open Database License. It permits commercial use, but
   it is **share-alike**: if you publish a database built from ODbL data, you
   must publish it under ODbL too.
@@ -179,10 +184,30 @@ its `attribution` field (`ALLSTAR_ATTRIBUTION` in
 > AllStarLink node data courtesy of AllStarLink, Inc.
 > (https://www.allstarlink.org/).
 
+## EchoLink and the satellite files
+
+No licence or terms for EchoLink's station list were found (NOTICE 29). The
+file is labelled `none-stated` and needs this credit:
+
+> EchoLink station list from EchoLink (https://www.echolink.org/).
+
+The SatNOGS files are CC BY-SA 4.0
+([`LICENSE-CC-BY-SA`](https://github.com/rcludwick/hamcall-db/blob/main/LICENSE-CC-BY-SA),
+NOTICE 30). Credit:
+
+> Satellite data from the SatNOGS database (https://db.satnogs.org/), Libre Space Foundation.
+
+No licence for republishing CelesTrak's data was found (NOTICE 31). The
+Starlink files sit in the same folder as the SatNOGS files and are not under
+their licence. Credit:
+
+> Starlink orbital elements from CelesTrak (https://celestrak.org/).
+
 ## Sources that state no licence
 
 Several upstreams publish openly and state no licence: POTA, AllStarLink,
-the XLX registry, the Pi-Star host files, Nkom, ENACOM and UKE. The project's
+the XLX registry, the Pi-Star host files, Nkom, ENACOM, UKE, EchoLink and
+CelesTrak. The project's
 policy, recorded in NOTICE under "Project policy for openly published data"
 (decided 2026-11-02), is to redistribute such data with attribution, inside whichever licence the
 published file carries, and to label it `none-stated` where the format has a
@@ -212,6 +237,7 @@ NOTICE lists what a redistributor must reproduce:
 - the attribution lines of Nkom, Bundesnetzagentur (with its edition date),
   Anatel, ENACOM, URSEC and UKE (NOTICE 15 to 20). For Bundesnetzagentur, do
   not alter the published entries.
+- the GeoNames attribution, for the `grid` column (NOTICE 28)
 
 CC BY-NC also asks you to credit this project and link the
 [licence](https://creativecommons.org/licenses/by-nc/4.0/).

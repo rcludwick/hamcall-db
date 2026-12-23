@@ -17,6 +17,7 @@ import re
 from datetime import UTC, datetime
 from pathlib import Path
 
+import jsonschema
 import pytest
 
 from hamcall_db import build_reflectors as reflectors_build
@@ -1448,6 +1449,30 @@ def test_allstar_document_matches_openapi() -> None:
     )
     assert set(document) == set(schemas["AllStarDirectory"]["properties"])
     assert set(document["nodes"][0]) == set(schemas["AllStarNode"]["properties"])
+
+
+@pytest.mark.parametrize(
+    ("file", "schema"),
+    [
+        ("echolink.json", "EchoLinkDirectory"),
+        ("satellites/satellites.json", "SatelliteDirectory"),
+        ("satellites/starlink.json", "StarlinkDocument"),
+    ],
+)
+def test_published_directory_files_match_openapi(file: str, schema: str) -> None:
+    api = Path(__file__).resolve().parents[1] / "docs" / "site" / "api" / "v1"
+    document = json.loads((api / file).read_text(encoding="utf-8"))
+    components = reflectors.openapi_document()["components"]
+    checked = {"$ref": f"#/components/schemas/{schema}", "components": components}
+    jsonschema.validate(document, checked)
+    # `validate` allows extra keys, so the field names are compared as well.
+    assert set(document) == set(components["schemas"][schema]["properties"])
+    rows = [(row, "EchoLinkStation") for row in document.get("stations", [])]
+    for row in document.get("satellites", []):
+        rows.append((row, "Satellite"))
+        rows += [(t, "SatelliteTransmitter") for t in row["transmitters"]]
+    for row, name in rows:
+        assert set(row) == set(components["schemas"][name]["properties"])
 
 
 def test_talkgroup_json_carries_source() -> None:

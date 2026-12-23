@@ -1,7 +1,7 @@
 # Published files
 
-*Last reviewed: 2026-11-13. Counts and sizes on this page were read from the
-published files on that date.*
+*Last reviewed: 2026-12-22. Counts and sizes on this page were read from the
+published files on 2026-11-13, except where another date is given.*
 
 Run this and you have the whole callsign dataset on your disk:
 
@@ -39,6 +39,8 @@ any program can fetch with no account or token.
 | Reflector directory as JSON | `api/v1/reflectors.json` and one file per network | Nightly, from a VPS (`deploy/vps/`) |
 | DMR talkgroup lists | `api/v1/reflectors/dmr/<system>/talkgroups.json` | Rotating, up to 40 lists a night |
 | AllStar node directory | [`api/v1/allstar.json`](https://rcludwick.github.io/hamcall-db/api/v1/allstar.json) | Nightly, from the same VPS |
+| EchoLink directory | [`api/v1/echolink.json`](https://rcludwick.github.io/hamcall-db/api/v1/echolink.json) ([page](../echolink.md)) | Nightly, from the same VPS |
+| Satellites and elements | `api/v1/satellites/` ([page](../satellites.md)) | Nightly, from the same VPS |
 | Reflector directory as Parquet and SQLite | [`latest-reflectors`](https://github.com/rcludwick/hamcall-db/releases/tag/latest-reflectors) release | Last published 2026-08-26; not refreshed nightly |
 
 `YYYY-MM-DD` in a file name is the date of the build that made it. The
@@ -79,7 +81,7 @@ without a breaking-change notice (`hamcall_db/models.py`).
 | 7 | `postal_code` | string | Postal code. For Canada, the first 3 characters only | FCC, ISED, BNetzA, Nkom, ACMA organisations; not Anatel, ENACOM, UKE or URSEC |
 | 8 | `country` | string | DXCC entity of the callsign (see below) | Every row, from `cty.dat` |
 | 9 | `dxcc` | int64 | DXCC entity number | Every row, from `cty.dat` |
-| 10 | `grid` | string | 4-character Maidenhead grid square, such as `DN13` | FCC, ISED, ACMA |
+| 10 | `grid` | string | 4-character Maidenhead grid square, such as `DN13` | All sources except URSEC (2026-12-22) |
 | 11 | `license_class` | string | Licence class, in the source's own wording | Most sources |
 | 12 | `source` | string | Which register the row came from: one of nine tags | All sources |
 | 13 | `synced_at` | string | Date of the upstream file the row was read from | All sources |
@@ -95,7 +97,8 @@ without a breaking-change notice (`hamcall_db/models.py`).
 | 23 | `lotw_last_activity` | string | Reserved for the last LoTW upload date | Empty on every row: LoTW data is excluded from published builds |
 
 All dates are ISO strings, `YYYY-MM-DD`. A value the source does not publish
-is null. The "Filled by" column reflects `hamcall-db-2026-11-13.parquet`.
+is null. The "Filled by" column reflects `hamcall-db-2026-11-13.parquet`,
+except `grid`, which was measured on 2026-12-22.
 
 A few columns need more than a line:
 
@@ -106,10 +109,12 @@ A few columns need more than a line:
   "Hawaii" even when the holder's address is in Connecticut
   (`hamcall_db/geocode.py`).
 - **`grid`** is a Maidenhead locator, the grid system amateurs use to say
-  roughly where a station is. The build works it out from the postal code,
-  or from the city when the postal code is not in its tables, and keeps
-  only the first 4 characters (`hamcall_db/geocode.py`). The geocoder runs for
-  FCC, ISED and ACMA rows only. On 2026-11-13, 118,801 rows had a grid.
+  roughly where a station is. The build looks up the postal code, or the town
+  when the postal code is not in its table, in a table made from GeoNames
+  (NOTICE 28), and keeps 4 characters (`hamcall_db/geocode.py`). So the grid
+  comes from the listed town or postcode, not from where the station is.
+  Coverage by country is on the
+  [callsign dataset page](../callsigns.md#grid-squares).
 - **`source`** is one of `fcc`, `ised`, `acma`, `nkom`, `bnetza`, `anatel`,
   `enacom`, `ursec`, `uke`. When two registers list the same callsign, the
   row from the higher-ranked source is kept (`SOURCE_PRECEDENCE` in
@@ -140,8 +145,14 @@ meanings as above.
 - A new `grid` alone does not open one either. This project works the grid out
   from the address, so a better lookup table can fill one in or correct it
   while the licensee has not moved. The current row is updated where it is and
-  keeps its `valid_from`. If a build finds no grid, the row keeps the one it
-  had. Rows that are already closed are never changed.
+  keeps its `valid_from`. If a build finds no grid, the current row keeps the
+  one it had. A grid change never rewrites a closed row.
+- Two privacy rules do change earlier rows, closed ones included. An older
+  ACMA row loses its identifying fields, grid included, unless it is the
+  current row of an organisation that is still published under the same name
+  (`withhold_prior_history` in `hamcall_db/sources/acma.py`). Older ISED rows
+  have their postal code cut to 3 characters (`scrub_prior_history` in
+  `hamcall_db/sources/ised.py`).
 - History runs forward only. The upstream files are snapshots with no past in
   them, so history starts from the first build and grows one night at a time.
   `valid_from` is when a change reached this dataset, not when it happened in
@@ -284,6 +295,18 @@ The file also carries `generated`, `count`, `license`, `attribution`,
 `rights`, `modifications` and `sources`, so its terms travel with it. The same
 node numbers appear in the callsign dataset's `allstar_nodes` column, which is
 built from the same upstream list (`hamcall_db/enrich_allstar.py`).
+
+## The EchoLink directory: `echolink.json`
+
+EchoLink repeaters, links and conferences, without users: 5,817 stations on
+2026-12-22. Its [page](../echolink.md) covers every field.
+
+## The satellite files
+
+`satellites.json`, `amateur.txt` and `all.txt` come from SatNOGS and are
+CC BY-SA 4.0. `starlink.txt` and `starlink.json` come from CelesTrak, with no
+stated licence. The [satellites page](../satellites.md) covers every file and
+field.
 
 ## What was removed for privacy
 

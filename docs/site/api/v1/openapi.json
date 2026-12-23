@@ -403,6 +403,138 @@
         "title": "DialYsf",
         "type": "object"
       },
+      "EchoLinkDirectory": {
+        "properties": {
+          "api_version": {
+            "const": "v1",
+            "type": "string"
+          },
+          "attribution": {
+            "description": "The credit line to reproduce.",
+            "type": "string"
+          },
+          "client_refresh_days": {
+            "description": "How often a client should re-check. Cache for this long.",
+            "type": "integer"
+          },
+          "count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "generated": {
+            "description": "The date the data in the file last changed.",
+            "format": "date",
+            "type": "string"
+          },
+          "license": {
+            "description": "`none-stated`: EchoLink states no licence.",
+            "type": "string"
+          },
+          "license_url": {
+            "format": "uri",
+            "type": "string"
+          },
+          "modifications": {
+            "type": "string"
+          },
+          "rights": {
+            "type": "string"
+          },
+          "schema_version": {
+            "const": 1,
+            "type": "integer"
+          },
+          "sources": {
+            "items": {
+              "properties": {
+                "fetched": {
+                  "format": "date",
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "format": "uri",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "fetched",
+                "name",
+                "url"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "stations": {
+            "items": {
+              "$ref": "#/components/schemas/EchoLinkStation"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "api_version",
+          "attribution",
+          "client_refresh_days",
+          "count",
+          "generated",
+          "license",
+          "license_url",
+          "modifications",
+          "rights",
+          "schema_version",
+          "sources",
+          "stations"
+        ],
+        "type": "object"
+      },
+      "EchoLinkStation": {
+        "description": "One EchoLink repeater, link or conference. Users are never listed.",
+        "properties": {
+          "callsign": {
+            "type": "string"
+          },
+          "first_seen": {
+            "format": "date",
+            "type": "string"
+          },
+          "last_seen": {
+            "description": "Accurate to a week.",
+            "format": "date",
+            "type": "string"
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "node": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "repeater",
+              "link",
+              "conference"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "callsign",
+          "first_seen",
+          "last_seen",
+          "location",
+          "node",
+          "type"
+        ],
+        "type": "object"
+      },
       "Manifest": {
         "properties": {
           "api_version": {
@@ -778,6 +910,227 @@
         ],
         "type": "object"
       },
+      "Satellite": {
+        "properties": {
+          "amateur": {
+            "description": "True if any transmitter is amateur.",
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "norad_id": {
+            "description": "The catalogue number.",
+            "type": "integer"
+          },
+          "transmitters": {
+            "items": {
+              "$ref": "#/components/schemas/SatelliteTransmitter"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "amateur",
+          "name",
+          "names",
+          "norad_id",
+          "transmitters"
+        ],
+        "type": "object"
+      },
+      "SatelliteDirectory": {
+        "properties": {
+          "amateur_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "api_version": {
+            "const": "v1",
+            "type": "string"
+          },
+          "attribution": {
+            "description": "The credit line to reproduce.",
+            "type": "string"
+          },
+          "client_refresh_days": {
+            "description": "How often a client should re-check. Cache for this long.",
+            "type": "integer"
+          },
+          "count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "element_files": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "generated": {
+            "description": "The date the data in the file last changed.",
+            "format": "date",
+            "type": "string"
+          },
+          "license": {
+            "description": "`CC BY-SA 4.0`, also for amateur.txt and all.txt.",
+            "type": "string"
+          },
+          "license_url": {
+            "format": "uri",
+            "type": "string"
+          },
+          "modifications": {
+            "type": "string"
+          },
+          "rights": {
+            "type": "string"
+          },
+          "satellites": {
+            "items": {
+              "$ref": "#/components/schemas/Satellite"
+            },
+            "type": "array"
+          },
+          "schema_version": {
+            "const": 1,
+            "type": "integer"
+          },
+          "sources": {
+            "items": {
+              "properties": {
+                "fetched": {
+                  "format": "date",
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "format": "uri",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "fetched",
+                "name",
+                "url"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "amateur_count",
+          "api_version",
+          "attribution",
+          "client_refresh_days",
+          "count",
+          "element_files",
+          "generated",
+          "license",
+          "license_url",
+          "modifications",
+          "rights",
+          "satellites",
+          "schema_version",
+          "sources"
+        ],
+        "type": "object"
+      },
+      "SatelliteTransmitter": {
+        "description": "One transmitter SatNOGS marks active and gives a downlink.",
+        "properties": {
+          "amateur": {
+            "description": "Worked out by hamcall-db.",
+            "type": "boolean"
+          },
+          "baud": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "downlink_high": {
+            "description": "Top of a downlink passband, in hertz.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "downlink_low": {
+            "description": "Hertz.",
+            "type": "integer"
+          },
+          "frequency_violation": {
+            "type": "boolean"
+          },
+          "invert": {
+            "type": "boolean"
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "service": {
+            "description": "As SatNOGS wrote it, often `Unknown`.",
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "unconfirmed": {
+            "type": "boolean"
+          },
+          "updated": {
+            "format": "date",
+            "type": "string"
+          },
+          "uplink_high": {
+            "description": "Top of an uplink passband, in hertz.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "uplink_low": {
+            "description": "Hertz. Null unless the transmitter is amateur.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "amateur",
+          "baud",
+          "description",
+          "downlink_high",
+          "downlink_low",
+          "frequency_violation",
+          "invert",
+          "mode",
+          "service",
+          "type",
+          "unconfirmed",
+          "updated",
+          "uplink_high",
+          "uplink_low"
+        ],
+        "type": "object"
+      },
       "Source": {
         "description": "The upstream a file's rows came from.",
         "properties": {
@@ -791,6 +1144,87 @@
         },
         "required": [
           "name",
+          "url"
+        ],
+        "type": "object"
+      },
+      "StarlinkDocument": {
+        "properties": {
+          "api_version": {
+            "const": "v1",
+            "type": "string"
+          },
+          "attribution": {
+            "description": "The credit line to reproduce.",
+            "type": "string"
+          },
+          "client_refresh_days": {
+            "description": "How often a client should re-check. Cache for this long.",
+            "type": "integer"
+          },
+          "count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "generated": {
+            "description": "The date the data in the file last changed.",
+            "format": "date",
+            "type": "string"
+          },
+          "license": {
+            "description": "`none-stated`: CelesTrak states no licence.",
+            "type": "string"
+          },
+          "modifications": {
+            "type": "string"
+          },
+          "rights": {
+            "type": "string"
+          },
+          "schema_version": {
+            "const": 1,
+            "type": "integer"
+          },
+          "sources": {
+            "items": {
+              "properties": {
+                "fetched": {
+                  "format": "date",
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "format": "uri",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "fetched",
+                "name",
+                "url"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "url": {
+            "description": "The element file, relative to `api/v1/`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "api_version",
+          "attribution",
+          "client_refresh_days",
+          "count",
+          "generated",
+          "license",
+          "modifications",
+          "rights",
+          "schema_version",
+          "sources",
           "url"
         ],
         "type": "object"
@@ -943,6 +1377,24 @@
         "summary": "AllStarLink node directory."
       }
     },
+    "/echolink.json": {
+      "get": {
+        "operationId": "getEchoLinkDirectory",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EchoLinkDirectory"
+                }
+              }
+            },
+            "description": "The station directory."
+          }
+        },
+        "summary": "EchoLink repeaters, links and conferences."
+      }
+    },
     "/index.json": {
       "get": {
         "description": "Fetch this first. It carries every network's row count and `generated` date, so a client can tell whether its cached copy is stale without downloading any of the big files.",
@@ -1068,6 +1520,96 @@
           }
         },
         "summary": "One network's reflectors."
+      }
+    },
+    "/satellites/all.txt": {
+      "get": {
+        "operationId": "getAllElements",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Three-line element text."
+          }
+        },
+        "summary": "Orbital elements of every listed satellite."
+      }
+    },
+    "/satellites/amateur.txt": {
+      "get": {
+        "operationId": "getAmateurElements",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Three-line element text."
+          }
+        },
+        "summary": "Orbital elements of the amateur satellites."
+      }
+    },
+    "/satellites/satellites.json": {
+      "get": {
+        "operationId": "getSatellites",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SatelliteDirectory"
+                }
+              }
+            },
+            "description": "The satellite directory."
+          }
+        },
+        "summary": "Satellites with their frequencies (CC BY-SA 4.0)."
+      }
+    },
+    "/satellites/starlink.json": {
+      "get": {
+        "operationId": "getStarlink",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StarlinkDocument"
+                }
+              }
+            },
+            "description": "The envelope for starlink.txt."
+          }
+        },
+        "summary": "Date, count and terms of the Starlink elements."
+      }
+    },
+    "/satellites/starlink.txt": {
+      "get": {
+        "operationId": "getStarlinkElements",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Three-line element text."
+          }
+        },
+        "summary": "Orbital elements of Starlink, from CelesTrak."
       }
     }
   },

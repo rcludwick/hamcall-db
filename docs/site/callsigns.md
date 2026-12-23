@@ -1,6 +1,7 @@
 # Callsign dataset
 
-*Last reviewed: 2026-11-13.*
+*Last reviewed: 2026-12-22. Grid coverage was measured on 2026-12-22; other
+counts were read on 2026-11-13.*
 
 These two commands download the callsign dataset and look up the ARRL's
 headquarters station, W1AW:
@@ -190,8 +191,8 @@ The file has 23 columns. In outline:
   them;
 - `country` and `dxcc`, the DXCC entity worked out from the callsign's
   prefix;
-- `grid`, a 4-character Maidenhead grid square, for FCC, ISED and ACMA rows
-  only;
+- `grid`, a 4-character Maidenhead grid square (see
+  [grid squares](#grid-squares));
 - licence class, licence dates and FCC identifiers;
 - `source` and `synced_at`, the register and the date of its file;
 - `allstar_nodes`;
@@ -206,6 +207,33 @@ published, and a grid square stops at 4 characters, which places a station
 within a square about 170 by 111 km at 40° N rather than at a house. Both rules,
 and the rules for particular registers such as ACMA's, are explained on
 the [published files page](about/datasets.md#what-was-removed-for-privacy).
+
+## Grid squares
+
+A **Maidenhead grid square** such as `FN31` is the amateur way of saying
+roughly where a station is. The build looks up the postcode in the register,
+or else the town, in a table made from [GeoNames](https://www.geonames.org/)
+(CC BY 4.0, NOTICE 28). The grid therefore comes from the listed town or
+postcode, not from where the station is.
+
+Share of each register's rows that get a grid, measured on 2026-12-22 by
+running the geocoder (`hamcall_db/geocode.py`) over
+`hamcall-db-2026-12-22.parquet`:
+
+| `source` | Country | Rows | With a grid |
+|---|---|--:|--:|
+| `fcc` | United States | 822,207 | 99.98% |
+| `nkom` | Norway | 7,334 | 95.42% |
+| `enacom` | Argentina | 16,744 | 89.18% |
+| `bnetza` | Germany | 70,002 | 85.88% |
+| `uke` | Poland | 19,267 | 77.66% |
+| `ised` | Canada | 92,426 | 77.63% |
+| `acma` | Australia | 733 | 50.75% |
+
+`ursec` rows have no grid, because Uruguay's list gives no town. Coverage for
+`anatel` (Brazil) has not been measured. A row has no grid when the register
+gives no town or postcode, or when the town name could mean places in
+different squares.
 
 ## Park files
 

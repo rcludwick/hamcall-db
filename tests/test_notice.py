@@ -7,9 +7,42 @@ license must be present in NOTICE for redistribution to be lawful.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
-NOTICE = (Path(__file__).resolve().parents[1] / "NOTICE").read_text(encoding="utf-8")
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+NOTICE = (ROOT / "NOTICE").read_text(encoding="utf-8")
+API = ROOT / "docs" / "site" / "api" / "v1"
+_REPO_URL = "https://github.com/rcludwick/hamcall-db/blob/main/"
+DIRECTORY_FILES = [
+    "allstar.json",
+    "echolink.json",
+    "satellites/satellites.json",
+    "satellites/starlink.json",
+]
+
+
+def _words(text: str) -> str:
+    return " ".join(text.split())
+
+
+@pytest.mark.parametrize("file", DIRECTORY_FILES)
+def test_published_credit_and_licence_link_are_backed(file: str) -> None:
+    document = json.loads((API / file).read_text(encoding="utf-8"))
+    assert _words(document["attribution"]) in _words(NOTICE)
+    url = document.get("license_url", "")
+    if url.startswith(_REPO_URL):
+        assert (ROOT / url.removeprefix(_REPO_URL)).is_file(), url
+    if document["license"] == "CC BY-SA 4.0":
+        assert url == "https://creativecommons.org/licenses/by-sa/4.0/"
+        assert url in NOTICE and (ROOT / "LICENSE-CC-BY-SA").is_file()
+
+
+def test_notice_credits_geonames_as_part_of_the_dataset() -> None:
+    assert "28. GeoNames" in NOTICE
+    assert "sources 1-7, 15-20 and 28" in _words(NOTICE)
 
 
 def test_notice_exists_and_nonempty() -> None:

@@ -1,11 +1,11 @@
 # hamcall-db
 
-*Last reviewed: 2026-11-13. Counts on this page were read from the published
-files on that date.*
+*Last reviewed: 2026-12-22. Counts on this page were read from the published
+files on the dates given with them.*
 
 hamcall-db collects amateur radio reference data from national regulators and
 network directories, rebuilds it on a schedule, and publishes the result as
-three sets of files. Each one is a file you download, with no account and no
+five sets of files. Each one is a file you download, with no account and no
 API key. The build code is in the
 [repository](https://github.com/rcludwick/hamcall-db) under the
 [MIT licence](https://github.com/rcludwick/hamcall-db/blob/main/LICENSE).
@@ -51,6 +51,25 @@ API key. The build code is in the
     attribution required
     ([licensing](about/licensing.md#the-allstar-directory-states-no-licence)).
 
+-   :material-radio-handheld: **[EchoLink directory](echolink.md)**
+
+    EchoLink repeaters, links and conferences: 5,817 stations on 2026-12-22.
+    Users are left out. Static JSON at
+    [`api/v1/echolink.json`](https://rcludwick.github.io/hamcall-db/api/v1/echolink.json),
+    refreshed nightly.
+
+    **Licence:** none stated, labelled `none-stated`; attribution required
+    ([licensing](about/licensing.md#echolink-and-the-satellite-files)).
+
+-   :material-satellite-variant: **[Satellites](satellites.md)**
+
+    1,417 satellites with their frequencies and orbital elements, 190 of them
+    amateur, and Starlink elements in a file of their own, on 2026-12-22. For
+    tracking programs and antenna rotators.
+
+    **Licence:** CC BY-SA 4.0 for the SatNOGS files. None stated for Starlink
+    ([licensing](about/licensing.md#echolink-and-the-satellite-files)).
+
 </div>
 
 ## Where to read more
@@ -81,6 +100,7 @@ API key. The build code is in the
 - **AllStar locations that look like street addresses.** These are blanked.
   AllStar descriptions are published as their owners typed them, minus email
   addresses (`hamcall_db/enrich_allstar.py`).
+- **EchoLink users.** Only repeaters, links and conferences are listed.
 - **Restricted sources.** ARRL LoTW, SOTA and NMHH Hungary are excluded from
   every release (NOTICE 9, 10 and 21).
 

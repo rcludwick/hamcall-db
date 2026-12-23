@@ -64,6 +64,8 @@ from dataclasses import dataclass, field, fields
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
+from hamcall_db import openapi_directories
+
 # The licence a file carries when every row in it is CC BY, and the attribution DVRef
 # asks for verbatim in their announcement. Both are written into every emitted file — an
 # attribution that lives only in a README is one copy-paste away from being lost.
@@ -1129,6 +1131,7 @@ def openapi_document() -> dict[str, object]:
             "description": "Design notes: why the shape is what it is.",
         },
         "paths": {
+            **openapi_directories.paths(),
             f"/{MANIFEST_FILE}": {
                 "get": {
                     "operationId": "getManifest",
@@ -1447,6 +1450,7 @@ def openapi_document() -> dict[str, object]:
                         "talkgroups",
                     ],
                 },
+                **openapi_directories.schemas(meta),
                 "AllStarNode": {
                     "type": "object",
                     "description": "One AllStarLink node.",

@@ -50,7 +50,7 @@ site_dir = "docs/.site"
 # Each published file has its own licence terms, and the distinction is
 # load-bearing rather than decorative; see licensing.md. The AllStar directory
 # states none: AllStarLink states no licence for its node list (NOTICE 5).
-copyright = "Code MIT &copy; 2026 Rob Ludwick &nbsp;·&nbsp; data CC BY-NC 4.0, reflector directory CC BY 4.0, AllStar directory no licence stated (AllStarLink User Content)"
+copyright = "Code MIT &copy; 2026 Rob Ludwick &nbsp;·&nbsp; data CC BY-NC 4.0, reflector directory CC BY 4.0, AllStar directory no licence stated (AllStarLink User Content), EchoLink and Starlink no licence stated, SatNOGS satellite files CC BY-SA 4.0"
 
 extra_css = ["stylesheets/hamcall-db.css"]
 
@@ -64,6 +64,8 @@ nav = [
     "reflectors/api.md",
   ] },
   { "AllStar node directory" = "allstar.md" },
+  { "EchoLink directory" = "echolink.md" },
+  { "Satellites" = "satellites.md" },
   { "Callsign dataset" = "callsigns.md" },
   { "About" = [
     "about/datasets.md",

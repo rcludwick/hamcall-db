@@ -30,8 +30,19 @@ The licenses in play cover different things:
     lists, such as the TGIF DMR master, each checked against the operator's
     own published setup page. They are this project's contribution, CC BY 4.0.
 
+  * ECHOLINK DIRECTORY (source 29, api/v1/echolink.json) is a separate file.
+    Its publisher states no licence.
+
+  * SATNOGS SATELLITE FILES (source 30: satellites.json, amateur.txt and
+    all.txt in api/v1/satellites/) are a separate dataset under CC BY-SA 4.0
+    (see LICENSE-CC-BY-SA).
+
+  * STARLINK ELEMENTS (source 31: starlink.txt and starlink.json in
+    api/v1/satellites/) are separate files. No licence is stated for them, and
+    they are NOT under CC BY-SA.
+
 Licence review: every entry below was re-checked against the upstream's
-published terms on 2026-11-02.
+published terms on 2026-11-02. Entries 28-31 were added on 2026-12-22.
 
 
 Upstream sources and their licenses
@@ -482,8 +493,9 @@ Combined dataset terms
 
 The CC BY-NC published dataset (the callsign current/history Parquet + SQLite,
 the POTA parks table, and the US pota_park_grids set — i.e. everything EXCEPT
-the separate OSM file, source 8, and the reflector directory, sources 11-14 and 22-27) is
-a derived work that combines sources 1-7 and 15-20. Anyone who redistributes it must
+the separate OSM file, source 8, the reflector directory, sources 11-14 and
+22-27, the EchoLink directory, source 29, and the satellite files, sources 30
+and 31) is a derived work that combines sources 1-7, 15-20 and 28. Anyone who redistributes it must
 comply with the union of these terms, which means:
 
   * Reproduce the ISED attribution statement (source 2), and observe ISED's
@@ -503,6 +515,7 @@ comply with the union of these terms, which means:
   * Reproduce the attribution statements of sources 15-20 (Nkom, BNetzA with
     its edition date, Anatel, ENACOM, URSEC, UKE). For BNetzA (source 16), do
     not alter the published entries (§ 62 UrhG).
+  * Reproduce the GeoNames attribution statement (source 28, CC BY 4.0).
 
 Opt-in builds made with --include-restricted also contain SOTA (source 10,
 no licence published; not to be published without SOTA's permission), LoTW
@@ -513,7 +526,8 @@ Project policy for openly published data (decided 2026-11-02)
 --------------------------------------------------------------
 
 Where an upstream publishes its data openly and states no licence or terms
-(POTA, the XLX registry, the Pi-Star host files, the SOTA summit-list CSV),
+(POTA, the XLX registry, the Pi-Star host files, the SOTA summit-list CSV,
+EchoLink's station page, CelesTrak's orbital elements),
 this project treats it as usable: it is redistributed with attribution,
 inside whichever of this project's licences the file carries, and labelled as
 coming from a source with no stated licence where the format allows (the
@@ -752,6 +766,105 @@ issue on this repository.
    since CC BY 4.0 requires modifications to be declared.
 
 
+Sources added 2026-12-22
+------------------------
+
+28. GeoNames — postcode and town coordinates (grid squares in the callsign dataset)
+   Coverage: The postcode files for the covered countries and the cities500
+             list of places with 500 or more people, used to give a callsign
+             record a 4-character Maidenhead grid from its postcode or town.
+             UNLIKE sources 29-31, the result goes INTO the CC BY-NC callsign
+             dataset (the grid column, current and history).
+   Source:   GeoNames, https://www.geonames.org/
+             (https://download.geonames.org/export/zip/ and
+             https://download.geonames.org/export/dump/).
+   License:  Creative Commons Attribution 4.0 International (CC BY 4.0).
+             https://creativecommons.org/licenses/by/4.0/
+   Attribution is REQUIRED. Required attribution statement:
+
+       Grid squares derived from GeoNames (https://www.geonames.org/) data,
+       licensed CC BY 4.0.
+
+   CHANGES MADE: reduced to a lookup table from postcode or town name to a
+   4-character grid (hamcall_db/data/grids.json.gz, built by
+   hamcall_db/build_grid_table.py). Coordinates, populations and other columns
+   are not kept. Town names are reduced to plain upper case without accents,
+   and names shared by towns in different squares are dropped unless one town
+   is far larger. No endorsement by GeoNames is implied.
+
+29. EchoLink — station directory (SEPARATE file, api/v1/echolink.json)
+   Coverage: EchoLink repeaters, links and conferences: node number, callsign
+             or conference name, type and location. Users are never published.
+   Source:   EchoLink's public Current Logins page,
+             https://www.echolink.org/logins.jsp
+   License:  No licence or terms for the list were found (checked
+             2026-12-22), and none is stated by the publisher. Used under the
+             project policy for openly published data, above, as a factual
+             listing with attribution. No rights are granted beyond those the
+             upstream provides.
+   Required attribution statement:
+
+       EchoLink station list from EchoLink (https://www.echolink.org/).
+
+   CHANGES MADE: users left out; connection counts, connection status and
+   online status removed; locations that look like street addresses removed;
+   email addresses removed. Sightings are merged over time: first_seen and
+   last_seen are added, and a station not seen for 90 days is dropped.
+
+   ACCESS: fetched once a night, with this project's User-Agent.
+
+30. SatNOGS DB — satellites, frequencies and elements (SEPARATE CC BY-SA 4.0 files)
+   Coverage: api/v1/satellites/satellites.json, amateur.txt and all.txt:
+             satellites in orbit, their active transmitters and frequencies,
+             and their orbital elements.
+   Source:   The SatNOGS database, https://db.satnogs.org/, of the Libre Space
+             Foundation.
+   License:  Creative Commons Attribution-ShareAlike 4.0 International
+             (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+             (see LICENSE-CC-BY-SA).
+   Attribution is REQUIRED. Required attribution statement:
+
+       Satellite data from the SatNOGS database (https://db.satnogs.org/),
+       Libre Space Foundation.
+
+   CHANGES MADE: only satellites in orbit with an active downlink and elements
+   at most 30 days old, and only their active transmitters. Each transmitter
+   has an added amateur flag worked out by this project. Uplinks are removed
+   unless the transmitter is amateur and, for an unknown service, the uplink is
+   in an amateur-satellite band. Fields reformatted; email addresses removed.
+   One satellite is kept per catalogue number. Elements are unchanged.
+
+   SHARE-ALIKE: anything adapted from these three files must be shared under
+   CC BY-SA 4.0. They are kept in their own files. Nothing else is merged into
+   them, and they are never merged into the CC BY-NC dataset or the other files
+   this project publishes.
+
+31. CelesTrak — Starlink orbital elements (SEPARATE files)
+   Coverage: api/v1/satellites/starlink.txt and starlink.json: orbital
+             elements for the Starlink satellites. No frequencies.
+   Source:   CelesTrak, https://celestrak.org/
+   License:  No licence for republishing this data was found (checked
+             2026-12-22). None is claimed here: the files are labelled
+             none-stated, credited to CelesTrak, and used under the project
+             policy for openly published data, above. No rights are granted
+             beyond those CelesTrak provides.
+   Required attribution statement:
+
+       Starlink orbital elements from CelesTrak (https://celestrak.org/).
+
+   CHANGES MADE: converted from CelesTrak's CSV to three-line element text,
+   sorted by catalogue number, one entry per number; email addresses removed
+   from names. Numbers from 100000 up are written in Alpha-5.
+
+   ACCESS: CelesTrak's usage policy allows software one query per data update
+   (every two hours). Its robots.txt asks automated crawlers to stay away from
+   the element queries. This project's job asks once a night, never retries,
+   and will not ask again within two hours.
+
+   These files are NOT part of the CC BY-SA set (source 30) although they sit
+   in the same folder.
+
+
 The SEPARATE OSM park-grids file (source 8, published when available) is NOT
 part of this combined CC BY-NC dataset: it is licensed under ODbL (see the
 LICENSE-ODbL file and source 8 above) and must be redistributed under its own
@@ -761,6 +874,11 @@ The SEPARATE reflector directory (sources 11-14 and 22-27) is likewise NOT part 
 combined CC BY-NC dataset (see the section above and the LICENSE-CC-BY file).
 Merging it into the CC BY-NC artifacts would violate CC BY 4.0's prohibition on
 adding restrictions. Do not co-locate or merge it into the CC BY-NC artifacts.
+
+The SEPARATE EchoLink directory (source 29), SatNOGS satellite files (source
+30, CC BY-SA 4.0) and Starlink files (source 31) are also NOT part of the CC
+BY-NC dataset. Keep each set under its own terms. CC BY-SA forbids adding a
+non-commercial restriction to the SatNOGS files.
 
 PROJECT DECISION (2026-06-16): the published hamcall-db dataset artifacts (the
 Parquet files and the SQLite .db) are licensed under Creative Commons

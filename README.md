@@ -28,6 +28,10 @@ A Python build pipeline that aggregates free, openly-licensed amateur radio lice
 | PAD-US | US protected-area boundaries → POTA park grid sets (build-time only; release builds currently ship POTA point grids instead) | Public domain (USGS); cited in NOTICE | National GeoPackage/GDB |
 | OpenStreetMap | Non-US protected-area/park boundaries → **separate ODbL** POTA park grid sets (build-time only) | ODbL — shipped in its own file when there are OSM-derived rows, never mixed into the CC BY-NC dataset (see NOTICE / LICENSE-ODbL) | Geofabrik regional extracts |
 | DVRef | M17 / YSF / NXDN / P25 / URF / DMR reflector directory (places, not licensees) | **CC BY 4.0** — shipped in its own file, never mixed into the CC BY-NC dataset (see NOTICE / LICENSE-CC-BY) | REST API, token required |
+| GeoNames | Postcode and town coordinates → the 4-character `grid` column | CC BY 4.0 (see NOTICE 28) | Tab-separated files in ZIP |
+| EchoLink | EchoLink repeaters, links and conferences, never users (separate file) | No licence stated; attribution (see NOTICE 29) | HTML page |
+| SatNOGS DB | Satellites, frequencies and orbital elements (separate files) | **CC BY-SA 4.0** (see NOTICE 30 / LICENSE-CC-BY-SA) | JSON API |
+| CelesTrak | Starlink orbital elements (separate files) | No licence stated for republishing; credited (see NOTICE 31) | CSV |
 | XLX registry (LX1IQ) | XLX / D-Star reflector directory (~890 reflectors) | No licence published; redistributed as factual listings with attribution, rows labelled per row (see NOTICE) | XML over HTTP |
 | Pi-Star host files (MW0MWZ) | Standalone XRF reflectors (DExtra, ~53) plus REF/DCS names for listed D-Star reflectors (DPlus, DCS) | No licence published; redistributed as factual listings with attribution, rows labelled per row (see NOTICE) | Plain-text host files from `pistar.uk` |
 
@@ -139,6 +143,22 @@ apart is a licence requirement, not tidiness: CC BY 4.0 §2(a)(5)(B) forbids add
 restrictions the licence grants away, so folding DVRef rows into the non-commercial dataset
 would violate it. Same discipline as the ODbL park grids, opposite direction — see
 `LICENSE-CC-BY`.
+
+### EchoLink directory and satellite files
+
+Two more sets of static files, each refreshed by its own nightly step and never merged
+into the callsign dataset:
+
+```
+https://rcludwick.github.io/hamcall-db/api/v1/echolink.json                EchoLink repeaters, links, conferences
+https://rcludwick.github.io/hamcall-db/api/v1/satellites/satellites.json   satellites and frequencies (CC BY-SA 4.0)
+https://rcludwick.github.io/hamcall-db/api/v1/satellites/amateur.txt       elements, amateur satellites (CC BY-SA 4.0)
+https://rcludwick.github.io/hamcall-db/api/v1/satellites/all.txt           elements, all listed satellites (CC BY-SA 4.0)
+https://rcludwick.github.io/hamcall-db/api/v1/satellites/starlink.txt      elements, Starlink (no stated licence)
+```
+
+See <https://rcludwick.github.io/hamcall-db/echolink/> and
+<https://rcludwick.github.io/hamcall-db/satellites/>.
 
 ### POTA parks reference dataset
 

@@ -76,13 +76,13 @@ def test_api_page_documents_every_reflector_field():
     """reflectors/api.md names every field of the reflector schemas as `name`.
 
     Covers the entry (`Reflector` and every `Dial*` variant) and the envelopes it
-    travels in (manifest, collections, talkgroup files). The AllStar schemas belong
-    to a different page.
+    travels in (manifest, collections, talkgroup files). The AllStar, EchoLink and
+    satellite schemas belong to other pages.
     """
     schemas = openapi_document()["components"]["schemas"]
     wanted = set()
     for name, schema in schemas.items():
-        if not name.startswith("AllStar"):
+        if not name.startswith(("AllStar", "EchoLink", "Satellite", "Starlink")):
             wanted |= _property_names(schema)
     page = _text("reflectors/api.md")
     missing = sorted(n for n in wanted if f"`{n}`" not in page)
@@ -96,6 +96,25 @@ def test_allstar_page_documents_every_field():
     page = _text("allstar.md")
     missing = sorted(n for n in wanted if f"`{n}`" not in page)
     assert not missing, f"allstar.md does not mention: {missing}"
+
+
+@pytest.mark.parametrize(
+    ("page", "names"),
+    [
+        ("echolink.md", ("EchoLinkDirectory", "EchoLinkStation")),
+        (
+            "satellites.md",
+            ("SatelliteDirectory", "Satellite", "SatelliteTransmitter", "StarlinkDocument"),
+        ),
+    ],
+)
+def test_directory_page_documents_every_field(page, names):
+    """The page names every field of its schemas as `name`."""
+    schemas = openapi_document()["components"]["schemas"]
+    wanted = set().union(*(_property_names(schemas[name]) for name in names))
+    text = _text(page)
+    missing = sorted(n for n in wanted if f"`{n}`" not in text)
+    assert not missing, f"{page} does not mention: {missing}"
 
 
 def _descriptions(node: object) -> list[str]:

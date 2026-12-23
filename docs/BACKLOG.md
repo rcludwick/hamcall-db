@@ -7,12 +7,12 @@ Session work goes in the **Claude Code task tracker** (`TaskCreate` / `TaskUpdat
 `completed` when it's done. Anything that outlives the session belongs in this file.
 
 Migrated off the **au** (`au`) tracker on 2026-07-29 — do NOT invoke `au`.
-The 15 open items below each carry their full description and design text
+The 16 open items below each carry their full description and design text
 inline. All 39 issues (35 of them closed) were exported to
 `docs/issues-archive.jsonl`, which is gitignored and local-only; a committed copy of the
 tracker's final state survives in git history at the migration commit.
 
-## Open items (15)
+## Open items (16)
 
 ### hdb-crawl — Private crawler for per-callsign sources, and the Australian name join
 *HIGH · feature · cx:3*
@@ -36,8 +36,8 @@ Write a design doc in `~/dev/notes/docs/superpowers/designs/hamcall-db/` first.
 ### hdb-intl-followups — Follow-ups from the 2026-11-02 national sources
 *MEDIUM · task · cx:2*
 
-**Spec:** (a) No geocoder tables for NO/DE/BR/AR/UY/PL, so `grid` is NULL for all of them
-(extends au-4248). (b) URSEC skips 5 visiting reciprocal calls (`OE3GEA/CX`…) because
+**Spec:** (a) Grid tables for NO/DE/BR/AR/PL shipped with au-4248 (2026-12-22); what
+remains is listed under au-4248 in Shipped. (b) URSEC skips 5 visiting reciprocal calls (`OE3GEA/CX`…) because
 cty.dat resolves them to the home country; teach enrichment `/<prefix>` suffixes, then
 publish them. (c) BNetzA list 5 (repeaters/beacons) uses the trustee's town; the site
 town might be more useful. (d) UKE sits behind Imperva; it worked from GitHub runners on
@@ -71,8 +71,9 @@ Open questions for the owner:
    rows with individuals' names and postcodes. Those assets were deleted on 2026-11-02
    with the rest of the callsign assets (see au-1022 under Shipped), and `latest` was
    rebuilt from scratch, so nothing remains downloadable.
-3. **No grid for AU organisations.** The offline geocoder's seed tables have no
-   Australian postcodes, so even published organisations get `grid = None`.
+3. **Grid for AU organisations — resolved 2026-12-22.** The GeoNames table (au-4248)
+   covers Australian postcodes; individuals still have none because their location is
+   withheld.
 4. **Names for Australian individuals — no legitimate source exists (researched
    2026-11-02).** Since the class licence, ACMA deliberately stopped publishing who holds
    a callsign: its online call sign register shows only callsign, status and
@@ -109,8 +110,8 @@ done for `tests/fixtures/ised/amateur.txt`.
 ### hdb-ised-extras — ISED follow-ups from the parser rewrite
 *LOW · task · cx:1*
 
-**Spec:** (a) No Canadian postal/city centroids, so `grid` is NULL for every ISED row
-(covered by au-4248). (b) Club rows publish the club name/location and drop the trustee;
+**Spec:** (a) Canadian grids shipped with au-4248 (77.63% of ISED rows, 2026-12-22); the
+rest have no postcode or a town the table can't settle. (b) Club rows publish the club name/location and drop the trustee;
 a `trustee` column would be an additive schema change if wanted. (c) Merge title-casing
 produces `St. John'S` and `Bc Fm Communications Assn`; FCC mixed-case cities like
 `honolulu` pass through untouched. (d) `ised.py`'s docstring says there is no delimited
@@ -181,11 +182,6 @@ PROPOSAL:
 CONTRACT TENSION (discuss before building): today current = one row per ACTIVE callsign (mem-c6e0). Including expired + removed tombstones changes that semantics. Options: (1) keep current = active-only and add a SEPARATE inactive/expired parquet+table; (2) one table with a status column and let consumers filter (cleaner for autocomplete, but grows the file with tombstones); (3) only mark expired (A) inline, keep removed (B) in history only. Pick with the downstream adif autocomplete use-case in mind. Touches the redistribution contract -> agree direction before coding.
 
 ACCEPTANCE (once direction chosen): a callsign that goes E in ULS surfaces with status expired (not dropped); a callsign that vanishes between two builds surfaces with status removed + last_seen; the active set/contract for existing consumers is preserved or its migration documented.
-
-### au-4248 — Full per-country postal/city centroid population (GeoNames/Census ingestion)
-*LOW · task · cx:3*
-
-**Spec:** au-63fb shipped a curated public-domain subset (159 city / 55 postal). For full coverage, implement the documented build-time ingestion (GeoNames postal-codes CC-BY 4.0 -> NOTICE entry needed; or Census ZCTA gazetteer public-domain) into data/raw/ + a compaction step. Do NOT vendor gigabytes into git. See hamcall_db/data/README.md.
 
 ### hdb-refl-vps — The nightly reflector build runs on my-vps, not in Actions
 *INFO · note · cx:1*
@@ -271,19 +267,46 @@ site says the files are out of date and points to the JSON.
 upload with a token scoped to this repo), or retire the release and say so in README
 and on the site. The DMR talkgroup Parquet listed in `reflectors.yml` was never in it.
 
-### hdb-uke-grid — UKE coordinates do not become grids
+### hdb-uke-grid — UKE's club coordinates are not used
 *LOW · bug · cx:1*
 
-**Why:** the `hamcall_db/sources/uke.py` docstring says the club lists' `lat`/`lng`
-become a 4-character grid (`_grid`), but the 2026-11-13 release has no UKE grids:
-grids exist only for FCC, ISED and ACMA rows. Either the merge geocode step overwrites
-importer grids for sources it does not geocode, or the club lists carry no usable
-coordinates.
+**Why:** UKE rows get a grid from their town since au-4248 (77.66% on 2026-12-22). The
+`hamcall_db/sources/uke.py` docstring also says the club lists' `lat`/`lng` become a grid,
+and no such grid was seen in the 2026-11-13 release.
 
-**Spec:** check a UKE fixture through `parse` and through `merge`, find where the grid
-is lost, and fix it or correct the docstring.
+**Spec:** check a UKE fixture through `parse` and through `merge`, and either use the
+coordinates or correct the docstring. Note `uke.py` can take a grid straight from source
+coordinates, which would then win over the town lookup.
+
+### hdb-more-data-minors — Deferred minors from the EchoLink, grids and satellites work
+*LOW · task · cx:2*
+
+**Spec:** (a) `hamcall_db/sources/anatel.py:306`: `readline()` has no size cap (64 KiB
+suggested). (b) `hamcall_db/build_echolink.py:179`: the unclosed-tag guard compares counts
+only, so a crafted page is still quadratic. (c) `hamcall_db/build_grid_table.py`: a big
+town's alternate name can outrank a small town's own name (Halle, Biala, Franklin OH).
+(d) `hamcall_db/build_satellites.py` (and Starlink): the 180 s timeout is per socket wait,
+not for the whole download; the nightly job wraps each step in `timeout`.
+
+### hdb-starlink-growth — Starlink elements grow the repository by about 250 MB a year
+*MEDIUM · decision · cx:1*
+
+**Why:** `satellites/starlink.txt` is about 1.7 MB and nearly all of it changes every
+night. Estimated growth is about 250 MB a year, in a repository of about 15 MB.
+
+**Spec:** options are to leave it, or refresh it weekly (elements are good for about a
+week), which would cut the growth to about a seventh. Owner's call.
 
 ## Shipped
+
+### au-4248 — Full per-country postal/city grid tables from GeoNames (2026-12-22)
+
+GeoNames postcode files and `cities500` are compacted into `hamcall_db/data/grids.json.gz`
+by `hamcall_db/build_grid_table.py`, run by hand about once a year (NOTICE 28). Coverage
+measured on 2026-12-22: US 99.98%, Norway 95.42%, Argentina 89.18%, Germany 85.88%, Poland
+77.66%, Canada 77.63%, Australia 50.75%. Brazil was not measured (no rows in that
+release). **What remains:** Uruguay has no grid (its list has no town or postcode), and
+Polish and Argentine town names could be matched better.
 
 ### hdb-licence-review — Licence review of every source, and the follow-up sweep (2026-11-02)
 

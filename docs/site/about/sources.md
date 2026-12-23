@@ -1,6 +1,7 @@
 # Where the data comes from
 
-*Last reviewed: 2026-11-13. Row counts on this page were read on that date.*
+*Last reviewed: 2026-12-22. Row counts on this page were read on 2026-11-13,
+except where another date is given.*
 
 Open `hamcall-db-2026-11-13.parquet` from the
 [latest release](https://github.com/rcludwick/hamcall-db/releases/tag/latest)
@@ -110,7 +111,7 @@ every release.)
 
 ## Other sources in the callsign dataset
 
-Five more sources add columns or files to the callsign release. Two of them
+Six more sources add columns or files to the callsign release. Two of them
 only shape the data at build time and are not published themselves.
 
 | Source | What it supplies | Licence | NOTICE |
@@ -120,6 +121,7 @@ only shape the data at build time and are not published themselves.
 | [POTA](https://pota.app/) | The POTA parks and park-grid files | No licence or terms published | 6 |
 | [PAD-US](https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-download) | US park boundaries, used at build time only | Public domain | 7 |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Non-US park boundaries, used at build time only | ODbL 1.0, in a separate release | 8 |
+| [GeoNames](https://www.geonames.org/) | The `grid` column | CC BY 4.0 | 28 |
 
 **AD1C `cty.dat`.** [DXCC](https://www.arrl.org/dxcc) is the ARRL's list of "entities", the countries and
 territories that amateurs count for awards. Each entity has a number. Jim
@@ -159,6 +161,12 @@ in a separate ODbL release, `latest-osm`, because ODbL is share-alike (NOTICE
 8). The newest `latest-osm` files are dated 2026-11-02. In the 2026-11-13
 callsign release, all 38,603 rows of the park-grid file have
 `source = pota-point`: the single point POTA gives for each park.
+
+**GeoNames.** GeoNames is an open database of places and postcodes. The
+project turns its postcode files and its list of places with 500 or more
+people into a table of 4-character grid squares, which fills the `grid` column
+(`hamcall_db/build_grid_table.py`). CC BY 4.0 asks for credit and a statement
+of changes (NOTICE 28).
 
 ## Excluded from published builds
 
@@ -275,10 +283,31 @@ names. The build adds them to existing D-Star rows as `aliases`, matched by
 the reflector's address, and marks those rows `alias_source: "pistar"`
 (NOTICE 14). On 2026-11-13, 887 rows carried that mark.
 
+## EchoLink and satellites
+
+These feed their own files, not the callsign dataset.
+
+| Source | Files | Licence | NOTICE |
+|---|---|---|:-:|
+| [EchoLink](https://www.echolink.org/) | [`echolink.json`](../echolink.md) | None stated | 29 |
+| [SatNOGS DB](https://db.satnogs.org/) | [`satellites.json`, `amateur.txt`, `all.txt`](../satellites.md) | CC BY-SA 4.0 | 30 |
+| [CelesTrak](https://celestrak.org/) | [`starlink.txt`, `starlink.json`](../satellites.md) | None stated | 31 |
+
+**EchoLink.** The build reads the public
+[Current Logins page](https://www.echolink.org/logins.jsp) once a night and
+publishes repeaters, links and conferences, never users (NOTICE 29).
+
+**SatNOGS.** A satellite database of the Libre Space Foundation. Its data is
+share-alike, so these files stay apart from the others (NOTICE 30).
+
+**CelesTrak.** It supplies the Starlink orbital elements. No licence for
+republishing them was found. The build asks once a night (NOTICE 31).
+
 ## Sources that state no licence
 
 Several upstreams publish their data openly and state no licence: POTA,
-AllStarLink, the XLX registry, the Pi-Star host files, Nkom, ENACOM and UKE. The project's
+AllStarLink, the XLX registry, the Pi-Star host files, Nkom, ENACOM, UKE,
+EchoLink and CelesTrak. The project's
 policy, recorded in NOTICE under "Project policy", is to redistribute such
 data with attribution, inside whichever licence the published file carries,
 and to label it `none-stated` where the format has a place for it. Where an
