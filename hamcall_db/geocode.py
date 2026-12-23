@@ -7,9 +7,9 @@ Two pieces:
    grid is intentionally coarse for privacy (mem-e3fd).
 
 2. `LookupGeocoder` — a `merge.Geocoder` (Record -> str | None). It looks a record up in
-   one checked-in table of postcodes and town names, each mapped to its 4-char grid, in
-   this order: the postcode, the town in the record's state, the town in any state. No
-   match gives None. Street addresses are never used.
+   one checked-in table of postcodes and town names, each mapped to its 4-char grid. The
+   postcode comes first, then the town in the record's state, or in any state when the
+   record has none. No match gives None. Street addresses are never used.
 
 Which country's table to search
 -------------------------------
@@ -158,9 +158,10 @@ def _town_and_state(country: str, record: Record) -> tuple[str, str]:
 class LookupGeocoder:
     """A `merge.Geocoder`: resolve a Record's location to a 4-char Maidenhead grid.
 
-    Priority: postcode, then town in its state, then town in any state, then None. The
-    table is searched under the country implied by the record's source (see
-    `_postal_country`).
+    Priority: postcode, then town, then None. The town is looked up in the record's state.
+    Only a record with no state uses the any-state names: a town missing from its own
+    state would otherwise take the grid of a namesake elsewhere. The table is searched
+    under the country implied by the record's source (see `_postal_country`).
     """
 
     def __call__(self, record: Record) -> str | None:
@@ -174,5 +175,5 @@ class LookupGeocoder:
                 return grid
 
         town, state = _town_and_state(country, record)
-        states = table["town"].get(country, {})
-        return states.get(state, {}).get(town) or states.get("", {}).get(town)
+        # With no state, `state` is "", the table's key for "any state".
+        return table["town"].get(country, {}).get(state, {}).get(town)

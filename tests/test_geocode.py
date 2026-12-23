@@ -242,10 +242,19 @@ def test_capital_of_another_province_is_not_buenos_aires() -> None:
     assert LookupGeocoder()(rec) != "GF05"
 
 
+def test_town_missing_from_its_state_is_not_taken_from_another() -> None:
+    # The only Ciudad Evita in the city list is filed under Santa Fe (FF97).
+    geo = LookupGeocoder()
+    wrong = Record(callsign="LU1ZZZ", city="Ciudad Evita", state="Buenos Aires", source="enacom")
+    right = Record(callsign="LU1ZZZ", city="Ciudad Evita", state="Santa Fe", source="enacom")
+    assert geo(wrong) is None
+    assert geo(right) == "FF97"
+
+
 # --- lookup order, on a made-up table ------------------------------------------
 
 
-def test_lookup_order_is_postcode_then_state_then_any_state(monkeypatch) -> None:
+def test_lookup_order_is_postcode_then_town(monkeypatch) -> None:
     table = {
         "postal": {"UNITED STATES": {"11111": "AA11"}},
         "town": {"UNITED STATES": {"TX": {"PARIS": "BB22"}, "": {"PARIS": "CC33"}}},
@@ -260,5 +269,5 @@ def test_lookup_order_is_postcode_then_state_then_any_state(monkeypatch) -> None
 
     assert grid("11111", "TX") == "AA11"
     assert grid("99999", "tx") == "BB22"
-    assert grid(None, "ME") == "CC33"
+    assert grid(None, "ME") is None
     assert grid(None, None) == "CC33"

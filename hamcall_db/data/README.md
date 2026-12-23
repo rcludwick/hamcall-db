@@ -22,7 +22,9 @@ It is one JSON object, gzipped:
   that one.
 - **Names** have been through `geocode.norm_place`: no accents, upper case, single spaces.
 
-The geocoder tries the postcode, then the town in its state, then the town in any state.
+The geocoder tries the postcode, then the town in the record's state. It uses the
+any-state names only for a record with no state. A town that isn't found in its own state
+gets no grid, because a town of the same name elsewhere would nearly always be wrong.
 
 ## How shared names are settled
 

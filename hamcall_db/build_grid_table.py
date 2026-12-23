@@ -16,8 +16,8 @@ The output is one JSON object, gzipped::
 
 Every key is stored the way `hamcall_db.geocode` looks it up: country names in upper case,
 codes through `_postal_key`, states and town names through `norm_place`. State ``""``
-means "any state". Norway, Germany and Poland have only that one, because their
-regulators' records carry no state.
+means "any state", for records that give none. Norway, Germany and Poland have only that
+one, because their regulators' records carry no state.
 
 **Postcodes.** One postcode can cover several places. It takes the grid most of them fall
 in; a tie takes the alphabetically first.
