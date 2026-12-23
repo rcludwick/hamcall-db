@@ -123,8 +123,13 @@ def _run_verify_echolink(cwd):
     )
 
 
-def _echolink_rows(n=3000):
-    return [{"node": str(i), "callsign": f"Q{i}AA-R", "type": "repeater"} for i in range(n)]
+def _echolink_rows(n=3000, links=1000, conferences=100):
+    calls = [("conference", f"*SAMPLE{i}*") for i in range(conferences)]
+    calls += [("link", f"Q{i}AA-L") for i in range(links)]
+    calls += [("repeater", f"Q{i}AA-R") for i in range(n - links - conferences)]
+    return [
+        {"node": str(i), "callsign": call, "type": kind} for i, (kind, call) in enumerate(calls)
+    ]
 
 
 def _write_echolink(tmp_path, stations, count=None):
@@ -143,10 +148,7 @@ def test_verify_echolink_accepts_absent(tmp_path):
 
 
 def test_verify_echolink_accepts_real_shape(tmp_path):
-    rows = _echolink_rows()
-    rows[1] = {"node": "1", "callsign": "Q0AAA-L", "type": "link"}
-    rows[2] = {"node": "2", "callsign": "*SAMPLE*", "type": "conference"}
-    _write_echolink(tmp_path, rows)
+    _write_echolink(tmp_path, _echolink_rows())
     result = _run_verify_echolink(tmp_path)
     assert result.returncode == 0, result.stderr
 
@@ -174,3 +176,13 @@ def test_verify_echolink_rejects_a_bad_row(tmp_path, bad):
 def test_verify_echolink_rejects_too_few_or_a_wrong_count(tmp_path, n, count):
     _write_echolink(tmp_path, _echolink_rows(n), count)
     assert _run_verify_echolink(tmp_path).returncode == 1
+
+
+@pytest.mark.parametrize(
+    "shares", [{"conferences": 0}, {"conferences": 99}, {"links": 999}, {"links": 1901}]
+)
+def test_verify_echolink_requires_all_three_types(tmp_path, shares):
+    _write_echolink(tmp_path, _echolink_rows(**shares))
+    result = _run_verify_echolink(tmp_path)
+    assert result.returncode == 1
+    assert "refusing" in result.stderr

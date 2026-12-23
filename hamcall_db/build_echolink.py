@@ -11,8 +11,9 @@ counted (to tell a whole page from a cut one), never read into a `Station`, and 
 is held in memory so their rows are never written to disk. The connection status a busy
 station shows in place of its location ("In Conference ...") is not published either.
 
-Failure policy: a failed download, a page that is cut off or has changed shape, or fewer
-than ``MIN_STATIONS`` parsed stations all leave the existing file untouched and exit 1.
+Failure policy: a failed download, a page that is cut off or has changed shape, fewer than
+``MIN_STATIONS`` parsed stations, or fewer than ``MIN_BY_TYPE`` of any one type all leave the
+existing file untouched and exit 1.
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ import re
 import tempfile
 import unicodedata
 import urllib.request
+from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date
@@ -46,9 +48,15 @@ ECHOLINK_URL = "https://www.echolink.org/logins.jsp"
 ECHOLINK_FILE = "echolink.json"
 DOWNLOAD_TIMEOUT = 60
 # The page is under 1 MB; anything far past that is not the page.
-MAX_PAGE_BYTES = 20_000_000
+MAX_PAGE_BYTES = 4_000_000
+# Real cells are a few dozen characters. A longer one is not a row, and the address guard
+# slows down with the square of the length.
+MAX_CELL = 100
 # The page lists about 5,800 repeaters, links and conferences.
 MIN_STATIONS = 3000
+# About 2,700 repeaters, 2,800 links and 230 conferences are on. A type far below that
+# means its section is empty or its rows have changed shape.
+MIN_BY_TYPE = {"repeater": 1000, "link": 1000, "conference": 100}
 # A station not seen for this many days is dropped.
 KEEP_DAYS = 90
 # `last_seen` moves only when this old, so the file doesn't change on every row nightly.
@@ -94,6 +102,10 @@ _CONNECTION_COUNT = re.compile(r"\s*(?:\[\s*\d*\s*(?:/\s*\d*)?\s*\]?|\(\s*\d*\s*
 # letter of "In" arrives in odd forms ("Ýn"), so any letter is accepted there.
 _STATUS = re.compile(r"\s*(?:\wn ?conf|connected to\b)", re.IGNORECASE)
 
+# Tags and punctuation in front of a location ("[Svx] ", "*NET* ", "- "). They would hide a
+# house number or a status from checks that expect it first.
+_LEADING_TAGS = re.compile(r"(?:\[[^\[\]]*\]|\([^()]*\)|\{[^{}]*\}|<[^<>]*>|\*[^*]*\*|[\W_])*")
+
 # Test seam: patched to avoid the network. None means urllib.
 FETCHER: Callable[[str], bytes] | None = None
 
@@ -123,6 +135,16 @@ def _plain(value: str) -> str:
     return " ".join(text.split())
 
 
+def _untagged(text: str) -> str:
+    """``text`` without the tags at the start of it and of each comma-separated part."""
+    parts = text[_LEADING_TAGS.match(text).end() :].split(",")
+    return ", ".join(part[_LEADING_TAGS.match(part).end() :] for part in parts)
+
+
+def _is_status(text: str) -> bool:
+    return any(_STATUS.match(form) for form in (text, _untagged(text)))
+
+
 def _clean_location(value: str | None, report: dict[str, int]) -> str | None:
     """Apply every location guard. Cleaning an already clean value changes nothing."""
     text = value or ""
@@ -130,9 +152,9 @@ def _clean_location(value: str | None, report: dict[str, int]) -> str | None:
     while (shorter := _CONNECTION_COUNT.sub("", stripped)) != stripped:
         stripped = shorter
     report["count_removed"] += stripped != text
-    if _STATUS.match(stripped):
+    if _is_status(stripped):
         return None
-    if location_has_street_address(stripped):
+    if any(location_has_street_address(form) for form in (stripped, _untagged(stripped))):
         report["address"] += 1
         return None
     redacted = redact_emails(stripped) or None
@@ -152,6 +174,9 @@ def _sections(page: str) -> list[tuple[str, list[str]]]:
     for anchor, end in zip(anchors, ends, strict=True):
         name = anchor.group(1)
         chunk = page[anchor.end() : end]
+        # The searches below slow down with the square of the number of unclosed tags.
+        if any(chunk.count(f"<{tag}") > chunk.count(f"</{tag}>") for tag in ("table", "tr")):
+            raise ValueError(f"section {name} has an unclosed table or row")
         heading = _HEADING_COUNT.search(chunk)
         table = _TABLE.search(chunk)
         if heading is None or table is None:
@@ -195,14 +220,18 @@ def parse_logins_report(page: str) -> tuple[list[Station], dict[str, int]]:
             if cells is None:
                 report["malformed"] += 1
                 continue
-            callsign, location, _status, _time, node = map(_plain, cells.groups())
+            values = [_plain(cell) for cell in cells.groups()]
+            if max(map(len, values)) > MAX_CELL:
+                report["malformed"] += 1
+                continue
+            callsign, location, _status, _time, node = values
             if not _CALL_SHAPES[kind].fullmatch(callsign):
                 report["callsign"] += 1
                 continue
             if not _NODE.fullmatch(node):
                 report["node"] += 1
                 continue
-            busy = bool(_STATUS.match(location))
+            busy = _is_status(location)
             report["status"] += busy
             station = Station(
                 str(int(node)),
@@ -309,6 +338,8 @@ def _previous_stations(document: Mapping[str, object]) -> list[Station]:
             location = row["location"]
             if location is not None and not isinstance(location, str):
                 continue
+            if location is not None and len(location) > MAX_CELL:
+                location = None
             station = Station(
                 node=row["node"],
                 callsign=row["callsign"],
@@ -387,6 +418,11 @@ def build(
             f"EchoLink parsed only {len(current)} stations (< {MIN_STATIONS}); keeping {path}",
             err=True,
         )
+        raise typer.Exit(1)
+    kinds = Counter(station.type for station in current)
+    short = [f"{kinds[k]} {k} (< {floor})" for k, floor in MIN_BY_TYPE.items() if kinds[k] < floor]
+    if short:
+        typer.echo(f"EchoLink parsed only {', '.join(short)}; keeping {path}", err=True)
         raise typer.Exit(1)
 
     old = _previous_stations(previous) if previous else []

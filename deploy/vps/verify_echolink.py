@@ -13,6 +13,8 @@ import sys
 PATH = pathlib.Path("docs/site/api/v1/echolink.json")
 # The file holds at least the roughly 5,800 stations on at any one time.
 FLOOR = 3000
+# Each type far below its usual number means a section was lost.
+TYPE_FLOORS = {"repeater": 1000, "link": 1000, "conference": 100}
 # Users have a bare callsign, so none of them can match.
 SHAPES = {
     "repeater": r"[A-Z0-9/]+-R",
@@ -42,5 +44,10 @@ bad = [
 ]
 if bad:
     sys.exit(f"refusing to publish: {len(bad)} echolink rows without a published shape")
+
+for kind, floor in TYPE_FLOORS.items():
+    found = sum(s["type"] == kind for s in stations)
+    if found < floor:
+        sys.exit(f"refusing to publish: only {found} echolink {kind} rows, expected >= {floor}")
 
 print(f"echolink: {len(stations)} stations")

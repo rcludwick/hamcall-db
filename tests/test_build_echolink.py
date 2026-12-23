@@ -128,6 +128,85 @@ def test_connection_status_is_not_a_location(raw: str) -> None:
     assert (station.location, station.busy) == (None, True)
 
 
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "[Svx] 12 Example Road",
+        "[Svx] 12 Example Rd, Town",
+        "[Svx]12 Example Road",
+        "*SAMPLE* 12 Example Road",
+        "-- [Svx] (UHF) 12 Example Road",
+        "Town, [Svx] 12 Example Road",
+    ],
+)
+def test_a_leading_tag_does_not_hide_a_street_address(raw: str) -> None:
+    page = PAGE.replace("Sampleton, ZZ [0/20]", raw)
+    stations, report = parse_logins_report(page)
+    assert next(s for s in stations if s.node == "200002").location is None
+    assert report["address"] == 2  # this row and the fixture's own
+    (row,) = merge_stations([_station(location=raw)], [], today=TODAY)
+    assert row.location is None
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "[Svx] In Conference *SAMPLE*",
+        "[Svx] Connected to stn1",
+        "*SAMPLE* Connected to Q0USR",
+        "- (UHF) In Conference Q0USR",
+    ],
+)
+def test_a_leading_tag_does_not_hide_status(raw: str) -> None:
+    page = PAGE.replace("Sampleton, ZZ [0/20]", raw)
+    station = next(s for s in parse_logins(page) if s.node == "200002")
+    assert (station.location, station.busy) == (None, True)
+    (row,) = merge_stations([_station(location=raw)], [], today=TODAY)
+    assert row.location is None
+
+
+@pytest.mark.parametrize(
+    "raw", ["[Svx] Sampleton", "*SAMPLE* Radio Club", "[Svx] 439.350, Mockham"]
+)
+def test_a_tag_stays_on_a_location_that_passes(raw: str) -> None:
+    page = PAGE.replace("Sampleton, ZZ [0/20]", raw)
+    assert next(s for s in parse_logins(page) if s.node == "200002").location == raw
+
+
+@pytest.mark.parametrize(
+    "cell", ["Sampleton, ZZ [0/20]", "Q0BBB-R", ">200002<"], ids=["location", "call", "node"]
+)
+def test_an_overlong_cell_makes_the_row_malformed(cell: str) -> None:
+    long = f">{'1' * 101}<" if cell.startswith(">") else "a " * 5000
+    stations, report = parse_logins_report(PAGE.replace(cell, long))
+    assert report["malformed"] == 1
+    assert "200002" not in [s.node for s in stations]
+
+
+def test_a_cell_at_the_limit_is_read() -> None:
+    page = PAGE.replace("Sampleton, ZZ [0/20]", "a" * 100)
+    assert next(s for s in parse_logins(page) if s.node == "200002").location == "a" * 100
+
+
+@pytest.mark.parametrize("tag", ["<tr>", "<table>"])
+def test_a_flood_of_unclosed_tags_is_refused_quickly(tag: str) -> None:
+    flood = tag * 100_000
+    with pytest.raises(ValueError, match="unclosed"):
+        parse_logins(PAGE.replace("<td>Q0GGG-L</td>", flood))
+
+
+def test_an_overlong_location_already_in_the_file_is_not_republished(tmp_path: Path) -> None:
+    path = tmp_path / "echolink.json"
+    assert _run(tmp_path, _big_page(3000)).exit_code == 0
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc["stations"].append(dict(doc["stations"][0], node="7", location="a " * 5000))
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    assert _run(tmp_path, _big_page(3000)).exit_code == 0
+    rows = json.loads(path.read_text(encoding="utf-8"))["stations"]
+    assert rows[0]["node"] == "7"
+    assert rows[0]["location"] is None
+
+
 def test_duplicate_node_gives_one_row_whatever_the_page_order() -> None:
     twice = PAGE.replace("<td>Q0FFF-L</td>", "<td>Q0ZZZ-L</td>").replace("600006", "200002")
     swapped = twice.replace("Q0BBB-R", "Q0ZZZ-R")
@@ -251,23 +330,26 @@ def test_document_envelope_and_date_carry_over() -> None:
 # --- the command ----------------------------------------------------------------
 
 
-def _big_page(n: int) -> str:
-    rows = "".join(
-        f'<tr><td>Q{i}AA-R</td><td>Sampleton</td><td>ON</td><td align="right">01:23</td>'
-        f'<td align="right">{100000 + i}</td></tr>\n'
-        for i in range(n)
-    )
-
-    def section(name: str, body: str, count: int) -> str:
-        table = f"<table><tr><th>x</th></tr>{body}</table>"
-        return f'<a name="{name}"><h2>x ({count})</h2></a>{table}\n'
-
-    return (
-        "<html><body>\n"
-        + section("rpt", rows, n)
-        + "".join(section(name, "", 0) for name in ("link", "user", "conf"))
-        + "</body></html>\n"
-    )
+def _big_page(n: int, *, links: int = 1000, conferences: int = 100) -> str:
+    """A whole page of ``n`` publishable stations, ``n - links - conferences`` repeaters."""
+    calls = {
+        "rpt": [f"Q{i}AA-R" for i in range(n - links - conferences)],
+        "link": [f"Q{i}AA-L" for i in range(links)],
+        "user": [],
+        "conf": [f"*SAMPLE{i}*" for i in range(conferences)],
+    }
+    page, node = "<html><body>\n", 100000
+    for name, section in calls.items():
+        rows = ""
+        for call in section:
+            node += 1
+            rows += (
+                f'<tr><td>{call}</td><td>Sampleton</td><td>ON</td><td align="right">01:23</td>'
+                f'<td align="right">{node}</td></tr>\n'
+            )
+        table = f"<table><tr><th>x</th></tr>{rows}</table>"
+        page += f'<a name="{name}"><h2>x ({len(section)})</h2></a>{table}\n'
+    return page + "</body></html>\n"
 
 
 def _run(out: Path, fetched: str | Exception, today: date = TODAY):
@@ -313,6 +395,26 @@ def test_cli_keeps_the_old_file_and_fails(tmp_path: Path, fetched: str | Excepti
     assert _run(tmp_path, _big_page(3001)).exit_code == 0
     before = path.read_bytes()
     result = _run(tmp_path, fetched, TODAY + timedelta(days=10))
+    assert result.exit_code == 1
+    assert path.read_bytes() == before
+
+
+@pytest.mark.parametrize(
+    "page",
+    [
+        _big_page(3000, conferences=99),
+        _big_page(3000, links=999),
+        _big_page(3000, links=1901),
+        _big_page(3000, conferences=0),
+        _big_page(3000).replace("<td>*SAMPLE", "<td>+SAMPLE"),
+    ],
+    ids=["few-conferences", "few-links", "few-repeaters", "empty-section", "new-call-shape"],
+)
+def test_cli_keeps_the_old_file_when_one_type_is_short(tmp_path: Path, page: str) -> None:
+    path = tmp_path / "echolink.json"
+    assert _run(tmp_path, _big_page(3001)).exit_code == 0
+    before = path.read_bytes()
+    result = _run(tmp_path, page, TODAY + timedelta(days=10))
     assert result.exit_code == 1
     assert path.read_bytes() == before
 
