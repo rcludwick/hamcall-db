@@ -35,7 +35,7 @@ from typing import Annotated
 
 import typer
 
-from hamcall_db.address_guard import location_has_street_address, untagged
+from hamcall_db.address_guard import location_has_street_address, tag_readings
 from hamcall_db.reflectors import (
     API_VERSION,
     CLIENT_REFRESH_DAYS,
@@ -132,7 +132,7 @@ def _plain(value: str) -> str:
 
 
 def _is_status(text: str) -> bool:
-    return any(_STATUS.match(form) for form in (text, untagged(text)))
+    return any(_STATUS.match(form) for form in tag_readings(text))
 
 
 def _clean_location(value: str | None, report: dict[str, int]) -> str | None:

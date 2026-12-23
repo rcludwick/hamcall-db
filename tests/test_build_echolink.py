@@ -157,6 +157,9 @@ def test_a_leading_tag_does_not_hide_a_street_address(raw: str) -> None:
         "[Svx] In Conference *SAMPLE*",
         "[Svx] Connected to stn1",
         "*SAMPLE* Connected to Q0USR",
+        "** Connected to Q0USR **",
+        "**Connected to Q0USR**",
+        "**X** Connected to Q0USR",
         "- (UHF) In Conference Q0USR",
     ],
 )

@@ -270,6 +270,13 @@ def test_location_spares_postcodes_frequencies_and_units(value: str) -> None:
         "[(x)] 12 Example Road",
         "** 12 Example Road",
         "** 12 Example Road **",
+        # No street-type word, so only the reading that takes "**" as an empty tag sees them.
+        "** 12 Example **",
+        "** 7 Example Strete **",
+        "** 12 Example Strete *",
+        "**12 Example Strete**",
+        "Sampleton, ** 12 Example **",
+        "[x] ** 12 Example **",
     ],
 )
 def test_location_flags_an_address_behind_a_tag(value: str) -> None:

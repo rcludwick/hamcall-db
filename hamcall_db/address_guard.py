@@ -190,20 +190,31 @@ def looks_like_street_address(value: str | None) -> bool:
 
 
 # Tags and punctuation in front of a location ("[Svx] ", "**NET** ", "- "). They would
-# hide a house number or a status from checks that expect it first. Locations are
-# untrusted, so the pattern must stay linear: every quantifier is possessive, a run of
-# openers is taken whole whether or not it closes, and the text inside a tag cannot hold
-# another of its own brackets.
-_LEADING_TAGS = re.compile(
+# hide a house number or a status from checks that expect it first. A doubled bracket can
+# be read two ways, and either can be the one that hides something: "**NET** 12 Example"
+# needs "**NET**" read as one tag, "** 12 Example **" needs "**" read as an empty one. So
+# there are two patterns, and the checks try both. Locations are untrusted, so the
+# patterns must stay linear: every quantifier is possessive, and the text inside a tag
+# cannot hold another of its own brackets.
+_SINGLE_TAGS = re.compile(
+    r"(?:\[[^\[\]]*+\]|\([^()]*+\)|\{[^{}]*+\}|<[^<>]*+>|\*[^*]*+\*|[\W_])*+"
+)
+# A run of openers is taken whole, whether or not it closes.
+_DOUBLED_TAGS = re.compile(
     r"(?:\[++(?:[^\[\]]*+\]++)?|\(++(?:[^()]*+\)++)?|\{++(?:[^{}]*+\}++)?"
     r"|<++(?:[^<>]*+>++)?|\*++(?:[^*]*+\*++)?|[\W_])*+"
 )
 
 
-def untagged(text: str) -> str:
+def _untagged(text: str, tags: re.Pattern[str]) -> str:
     """``text`` without the tags at the start of it and of each comma-separated part."""
-    parts = text[_LEADING_TAGS.match(text).end() :].split(",")
-    return ", ".join(part[_LEADING_TAGS.match(part).end() :] for part in parts)
+    parts = text[tags.match(text).end() :].split(",")
+    return ", ".join(part[tags.match(part).end() :] for part in parts)
+
+
+def tag_readings(text: str) -> tuple[str, str, str]:
+    """``text`` as typed, then without its leading tags under each reading of them."""
+    return text, _untagged(text, _SINGLE_TAGS), _untagged(text, _DOUBLED_TAGS)
 
 
 def location_has_street_address(value: str | None) -> bool:
@@ -231,7 +242,7 @@ def location_has_street_address(value: str | None) -> bool:
     """
     if not value:
         return False
-    return any(_text_has_address(form) for form in (value, untagged(value)))
+    return any(_text_has_address(form) for form in tag_readings(value))
 
 
 def _text_has_address(text: str) -> bool:
