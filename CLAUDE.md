@@ -88,7 +88,7 @@ uv run python -m hamcall_db.build --source fcc --out data/work/
 # Build + merge every registered source into a dated artifact:
 uv run python -m hamcall_db.build --all --out dist/
 
-uv run pytest                  # tests
+uv run pytest -n auto          # tests, in parallel
 uv run ruff check .            # lint
 ```
 

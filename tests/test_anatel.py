@@ -277,3 +277,50 @@ def test_download_detects_upstream_change_mid_fetch(tmp_path: Path) -> None:
 
     with pytest.raises(ConnectionError):
         AnatelSource(opener=flaky, today=date(2026, 11, 2)).download(tmp_path)
+
+
+# --- which member is the amateur one ----------------------------------------------
+
+# Since December 2026 every member sits inside a folder named after the zip.
+FOLDERED_NAME = f"estacoes_licenciadas/{MEMBER_NAME}"
+
+
+def _zip_of(*members: tuple[str, bytes]) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        for name, data in members:
+            zf.writestr(name, data)
+    return buf.getvalue()
+
+
+def _download(blob: bytes, work: Path, **server) -> Path:
+    source = AnatelSource(opener=_RangeServer(blob, **server), today=date(2026, 12, 22))
+    return source.download(work)
+
+
+@pytest.mark.parametrize("honour_range", [True, False])
+def test_download_finds_the_member_inside_a_folder(tmp_path: Path, honour_range: bool) -> None:
+    blob = _zip_of((FOLDERED_NAME, CSV.read_bytes()))
+    path = _download(blob, tmp_path, honour_range=honour_range)
+    assert path == tmp_path / "data/raw/anatel/2026-12-22" / MEMBER_NAME
+    assert path.read_bytes() == CSV.read_bytes()
+
+
+@pytest.mark.parametrize("real_first", [True, False])
+def test_download_picks_among_same_names_by_header(tmp_path: Path, real_first: bool) -> None:
+    real = (FOLDERED_NAME, CSV.read_bytes())
+    other = (f"antigo/{MEMBER_NAME}", b"x;y\r\n1;2\r\n")
+    blob = _zip_of(*((real, other) if real_first else (other, real)))
+    assert _download(blob, tmp_path).read_bytes() == CSV.read_bytes()
+
+
+def test_download_refuses_two_members_with_the_header(tmp_path: Path) -> None:
+    blob = _zip_of((FOLDERED_NAME, CSV.read_bytes()), (MEMBER_NAME, CSV.read_bytes()))
+    with pytest.raises(ValueError, match="2 members"):
+        _download(blob, tmp_path)
+
+
+def test_download_without_the_member_lists_what_is_there(tmp_path: Path) -> None:
+    blob = _zip_of(("estacoes_licenciadas/Estacoes_SME.csv", b"x;y\r\n"))
+    with pytest.raises(FileNotFoundError, match="Estacoes_SME.csv"):
+        _download(blob, tmp_path)

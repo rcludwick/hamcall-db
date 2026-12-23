@@ -4,7 +4,9 @@ Anatel (Agência Nacional de Telecomunicações) publishes every licensed statio
 every radio service, in one daily zip: ``estacoes_licenciadas.zip`` (about 225 MB)
 under its open-data panel ``dadosabertos/paineis_de_dados/outorga_e_licenciamento``.
 The amateur service ("Serviço de Radioamador") is a single member of that zip,
-``Estacoes_Radioamador.csv``, about 3 MB compressed and 12 MB unpacked.
+``Estacoes_Radioamador.csv``, about 3 MB compressed and 12 MB unpacked. Since December
+2026 the members sit inside an ``estacoes_licenciadas/`` folder (before that, at the
+top of the zip), so the member is found by its file name in any folder.
 
 Fetching only the member
 ------------------------
@@ -296,13 +298,41 @@ def _validator(headers) -> str | None:
     return headers.get("ETag") or headers.get("Last-Modified")
 
 
+def _has_header(zf: zipfile.ZipFile, name: str) -> bool:
+    with zf.open(name) as member:
+        line = member.readline().decode("utf-8-sig", errors="replace")
+    columns = next(csv.reader([line], delimiter=";"), [])
+    return set(_REQUIRED) <= set(columns)
+
+
+def _find_member(zf: zipfile.ZipFile) -> str:
+    """The amateur member's full name, in whatever folder Anatel has put it.
+
+    If more than one member is called `MEMBER_NAME`, the header decides, not the
+    order in the zip.
+    """
+    wanted = MEMBER_NAME.lower()
+    names = [n for n in zf.namelist() if n.rpartition("/")[2].lower() == wanted]
+    if not names:
+        raise FileNotFoundError(
+            f"anatel: no {MEMBER_NAME} in the zip (it has {', '.join(zf.namelist())})"
+        )
+    if len(names) == 1:
+        return names[0]  # parse_file reports which columns are missing, if any
+    matches = [n for n in names if _has_header(zf, n)]
+    if len(matches) != 1:
+        raise ValueError(
+            f"anatel: {len(matches)} members called {MEMBER_NAME} have the expected header "
+            f"(candidates: {', '.join(names)})"
+        )
+    return matches[0]
+
+
 def _extract_member(zf: zipfile.ZipFile, dest: Path) -> None:
     """Copy the amateur member out of `zf` into `dest` (CRC-checked by zipfile)."""
-    names = [n for n in zf.namelist() if n.lower() == MEMBER_NAME.lower()]
-    if not names:
-        raise FileNotFoundError(f"anatel: no {MEMBER_NAME} in the zip")
+    name = _find_member(zf)
     part = dest.with_name(dest.name + ".part")
-    with zf.open(names[0]) as member, part.open("wb") as out:
+    with zf.open(name) as member, part.open("wb") as out:
         shutil.copyfileobj(member, out, _CHUNK_BYTES)
     part.replace(dest)
 
