@@ -38,8 +38,8 @@ Oppdatertdato      last-updated date; not used. It is a per-row edit stamp (2016
 =================  ===================================================================
 
 The list has no licence class, so ``license_class`` stays None; county/state are
-None; country/dxcc come from cty.dat downstream; grid stays None (there are no
-Norwegian geocoder tables).
+None; country/dxcc come from cty.dat downstream; grid is left to the
+downstream geocoder.
 
 Encoding
 --------

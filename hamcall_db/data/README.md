@@ -1,60 +1,55 @@
-# Offline centroid lookup tables
+# Lookup tables
 
-These JSON files back `hamcall_db.geocode.LookupGeocoder`. They map a record's
-postal code or city to an approximate lat/lon, which the geocoder then truncates to a
-**4-char Maidenhead grid** (mem-e3fd — never 6-char). No network access, ever.
+`grids.json.gz` is what `hamcall_db.geocode.LookupGeocoder` reads to give a record its
+grid: the 4-character Maidenhead square, never the 6-character one (mem-e3fd). The nightly
+build only reads this file. It makes no network request for it.
 
-## Files
+## Shape
 
-| File | Key | Schema |
-| --- | --- | --- |
-| `postal_centroids.json` | `(country, postal_code)` | `[{ "country", "postal_code", "lat", "lon", "place" }]` |
-| `city_centroids.json`   | `(country, state, city)` | `[{ "country", "state", "city", "lat", "lon" }]` |
+It is one JSON object, gzipped:
 
-The loader (`geocode.py`) upper-cases and strips keys, so casing in the data is
-cosmetic. `state` may be `""` for countries without a province field. `place` in the
-postal file is a human-readable comment only; the loader ignores it.
+```
+{"postal": {country: {code: grid}},
+ "town":   {country: {state: {name: grid}}}}
+```
 
-Derivation priority in the geocoder: postal_code centroid > city centroid > NULL.
+- **Countries** are in upper case (`UNITED STATES`). The US territories (PR, GU, VI, AS,
+  MP) are under the United States, because they use US ZIP codes.
+- **Codes** are cut to what `geocode._postal_key` looks up: 5 digits in the US, 3
+  characters in Canada, and the whole code without spaces or hyphens elsewhere.
+- **States** are spelled the way each regulator's records spell them (`TX`, `ON`, `NSW`,
+  `SP`, `SANTA FE`). State `""` means "any state". Norway, Germany and Poland have only
+  that one.
+- **Names** have been through `geocode.norm_place`: no accents, upper case, single spaces.
 
-## Coverage (au-63fb)
+The geocoder tries the postcode, then the town in its state, then the town in any state.
 
-Production-grade-ish coverage for the three regulator sources this project ingests:
+## How shared names are settled
 
-- **United States (FCC ULS):** state capitals + major cities for all 50 states, plus
-  DC and PR (city table); one representative ZIP centroid per ZIP region 0xxxx–9xxxx
-  plus notable hubs (postal table). Coarse-but-correct at the 4-char grid scale.
-- **Canada (ISED):** all 10 provinces + 3 territories — capital + major cities (city
-  table); one FSA (3-char forward sortation area) centroid per province/territory
-  (postal table).
-- **Australia (ACMA):** all 6 states + 2 territories — capital + major cities (city
-  table); capital + representative regional postcodes (postal table).
+A postcode that covers several places takes the grid most of them fall in. A tie takes the
+alphabetically first grid.
 
-These are intentionally coarse: at a ~140 km × 70 km grid cell, a city-centroid
-approximation lands in the correct cell for the overwhelming majority of holders.
+A town name shared by several towns is kept only if they all fall in one grid, or if the
+largest has at least ten times the people of the next. Otherwise the name is left out, and
+the record's grid stays empty. Within a state, places from the postcode file fill in names
+the city list lacks, and only when all places of that name share a grid.
 
-## Data sources & licensing
+## Rebuilding it
 
-Approximate coordinates of well-known cities and postal areas, compiled by hand. These
-are facts, not copyrightable expression, and no single bulk source was copied. A future
-regeneration should use the Census Gazetteer (US, public domain) and cite it.
+Run this by hand, about once a year:
 
-Because these coordinates are hand-compiled facts, **no NOTICE entry is required** for
-these tables (mem-371f). The regulator licenses in NOTICE govern the *licensee* data,
-not these geographic centroids.
+```bash
+uv run python -m hamcall_db.build_grid_table
+```
 
-## Follow-up: full population
+It downloads 14 files into `data/raw/geonames/<date>/`, skips any already there, and
+rewrites `grids.json.gz`. The same input always gives the same bytes, so `git diff` shows a
+change only when GeoNames changed.
 
-This table is a curated, well-distributed subset — **not** every ZIP / FSA / postcode.
-Full per-code population (every U.S. ZCTA, every Canadian FSA, every AU postcode) needs
-a bulk dataset (e.g. the GeoNames `postal-codes` export, CC-BY 4.0, or the Census ZCTA
-gazetteer). Do **not** commit gigabytes into git. Recommended approach for the
-follow-up nugget:
+## Source and license
 
-1. A build-time fetch+cache step pulling the bulk file into `data/raw/<source>/<date>/`.
-2. A small generator that compacts it to this exact JSON schema (or a Parquet sidecar),
-   computing centroids and rounding coordinates.
-3. If a derived table is checked in, keep it compacted; otherwise regenerate on build.
-
-When adding a bulk source, **re-check its license and add it to NOTICE** before
-vendoring any derived artifact (GeoNames is CC-BY 4.0 — attribution required).
+[GeoNames](https://www.geonames.org/), CC BY 4.0: the
+[postcode files](https://download.geonames.org/export/zip/) and
+[`cities500`](https://download.geonames.org/export/dump/), its list of places with 500 or
+more people. Attribution is required. The current table was built from the files of
+2026-12-22.

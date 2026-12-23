@@ -1,7 +1,7 @@
 """Pipeline-level grid geocoding through the build CLI (hdb-gridorder).
 
 Regression: a full build published grid=NULL for every row, even rows whose postal code
-is in the seed table. The geocoder ran inside merge(), before cty.dat enrichment had
+is in the table. The geocoder ran inside merge(), before cty.dat enrichment had
 filled `country`, so every lookup was keyed (None, postal) and missed. The fix keys the
 lookup on the country whose postal system the source uses (FCC -> United States), so
 these tests drive the real CLI and read the written Parquet back.
@@ -58,7 +58,7 @@ def _grids(out: Path) -> dict[str, str | None]:
     return dict(zip(frame["callsign"].to_list(), frame["grid"].to_list(), strict=True))
 
 
-def test_single_source_fcc_build_fills_grid_from_seed_zip(tmp_path, monkeypatch):
+def test_single_source_fcc_build_fills_grid_from_zip(tmp_path, monkeypatch):
     # No --cty and no --all: country is never filled, yet an FCC ZIP is a US ZIP.
     _stub_sources(
         monkeypatch,
@@ -106,12 +106,12 @@ def test_all_build_fills_grid_for_each_source_and_us_territories(tmp_path, monke
     assert grids["KH6ZZZ"] == "FN31"
     assert grids["KP4ZZZ"] == "FK68"  # San Juan, PR: a USPS ZIP in the US table
     assert grids["VE3ZZZ"] == "FN25"  # Ottawa FSA K1A
-    assert grids["VK2ZZZ"] == "QF56"  # Sydney city centroid
+    assert grids["VK2ZZZ"] == "QF56"  # Sydney, by town
     assert all(g is not None and len(g) == 4 for g in grids.values())
 
 
 # --- ISED postal codes published as the FSA only (hdb-isedfsa) ---------------------
-# Synthetic names; K1A is the seed table's Ottawa FSA.
+# Synthetic names; K1A is an Ottawa FSA.
 
 
 class _IsedFileSource:

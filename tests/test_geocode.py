@@ -1,7 +1,7 @@
 """Tests for the offline grid geocoder (au-76be).
 
 Covers the deterministic Maidenhead core plus the postal/city lookup geocoder that
-fills the merge() `geocode` hook. No network: all lookups come from the small checked-in
+fills the merge() `geocode` hook. No network: all lookups come from the checked-in
 seed tables under hamcall_db/data/.
 """
 
@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from hamcall_db.geocode import LookupGeocoder, latlon_to_grid
+from hamcall_db.geocode import LookupGeocoder, latlon_to_grid, norm_place
 from hamcall_db.models import Record
 
 # --- latlon_to_grid: deterministic Maidenhead core -----------------------------
@@ -51,14 +51,14 @@ def test_latlon_to_grid_clamps_extremes() -> None:
 # --- LookupGeocoder: postal -> city -> None priority ---------------------------
 
 
-def test_geocoder_uses_postal_centroid_first() -> None:
+def test_geocoder_uses_postcode_first() -> None:
     geo = LookupGeocoder()
-    # 06111 (Newington, CT) is in the seed table -> FN31.
+    # 06111 (Newington, CT) is in the table -> FN31.
     rec = Record(callsign="W1AW", postal_code="06111", country="United States")
     assert geo(rec) == "FN31"
 
 
-def test_geocoder_falls_back_to_city_centroid() -> None:
+def test_geocoder_falls_back_to_town() -> None:
     geo = LookupGeocoder()
     rec = Record(
         callsign="VK2ABC",
@@ -87,7 +87,7 @@ def test_geocoder_postal_lookup_is_country_scoped() -> None:
     # A postal code present only for a different country must not match.
     geo = LookupGeocoder()
     rec = Record(callsign="W1AW", postal_code="06111", country="Australia")
-    # No AU postal 06111 in seed; should fall through (no city given) -> None.
+    # No AU postal 06111; should fall through (no city given) -> None.
     assert geo(rec) is None
 
 
@@ -146,7 +146,7 @@ def test_geocoder_unknown_source_falls_back_to_record_country() -> None:
     assert geo(Record(callsign="W1AW", postal_code="06111", source="x")) is None
 
 
-# --- postal codes are reduced to the seed table's granularity ------------------
+# --- postal codes are reduced to the table's granularity -----------------------
 
 
 @pytest.mark.parametrize(
@@ -161,3 +161,104 @@ def test_geocoder_unknown_source_falls_back_to_record_country() -> None:
 def test_geocoder_reduces_postal_to_table_key(postal: str, source: str, expected: str) -> None:
     geo = LookupGeocoder()
     assert geo(Record(callsign="X", postal_code=postal, source=source)) == expected
+
+
+# --- place names ---------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("Łódź", "LODZ"),
+        ("Białystok", "BIALYSTOK"),
+        ("  Saint-Jean  sur Richelieu ", "SAINT JEAN SUR RICHELIEU"),
+        ("St. John's", "ST JOHN S"),
+        ("São Paulo", "SAO PAULO"),
+        ("Москва", ""),
+        ("", ""),
+        (None, ""),
+    ],
+)
+def test_norm_place(raw: str | None, expected: str) -> None:
+    assert norm_place(raw) == expected
+
+
+# --- the real table, by source -------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("source", "city", "state", "postal", "expected"),
+    [
+        ("nkom", "Oslo", None, "0150", "JO59"),
+        ("bnetza", "Berlin", None, "10115", "JO62"),
+        ("uke", "Warszawa", None, None, "KO02"),
+        ("uke", "Szczecin", None, None, "JO73"),
+        ("anatel", "São Paulo", "SP", None, "GG66"),
+        ("enacom", "Rosario", "Santa Fe", None, "FF97"),
+        ("enacom", "Cordoba", "Córdoba", None, "FF78"),
+    ],
+)
+def test_geocoder_resolves_each_source(
+    source: str, city: str, state: str | None, postal: str | None, expected: str
+) -> None:
+    rec = Record(callsign="X", city=city, state=state, postal_code=postal, source=source)
+    assert LookupGeocoder()(rec) == expected
+
+
+@pytest.mark.parametrize("source", ["fcc", "nkom", "bnetza", "anatel", "enacom", "uke"])
+def test_unknown_town_gives_none(source: str) -> None:
+    assert LookupGeocoder()(Record(callsign="X", city="Nowhereatall", source=source)) is None
+
+
+def test_ursec_has_no_table() -> None:
+    assert LookupGeocoder()(Record(callsign="X", city="Montevideo", source="ursec")) is None
+
+
+# --- Buenos Aires --------------------------------------------------------------
+
+BA_CITY = "Ciudad Autónoma de Buenos Aires"
+
+
+@pytest.mark.parametrize(
+    ("city", "state"),
+    [
+        ("Caba", BA_CITY),
+        ("CABA", "Buenos Aires"),
+        ("Capital Federal", BA_CITY),
+        ("Capital Federal", None),
+        ("Ciudad Autonoma de Buenos Aires", BA_CITY),
+        ("Ciudad Autonoma Buenos Aires", BA_CITY),
+        ("Capital", BA_CITY),
+        ("Buenos Aires", BA_CITY),
+    ],
+)
+def test_names_for_the_city_of_buenos_aires(city: str, state: str | None) -> None:
+    rec = Record(callsign="LU1ZZZ", city=city, state=state, source="enacom")
+    assert LookupGeocoder()(rec) == "GF05"
+
+
+def test_capital_of_another_province_is_not_buenos_aires() -> None:
+    rec = Record(callsign="LU1ZZZ", city="Capital", state="Mendoza", source="enacom")
+    assert LookupGeocoder()(rec) != "GF05"
+
+
+# --- lookup order, on a made-up table ------------------------------------------
+
+
+def test_lookup_order_is_postcode_then_state_then_any_state(monkeypatch) -> None:
+    table = {
+        "postal": {"UNITED STATES": {"11111": "AA11"}},
+        "town": {"UNITED STATES": {"TX": {"PARIS": "BB22"}, "": {"PARIS": "CC33"}}},
+    }
+    monkeypatch.setattr("hamcall_db.geocode._grid_table", lambda: table)
+    geo = LookupGeocoder()
+
+    def grid(postal: str | None, state: str | None) -> str | None:
+        return geo(
+            Record(callsign="X", city="Paris", state=state, postal_code=postal, source="fcc")
+        )
+
+    assert grid("11111", "TX") == "AA11"
+    assert grid("99999", "tx") == "BB22"
+    assert grid(None, "ME") == "CC33"
+    assert grid(None, None) == "CC33"

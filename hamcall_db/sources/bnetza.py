@@ -60,7 +60,7 @@ What is published
 
 The street (and the rest of the address text) never reaches a Record. It is only
 compared against the published fields via `echoes_street`, which drops a field that
-copies it (hdb-addrguard). ``grid`` stays None: there are no German geocoder tables yet.
+copies it (hdb-addrguard). ``grid`` is left to the downstream geocoder.
 ``state``, ``county``, the dates and the station location are not given or not used.
 
 A callsign that appears more than once (one entry per station location) keeps its first
@@ -313,8 +313,8 @@ def _to_record(entry: _Entry, stats: ParseStats, *, synced_at: str | None) -> Re
         applicant_type=LISTS[entry.list_no][0],
         source="bnetza",
         synced_at=synced_at,
-        # state/county aren't given; country/dxcc come from cty.dat; no German geocoder
-        # tables exist yet, so grid stays None.
+        # state/county aren't given; country/dxcc come from cty.dat; grid comes from
+        # the downstream geocoder.
     )
 
 

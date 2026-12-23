@@ -130,7 +130,7 @@ def test_person_row_mapping() -> None:
     assert rec.synced_at == "2026-10-05"
     assert rec.expired_date is None
     assert rec.license_class is None  # the list carries no class information
-    assert rec.grid is None  # no Norwegian geocoder tables
+    assert rec.grid is None  # geocoded downstream
     assert rec.state is None and rec.county is None
 
 

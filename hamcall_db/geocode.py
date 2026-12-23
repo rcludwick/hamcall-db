@@ -6,14 +6,14 @@ Two pieces:
    square only (4 chars, e.g. "FN31"). We NEVER emit the 6-char subsquare: the published
    grid is intentionally coarse for privacy (mem-e3fd).
 
-2. `LookupGeocoder` — a `merge.Geocoder` (Record -> str | None). It resolves a record's
-   location to a lat/lon using small, checked-in offline seed tables, then truncates to a
-   4-char grid. Derivation priority (mem-e3fd): postal_code centroid > city centroid >
-   None. Street-level geocoding is the importer's concern upstream, not here.
+2. `LookupGeocoder` — a `merge.Geocoder` (Record -> str | None). It looks a record up in
+   one checked-in table of postcodes and town names, each mapped to its 4-char grid, in
+   this order: the postcode, the town in the record's state, the town in any state. No
+   match gives None. Street addresses are never used.
 
 Which country's table to search
 -------------------------------
-The seed tables are keyed by the country whose POSTAL SYSTEM an address belongs to, not
+The table is keyed by the country whose POSTAL SYSTEM an address belongs to, not
 by DXCC entity: San Juan's 00901 and Honolulu's 96801 are USPS ZIPs filed under
 "United States". A record's ``country`` field is the wrong key for that, for two reasons:
 
@@ -28,14 +28,17 @@ So the geocoder keys on the regulator instead: every address in a source's file 
 mailing address in that regulator's postal system (`SOURCE_POSTAL_COUNTRY`). Only for a
 record from an unknown source does it fall back to ``record.country``.
 
-All data is loaded from JSON under ``hamcall_db/data/`` — no network, ever. The shipped
-tables are a SMALL seed (enough to exercise the code path); full per-country population is
-a follow-up (see the nugget filed from au-76be).
+The table is ``hamcall_db/data/grids.json.gz``, built by hand from GeoNames with
+`hamcall_db.build_grid_table`, which documents its shape and how it settles names shared
+by several towns. Nothing here touches the network.
 """
 
 from __future__ import annotations
 
+import gzip
 import json
+import re
+import unicodedata
 from functools import lru_cache
 from importlib import resources
 
@@ -43,14 +46,34 @@ from hamcall_db.models import Record
 
 _FIELD = "ABCDEFGHIJKLMNOPQR"  # 18 fields per axis
 
-# The postal system each regulator's addresses use, spelled as the seed tables spell it.
+# The postal system each regulator's addresses use, spelled as the grid table spells it
+# (compared in upper case).
 # FCC covers US territories too (PR, GU, VI, AS, MP); their ZIPs are USPS ZIPs and live
-# in the "United States" tables with state codes PR/GU/VI/..., so they need no mapping.
+# under "United States" with state codes PR/GU/VI/..., so they need no mapping. ``ursec``
+# is left out on purpose: Uruguay's list has no town or postcode to look up.
 SOURCE_POSTAL_COUNTRY: dict[str, str] = {
     "fcc": "United States",
     "ised": "Canada",
     "acma": "Australia",
+    "nkom": "Norway",
+    "bnetza": "Germany",
+    "anatel": "Brazil",
+    "enacom": "Argentina",
+    "uke": "Poland",
 }
+
+# Argentina's capital is a city and a province-level district at once, and ENACOM's
+# records name it several ways. All of them mean this town in this state.
+_BA_TOWN = "BUENOS AIRES"
+_BA_STATE = "CIUDAD AUTONOMA DE BUENOS AIRES"
+_BA_NAMES = frozenset(
+    {
+        "CABA",
+        "CAPITAL FEDERAL",
+        "CIUDAD AUTONOMA BUENOS AIRES",
+        "CIUDAD AUTONOMA DE BUENOS AIRES",
+    }
+)
 
 
 def latlon_to_grid(lat: float, lon: float) -> str:
@@ -80,31 +103,23 @@ def _norm(value: str | None) -> str:
     return (value or "").strip().upper()
 
 
-@lru_cache(maxsize=1)
-def _postal_table() -> dict[tuple[str, str], tuple[float, float]]:
-    """(COUNTRY, POSTAL) -> (lat, lon), loaded once from the seed file."""
-    raw = json.loads(
-        resources.files("hamcall_db.data").joinpath("postal_centroids.json").read_text()
-    )
-    out: dict[tuple[str, str], tuple[float, float]] = {}
-    for entry in raw:
-        key = (_norm(entry["country"]), _norm(entry["postal_code"]))
-        out[key] = (float(entry["lat"]), float(entry["lon"]))
-    return out
+def norm_place(s: str | None) -> str:
+    """Reduce a place name to plain A-Z, 0-9 and single spaces, for matching.
 
-
-@lru_cache(maxsize=1)
-def _city_table() -> dict[tuple[str, str, str], tuple[float, float]]:
-    """(COUNTRY, STATE, CITY) -> (lat, lon), loaded once from the seed file.
-
-    STATE may be empty for countries without a province field.
+    Accents are dropped ("São Paulo" -> "SAO PAULO"). The Polish ``ł`` has no accent-free
+    decomposition in Unicode, so it is replaced by hand. A name in a non-Latin script
+    comes out empty.
     """
-    raw = json.loads(resources.files("hamcall_db.data").joinpath("city_centroids.json").read_text())
-    out: dict[tuple[str, str, str], tuple[float, float]] = {}
-    for entry in raw:
-        key = (_norm(entry["country"]), _norm(entry.get("state")), _norm(entry["city"]))
-        out[key] = (float(entry["lat"]), float(entry["lon"]))
-    return out
+    latin = (s or "").replace("ł", "l").replace("Ł", "L")
+    plain = unicodedata.normalize("NFKD", latin).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^A-Z0-9]+", " ", plain.upper()).strip()
+
+
+@lru_cache(maxsize=1)
+def _grid_table() -> dict[str, dict]:
+    """The shipped table, loaded once. `hamcall_db.build_grid_table` documents its shape."""
+    data = resources.files("hamcall_db.data").joinpath("grids.json.gz").read_bytes()
+    return json.loads(gzip.decompress(data))
 
 
 def _postal_country(record: Record) -> str:
@@ -118,11 +133,11 @@ def _postal_country(record: Record) -> str:
 
 
 def _postal_key(country: str, postal: str) -> str:
-    """Reduce a postal code to the granularity the seed table is keyed at.
+    """Reduce a postal code to the granularity the table is keyed at.
 
-    US tables hold 5-digit ZIPs, but FCC ships ZIP+4 run together ("061111234"); Canadian
-    tables hold the 3-char Forward Sortation Area ("K1A"), but ISED ships the full code
-    ("K1A 0B1"). Other countries are matched as given.
+    The US table holds 5-digit ZIPs, but FCC ships ZIP+4 run together ("061111234"); the
+    Canadian table holds the 3-char Forward Sortation Area ("K1A"), but a full code can
+    arrive ("K1A 0B1"). Other countries are matched as given.
     """
     compact = _norm(postal).replace(" ", "").replace("-", "")
     if country == "UNITED STATES":
@@ -132,24 +147,32 @@ def _postal_key(country: str, postal: str) -> str:
     return compact
 
 
+def _town_and_state(country: str, record: Record) -> tuple[str, str]:
+    """The record's town and state as the table spells them."""
+    town, state = norm_place(record.city), norm_place(record.state)
+    if country == "ARGENTINA" and (town in _BA_NAMES or (town == "CAPITAL" and state == _BA_STATE)):
+        return _BA_TOWN, _BA_STATE
+    return town, state
+
+
 class LookupGeocoder:
     """A `merge.Geocoder`: resolve a Record's location to a 4-char Maidenhead grid.
 
-    Priority: postal_code centroid > city centroid > None. Offline only. Tables are
-    searched under the country implied by the record's source (see `_postal_country`).
+    Priority: postcode, then town in its state, then town in any state, then None. The
+    table is searched under the country implied by the record's source (see
+    `_postal_country`).
     """
 
     def __call__(self, record: Record) -> str | None:
         country = _postal_country(record)
+        table = _grid_table()
 
         if record.postal_code:
-            coords = _postal_table().get((country, _postal_key(country, record.postal_code)))
-            if coords is not None:
-                return latlon_to_grid(*coords)
+            codes = table["postal"].get(country, {})
+            grid = codes.get(_postal_key(country, record.postal_code))
+            if grid is not None:
+                return grid
 
-        if record.city:
-            coords = _city_table().get((country, _norm(record.state), _norm(record.city)))
-            if coords is not None:
-                return latlon_to_grid(*coords)
-
-        return None
+        town, state = _town_and_state(country, record)
+        states = table["town"].get(country, {})
+        return states.get(state, {}).get(town) or states.get("", {}).get(town)

@@ -1,115 +1,86 @@
-"""Tests for the expanded production centroid tables (au-63fb).
+"""Tests for the shipped grid table, ``hamcall_db/data/grids.json.gz``.
 
-au-76be shipped a tiny seed; au-63fb populates well-distributed US/CA/AU centroids.
-These tests assert that the JSON tables (a) parse into the schema the geocode loader
-expects, (b) contain no duplicate lookup keys, and (c) resolve a representative spread
-of new entries to the *correct* 4-char Maidenhead grid. The expected grids below were
-verified independently from the centroid coordinates (the well-known grid for each city).
+They check its shape, its coverage, and a spread of well-known places. The expected grids
+were verified independently, from each city's published coordinates.
 """
 
 from __future__ import annotations
 
+import gzip
 import json
+import re
 from importlib import resources
 
 import pytest
 
-from hamcall_db.geocode import LookupGeocoder, latlon_to_grid
+from hamcall_db.geocode import SOURCE_POSTAL_COUNTRY, LookupGeocoder, norm_place
 from hamcall_db.models import Record
 
-
-def _load(name: str) -> list[dict]:
-    return json.loads(resources.files("hamcall_db.data").joinpath(name).read_text())
-
-
-# --- schema / integrity --------------------------------------------------------
-
-
-def test_postal_table_matches_loader_schema() -> None:
-    rows = _load("postal_centroids.json")
-    assert len(rows) >= 50
-    for r in rows:
-        assert isinstance(r["country"], str) and r["country"]
-        assert isinstance(r["postal_code"], str) and r["postal_code"]
-        assert isinstance(float(r["lat"]), float)
-        assert isinstance(float(r["lon"]), float)
-        assert -90.0 <= r["lat"] <= 90.0
-        assert -180.0 <= r["lon"] <= 180.0
+US_STATES = set(
+    "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ "
+    "NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC PR GU VI AS MP".split()
+)
+CANADIAN_PROVINCES = set("ON QC BC AB MB SK NS NB NL PE NT YT NU".split())
+AUSTRALIAN_STATES = set("NSW VIC QLD WA SA TAS ACT NT".split())
+BRAZILIAN_STATES = set(
+    "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split()
+)
 
 
-def test_city_table_matches_loader_schema() -> None:
-    rows = _load("city_centroids.json")
-    assert len(rows) >= 100
-    for r in rows:
-        assert isinstance(r["country"], str) and r["country"]
-        assert isinstance(r["city"], str) and r["city"]
-        assert "state" in r  # may be "" for province-less countries
-        assert -90.0 <= r["lat"] <= 90.0
-        assert -180.0 <= r["lon"] <= 180.0
+@pytest.fixture(scope="module")
+def table() -> dict:
+    data = resources.files("hamcall_db.data").joinpath("grids.json.gz").read_bytes()
+    return json.loads(gzip.decompress(data))
 
 
-def test_no_duplicate_postal_keys() -> None:
-    rows = _load("postal_centroids.json")
-    keys = [(r["country"].upper(), r["postal_code"].upper()) for r in rows]
-    assert len(keys) == len(set(keys))
+def test_every_source_country_has_a_table(table: dict) -> None:
+    countries = {country.upper() for country in SOURCE_POSTAL_COUNTRY.values()}
+    assert set(table["postal"]) == set(table["town"]) == countries
 
 
-def test_no_duplicate_city_keys() -> None:
-    rows = _load("city_centroids.json")
-    keys = [(r["country"].upper(), r.get("state", "").upper(), r["city"].upper()) for r in rows]
-    assert len(keys) == len(set(keys))
+def test_every_grid_is_four_characters(table: dict) -> None:
+    grids = {g for codes in table["postal"].values() for g in codes.values()}
+    grids |= {g for s in table["town"].values() for towns in s.values() for g in towns.values()}
+    assert all(re.fullmatch(r"[A-R]{2}[0-9]{2}", g) for g in grids)
 
 
-def test_countries_cover_fcc_ised_acma_sources() -> None:
-    cities = _load("city_centroids.json")
-    countries = {r["country"] for r in cities}
-    assert {"United States", "Canada", "Australia"} <= countries
+def test_town_keys_are_normalized(table: dict) -> None:
+    for states in table["town"].values():
+        for state, towns in states.items():
+            assert norm_place(state) == state
+            assert all(name and norm_place(name) == name for name in towns)
 
 
-def test_us_state_coverage_is_broad() -> None:
-    # Every US state capital region should be reachable: expect a wide state spread.
-    cities = _load("city_centroids.json")
-    us_states = {r["state"] for r in cities if r["country"] == "United States"}
-    assert len(us_states) >= 50  # 50 states + DC/PR
+def test_postal_coverage(table: dict) -> None:
+    sizes = {country: len(codes) for country, codes in table["postal"].items()}
+    assert sizes["UNITED STATES"] > 41_000
+    assert sizes["CANADA"] > 1_600
+    assert sizes["AUSTRALIA"] > 3_000
+    assert sizes["GERMANY"] > 10_000
+    assert sizes["NORWAY"] > 5_000
 
 
-def test_all_canadian_provinces_and_territories_present() -> None:
-    cities = _load("city_centroids.json")
-    ca_states = {r["state"] for r in cities if r["country"] == "Canada"}
-    expected = {
-        "ON",
-        "QC",
-        "BC",
-        "AB",
-        "MB",
-        "SK",
-        "NS",
-        "NB",
-        "NL",
-        "PE",
-        "NT",
-        "YT",
-        "NU",
-    }
-    assert expected <= ca_states
+def test_every_state_has_towns(table: dict) -> None:
+    from hamcall_db.sources.enacom import PROVINCES
+
+    town = table["town"]
+    assert set(town["UNITED STATES"]) >= US_STATES
+    assert set(town["CANADA"]) == CANADIAN_PROVINCES | {""}
+    assert set(town["AUSTRALIA"]) == AUSTRALIAN_STATES | {""}
+    assert set(town["BRAZIL"]) == BRAZILIAN_STATES | {""}
+    assert set(town["ARGENTINA"]) == {norm_place(p) for p in PROVINCES.values()} | {""}
 
 
-def test_all_australian_states_present() -> None:
-    cities = _load("city_centroids.json")
-    au_states = {r["state"] for r in cities if r["country"] == "Australia"}
-    assert {"NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"} <= au_states
-
-
-# --- end-to-end grid resolution for new entries --------------------------------
+# --- end-to-end grid resolution ------------------------------------------------
 
 # (country, postal_code, expected 4-char grid). Grids independently verified.
 _POSTAL_CASES = [
-    ("United States", "90001", "DM04"),  # Los Angeles, CA
+    ("United States", "90001", "DM03"),  # Los Angeles, CA (33.97 N)
     ("United States", "60601", "EN61"),  # Chicago, IL
     ("United States", "33101", "EL95"),  # Miami, FL
     ("United States", "98101", "CN87"),  # Seattle, WA
     ("Canada", "M5H", "FN03"),  # Toronto, ON
-    ("Canada", "T2P", "DO21"),  # Calgary, AB
+    ("Canada", "T2R", "DO21"),  # Calgary, AB
     ("Australia", "3000", "QF22"),  # Melbourne, VIC
     ("Australia", "6000", "OF78"),  # Perth, WA
 ]
@@ -142,11 +113,3 @@ def test_city_entries_resolve_to_expected_grid(
     geo = LookupGeocoder()
     rec = Record(callsign="TEST", city=city, state=state, country=country)
     assert geo(rec) == expected
-
-
-def test_every_centroid_yields_a_four_char_grid() -> None:
-    for name in ("postal_centroids.json", "city_centroids.json"):
-        for r in _load(name):
-            grid = latlon_to_grid(r["lat"], r["lon"])
-            assert len(grid) == 4, (name, r)
-            assert grid[:2].isalpha() and grid[2:].isdigit()
