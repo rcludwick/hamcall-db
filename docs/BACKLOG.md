@@ -7,12 +7,12 @@ Session work goes in the **Claude Code task tracker** (`TaskCreate` / `TaskUpdat
 `completed` when it's done. Anything that outlives the session belongs in this file.
 
 Migrated off the **au** (`au`) tracker on 2026-07-29 — do NOT invoke `au`.
-The 16 open items below each carry their full description and design text
+The 21 open items below each carry their full description and design text
 inline. All 39 issues (35 of them closed) were exported to
 `docs/issues-archive.jsonl`, which is gitignored and local-only; a committed copy of the
 tracker's final state survives in git history at the migration commit.
 
-## Open items (16)
+## Open items (21)
 
 ### hdb-crawl — Private crawler for per-callsign sources, and the Australian name join
 *HIGH · feature · cx:3*
@@ -297,15 +297,75 @@ night. Estimated growth is about 250 MB a year, in a repository of about 15 MB.
 **Spec:** options are to leave it, or refresh it weekly (elements are good for about a
 week), which would cut the growth to about a seventh. Owner's call.
 
+### hdb-skipped-history — A skipped source closes all its history rows
+*HIGH · bug · cx:2*
+
+**Why:** `diff_history` (`hamcall_db/history.py:155`) closes every open row that is absent
+from the current set. It can't tell a skipped source from cancelled licences, although
+`build.py` already knows the skipped tags. Brazil's source failed from 2026-12-10, so its
+46,660 open rows were closed with `valid_to` 2026-12-10.
+
+**Spec:** pass the skipped tags to `diff_history` and carry those sources' open rows forward
+unchanged. The Brazil gap can be repaired from the 2026-12-09 dated release.
+
+### hdb-build-memory — The release build may not fit a public GitHub runner
+*MEDIUM · task · cx:2*
+
+**Why:** a simulated full run peaked at about 14 GB on macOS (13.8 GB without the EchoLink,
+grids and satellites work). Public GitHub runners are believed to have 16 GB.
+
+**Spec:** measure the peak on Linux and lower it.
+
+### hdb-release-retention — Decide and implement a retention policy for nightly dated releases
+*LOW · task · cx:1*
+
+**Spec:** The callsign Release workflow (`.github/workflows/release.yml`) moved from
+weekly to nightly (2026-09-06/07). Each nightly run publishes a new dated
+`hamcall-db-YYYY-MM-DD` release (and `hamcall-db-osm-YYYY-MM-DD` when OSM grids are
+produced) at roughly 460 MB per CC BY-NC release; the `latest` / `latest-osm` aliases
+are cleared and re-uploaded each run so they stay single-build, but the dated releases
+themselves are never deleted. At nightly cadence that is ~460 MB/night with no cap —
+365+ dated releases and ~168 GB/year if nothing is ever pruned.
+
+Decide a retention policy — for example: keep every dated release for 30 days, then
+thin to one per week, then one per month past some age — and implement it as a
+workflow step (or a separate scheduled workflow) that deletes both the GitHub Release
+and its underlying tag for anything outside the retained set. Consumers pin to dated
+releases for reproducibility, so pruning needs to be predictable and documented (README
+should say what is guaranteed to still exist and for how long).
+
+Until this ships, nothing is deleted — dated releases accrue indefinitely.
+
+### hdb-tg-shrink — Refuse a network talkgroup list that shrinks sharply
+*LOW · hardening · cx:1*
+
+**Why:** the network talkgroup refresh (`_refresh_network_talkgroups` in
+`build_reflectors.py`) only refuses a page below an absolute `min_rows` (300 for ADN
+and FreeDMR). A truncated page with 301 rows would quietly drop about 500 talkgroups
+from ADN's 11 files for a night. DVRef's lists behave the same (only an empty answer
+is refused). Found in the 2026-12-18 final review.
+
+**Spec:** refuse a fetch whose row count falls below half the network's rows already
+published; log it as a failed source and keep last night's rows.
+
+### hdb-tg-more-networks — Talkgroup lists for nc4es, uruguaynet and red-argentina
+*LOW · data · cx:2*
+
+**Why:** the 2026-12-18 network-list work filled 21 DMR networks from their own lists
+but left these three out (no list found that could be parsed and credited). Recheck
+for a public list with a stated or absent licence, add a parser under
+`hamcall_db/sources/`, register it, and credit it in NOTICE.
+
 ## Shipped
 
 ### au-4248 — Full per-country postal/city grid tables from GeoNames (2026-12-22)
 
 GeoNames postcode files and `cities500` are compacted into `hamcall_db/data/grids.json.gz`
 by `hamcall_db/build_grid_table.py`, run by hand about once a year (NOTICE 28). Coverage
-measured on 2026-12-22: US 99.98%, Norway 95.42%, Argentina 89.18%, Germany 85.88%, Poland
-77.66%, Canada 77.63%, Australia 50.75%. Brazil was not measured (no rows in that
-release). **What remains:** Uruguay has no grid (its list has no town or postcode), and
+measured on 2026-12-22: US 99.98%, Norway 95.42%, Argentina 89.26% (14,946 of 16,744),
+Germany 85.88%, Poland 77.66%, Canada 77.63%, Australia 50.75%. Brazil: 67.2% (31,354 of
+46,660), measured on the rows from the 2026-12-09 release; 14,941 rows have no town, and of
+the 31,719 that have one, 98.8% get a grid. **What remains:** Uruguay has no grid (its list has no town or postcode), and
 Polish and Argentine town names could be matched better.
 
 ### hdb-licence-review — Licence review of every source, and the follow-up sweep (2026-11-02)
@@ -397,43 +457,3 @@ Descriptions are published as upstream HTML, exactly as they are for the other f
 DVRef networks; stripping tags would be a separate change across all six.
 
 Talkgroups were linked and not mirrored here; hdb-refl-dmrtg mirrored them.
-
-### hdb-release-retention — Decide and implement a retention policy for nightly dated releases
-*LOW · task · cx:1*
-
-**Spec:** The callsign Release workflow (`.github/workflows/release.yml`) moved from
-weekly to nightly (2026-09-06/07). Each nightly run publishes a new dated
-`hamcall-db-YYYY-MM-DD` release (and `hamcall-db-osm-YYYY-MM-DD` when OSM grids are
-produced) at roughly 460 MB per CC BY-NC release; the `latest` / `latest-osm` aliases
-are cleared and re-uploaded each run so they stay single-build, but the dated releases
-themselves are never deleted. At nightly cadence that is ~460 MB/night with no cap —
-365+ dated releases and ~168 GB/year if nothing is ever pruned.
-
-Decide a retention policy — for example: keep every dated release for 30 days, then
-thin to one per week, then one per month past some age — and implement it as a
-workflow step (or a separate scheduled workflow) that deletes both the GitHub Release
-and its underlying tag for anything outside the retained set. Consumers pin to dated
-releases for reproducibility, so pruning needs to be predictable and documented (README
-should say what is guaranteed to still exist and for how long).
-
-Until this ships, nothing is deleted — dated releases accrue indefinitely.
-
-### hdb-tg-shrink — Refuse a network talkgroup list that shrinks sharply
-*LOW · hardening · cx:1*
-
-**Why:** the network talkgroup refresh (`_refresh_network_talkgroups` in
-`build_reflectors.py`) only refuses a page below an absolute `min_rows` (300 for ADN
-and FreeDMR). A truncated page with 301 rows would quietly drop about 500 talkgroups
-from ADN's 11 files for a night. DVRef's lists behave the same (only an empty answer
-is refused). Found in the 2026-12-18 final review.
-
-**Spec:** refuse a fetch whose row count falls below half the network's rows already
-published; log it as a failed source and keep last night's rows.
-
-### hdb-tg-more-networks — Talkgroup lists for nc4es, uruguaynet and red-argentina
-*LOW · data · cx:2*
-
-**Why:** the 2026-12-18 network-list work filled 21 DMR networks from their own lists
-but left these three out (no list found that could be parsed and credited). Recheck
-for a public list with a stated or absent licence, add a parser under
-`hamcall_db/sources/`, register it, and credit it in NOTICE.

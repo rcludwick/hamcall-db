@@ -17,9 +17,9 @@ Output schema: callsign PK, first_name, last_name, city, county, state, postal_c
 
 ### mem-e3fd
 
-Grid policy: published value is 4-char Maidenhead ONLY (e.g. DN13), never 6-char subsquare. Build pipeline MAY consume street address from upstream (FCC ULS) to geocode precisely, then TRUNCATES to 4 chars before publication. Derivation priority: street geocode > postal_code centroid > city centroid > NULL. ~140km x 70km cell is intentionally coarse for privacy.
+Grid policy: published value is 4-char Maidenhead ONLY (e.g. DN13), never 6-char subsquare. Street addresses are not used for geocoding. Derivation priority: postal code > town > NULL, then TRUNCATE to 4 chars before publication. ~140km x 70km cell is intentionally coarse for privacy.
 
-Current implementation (2026-12-22): no street address is used for geocoding. The postcode, then the town, is looked up in `hamcall_db/data/grids.json.gz`, built from GeoNames (CC BY 4.0, NOTICE 28). A grid-only change updates the open history row in place.
+Current implementation (2026-12-22): the postcode, then the town, is looked up in `hamcall_db/data/grids.json.gz`, built from GeoNames (CC BY 4.0, NOTICE 28). A grid-only change updates the open history row in place.
 
 Separate published files (2026-12-22): `echolink.json` (no stated licence, users never published), `satellites/` SatNOGS files (CC BY-SA 4.0) and Starlink files from CelesTrak (no stated licence; one query per two hours, never retried). None of them is ever merged into the CC BY-NC dataset.
 

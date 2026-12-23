@@ -98,7 +98,9 @@ without a breaking-change notice (`hamcall_db/models.py`).
 
 All dates are ISO strings, `YYYY-MM-DD`. A value the source does not publish
 is null. The "Filled by" column reflects `hamcall-db-2026-11-13.parquet`,
-except `grid`, which was measured on 2026-12-22.
+except `grid`, which was measured on 2026-12-22. Brazil's grid coverage was
+measured on its rows from the 2026-12-09 release
+([callsign dataset page](../callsigns.md#grid-squares)).
 
 A few columns need more than a line:
 
@@ -157,6 +159,16 @@ meanings as above.
   them, so history starts from the first build and grows one night at a time.
   `valid_from` is when a change reached this dataset, not when it happened in
   the real world.
+- A source that fails to download is left out of that build, and history then
+  closes its open rows (`hamcall_db/build.py`, `hamcall_db/history.py`).
+  Brazil's source failed from 2026-12-10, so its 46,660 open rows were closed
+  with `valid_to` 2026-12-10 (the rows of the
+  [2026-12-09 release](https://github.com/rcludwick/hamcall-db/releases/tag/hamcall-db-2026-12-09)).
+  The first release built with the fix opens them again, with new `valid_from`
+  dates.
+  In the SQLite database they also get new `id`s. The gap means the source was
+  missing, not that the licences were cancelled. Any source outage leaves the
+  same kind of gap.
 
 ### SQLite: `hamcall-db-YYYY-MM-DD.db`
 

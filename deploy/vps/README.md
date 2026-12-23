@@ -66,6 +66,6 @@ the repo because it runs `git reset --hard` on that repo, which would rewrite it
 while it runs. The Python checks (`verify.py`, `verify_allstar.py`,
 `verify_echolink.py` and `verify_satellites.py`) run
 straight from the repo after the reset (`uv run python deploy/vps/verify.py`), so
-a change to either takes effect on the next run without reinstalling. The old box
+a change to any of them takes effect on the next run without reinstalling. The old box
 copy `/opt/hamcall-db/verify.py` is no longer used and can be deleted once the new
 job has run once.

@@ -218,22 +218,26 @@ postcode, not from where the station is.
 
 Share of each register's rows that get a grid, measured on 2026-12-22 by
 running the geocoder (`hamcall_db/geocode.py`) over
-`hamcall-db-2026-12-22.parquet`:
+`hamcall-db-2026-12-22.parquet`. That file has no Brazilian rows, so the
+`anatel` line was measured on the rows from the
+[2026-12-09 release](https://github.com/rcludwick/hamcall-db/releases/tag/hamcall-db-2026-12-09):
 
 | `source` | Country | Rows | With a grid |
 |---|---|--:|--:|
 | `fcc` | United States | 822,207 | 99.98% |
 | `nkom` | Norway | 7,334 | 95.42% |
-| `enacom` | Argentina | 16,744 | 89.18% |
+| `enacom` | Argentina | 16,744 | 89.26% |
 | `bnetza` | Germany | 70,002 | 85.88% |
 | `uke` | Poland | 19,267 | 77.66% |
 | `ised` | Canada | 92,426 | 77.63% |
+| `anatel` | Brazil | 46,660 | 67.20% |
 | `acma` | Australia | 733 | 50.75% |
 
-`ursec` rows have no grid, because Uruguay's list gives no town. Coverage for
-`anatel` (Brazil) has not been measured. A row has no grid when the register
-gives no town or postcode, or when the town name could mean places in
-different squares.
+`ursec` rows have no grid, because Uruguay's list gives no town. In the
+Brazilian rows, 14,941 have no town, and of the 31,719 that have one, 98.8% get
+a grid. A row has no grid when the register gives no town or postcode, when
+neither the town nor the postcode is in the table, or when the town name could
+mean places in different squares.
 
 ## Park files
 

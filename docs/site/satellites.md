@@ -59,8 +59,16 @@ There is no API key and no query.
 | `starlink.txt` | Elements of 11,137 Starlink satellites | 1,727,009 bytes | CelesTrak |
 | `starlink.json` | Date, count and terms for `starlink.txt` | under 1 KB | CelesTrak |
 
-**For the ISS, load `amateur.txt`.** It is in `all.txt` too. A tracking program
-such as Gpredict can load any of the `.txt` files from its web address.
+**For the ISS, load `amateur.txt`.** It is in `all.txt` too.
+
+Users of [Gpredict](https://github.com/csete/gpredict), a tracking program,
+describe these steps for adding a file. Open Edit, Preferences, General, TLE
+Update. Add the file's web address as a TLE source, such as
+`https://rcludwick.github.io/hamcall-db/api/v1/satellites/amateur.txt`. Tick
+"add new satellites to local database", or satellites that Gpredict does not
+already know will not appear. The author has not tested these files in
+Gpredict. [Catalogue numbers](#catalogue-numbers) above 99999, written in
+Alpha-5, may not work there.
 
 [SatNOGS](https://db.satnogs.org/) is a satellite database and ground station
 network run under the Libre Space Foundation.
