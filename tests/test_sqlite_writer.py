@@ -181,6 +181,13 @@ def test_unchanged_holder_keeps_id_across_two_builds(tmp_path) -> None:
     assert second_id == first_id
 
 
+def test_grid_refinement_keeps_the_holder_id() -> None:
+    # Filling in or correcting a derived grid is the same holder, so the same id.
+    prior = {"W1AW": (7, Record(callsign="W1AW", last_name="Maxim", grid=None))}
+    refined = Record(callsign="W1AW", last_name="Maxim", grid="FN31")
+    assert assign_ids([refined], prior_current=prior, prior_history=[]) == [(7, refined)]
+
+
 def test_reassigned_callsign_gets_new_id_and_old_id_retired(tmp_path) -> None:
     # Build 1: W1AW held by Maxim.
     db = tmp_path / "b1.db"

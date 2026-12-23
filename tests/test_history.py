@@ -8,6 +8,7 @@ importer, no network. The current-state contract (Record / write_parquet) is una
 from __future__ import annotations
 
 import polars as pl
+import pytest
 
 from hamcall_db.history import (
     HISTORY_SCHEMA_COLUMNS,
@@ -91,6 +92,41 @@ def test_address_only_move_opens_new_interval() -> None:
     opened = next(r for r in out if r.valid_to is None)
     assert closed.city == "Hartford" and closed.valid_to == DAY2
     assert opened.city == "Seattle" and opened.valid_from == DAY2
+
+
+# --- grid refinement is not a move ---------------------------------------------
+#
+# Grids are derived from the address by this project. When the lookup tables improve,
+# a grid appears or changes while the licensee has not moved.
+
+_HOME = {"last_name": "Smith", "city": "Boise", "state": "ID", "postal_code": "83702"}
+
+
+@pytest.mark.parametrize(
+    ("old_grid", "new_grid", "expected"),
+    [
+        (None, "DN13", "DN13"),  # grid filled in
+        ("DN13", "DN14", "DN14"),  # grid corrected
+        ("DN13", None, "DN13"),  # grid lookup failed: keep what we had
+    ],
+)
+def test_grid_only_difference_updates_open_interval_in_place(
+    old_grid: str | None, new_grid: str | None, expected: str
+) -> None:
+    prior = [_open("W1AW", DAY1, grid=old_grid, source="fcc", **_HOME)]
+    current = [Record(callsign="W1AW", grid=new_grid, source="fcc", **_HOME)]
+    out = diff_history(prior, current, as_of=DAY2)
+    assert out == [_open("W1AW", DAY1, grid=expected, source="fcc", **_HOME)]
+
+
+def test_grid_refinement_leaves_closed_intervals_untouched() -> None:
+    closed = HistoryRow(
+        callsign="W1AW", valid_from=DAY1, valid_to=DAY2, grid="FN31", city="Hartford"
+    )
+    prior = [closed, _open("W1AW", DAY2, grid="DN13", **_HOME)]
+    current = [Record(callsign="W1AW", grid="DN14", **_HOME)]
+    out = diff_history(prior, current, as_of=DAY3)
+    assert out == [closed, _open("W1AW", DAY2, grid="DN14", **_HOME)]
 
 
 # --- new / disappeared ----------------------------------------------------------

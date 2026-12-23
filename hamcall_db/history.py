@@ -10,11 +10,16 @@ set against the prior build's history. ``diff_history`` is a pure function over 
 (no I/O); the writer materializes the frame at the boundary.
 
 WHAT COUNTS AS A CHANGE: any delta in the tracked identity tuple (``_TRACKED_FIELDS`` —
-holder name + location + class). An address/grid-only move by the same person therefore
-opens a NEW interval, because QSO-time attribution cares about where AND who a station was
-at a given time. ``source`` / ``synced_at`` are provenance, not identity, so they alone do
-not trigger a new interval. Same no-street-address / 4-char-grid rules as the main
-artifact (inherited from `Record`).
+holder name + location + class). An address-only move by the same person therefore opens
+a NEW interval, because QSO-time attribution cares about where AND who a station was at a
+given time. ``source`` / ``synced_at`` are provenance, not identity, so they alone do not
+trigger a new interval. Same no-street-address / 4-char-grid rules as the main artifact
+(inherited from `Record`).
+
+REFINING A GRID IS NOT A MOVE: ``grid`` is derived by this project from the address, so
+it can appear or change (better lookup tables) while the licensee stays put. When only
+the grid differs, the open interval is updated in place and keeps its ``valid_from``; a
+grid that goes missing leaves the old one there. Closed intervals are never rewritten.
 """
 
 from __future__ import annotations
@@ -26,7 +31,7 @@ from hamcall_db.models import Record
 
 # Holder/location identity fields. A delta in ANY of these is a "change" that closes the
 # open interval and opens a new one. Deliberately excludes callsign (the key), source and
-# synced_at (provenance), and the interval bounds.
+# synced_at (provenance), grid (derived from the address), and the interval bounds.
 _TRACKED_FIELDS: tuple[str, ...] = (
     "first_name",
     "last_name",
@@ -36,7 +41,6 @@ _TRACKED_FIELDS: tuple[str, ...] = (
     "postal_code",
     "country",
     "dxcc",
-    "grid",
     "license_class",
 )
 
@@ -139,8 +143,9 @@ def diff_history(
             # Brand-new callsign -> open a fresh interval.
             result.append(_row_from_record(record, valid_from=as_of))
         elif _identity(open_iv) == _identity(record):
-            # Unchanged holder/location -> carry the open interval forward as-is.
-            result.append(open_iv)
+            # Unchanged holder/location -> carry the open interval forward, taking a
+            # new grid if there is one (a refinement, not a move).
+            result.append(replace(open_iv, grid=record.grid or open_iv.grid))
         else:
             # Changed -> close the old interval and open a new one.
             result.append(replace(open_iv, valid_to=as_of))

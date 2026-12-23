@@ -16,7 +16,8 @@ weekly rebuilds. Consumers may persist this id as a stable "original id" / forei
 
 "Same holder vs reassigned" reuses the history module's identity rule verbatim
 (``hamcall_db.history._identity`` over ``_TRACKED_FIELDS``): a delta in the tracked
-identity tuple = a new holding instance = a new id.
+identity tuple = a new holding instance = a new id. ``grid`` is not in that tuple, so
+refining a derived grid keeps the id.
 
 NEVER-REUSE MECHANISM: each build carries an id ledger forward. The high-water mark is the
 max id ever seen across the prior ``current`` AND prior ``history`` tables. Drawing new ids

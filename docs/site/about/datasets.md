@@ -135,8 +135,13 @@ meanings as above.
   `valid_to` is null while the state is current. On 2026-11-13 the file held
   1,078,065 rows, of which 1,075,947 were current.
 - A new row opens when any of `first_name`, `last_name`, `city`, `county`,
-  `state`, `postal_code`, `country`, `dxcc`, `grid` or `license_class` changes.
+  `state`, `postal_code`, `country`, `dxcc` or `license_class` changes.
   A new `synced_at` alone does not open one.
+- A new `grid` alone does not open one either. This project works the grid out
+  from the address, so a better lookup table can fill one in or correct it
+  while the licensee has not moved. The current row is updated where it is and
+  keeps its `valid_from`. If a build finds no grid, the row keeps the one it
+  had. Rows that are already closed are never changed.
 - History runs forward only. The upstream files are snapshots with no past in
   them, so history starts from the first build and grows one night at a time.
   `valid_from` is when a change reached this dataset, not when it happened in
