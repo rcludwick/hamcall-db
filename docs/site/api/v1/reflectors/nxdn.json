@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 493,
-  "generated": "2026-12-23",
+  "count": 494,
+  "generated": "2026-12-24",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -5278,7 +5278,7 @@
     {
       "country": "US",
       "dashboard": "HTTP://XLX418.KN6RBP.COM",
-      "description": "<p>P25 and M17 Experimental Bridge, Hemet</p>",
+      "description": "<p>KN6RBP Experimental Bridge</p>",
       "dial": {
         "host": "XLX418.KN6RBP.COM",
         "kind": "nxdn",
@@ -5469,6 +5469,22 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "JF2ANH"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://192.129.133.84/",
+      "description": "<p>Multi-mode transcoded reflector - D-STAR, DMR, YSF, P25, NXDN and M17 all meet on module A.</p>",
+      "dial": {
+        "host": "192.129.133.84",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "450",
+      "license": "CC-BY-4.0",
+      "name": "URF666",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "KW6USA"
     },
     {
       "country": "KR",

@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1784,
-  "generated": "2026-12-23",
+  "count": 1788,
+  "generated": "2026-12-24",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2170,6 +2170,22 @@
     },
     {
       "country": "GB",
+      "dashboard": "https://xlx.oz-dmr.network/",
+      "description": "XLX247",
+      "dial": {
+        "host": "xlx.oz-dmr.network",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "00247",
+      "license": "CC-BY-4.0",
+      "name": "XLX247",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "OZ-DMR Network"
+    },
+    {
+      "country": "GB",
       "dashboard": "http://de9956.ddns.net:81",
       "description": "WDRG",
       "dial": {
@@ -2848,6 +2864,22 @@
       "sponsor": "PD2VDY"
     },
     {
+      "country": "US",
+      "dashboard": "http://192.129.133.84/",
+      "description": "URF666",
+      "dial": {
+        "host": "192.129.133.84",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "00450",
+      "license": "CC-BY-4.0",
+      "name": "URF666",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "KW6USA"
+    },
+    {
       "country": "DE",
       "dashboard": "https://xlx.dl3mc.de/",
       "description": "YSF Room Olfen",
@@ -3321,6 +3353,21 @@
     },
     {
       "country": "GB",
+      "description": "YSF SX Chat",
+      "dial": {
+        "host": "roomtest.ddns.net",
+        "kind": "ysf",
+        "port": 42002
+      },
+      "id": "00555",
+      "license": "CC-BY-4.0",
+      "name": "Sussex Chat",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "G0SIF"
+    },
+    {
+      "country": "GB",
       "dashboard": "https://wf-link.ddns.net",
       "description": "URF429",
       "dial": {
@@ -3350,6 +3397,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "PY2KO"
+    },
+    {
+      "country": "GR",
+      "dashboard": "https://xlx.freedmr.gr/",
+      "description": "XLX600",
+      "dial": {
+        "host": "xlx.freedmr.gr",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "00600",
+      "license": "CC-BY-4.0",
+      "name": "XLX600",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "FreeDMR Greece"
     },
     {
       "country": "US",
@@ -7407,6 +7470,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "K2HZE"
+    },
+    {
+      "country": "PL",
+      "description": "CHOTYLOW - YSF",
+      "dial": {
+        "host": "185.237.161.170",
+        "kind": "ysf",
+        "port": 42012
+      },
+      "id": "11110",
+      "license": "CC-BY-4.0",
+      "name": "SR8UVC",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "SP8QEO"
     },
     {
       "country": "PL",
@@ -13750,22 +13828,6 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "DMR T\u00dcRK\u0130YE"
-    },
-    {
-      "country": "TR",
-      "dashboard": "http://digital.pistar.com.tr:28401/",
-      "description": "YSF Adana",
-      "dial": {
-        "host": "digital.pistar.com.tr",
-        "kind": "ysf",
-        "port": 42001
-      },
-      "id": "28601",
-      "license": "CC-BY-4.0",
-      "name": "YSF Adana",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
     },
     {
       "country": "TR",
@@ -21760,6 +21822,21 @@
       "source": "dvref"
     },
     {
+      "country": "CA",
+      "description": "5 MM Network",
+      "dial": {
+        "host": "216.128.178.234",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "59087",
+      "license": "CC-BY-4.0",
+      "name": "5 MultiMode",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "va3nfr"
+    },
+    {
       "country": "NZ",
       "dashboard": "http://zldigitalreflectors.hopto.org:85/",
       "description": "Mount Grey CHC",
@@ -26213,21 +26290,6 @@
       "name": "N9VJYsnode",
       "network": "ysf",
       "source": "dvref"
-    },
-    {
-      "country": "PL",
-      "description": "YSF CHOTYLOW",
-      "dial": {
-        "host": "185.237.161.170",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "87318",
-      "license": "CC-BY-4.0",
-      "name": "SR8UVC",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "SP8QEO"
     },
     {
       "country": "CN",

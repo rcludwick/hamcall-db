@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 186,
-  "generated": "2026-12-23",
+  "count": 187,
+  "generated": "2026-12-24",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -3933,6 +3933,26 @@
     },
     {
       "country": "US",
+      "dashboard": "https://m17dash.k0eg.radio",
+      "description": "<p>Connecting M17 to AllStar, EchoLink and the local 444.100 repeater</p>",
+      "dial": {
+        "callsign": "M17-KSJ",
+        "host": "m17.k0eg.radio",
+        "kind": "m17",
+        "modules": [
+          "B"
+        ],
+        "port": 17000
+      },
+      "id": "M17-KSJ",
+      "license": "CC-BY-4.0",
+      "name": "K0EG DV Nexus",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "K0EG Digital Voice Neus"
+    },
+    {
+      "country": "US",
       "dashboard": "http://reflectors.k0xm.net",
       "dial": {
         "callsign": "M17-KXM",
@@ -4632,7 +4652,7 @@
     },
     {
       "country": "PT",
-      "dashboard": "http://m17-rlx.ddnsfree.com/#/",
+      "dashboard": "https://m17-rlx.ddnsfree.com/#/",
       "description": "<p>M17 reflector managed by CT7AYD</p>",
       "dial": {
         "callsign": "M17-RLX",

@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 541,
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2529,22 +2529,6 @@
       "id": "28600",
       "license": "CC-BY-4.0",
       "name": "P25 Turkiye",
-      "network": "p25",
-      "source": "dvref",
-      "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
-    },
-    {
-      "country": "TR",
-      "dashboard": "http://dmr.pistar.com.tr:28201/",
-      "description": "<p>P25 Adana Reflector - YM2KT</p>",
-      "dial": {
-        "host": "digital.pistar.com.tr",
-        "kind": "p25",
-        "port": 41001
-      },
-      "id": "28601",
-      "license": "CC-BY-4.0",
-      "name": "P25 Adana",
       "network": "p25",
       "source": "dvref",
       "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
@@ -5417,16 +5401,16 @@
     },
     {
       "country": "US",
-      "dashboard": "http://xlx.ctridash.info:8081",
-      "description": "<p>US-Rhode Island URF</p>",
+      "dashboard": "http://401.ctridash.info:8088",
+      "description": "<p>LINKED TO YSF99797, TGIF99797, NXDN401, XLX987</p>",
       "dial": {
-        "host": "xlx.ctridash.info",
+        "host": "401.ctridash.info",
         "kind": "p25",
         "port": 41000
       },
       "id": "400",
       "license": "CC-BY-4.0",
-      "name": "URF401",
+      "name": "CTRI P25",
       "network": "p25",
       "source": "dvref",
       "sponsor": "N1LMA"
@@ -5526,7 +5510,7 @@
     {
       "country": "US",
       "dashboard": "HTTP://XLX418.KN6RBP.COM",
-      "description": "<p>P25 and M17 Experimental Bridge, Hemet</p>",
+      "description": "<p>KN6RBP Experimental Bridge</p>",
       "dial": {
         "host": "XLX418.KN6RBP.COM",
         "kind": "p25",
@@ -5789,6 +5773,22 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "N0OBA"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://192.129.133.84/",
+      "description": "<p>Multi-mode transcoded reflector - D-STAR, DMR, YSF, P25, NXDN and M17 all meet on module A.</p>",
+      "dial": {
+        "host": "192.129.133.84",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "450",
+      "license": "CC-BY-4.0",
+      "name": "URF666",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "KW6USA"
     },
     {
       "country": "KR",
