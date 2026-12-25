@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 187,
-  "generated": "2026-12-24",
+  "count": 189,
+  "generated": "2026-12-25",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -344,6 +344,50 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "MID SOUTH MULTIMODE"
+    },
+    {
+      "country": "IT",
+      "dashboard": "http://xlx.iz3mez.it",
+      "description": "<p>All modules are active with dedicated AMBE transcoding for multiprotocol operation. Use and linking are free and open to all.</p>",
+      "dial": {
+        "callsign": "M17-077",
+        "host": "85.215.153.178",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "port": 17000
+      },
+      "id": "M17-077",
+      "license": "CC-BY-4.0",
+      "name": "IT-HAM",
+      "network": "m17",
+      "source": "dvref"
     },
     {
       "country": "US",
@@ -4401,7 +4445,7 @@
     {
       "country": "US",
       "dashboard": "http://M17obx.duckdns.org",
-      "description": "<p>Looking to expand usage of M17 on the Outer Banks of North Carolina. Currently testing on a temporary server prior to moving to the cloud.&nbsp;</p>",
+      "description": "<p>Looking to expand usage of M17 on the Outer Banks of North Carolina.&nbsp;</p>",
       "dial": {
         "callsign": "M17-OBX",
         "host": "M17obx.duckdns.org",
@@ -4760,6 +4804,27 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "SCARS - South Coast Amateur Radio Service"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://m17.nz0p.com",
+      "dial": {
+        "callsign": "M17-SEC",
+        "host": "44.6.128.98",
+        "kind": "m17",
+        "modules": [
+          "C",
+          "K",
+          "Z"
+        ],
+        "port": 17000
+      },
+      "id": "M17-SEC",
+      "license": "CC-BY-4.0",
+      "name": "KS3CKC M17 Reflector",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "KS3CKC SecKC Radio Club & NZ0P"
     },
     {
       "country": "US",

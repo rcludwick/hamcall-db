@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 165,
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -493,15 +493,45 @@
     {
       "country": "IT",
       "dashboard": "http://xlx.iz3mez.it",
+      "description": "<p>All modules are active, with dedicated AMBE transcoding for multiprotocol operation. Use and linking are free and open to all.</p>",
       "dial": {
         "host": "xlx.iz3mez.it",
-        "kind": "urf"
+        "kind": "urf",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ]
       },
       "id": "177",
       "license": "CC-BY-4.0",
       "name": "URF177",
       "network": "urf",
-      "source": "dvref"
+      "source": "dvref",
+      "sponsor": "IZ3MEZ"
     },
     {
       "country": "GB",
@@ -604,28 +634,6 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "N3BBF"
-    },
-    {
-      "country": "US",
-      "dashboard": "https://xlx218.chaverimradio.com",
-      "description": "<p>Multiprotocol reflector sponsored by the Chaverim Radio Club. Currently supported modes are:</p>\r\n<p>&nbsp;</p>\r\n<p>- Module A: D-STAR, DMR, M17, and YSF<br>- Module B: D-STAR<br>- Module C: DMR and YSF<br>- Module D: M17<br>- Module E: Echo</p>\r\n<p>&nbsp;</p>\r\n<p>Module A linked to Brandmeister TG 3213520</p>\r\n<p>Module A linked to P25 reflector 42555</p>\r\n<p>&nbsp;</p>\r\n<p>Weekly Nets</p>\r\n<p>- Chaverim Worldwide, Sundays at 2000 UTC, Module A<br>- Chaverim of North America, Thursdays at 9:00 PM Eastern, Module A</p>",
-      "dial": {
-        "host": "xlx218.chaverimradio.com",
-        "kind": "urf",
-        "modules": [
-          "A",
-          "B",
-          "C",
-          "D",
-          "E"
-        ]
-      },
-      "id": "218",
-      "license": "CC-BY-4.0",
-      "name": "Chaverim Multiprotocol Reflector",
-      "network": "urf",
-      "source": "dvref",
-      "sponsor": "Chaverim Radio Club"
     },
     {
       "country": "US",
@@ -2213,7 +2221,6 @@
     {
       "country": "US",
       "dashboard": "https://urfd.n9ald.radio",
-      "description": "<p>Under final development and testing.&nbsp; Nov 27 2026 ~ ALD</p>",
       "dial": {
         "host": "urfd.n9ald.radio",
         "kind": "urf",
@@ -2860,6 +2867,20 @@
       "id": "TRK",
       "license": "CC-BY-4.0",
       "name": "XLXTRK Multimode POC",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
+    },
+    {
+      "country": "TR",
+      "dashboard": "http://141.148.224.184:8080/",
+      "dial": {
+        "host": "141.148.224.184",
+        "kind": "urf"
+      },
+      "id": "TUR",
+      "license": "CC-BY-4.0",
+      "name": "Turkiye ADN Multimod",
       "network": "urf",
       "source": "dvref",
       "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"

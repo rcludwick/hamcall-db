@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "XLX reflector data from the XLX registry maintained by Luc Engelmann, LX1IQ (http://xlxapi.rlx.lu/).\nStandalone XRF reflector data from the Pi-Star DExtra host file (http://www.pistar.uk/downloads/DExtra_Hosts.txt).\nREF and DCS reflector names from the Pi-Star DPlus and DCS host files (http://www.pistar.uk/downloads/), which compile them from dstargateway.org and xreflector.net DNS.",
   "client_refresh_days": 7,
-  "count": 978,
-  "generated": "2026-12-24",
+  "count": 977,
+  "generated": "2026-12-25",
   "license": "mixed \u2014 see per-row license and NOTICE",
   "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1633,27 +1633,6 @@
     {
       "alias_source": "pistar",
       "aliases": [
-        "XRF077",
-        "DCS077"
-      ],
-      "country": "USA-MEX",
-      "dashboard": "http://xe1dvi.crabdance.com/db/index.php",
-      "description": "0077-NETWORK IRLP, YSF, D-Star, DMR en Espanol",
-      "dial": {
-        "callsign": "XRF077",
-        "host": "85.8.149.218",
-        "kind": "dextra",
-        "port": 30001
-      },
-      "id": "XLX077",
-      "license": "none-stated",
-      "name": "XLX077",
-      "network": "dstar",
-      "source": "xlx"
-    },
-    {
-      "alias_source": "pistar",
-      "aliases": [
         "XRF078",
         "DCS078"
       ],
@@ -2916,7 +2895,7 @@
       "description": "XLX VoIP Reflector by JA9DIJ",
       "dial": {
         "callsign": "XRF136",
-        "host": "153.131.160.174",
+        "host": "153.130.135.115",
         "kind": "dextra",
         "port": 30001
       },
@@ -4560,7 +4539,7 @@
       ],
       "country": "USA",
       "dashboard": "https://xlx218.chaverimradio.com",
-      "description": "Chaverim Multiprotocol Reflector - Linked to Brandmeister TG 3213520",
+      "description": "Chaverim Multiprotocol Reflector - AllStar D-STAR DMR M17 NXDN P25 YSF - Linked to Brandmeister TG 3",
       "dial": {
         "callsign": "XRF218",
         "host": "138.128.247.74",
@@ -6459,6 +6438,28 @@
     {
       "alias_source": "pistar",
       "aliases": [
+        "XRF315",
+        "REF315",
+        "DCS315"
+      ],
+      "country": "Chicago, IL., USA",
+      "dashboard": "http://arcxlx.duckdns.org:81",
+      "description": "America Ragchew XLX",
+      "dial": {
+        "callsign": "XRF315",
+        "host": "24.14.165.246",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX315",
+      "license": "none-stated",
+      "name": "XLX315",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
         "XRF317",
         "REF317",
         "DCS317"
@@ -6846,6 +6847,28 @@
       "id": "XLX335",
       "license": "none-stated",
       "name": "XLX335",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF337",
+        "REF337",
+        "DCS337"
+      ],
+      "country": "USA",
+      "dashboard": "http://multi.kc5jmj.com",
+      "description": "SWLA-Link   -    Southwest Louisiana Digital Link System",
+      "dial": {
+        "callsign": "XRF337",
+        "host": "104.251.219.231",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX337",
+      "license": "none-stated",
+      "name": "XLX337",
       "network": "dstar",
       "source": "xlx"
     },
@@ -9160,28 +9183,6 @@
     {
       "alias_source": "pistar",
       "aliases": [
-        "XRF461",
-        "REF461",
-        "DCS461"
-      ],
-      "country": "United States",
-      "dashboard": "https://xlx461.kb0lsm.com/",
-      "description": "US-STJMO - St. Joseph, Missouri",
-      "dial": {
-        "callsign": "XRF461",
-        "host": "154.37.1.228",
-        "kind": "dextra",
-        "port": 30001
-      },
-      "id": "XLX461",
-      "license": "none-stated",
-      "name": "XLX461",
-      "network": "dstar",
-      "source": "xlx"
-    },
-    {
-      "alias_source": "pistar",
-      "aliases": [
         "XRF462",
         "REF462",
         "DCS462"
@@ -9209,8 +9210,8 @@
         "DCS463"
       ],
       "country": "Czech Republic",
-      "dashboard": "http://78.108.110.37/xlx/",
-      "description": "XLX463 Kaznejov - OK1AXC",
+      "dashboard": "http://xlx463.dvorskynet.com",
+      "description": "XLX463 Kaznejov | DMR / D-STAR / C4FM | SoftAMBE | OK1AXC",
       "dial": {
         "callsign": "XRF463",
         "host": "78.108.110.37",
@@ -10396,8 +10397,8 @@
         "DCS545"
       ],
       "country": "USA",
-      "dashboard": "http://xlx545.pennlinkgroup.com/xlx/",
-      "description": "info.pennlinkgroup.com - G3 Terminal Services - DSTAR/DMR/Fusion/P25/NXDN (module B)",
+      "dashboard": "http://xlx545.pennlinkgroup.com/xlxd/",
+      "description": "info.pennlinkgroup.com - G3 Terminal Serices - DMR/DSTAR/Fusion/P25/NXDN - Module B",
       "dial": {
         "callsign": "XRF545",
         "host": "3.215.215.169",
@@ -10422,7 +10423,7 @@
       "description": "XLX546 DMR/D-Star/YSF/NXDN/POCSAG",
       "dial": {
         "callsign": "XRF546",
-        "host": "153.66.89.0",
+        "host": "179.64.13.51",
         "kind": "dextra",
         "port": 30001
       },
@@ -10551,7 +10552,7 @@
       "description": "KQ4TNV XLX556 in Stafford Virginia",
       "dial": {
         "callsign": "XRF556",
-        "host": "108.56.177.81",
+        "host": "108.45.63.6",
         "kind": "dextra",
         "port": 30001
       },
@@ -10636,7 +10637,7 @@
       ],
       "country": "Great Britain",
       "dashboard": "http://xlx564.ddns.net",
-      "description": "XLX564 Multiprotocol Reflector by G1ZRN, info: [email removed]",
+      "description": "XLX564 Multiprotocol Reflector : Central UK",
       "dial": {
         "callsign": "XRF564",
         "host": "217.155.217.4",
@@ -11129,30 +11130,6 @@
       "id": "XLX5BY",
       "license": "none-stated",
       "name": "XLX5BY",
-      "network": "dstar",
-      "source": "xlx"
-    },
-    {
-      "alias_source": "pistar",
-      "aliases": [
-        "XRF5PK",
-        "REF5PK",
-        "REFBRA",
-        "DCS5PK",
-        "DCSBRA"
-      ],
-      "country": "Brazil",
-      "dashboard": "http://whre.be",
-      "description": "XLXReflector v2.7.2",
-      "dial": {
-        "callsign": "XRF5PK",
-        "host": "177.131.119.153",
-        "kind": "dextra",
-        "port": 30001
-      },
-      "id": "XLX5PK",
-      "license": "none-stated",
-      "name": "XLX5PK",
       "network": "dstar",
       "source": "xlx"
     },
@@ -14206,8 +14183,8 @@
         "DCS822"
       ],
       "country": "Thailand",
-      "dashboard": "https://xlx821.dstarthailand.com",
-      "description": "XLX821 Thailand Multi Protocol Reflector",
+      "dashboard": "https://xlx822.dstarthailand.com",
+      "description": "XLX822 Thailand reflector hosted for All friends",
       "dial": {
         "callsign": "XRF822",
         "host": "141.98.17.18",
@@ -14602,7 +14579,7 @@
       ],
       "country": "Germany",
       "dashboard": "http://xlx850.bm262.de",
-      "description": "MultiMode DV: BM-TG263<=>YSF: DE-Germany<=>Wires-X: DL-WIRESX-BM263",
+      "description": "MultiMode: BM-TG263<>YSF: DE-Germany<>Wires-X: DL-WIRESX-BM263 <> Tetra",
       "dial": {
         "callsign": "XRF850",
         "host": "116.203.56.12",
@@ -15109,7 +15086,7 @@
       "description": "HS8AS Surat Thani multiprotocol reflector",
       "dial": {
         "callsign": "XRF8AS",
-        "host": "124.120.42.89",
+        "host": "124.120.43.203",
         "kind": "dextra",
         "port": 30001
       },
@@ -15389,9 +15366,9 @@
         "REF913",
         "DCS913"
       ],
-      "country": "US",
-      "dashboard": "http://epb1.lmarc.net:8089/xlx913/index.php",
-      "description": "A part of the SouthEast Link systems - lmarc.net",
+      "country": "USA",
+      "dashboard": "https://xlx913.lmarc.net:9443/db/index.php",
+      "description": "SouthEast Link - Every mode that you can think of! - lmarc.net",
       "dial": {
         "callsign": "XRF913",
         "host": "68.169.168.32",
@@ -17138,9 +17115,7 @@
       "alias_source": "pistar",
       "aliases": [
         "XRFBRA",
-        "REF5PK",
         "REFBRA",
-        "DCS5PK",
         "DCSBRA"
       ],
       "country": "Brazil",
@@ -18511,7 +18486,7 @@
       "description": "NA9VY's URFD-NG reflector",
       "dial": {
         "callsign": "XRFNA9",
-        "host": "153.66.189.163",
+        "host": "153.66.189.90",
         "kind": "dextra",
         "port": 30001
       },
@@ -20233,7 +20208,7 @@
     {
       "dial": {
         "callsign": "XRF014",
-        "host": "172.67.201.108",
+        "host": "104.21.21.239",
         "kind": "dextra",
         "port": 30001
       },

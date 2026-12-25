@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 1788,
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2024,22 +2024,6 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "N3BBF"
-    },
-    {
-      "country": "US",
-      "dashboard": "https://xlx218.chaverimradio.com",
-      "description": "URF218",
-      "dial": {
-        "host": "xlx218.chaverimradio.com",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "00218",
-      "license": "CC-BY-4.0",
-      "name": "URF218",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "Chaverim Radio Club"
     },
     {
       "country": "US",
@@ -5568,7 +5552,7 @@
     },
     {
       "country": "US",
-      "description": "AlohaNet ARES",
+      "description": "AlohaNet YSF",
       "dial": {
         "host": "dmr1.ddns.info",
         "kind": "ysf",
@@ -6427,7 +6411,7 @@
     },
     {
       "country": "CA",
-      "dashboard": "http://ve2mrc.ddns.net",
+      "dashboard": "https://ve2mrc.ddns.net",
       "description": "Montreal - Fr",
       "dial": {
         "host": "ve2mrc.ddns.net",
@@ -7578,6 +7562,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "KT4ROY Trojan Amateur Radio Club"
+    },
+    {
+      "country": "TR",
+      "dashboard": "http://141.148.224.184:8080/",
+      "description": "URFTUR",
+      "dial": {
+        "host": "141.148.224.184",
+        "kind": "ysf",
+        "port": 42950
+      },
+      "id": "11200",
+      "license": "CC-BY-4.0",
+      "name": "URFTUR",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
     },
     {
       "country": "US",
@@ -10696,7 +10696,8 @@
       "license": "CC-BY-4.0",
       "name": "XLX177",
       "network": "ysf",
-      "source": "dvref"
+      "source": "dvref",
+      "sponsor": "IZ3MEZ"
     },
     {
       "country": "IT",
@@ -13831,6 +13832,22 @@
     },
     {
       "country": "TR",
+      "dashboard": "http://digital.pistar.com.tr:28401/",
+      "description": "YSF Adana",
+      "dial": {
+        "host": "digital.pistar.com.tr",
+        "kind": "ysf",
+        "port": 42001
+      },
+      "id": "28601",
+      "license": "CC-BY-4.0",
+      "name": "YSF Adana",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
+    },
+    {
+      "country": "TR",
       "description": "YSF Adiyaman",
       "dial": {
         "host": "digital.pistar.com.tr",
@@ -15342,22 +15359,6 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "xreflector.es"
-    },
-    {
-      "country": "PR",
-      "dashboard": "http://ysf.praredn.org/",
-      "description": "ENLACE BORICUA",
-      "dial": {
-        "host": "129.153.154.104",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "30270",
-      "license": "CC-BY-4.0",
-      "name": "PUERTO RICO",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "KP4MSR"
     },
     {
       "country": "US",
@@ -17717,7 +17718,7 @@
       "dashboard": "http://fortiga.ddns.net:42180",
       "description": "SCANIA TEAM",
       "dial": {
-        "host": "85.73.210.109",
+        "host": "85.75.65.58",
         "kind": "ysf",
         "port": 42007
       },

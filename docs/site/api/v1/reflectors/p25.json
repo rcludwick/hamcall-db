@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 541,
-  "generated": "2026-12-24",
+  "count": 542,
+  "generated": "2026-12-25",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -698,6 +698,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "xreflector"
+    },
+    {
+      "country": "TR",
+      "dashboard": "http://141.148.224.184:8080/",
+      "dial": {
+        "host": "141.148.224.184",
+        "kind": "p25",
+        "port": 42952
+      },
+      "id": "11200",
+      "license": "CC-BY-4.0",
+      "name": "URFTUR",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
     },
     {
       "country": "US",
@@ -1520,15 +1535,16 @@
     },
     {
       "country": "US",
+      "dashboard": "https://xlx218.chaverimradio.com",
       "description": "<p>Bridge to the Chaverim XLX218 reflector.</p>",
       "dial": {
-        "host": "dmr1.ddns.info",
+        "host": "xlx218.chaverimradio.com",
         "kind": "p25",
         "port": 41000
       },
       "id": "218",
       "license": "CC-BY-4.0",
-      "name": "Chaverim Multimode Reflector P25 Bridge",
+      "name": "Chaverim P25 Bridge",
       "network": "p25",
       "source": "dvref",
       "sponsor": "Chaverim"
@@ -4126,7 +4142,7 @@
       },
       "id": "3115",
       "license": "CC-BY-4.0",
-      "name": "AlohaNet ARES P25 Bridge",
+      "name": "AlohaNet P25 Bridge",
       "network": "p25",
       "source": "dvref"
     },
@@ -4164,7 +4180,6 @@
     {
       "country": "US",
       "dashboard": "https://urfd.n9ald.radio",
-      "description": "<p>Under final development and testing.&nbsp; Nov 27 2026 ~ ALD</p>",
       "dial": {
         "host": "urfd.n9ald.radio",
         "kind": "p25",
@@ -5401,16 +5416,16 @@
     },
     {
       "country": "US",
-      "dashboard": "http://401.ctridash.info:8088",
-      "description": "<p>LINKED TO YSF99797, TGIF99797, NXDN401, XLX987</p>",
+      "dashboard": "http://xlx.ctridash.info:8081",
+      "description": "<p>US-Rhode Island URF</p>",
       "dial": {
-        "host": "401.ctridash.info",
+        "host": "xlx.ctridash.info",
         "kind": "p25",
         "port": 41000
       },
       "id": "400",
       "license": "CC-BY-4.0",
-      "name": "CTRI P25",
+      "name": "URF401",
       "network": "p25",
       "source": "dvref",
       "sponsor": "N1LMA"

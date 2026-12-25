@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 494,
-  "generated": "2026-12-24",
+  "count": 495,
+  "generated": "2026-12-25",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -207,6 +207,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "KK6RQ"
+    },
+    {
+      "country": "TR",
+      "dashboard": "http://141.148.224.184:8080/",
+      "dial": {
+        "host": "141.148.224.184",
+        "kind": "nxdn",
+        "port": 42951
+      },
+      "id": "11200",
+      "license": "CC-BY-4.0",
+      "name": "URFTUR",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
     },
     {
       "country": "US",
@@ -1262,7 +1277,7 @@
       "dashboard": "https://xlx218.chaverimradio.com",
       "description": "<p>NXDN Bridge to the Chaverim XLX218 reflector.</p>",
       "dial": {
-        "host": "dmr1.ddns.info",
+        "host": "xlx218.chaverimradio.com",
         "kind": "nxdn",
         "port": 41400
       },
@@ -4316,7 +4331,7 @@
       },
       "id": "3115",
       "license": "CC-BY-4.0",
-      "name": "AlohaNet ARES NXDN Bridge",
+      "name": "AlohaNet NXDN Bridge",
       "network": "nxdn",
       "source": "dvref"
     },
@@ -4339,7 +4354,6 @@
     {
       "country": "US",
       "dashboard": "https://urfd.n9ald.radio",
-      "description": "<p>Under final development and testing.&nbsp; Nov 27 2026 ~ ALD</p>",
       "dial": {
         "host": "urfd.n9ald.radio",
         "kind": "nxdn",
@@ -5661,7 +5675,7 @@
     },
     {
       "country": "US",
-      "description": "<p>KC6NKK NXDN Reflector Barstow, CA</p>",
+      "description": "<p>KC6NKK NXDN Reflector Barstow, CA Linked to DMR TG-31304</p>",
       "dial": {
         "host": "kc6nkk.selfip.com",
         "kind": "nxdn",
@@ -5671,7 +5685,8 @@
       "license": "CC-BY-4.0",
       "name": "KC6NKK NXDN",
       "network": "nxdn",
-      "source": "dvref"
+      "source": "dvref",
+      "sponsor": "KC6NKK"
     },
     {
       "country": "US",
@@ -6856,9 +6871,9 @@
     },
     {
       "country": "US",
-      "dashboard": "http://status.kf0lpt.com:8087",
+      "dashboard": "https://nxdn.octanenetwork.net",
       "dial": {
-        "host": "status.kf0lpt.com",
+        "host": "nxdn.octanenetwork.net",
         "kind": "nxdn",
         "port": 41400
       },
