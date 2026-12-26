@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1788,
-  "generated": "2026-12-25",
+  "count": 1789,
+  "generated": "2026-12-26",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2024,6 +2024,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "N3BBF"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://xlx218.chaverimradio.com",
+      "description": "URF218",
+      "dial": {
+        "host": "xlx218.chaverimradio.com",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "00218",
+      "license": "CC-BY-4.0",
+      "name": "URF218",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "Chaverim Radio Club"
     },
     {
       "country": "US",
@@ -11265,21 +11281,6 @@
     },
     {
       "country": "CH",
-      "description": "Reseau HB9FG",
-      "dial": {
-        "host": "51.38.27.230",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "22822",
-      "license": "CC-BY-4.0",
-      "name": "HB9FG-RAF",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "IZ2QCP"
-    },
-    {
-      "country": "CH",
       "description": "Bullet",
       "dial": {
         "host": "xlxbul.net",
@@ -12400,10 +12401,10 @@
     },
     {
       "country": "RU",
-      "dashboard": "http://37.18.35.2/pysf3/main.php",
+      "dashboard": "http://89.221.227.9/ysf/",
       "description": "BM TG 250617",
       "dial": {
-        "host": "37.18.35.2",
+        "host": "89.221.227.9",
         "kind": "ysf",
         "port": 42000
       },
@@ -15112,6 +15113,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "DK4KAI"
+    },
+    {
+      "country": "GB",
+      "dashboard": "http://nwfg.serveminecraft.net",
+      "description": "GB7LA",
+      "dial": {
+        "host": "154.61.61.38",
+        "kind": "ysf",
+        "port": 42010
+      },
+      "id": "28804",
+      "license": "CC-BY-4.0",
+      "name": "GB7LA",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "PL",
@@ -26729,6 +26745,7 @@
     },
     {
       "country": "RU",
+      "dashboard": "https://157.228.138.240",
       "dial": {
         "host": "157.228.138.240",
         "kind": "ysf",

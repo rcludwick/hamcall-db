@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 495,
-  "generated": "2026-12-25",
+  "count": 497,
+  "generated": "2026-12-26",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1335,7 +1335,7 @@
     },
     {
       "country": "IT",
-      "dashboard": "http://nxdn.iz2qcp.it:8083",
+      "dashboard": "https://nxdn222.iz2qcp.it",
       "dial": {
         "host": "nxdn.iz2qcp.it",
         "kind": "nxdn",
@@ -1459,7 +1459,7 @@
     },
     {
       "country": "IT",
-      "dashboard": "http://nxdn.iz2qcp.it",
+      "dashboard": "https://nxdn22221.iz2qcp.it",
       "dial": {
         "host": "nxdn.iz2qcp.it",
         "kind": "nxdn",
@@ -1489,7 +1489,7 @@
     },
     {
       "country": "IT",
-      "dashboard": "http://nxdn.iz2qcp.it:8084",
+      "dashboard": "https://nxdn22228.iz2qcp.it",
       "dial": {
         "host": "nxdn.iz2qcp.it",
         "kind": "nxdn",
@@ -1643,7 +1643,7 @@
     },
     {
       "country": "IT",
-      "dashboard": "https://nxdn.iz2qcp.it:8085",
+      "dashboard": "https://nxdn22275.iz2qcp.it",
       "dial": {
         "host": "nxdn.iz2qcp.it",
         "kind": "nxdn",
@@ -1928,6 +1928,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "N8DMH"
+    },
+    {
+      "country": "CH",
+      "dashboard": "https://nxdn22821.iz2qcp.it",
+      "dial": {
+        "host": "xlx775.iz2qcp.it",
+        "kind": "nxdn",
+        "port": 41404
+      },
+      "id": "22821",
+      "license": "CC-BY-4.0",
+      "name": "HB9FG RAF - BM22821",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "IZ2QCP"
     },
     {
       "country": "CH",
@@ -2498,6 +2513,22 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "EW1EM"
+    },
+    {
+      "country": "BR",
+      "dashboard": "https://xlx026.net",
+      "description": "<p>NXDN TG 26 do XLX026 Brasil, ligado ao m&oacute;dulo G, junto com D-STAR, DMR, C4FM/YSF, M17 e P25. Porta UDP 41400. Para desconectar: TG 9999. Instru&ccedil;&otilde;es: https://xlx026.net/modulos. Respons&aacute;vel: PU2PNY. | English: NXDN TG 26 of XLX026 Brazil, bridged to module G together with D-STAR, DMR, C4FM/YSF, M17 and P25.</p>",
+      "dial": {
+        "host": "xlx026.net",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "26",
+      "license": "CC-BY-4.0",
+      "name": "XLX026 Brasil",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "PU2PNY"
     },
     {
       "country": "PL",

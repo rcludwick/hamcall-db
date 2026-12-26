@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 542,
-  "generated": "2026-12-25",
+  "count": 548,
+  "generated": "2026-12-26",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -839,10 +839,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://nxdn.kd9fuw.com/",
+      "dashboard": "http://p2501311.kd9fuw.com:4002",
       "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>",
       "dial": {
-        "host": "nx01311.kd9fuw.com",
+        "host": "p2501311.kd9fuw.com",
         "kind": "p25",
         "port": 41001
       },
@@ -1689,6 +1689,36 @@
     },
     {
       "country": "IT",
+      "dashboard": "https://p25-22221.iz2qcp.it",
+      "dial": {
+        "host": "xlx775.iz2qcp.it",
+        "kind": "p25",
+        "port": 41001
+      },
+      "id": "22221",
+      "license": "CC-BY-4.0",
+      "name": "TG Lombardia - BM22221",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "IZ2QCP"
+    },
+    {
+      "country": "IT",
+      "dashboard": "https://p25-22228.iz2qcp.it",
+      "dial": {
+        "host": "xlx775.iz2qcp.it",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "22228",
+      "license": "CC-BY-4.0",
+      "name": "Only RF - BM222888",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "IZ2QCP"
+    },
+    {
+      "country": "IT",
       "dashboard": "http://46.226.178.80:8888/p25/",
       "description": "<p>P25-REFLECTOR INTERCONNECTED TO TG-222995</p>\r\n<p>IT-MULTIPROTOCOL-NETWORK</p>",
       "dial": {
@@ -1764,6 +1794,20 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "W2GGI"
+    },
+    {
+      "country": "IT",
+      "dashboard": "http://31.70.193.222",
+      "dial": {
+        "host": "31.70.193.222",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "22355",
+      "license": "CC-BY-4.0",
+      "name": "MATRIX-DIGI-NET",
+      "network": "p25",
+      "source": "dvref"
     },
     {
       "country": "ES",
@@ -1857,6 +1901,21 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "HB9FEF"
+    },
+    {
+      "country": "CH",
+      "dashboard": "https://p25-22821.iz2qcp.it",
+      "dial": {
+        "host": "xlx775.iz2qcp.it",
+        "kind": "p25",
+        "port": 41002
+      },
+      "id": "22821",
+      "license": "CC-BY-4.0",
+      "name": "HB9FG RAF - BM22821",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "IZ2QCP"
     },
     {
       "country": "CH",
@@ -2175,6 +2234,20 @@
       "sponsor": "YL3IM"
     },
     {
+      "country": "US",
+      "description": "<p>Dedicated native P25 Phase 1 network. No cross-mode bridging. Open to licensed ameteur radio operators useing compatible P25 hotspots and repeaters.</p>",
+      "dial": {
+        "host": "146.12.36.252",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "25",
+      "license": "CC-BY-4.0",
+      "name": "North America Native P25 Network",
+      "network": "p25",
+      "source": "dvref"
+    },
+    {
       "country": "RU",
       "dashboard": "http://5.189.58.179:8090",
       "dial": {
@@ -2307,6 +2380,22 @@
       "network": "p25",
       "source": "dvref",
       "sponsor": "EW1EM"
+    },
+    {
+      "country": "BR",
+      "dashboard": "https://xlx026.net",
+      "description": "<p>P25 TG 26 do XLX026 Brasil, ligado ao m&oacute;dulo G, junto com D-STAR, DMR, C4FM/YSF, M17 e NXDN. Porta UDP 41000. Para desconectar: TG 9999. Instru&ccedil;&otilde;es: https://xlx026.net/modulos. Respons&aacute;vel: PU2PNY. | English: P25 TG 26 of XLX026 Brazil, bridged to module G together with D-STAR, DMR, C4FM/YSF, M17 and NXDN.</p>",
+      "dial": {
+        "host": "xlx026.net",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "26",
+      "license": "CC-BY-4.0",
+      "name": "XLX026 Brasil",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "PU2PNY"
     },
     {
       "country": "PL",

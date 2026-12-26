@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 165,
-  "generated": "2026-12-25",
+  "count": 166,
+  "generated": "2026-12-26",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -91,7 +91,9 @@
           "B",
           "C",
           "D",
-          "E"
+          "E",
+          "F",
+          "G"
         ]
       },
       "id": "026",
@@ -634,6 +636,32 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "N3BBF"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://xlx218.chaverimradio.com",
+      "description": "<p>Multiprotocol reflector sponsored by the Chaverim Radio Club. Currently supported modes are:</p>\r\n<p>&nbsp;</p>\r\n<p id=\"docs-internal-guid-0fade348-7fff-31e9-3a4f-d0002581b30b\" dir=\"ltr\" style=\"line-height: 1.38; margin-top: 0.0pt; margin-bottom: 0.0pt;\"><span style=\"font-size: 11.0pt; font-family: Arial,sans-serif; color: #000000; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;\">- Module A: All Modes</span></p>\r\n<p dir=\"ltr\" style=\"line-height: 1.38; margin-top: 0.0pt; margin-bottom: 0.0pt;\"><span style=\"font-size: 11.0pt; font-family: Arial,sans-serif; color: #000000; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;\">- Module B: D-STAR</span></p>\r\n<p dir=\"ltr\" style=\"line-height: 1.38; margin-top: 0.0pt; margin-bottom: 0.0pt;\"><span style=\"font-size: 11.0pt; font-family: Arial,sans-serif; color: #000000; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;\">- Module C: DMR</span></p>\r\n<p dir=\"ltr\" style=\"line-height: 1.38; margin-top: 0.0pt; margin-bottom: 0.0pt;\"><span style=\"font-size: 11.0pt; font-family: Arial,sans-serif; color: #000000; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;\">- Module D: M17</span></p>\r\n<p dir=\"ltr\" style=\"line-height: 1.38; margin-top: 0.0pt; margin-bottom: 0.0pt;\"><span style=\"font-size: 11.0pt; font-family: Arial,sans-serif; color: #000000; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;\">- Module E: NXDN</span></p>\r\n<p dir=\"ltr\" style=\"line-height: 1.38; margin-top: 0.0pt; margin-bottom: 0.0pt;\"><span style=\"font-size: 11.0pt; font-family: Arial,sans-serif; color: #000000; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;\">- Module F: P25</span></p>\r\n<p dir=\"ltr\" style=\"line-height: 1.38; margin-top: 0.0pt; margin-bottom: 0.0pt;\"><span style=\"font-size: 11.0pt; font-family: Arial,sans-serif; color: #000000; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;\">- Module G: YSF</span></p>\r\n<p dir=\"ltr\" style=\"line-height: 1.38; margin-top: 0.0pt; margin-bottom: 0.0pt;\"><span style=\"font-size: 11.0pt; font-family: Arial,sans-serif; color: #000000; background-color: transparent; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; vertical-align: baseline; white-space: pre-wrap;\">- Module Z: Echo</span></p>\r\n<p>&nbsp;</p>\r\n<p>Module A linked to NXDN TG 218, P25 TG 218, YSF TG 218, and Brandmeister TG 3213520</p>\r\n<p>Module A linked to P25 reflector 42555</p>\r\n<p>&nbsp;</p>\r\n<p>Weekly Nets</p>\r\n<p>- Chaverim Worldwide, Sundays at 2000 UTC, Module A<br>- Chaverim of North America, Thursdays at 9:00 PM Eastern, Module A</p>",
+      "dial": {
+        "host": "xlx218.chaverimradio.com",
+        "kind": "urf",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "K",
+          "Z"
+        ]
+      },
+      "id": "218",
+      "license": "CC-BY-4.0",
+      "name": "Chaverim Multiprotocol Reflector",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "Chaverim Radio Club"
     },
     {
       "country": "US",
@@ -1197,21 +1225,6 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "DL4JC"
-    },
-    {
-      "country": "GR",
-      "dashboard": "http://xlx365.sv2snh.gr",
-      "description": "<p>XLX365 Backup Reflector of XLX165&nbsp; Digital Voice GREECE 2</p>",
-      "dial": {
-        "host": "xlx365.sv2snh.gr",
-        "kind": "urf"
-      },
-      "id": "365",
-      "license": "CC-BY-4.0",
-      "name": "xlx365",
-      "network": "urf",
-      "source": "dvref",
-      "sponsor": "Digital Voice GREECE"
     },
     {
       "country": "US",
@@ -2217,6 +2230,19 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "G3AGM & MX0ONL"
+    },
+    {
+      "country": "RU",
+      "dashboard": "https://157.228.138.240",
+      "dial": {
+        "host": "157.228.138.240",
+        "kind": "urf"
+      },
+      "id": "995",
+      "license": "CC-BY-4.0",
+      "name": "XLX995",
+      "network": "urf",
+      "source": "dvref"
     },
     {
       "country": "US",
