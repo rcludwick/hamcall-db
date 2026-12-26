@@ -48,7 +48,6 @@ def _stub_sources(monkeypatch, by_tag: dict[str, list[Record]]) -> None:
         monkeypatch.setitem(SOURCES, tag, _StubSource(tag, by_tag.get(tag, [])))
     monkeypatch.setattr("hamcall_db.build.PotaSource", _NoParks)
     monkeypatch.setattr("hamcall_db.build.SotaSource", _NoParks)
-    monkeypatch.setattr("hamcall_db.build._load_padus_features", lambda wd: [])
     monkeypatch.setattr("hamcall_db.build._load_osm_features", lambda wd: [])
     monkeypatch.setattr(enrich_allstar, "download_allstar", lambda *a, **k: ALLSTAR_FIXTURE)
 

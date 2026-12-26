@@ -30,6 +30,7 @@ from shapely import to_wkb  # noqa: E402
 from shapely.geometry import Polygon  # noqa: E402
 
 from hamcall_db.sources import padus  # noqa: E402
+from hamcall_db.sources.padus_grids import grid_cells_for_geometry  # noqa: E402
 
 # A Boise-area box in WGS84; the real PAD-US ships geometry in EPSG:5070 (Albers), so we store
 # it reprojected and expect the reader to bring it back to ~these WGS84 coordinates.
@@ -102,12 +103,6 @@ def test_read_padus_features_reprojects_to_wgs84(tmp_path: Path) -> None:
 
 
 def test_synthetic_padus_grids_end_to_end(tmp_path: Path) -> None:
-    # Full path: read the zipped GDB, then compute a US park's grid set off the real geometry.
-    features = padus.PadusSource().read_features(_synthetic_padus_zip(tmp_path))
-    park = padus.ParkRecord(
-        reference="US-4567", name="Boise National Forest", country="US", lat=44.0, lon=-115.5
-    )
-    rows = padus.compute_park_grids([park], features)
-    assert rows
-    assert {r.source for r in rows} == {"padus"}
-    assert "DN13" in {r.grid for r in rows}
+    # Full path: read the zipped GDB, then take the grid set off the real geometry.
+    (feature,) = padus.PadusSource().read_features(_synthetic_padus_zip(tmp_path))
+    assert "DN13" in grid_cells_for_geometry(feature.geometry)

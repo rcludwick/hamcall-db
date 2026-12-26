@@ -1,10 +1,7 @@
-"""Tests for the PAD-US build-time adapter + park-grids orchestration (hdb-f53c).
+"""Tests for the PAD-US reader (hdb-f53c): download/cache and layer selection.
 
-The adapter (``hamcall_db.sources.padus``) is the THIN GDAL seam: it downloads/caches the
-PAD-US national file and reads its features. Reading the real GeoPackage/GDB needs GDAL
-(pyogrio), which these tests DO NOT exercise — the feature-reading seam is injected so the
-orchestration (matching + grid intersection over a parks iterable) is driven entirely from
-small in-memory GeoJSON fixtures. No GDAL, no multi-GB download in the test path.
+Reading the real geodatabase needs GDAL (pyogrio), which these tests DO NOT exercise; see
+``test_padus_gdal.py`` for that. No GDAL, no multi-GB download in the test path.
 """
 
 from __future__ import annotations
@@ -12,109 +9,7 @@ from __future__ import annotations
 import datetime as dt
 from pathlib import Path
 
-from shapely.geometry import shape
-
 from hamcall_db.sources import padus
-from hamcall_db.sources.padus_grids import PadusFeature
-from hamcall_db.sources.pota import ParkRecord
-
-# A small in-memory PAD-US feature set (WGS84 GeoJSON polygons), as the injected reader
-# would yield. Boise NF carries a Bogus-Basin hole (interior ring).
-_BOISE_GEOJSON = {
-    "type": "Polygon",
-    "coordinates": [
-        [[-116.5, 43.5], [-115.0, 43.5], [-115.0, 44.5], [-116.5, 44.5], [-116.5, 43.5]],
-        [[-116.2, 43.7], [-116.0, 43.7], [-116.0, 43.85], [-116.2, 43.85], [-116.2, 43.7]],
-    ],
-}
-_EAGLE_GEOJSON = {
-    "type": "Polygon",
-    "coordinates": [
-        [[-116.35, 43.65], [-116.25, 43.65], [-116.25, 43.75], [-116.35, 43.75], [-116.35, 43.65]]
-    ],
-}
-
-
-def _fake_features() -> list[PadusFeature]:
-    return [
-        PadusFeature("Boise National Forest", "Boise NF", shape(_BOISE_GEOJSON)),
-        PadusFeature("Eagle Island State Park", None, shape(_EAGLE_GEOJSON)),
-    ]
-
-
-_PARKS = [
-    ParkRecord(
-        reference="US-4567", name="Boise National Forest", country="US", lat=44.0, lon=-115.5
-    ),
-    ParkRecord(
-        reference="US-0001", name="Acadia National Park", country="US", lat=44.31, lon=-68.2034
-    ),  # no PAD-US feature -> point fallback
-    ParkRecord(
-        reference="CA-0001", name="Banff", country="CA", lat=51.0, lon=-115.5
-    ),  # non-US -> point fallback (PHASE 1)
-    ParkRecord(
-        reference="US-9999", name="Inactive", country="US", lat=None, lon=None
-    ),  # no point, no polygon -> no rows
-]
-
-
-# --- orchestration: compute_park_grids over a parks iterable -------------------
-
-
-def test_compute_park_grids_polygon_match_for_us_park() -> None:
-    rows = padus.compute_park_grids(_PARKS, _fake_features())
-    boise = [r for r in rows if r.reference == "US-4567"]
-    assert boise
-    assert {r.source for r in boise} == {"padus"}
-    assert {r.confidence for r in boise} == {"high"}
-    assert "DN13" in {r.grid for r in boise}
-
-
-def test_compute_park_grids_unmatched_us_park_point_fallback() -> None:
-    rows = padus.compute_park_grids(_PARKS, _fake_features())
-    acadia = [r for r in rows if r.reference == "US-0001"]
-    assert len(acadia) == 1
-    assert acadia[0].source == "pota-point"
-    assert acadia[0].confidence == "low"
-
-
-def test_compute_park_grids_non_us_park_point_fallback_phase1() -> None:
-    # PHASE 1: only US parks are matched against PAD-US; non-US parks ride the point grid.
-    rows = padus.compute_park_grids(_PARKS, _fake_features())
-    banff = [r for r in rows if r.reference == "CA-0001"]
-    assert len(banff) == 1
-    assert banff[0].source == "pota-point"
-
-
-def test_compute_park_grids_no_point_no_polygon_yields_nothing() -> None:
-    rows = padus.compute_park_grids(_PARKS, _fake_features())
-    assert not [r for r in rows if r.reference == "US-9999"]
-
-
-def test_compute_park_grids_only_processes_us_against_padus() -> None:
-    # A non-US park whose point happens to fall inside a US PAD-US polygon must still NOT
-    # be polygon-matched in PHASE 1 (country gate), to avoid cross-border false matches.
-    parks = [
-        ParkRecord(
-            reference="XX-0001", name="Boise National Forest", country="XX", lat=44.0, lon=-115.5
-        )
-    ]
-    rows = padus.compute_park_grids(parks, _fake_features())
-    assert len(rows) == 1
-    assert rows[0].source == "pota-point"  # not matched to the US polygon
-
-
-def test_compute_park_grids_never_raises_on_bad_geometry() -> None:
-    # A degenerate feature geometry must not blow up the whole build.
-    bad = PadusFeature("Broken", None, shape({"type": "Polygon", "coordinates": [[]]}))
-    parks = [
-        ParkRecord(
-            reference="US-4567", name="Boise National Forest", country="US", lat=44.0, lon=-115.5
-        )
-    ]
-    rows = padus.compute_park_grids(parks, [bad] + _fake_features())
-    assert any(r.reference == "US-4567" for r in rows)
-
 
 # --- download/cache seam (no network; injected fetcher) ------------------------
 

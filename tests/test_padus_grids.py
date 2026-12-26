@@ -1,10 +1,8 @@
-"""Tests for the POTA park -> Maidenhead grid-set geometry CORE (hdb-f53c, PHASE 1).
+"""Tests for the park grid-set geometry core (hdb-f53c): which grids a shape truly touches.
 
-These tests drive the PURE-shapely core: lattice generation, TRUE polygon intersection
-(interior rings / multipolygons handled natively), park<->PAD-US matching, confidence
-flags, and the point-grid fallback. They use SMALL hand-built WKT/GeoJSON fixtures so they
-need NEITHER GDAL (pyogrio/fiona) NOR the multi-GB PAD-US national download — the only
-geometry deps exercised here are shapely + the project's existing Maidenhead math.
+Small hand-built WKT/GeoJSON fixtures, so they need NEITHER GDAL (pyogrio/fiona) NOR any
+national boundary download. The only geometry deps exercised are shapely and the project's
+Maidenhead math.
 
 The flagship regression is the HOLE test (spec DECISION, user 2026-06-17): a Boise National
 Forest polygon with an interior ring around the Bogus Basin ski-area inholding. It asserts
@@ -17,7 +15,6 @@ from __future__ import annotations
 from shapely.geometry import MultiPolygon, Point, Polygon, shape
 
 from hamcall_db.sources import padus_grids as pg
-from hamcall_db.sources.padus_grids import PadusFeature, ParkGridRecord
 
 # --- 4-char Maidenhead lattice / single-cell intersection ----------------------
 
@@ -135,149 +132,6 @@ def test_multipolygon_split_units_unioned() -> None:
     grids = pg.grid_cells_for_geometry(mp)
     assert "DN13" in grids  # from unit a
     assert "DN90" in grids  # from unit b (lon -100.1..-100.0 lands in the -102..-100 cell)
-
-
-# --- park <-> PAD-US matching + confidence -------------------------------------
-
-
-def _feature(name: str, poly: Polygon, *, loc_nm: str | None = None) -> PadusFeature:
-    return PadusFeature(unit_nm=name, loc_nm=loc_nm, geometry=poly)
-
-
-def test_match_point_in_polygon_single_candidate_high_confidence() -> None:
-    poly = Polygon([(-116.5, 43.5), (-115.0, 43.5), (-115.0, 44.5), (-116.5, 44.5)])
-    feats = [_feature("Boise National Forest", poly)]
-    geom, conf = pg.match_park("Boise National Forest", 44.0, -115.5, feats)
-    assert geom is not None
-    assert conf == "high"
-
-
-def test_match_fuzzy_name_disambiguates_overlapping_units() -> None:
-    # Two PAD-US units cover the point (PAD-US nests Fee/Designation layers); fuzzy name
-    # disambiguates to the one whose Unit_Nm matches the POTA name.
-    big = Polygon([(-117.0, 43.0), (-114.0, 43.0), (-114.0, 45.0), (-117.0, 45.0)])
-    small = Polygon([(-116.0, 43.5), (-115.0, 43.5), (-115.0, 44.5), (-116.0, 44.5)])
-    feats = [
-        _feature("Some Wilderness Study Area", big),
-        _feature("Boise National Forest", small),
-    ]
-    geom, conf = pg.match_park("Boise National Forest", 44.0, -115.5, feats)
-    assert geom is not None
-    # The matched geometry is the name-matching (smaller) unit, not the big overlapping one.
-    assert geom.equals(small)
-    assert conf == "high"
-
-
-def test_match_union_of_split_units_with_same_name() -> None:
-    # POTA park split across two PAD-US units with the SAME name -> union them.
-    a = Polygon([(-116.35, 43.65), (-116.25, 43.65), (-116.25, 43.75), (-116.35, 43.75)])
-    b = Polygon([(-100.1, 40.1), (-100.0, 40.1), (-100.0, 40.2), (-100.1, 40.2)])
-    feats = [_feature("Split Park", a), _feature("Split Park", b)]
-    geom, conf = pg.match_park("Split Park", 43.70, -116.30, feats)
-    assert geom is not None
-    grids = pg.grid_cells_for_geometry(geom)
-    assert "DN13" in grids
-    assert "DN90" in grids  # the far unit was unioned in
-
-
-def test_match_point_in_polygon_no_name_match_is_medium_confidence() -> None:
-    # Point falls inside a single unit but the name doesn't match -> still a match, lower
-    # confidence.
-    poly = Polygon([(-116.5, 43.5), (-115.0, 43.5), (-115.0, 44.5), (-116.5, 44.5)])
-    feats = [_feature("Totally Different Name", poly)]
-    geom, conf = pg.match_park("Boise National Forest", 44.0, -115.5, feats)
-    assert geom is not None
-    assert conf == "medium"
-
-
-def test_no_match_returns_none() -> None:
-    poly = Polygon([(-100.0, 40.0), (-99.0, 40.0), (-99.0, 41.0), (-100.0, 41.0)])
-    feats = [_feature("Far Away Park", poly)]
-    geom, conf = pg.match_park("Boise National Forest", 44.0, -115.5, feats)
-    assert geom is None
-    assert conf == "none"
-
-
-# --- end-to-end: park_grids() with polygon match + point fallback --------------
-
-
-def test_park_grids_polygon_match_emits_rows() -> None:
-    poly = Polygon([(-116.5, 43.5), (-115.0, 43.5), (-115.0, 44.5), (-116.5, 44.5)])
-    feats = [_feature("Boise National Forest", poly)]
-    rows = pg.park_grids(
-        reference="US-4567",
-        name="Boise National Forest",
-        lat=44.0,
-        lon=-115.5,
-        features=feats,
-    )
-    assert rows
-    assert all(isinstance(r, ParkGridRecord) for r in rows)
-    assert all(r.reference == "US-4567" for r in rows)
-    assert {r.source for r in rows} == {"padus"}
-    assert {r.confidence for r in rows} == {"high"}
-    assert all(len(r.grid) == 4 for r in rows)
-    # The set of grids matches the geometry core.
-    assert {r.grid for r in rows} == pg.grid_cells_for_geometry(poly)
-
-
-def test_park_grids_unmatched_falls_back_to_point_grid() -> None:
-    # No PAD-US feature matches -> single point-grid row, source='pota-point', low conf.
-    feats: list[PadusFeature] = []
-    rows = pg.park_grids(
-        reference="US-0001",
-        name="Acadia National Park",
-        lat=44.31,
-        lon=-68.2034,
-        features=feats,
-    )
-    assert len(rows) == 1
-    row = rows[0]
-    assert row.reference == "US-0001"
-    assert row.source == "pota-point"
-    assert row.confidence == "low"
-    assert len(row.grid) == 4
-
-
-def test_park_grids_no_geometry_and_no_point_yields_nothing() -> None:
-    # A park with neither a matched polygon nor a representative point yields no rows
-    # (never block the build; just nothing to say).
-    rows = pg.park_grids(
-        reference="US-9999",
-        name="Inactive Test Park",
-        lat=None,
-        lon=None,
-        features=[],
-    )
-    assert rows == []
-
-
-def test_park_grids_dedups_grid_rows() -> None:
-    poly = Polygon([(-116.5, 43.5), (-115.0, 43.5), (-115.0, 44.5), (-116.5, 44.5)])
-    feats = [_feature("Boise National Forest", poly)]
-    rows = pg.park_grids(
-        reference="US-4567",
-        name="Boise National Forest",
-        lat=44.0,
-        lon=-115.5,
-        features=feats,
-    )
-    grids = [r.grid for r in rows]
-    assert len(grids) == len(set(grids))  # one row per (reference, grid)
-
-
-def test_park_grids_rows_are_sorted_deterministic() -> None:
-    poly = Polygon([(-116.5, 43.5), (-115.0, 43.5), (-115.0, 44.5), (-116.5, 44.5)])
-    feats = [_feature("Boise National Forest", poly)]
-    rows = pg.park_grids(
-        reference="US-4567",
-        name="Boise National Forest",
-        lat=44.0,
-        lon=-115.5,
-        features=feats,
-    )
-    grids = [r.grid for r in rows]
-    assert grids == sorted(grids)
 
 
 # --- geojson fixture loads through shape() (the adapter's output contract) ------

@@ -1,23 +1,18 @@
 """PAD-US build-time adapter (hdb-f53c, PHASE 1: US/PAD-US, public domain).
 
-This is the THIN seam between the multi-GB PAD-US national boundary file (a GeoPackage/GDB
-that needs a GDAL-backed reader) and the PURE-shapely geometry core in ``padus_grids``.
-Everything that touches GDAL or the network lives HERE; everything geometric lives in
-``padus_grids`` and is unit-tested without GDAL or the download.
+This is the THIN seam to the multi-GB PAD-US national boundary file (a zipped File
+Geodatabase that needs a GDAL-backed reader). Everything that touches GDAL or the PAD-US
+download lives here. The nightly build does not use it: it reads the US park grid table in
+the repo (``hamcall_db.park_grid_table``).
 
 Responsibilities
 ----------------
   * ``download()``   — fetch + cache the PAD-US national file under
-                       ``data/raw/padus/<YYYY-MM-DD>/`` with If-Modified-Since (PAD-US
-                       updates ~annually, so a weekly build almost always reuses the cache).
+                       ``data/raw/padus/<YYYY-MM-DD>/`` with If-Modified-Since.
   * ``_read_padus_features()`` — the GDAL seam: read features out of the cached file with
                        pyogrio, reproject EPSG:5070 -> WGS84 (EPSG:4326), and yield
                        ``PadusFeature``s. Imports pyogrio LAZILY so the rest of the module
-                       (and all tests) run without GDAL installed.
-  * ``compute_park_grids()`` — pure orchestration over a parks iterable: gate to US parks,
-                       match each against the PAD-US features, intersect with the Maidenhead
-                       lattice, and fall back to the point grid. Driven from injected
-                       features in tests, so it needs neither GDAL nor the download.
+                       (and its tests) run without GDAL installed.
 
 LICENSE: PAD-US (USGS Protected Areas Database of the United States) is PUBLIC DOMAIN — the
 only license-clean national boundary set (feasibility hdb-7d0c). OSM (ODbL share-alike) and
@@ -36,8 +31,7 @@ from email.utils import formatdate
 from pathlib import Path
 
 from hamcall_db.sources._gis import require_pyogrio
-from hamcall_db.sources.padus_grids import PadusFeature, ParkGridRecord, park_grids
-from hamcall_db.sources.pota import ParkRecord
+from hamcall_db.sources.padus_grids import PadusFeature
 
 __all__ = [
     "PADUS_DOWNLOAD_URL",
@@ -45,7 +39,6 @@ __all__ = [
     "PADUS_COMBINED_LAYER_PREFIX",
     "DOWNLOAD_TIMEOUT",
     "PadusSource",
-    "compute_park_grids",
 ]
 
 # PAD-US national download (hdb-b6a7). PAD-US ships its NATIONAL inventory as a zipped File
@@ -79,11 +72,6 @@ _USER_AGENT = "hamcall-db/0 (+https://github.com/rcludwick/hamcall-db)"
 PADUS_SOURCE_CRS = "EPSG:5070"
 WGS84_CRS = "EPSG:4326"
 
-# PHASE 1 gates polygon matching to US parks only (POTA references like "US-4567" /
-# country "US"). Everything else rides the point-grid fallback.
-_US_COUNTRY = "US"
-
-
 # Injectable fetch seam (matches pota.py / ad1c.py): (url, if_modified_since_or_None) ->
 # raw bytes, or None for "not modified — keep the cached copy".
 Fetcher = Callable[[str, "float | None"], "bytes | None"]
@@ -103,19 +91,11 @@ def _urllib_fetch(url: str, if_modified_since: float | None) -> bytes | None:
         raise
 
 
-def _is_us_park(park: ParkRecord) -> bool:
-    """True for POTA parks in the US program (the PHASE 1 PAD-US slice)."""
-    if park.country and park.country.upper() == _US_COUNTRY:
-        return True
-    return bool(park.reference) and park.reference.upper().startswith("US-")
-
-
 class PadusSource:
-    """Build-time importer for the PAD-US national boundary file.
+    """Importer for the PAD-US national boundary file.
 
     Emits no records itself; it caches the source file (``download``) and exposes the GDAL
-    read seam (``read_features``) for ``compute_park_grids``. Like POTA, this is wired into
-    the build as an ADDITIVE step, not a callsign ``Source``.
+    read seam (``read_features``). It is not a callsign ``Source``.
     """
 
     name = "padus"
@@ -245,43 +225,3 @@ def _read_padus_features(path: Path) -> Iterator[PadusFeature]:
             loc_nm=getattr(row, "Loc_Nm", None),
             geometry=geometry,
         )
-
-
-def compute_park_grids(
-    parks: Iterable[ParkRecord],
-    features: list[PadusFeature],
-) -> list[ParkGridRecord]:
-    """Compute ``pota_park_grids`` rows for every park (the build-time orchestration).
-
-    PHASE 1 gates polygon matching to US parks (the PAD-US slice); every other park — and
-    any unmatched US park — degrades to the point-grid fallback inside ``park_grids``. A
-    single park's failure NEVER blocks the build: each is guarded so a bad geometry or a
-    matching hiccup just falls back to (or omits) that park's rows. Returns the flat list
-    of rows for the writers.
-    """
-    rows: list[ParkGridRecord] = []
-    for park in parks:
-        park_features = features if _is_us_park(park) else []
-        try:
-            rows.extend(
-                park_grids(
-                    reference=park.reference,
-                    name=park.name,
-                    lat=park.lat,
-                    lon=park.lon,
-                    features=park_features,
-                )
-            )
-        except Exception:  # never block the build on one park
-            # Best-effort point fallback so the park still appears if it has a coord.
-            if park.lat is not None and park.lon is not None:
-                rows.extend(
-                    park_grids(
-                        reference=park.reference,
-                        name=park.name,
-                        lat=park.lat,
-                        lon=park.lon,
-                        features=[],
-                    )
-                )
-    return rows

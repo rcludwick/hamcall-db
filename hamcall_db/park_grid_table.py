@@ -1,0 +1,114 @@
+"""The US park grid table: every 4-char grid each big US park covers.
+
+The table is a small CSV in the repo, made from PAD-US, the US government's map of protected
+land. The nightly build only reads it: it downloads no boundaries and needs no GIS reader.
+
+Each line is ``reference,confidence,grids``, with the grids separated by spaces::
+
+    US-0000,high,DN13 DN14
+
+The grids are the ones PAD-US gives the park. POTA's own point grid is added when the rows
+are built, not stored here.
+"""
+
+from __future__ import annotations
+
+import csv
+import math
+import re
+from collections.abc import Iterable, Mapping
+from pathlib import Path
+
+from hamcall_db.geocode import latlon_to_grid
+from hamcall_db.sources.padus_grids import ParkGridRecord
+from hamcall_db.sources.padus_match import ParkMatch, adjacent
+from hamcall_db.sources.pota import ParkRecord
+
+__all__ = ["TABLE_PATH", "load_table", "park_grid_rows", "save_table"]
+
+TABLE_PATH = Path(__file__).parent / "data" / "us_park_grids.csv"
+
+_HEADER = ["reference", "confidence", "grids"]
+_CONFIDENCES = frozenset({"high", "medium"})
+_GRID = re.compile(r"[A-R]{2}[0-9]{2}")  # 4 characters only, never a subsquare
+
+
+def load_table(path: Path = TABLE_PATH) -> dict[str, ParkMatch]:
+    """Read the table, keyed by park reference. Raises ``ValueError`` on a damaged file."""
+    with path.open(encoding="utf-8", newline="") as file:
+        try:
+            lines = list(csv.reader(file, strict=True))
+        except csv.Error as exc:
+            raise ValueError(f"{path.name}: {exc}") from exc
+    if not lines or lines[0] != _HEADER:
+        raise ValueError(f"{path.name}: the header is not {','.join(_HEADER)}")
+
+    table: dict[str, ParkMatch] = {}
+    for number, line in enumerate(lines[1:], start=2):
+        where = f"{path.name} line {number}"
+        if len(line) != len(_HEADER):
+            raise ValueError(f"{where}: expected {len(_HEADER)} fields, found {len(line)}")
+        reference, confidence, joined = line
+        grids = tuple(joined.split())
+        if reference in table:
+            raise ValueError(f"{where}: {reference} is repeated")
+        if confidence not in _CONFIDENCES:
+            raise ValueError(f"{where}: unknown confidence {confidence!r}")
+        if not grids or not all(_GRID.fullmatch(grid) for grid in grids):
+            raise ValueError(f"{where}: bad grid list {joined!r}")
+        table[reference] = ParkMatch(grids, confidence)
+    return table
+
+
+def save_table(table: Mapping[str, ParkMatch], path: Path = TABLE_PATH) -> None:
+    """Write the table, sorted by reference, so the same table always gives the same bytes.
+
+    It is written to a temporary file first, so a killed run never leaves half a table.
+    """
+    temporary = path.with_name(f".{path.name}.tmp")
+    with temporary.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(_HEADER)
+        for reference, match in sorted(table.items()):
+            writer.writerow([reference, match.confidence, " ".join(match.grids)])
+    temporary.replace(path)
+
+
+def _point_grid(park: ParkRecord) -> str | None:
+    """The 4-char grid of POTA's point: its own ``grid``, else from latitude and longitude."""
+    grid = (park.grid or "")[:4].upper()
+    if _GRID.fullmatch(grid):
+        return grid
+    lat, lon = park.lat, park.lon
+    if lat is None or lon is None or not math.isfinite(lat) or not math.isfinite(lon):
+        return None
+    return latlon_to_grid(lat, lon)
+
+
+def park_grid_rows(
+    parks: Iterable[ParkRecord], table: Mapping[str, ParkMatch]
+) -> list[ParkGridRecord]:
+    """The ``pota_park_grids`` rows for every park, sorted by grid within a park.
+
+    A park in the table gets all its stored grids, unless POTA's point grid neither belongs
+    to nor borders them: then the park has moved, or the match was wrong, and only the point
+    is published. A point grid that only borders the list gets its own ``pota-point`` row.
+    """
+    rows: list[ParkGridRecord] = []
+    for park in parks:
+        point = _point_grid(park)
+        match = table.get(park.reference)
+        if match and point and not any(adjacent(point, grid) for grid in match.grids):
+            match = None
+
+        by_grid: dict[str, tuple[str, str]] = {}  # grid -> (source, confidence)
+        if match:
+            by_grid = dict.fromkeys(match.grids, ("padus", match.confidence))
+        if point:
+            by_grid.setdefault(point, ("pota-point", "low"))
+
+        rows.extend(
+            ParkGridRecord(park.reference, grid, source, confidence)
+            for grid, (source, confidence) in sorted(by_grid.items())
+        )
+    return rows

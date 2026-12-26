@@ -7,7 +7,10 @@ and skipped, and the build proceeds from whatever succeeded.
 from __future__ import annotations
 
 import sqlite3
+import subprocess
+import sys
 import urllib.error
+from pathlib import Path
 
 import polars as pl
 from shapely.geometry import Polygon
@@ -18,7 +21,7 @@ from hamcall_db.build import SKIPPED_SOURCES_FILENAME, SOURCES, _collect_streams
 from hamcall_db.models import Record
 from hamcall_db.sources import base
 from hamcall_db.sources.osm_grids import OsmFeature
-from hamcall_db.sources.padus_grids import PadusFeature
+from hamcall_db.sources.padus_match import ParkMatch
 from hamcall_db.sources.pota import ParkRecord
 from hamcall_db.sources.sota import SummitRecord
 
@@ -148,7 +151,7 @@ def test_no_successful_sources_is_a_hard_error(tmp_path, monkeypatch):
 
 # --- AllStarLink enrichment wiring on --all (hdb-8803) -------------------------
 
-FIXTURE = __import__("pathlib").Path(__file__).parent / "fixtures" / "allstar" / "allmondb.txt"
+FIXTURE = Path(__file__).parent / "fixtures" / "allstar" / "allmondb.txt"
 
 
 def _stub_all_sources(monkeypatch):
@@ -173,9 +176,9 @@ def _stub_all_sources(monkeypatch):
     # loop above does NOT cover it. Without this stub an --all build hits api.pota.app
     # live (slow, fragile in CI, impolite to upstream). Default it to an offline no-op
     # that yields no parks; tests that need real parks (_stub_parks_and_boundaries)
-    # re-override it afterward. The PAD-US/OSM boundary loaders are already guarded in
-    # build.py (degrade to [] on failure), but stub them too so no test depends on a
-    # placeholder-URL failing fast.
+    # re-override it afterward. The OSM boundary loader is already guarded in build.py
+    # (degrades to [] on failure), but stub it too so no test depends on a placeholder
+    # URL failing fast.
     class _StubPotaOffline:
         def download(self, work_dir):
             return work_dir
@@ -184,7 +187,6 @@ def _stub_all_sources(monkeypatch):
             return []
 
     monkeypatch.setattr("hamcall_db.build.PotaSource", _StubPotaOffline)
-    monkeypatch.setattr("hamcall_db.build._load_padus_features", lambda wd: [])
     monkeypatch.setattr("hamcall_db.build._load_osm_features", lambda wd: [])
 
     # The SOTA summits block likewise instantiates SotaSource() directly; default it to an
@@ -259,10 +261,10 @@ def test_all_build_resilient_when_allstar_download_fails(tmp_path, monkeypatch):
 
 
 def _stub_parks_and_boundaries(tmp_path, monkeypatch):
-    """Stub POTA + PAD-US + OSM loaders so the --all build's park block runs offline.
+    """Stub POTA, the grid table and the OSM loader so the --all park block runs offline.
 
-    One US park (PAD-US/CC-BY-NC set) and one non-US park (OSM/ODbL set), each matched to a
-    boundary, so both grid artifacts get real rows without any network or GIS reader.
+    One US park (in the grid table, CC BY-NC set) and one non-US park (matched to an OSM
+    boundary, ODbL set), so both grid artifacts get real rows without network or GIS reader.
     """
     _stub_all_sources(monkeypatch)
     monkeypatch.setattr("hamcall_db.build.ad1c.download_cty", lambda *a, **k: None)
@@ -284,12 +286,9 @@ def _stub_parks_and_boundaries(tmp_path, monkeypatch):
 
     monkeypatch.setattr("hamcall_db.build.PotaSource", _StubPota)
 
-    boise = Polygon([(-116.5, 43.5), (-115.0, 43.5), (-115.0, 44.5), (-116.5, 44.5)])
     baywald = Polygon([(11.0, 47.0), (13.0, 47.0), (13.0, 48.0), (11.0, 48.0)])
-    monkeypatch.setattr(
-        "hamcall_db.build._load_padus_features",
-        lambda wd: [PadusFeature("Boise National Forest", "Boise NF", boise)],
-    )
+    table = {"US-4567": ParkMatch(("DN13", "DN14", "DN23", "DN24"), "high")}
+    monkeypatch.setattr("hamcall_db.build.load_table", lambda: table)
     monkeypatch.setattr(
         "hamcall_db.build._load_osm_features",
         lambda wd: [OsmFeature("Bayerischer Wald", {"boundary": "protected_area"}, "r1", baywald)],
@@ -382,6 +381,50 @@ def test_all_build_resilient_when_osm_reader_missing(tmp_path, monkeypatch):
     assert set(de_rows["source"].to_list()) == {"pota-point"}
 
 
+# --- US park grids come from the table in the repo ------------------------------
+
+
+def _build_park_grid_rows(tmp_path):
+    """Run an --all build and return (result, the CC BY-NC park-grid frame)."""
+    out = tmp_path / "dist"
+    result = CliRunner().invoke(app, ["--all", "--out", str(out), "--work-dir", str(tmp_path)])
+    assert result.exit_code == 0, result.output
+    path = next(p for p in out.glob("hamcall-db-pota-park-grids-*.parquet") if "osm" not in p.name)
+    return result, pl.read_parquet(path)
+
+
+def test_build_uses_the_park_grid_table(tmp_path, monkeypatch):
+    _stub_parks_and_boundaries(tmp_path, monkeypatch)
+    _, frame = _build_park_grid_rows(tmp_path)
+    boise = frame.filter(pl.col("reference") == "US-4567")
+    assert boise["grid"].to_list() == ["DN13", "DN14", "DN23", "DN24"]
+    assert set(boise["source"].to_list()) == {"padus"}
+    assert set(boise["confidence"].to_list()) == {"high"}
+
+
+def test_build_falls_back_to_points_when_the_table_is_bad(tmp_path, monkeypatch):
+    _stub_parks_and_boundaries(tmp_path, monkeypatch)
+
+    def _damaged():
+        raise ValueError("damaged table")
+
+    monkeypatch.setattr("hamcall_db.build.load_table", _damaged)
+    result, frame = _build_park_grid_rows(tmp_path)
+    assert "WARNING: US park grid table unusable (damaged table)" in result.output
+    assert frame["reference"].to_list() == ["US-4567", "DE-0001"]
+    assert set(frame["source"].to_list()) == {"pota-point"}
+
+
+def test_build_never_loads_the_padus_reader():
+    # A fresh interpreter: other tests in this process import the reader themselves.
+    code = (
+        "import sys, hamcall_db.build\n"
+        "loaded = {'hamcall_db.sources.padus', 'pyogrio'} & set(sys.modules)\n"
+        "assert not loaded, loaded\n"
+    )
+    subprocess.run([sys.executable, "-c", code], cwd=Path(__file__).parents[1], check=True)
+
+
 # --- hdb-66be: boundary readers must probe pyogrio BEFORE the large download ----
 #
 # Regression: a release build (uv sync, no `osm`/`padus` group) hung ~13 min pulling the
@@ -407,21 +450,6 @@ def test_load_osm_features_probes_reader_before_downloading(tmp_path, monkeypatc
     monkeypatch.setattr("hamcall_db.sources.osm.OsmSource.download", _must_not_download)
     with pytest.raises(RuntimeError, match="pyogrio"):
         build_mod._load_osm_features(tmp_path)
-
-
-def test_load_padus_features_probes_reader_before_downloading(tmp_path, monkeypatch):
-    def _no_reader(self):
-        raise RuntimeError("requires the GIS reader 'pyogrio'; `uv sync --group padus`")
-
-    def _must_not_download(self, *a, **k):
-        raise AssertionError("download must NOT be attempted without the GIS reader")
-
-    monkeypatch.setattr(
-        "hamcall_db.sources.padus.PadusSource.require_reader", _no_reader, raising=False
-    )
-    monkeypatch.setattr("hamcall_db.sources.padus.PadusSource.download", _must_not_download)
-    with pytest.raises(RuntimeError, match="pyogrio"):
-        build_mod._load_padus_features(tmp_path)
 
 
 def test_load_osm_features_downloads_when_reader_present(tmp_path, monkeypatch):

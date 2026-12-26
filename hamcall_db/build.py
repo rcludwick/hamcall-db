@@ -19,6 +19,7 @@ from hamcall_db.enrich import enrich, load_cty
 from hamcall_db.geocode import LookupGeocoder
 from hamcall_db.history import diff_history
 from hamcall_db.merge import MergeStats, merge
+from hamcall_db.park_grid_table import load_table, park_grid_rows
 from hamcall_db.sources import ad1c
 from hamcall_db.sources.acma import AcmaSource, withhold_prior_history
 from hamcall_db.sources.anatel import AnatelSource
@@ -31,7 +32,6 @@ from hamcall_db.sources.ised import scrub_prior_history as scrub_ised_prior_hist
 from hamcall_db.sources.nkom import NkomSource
 from hamcall_db.sources.nmhh import NmhhSource
 from hamcall_db.sources.osm import OsmSource, compute_osm_park_grids
-from hamcall_db.sources.padus import PadusSource, compute_park_grids
 from hamcall_db.sources.pota import PotaSource
 from hamcall_db.sources.sota import SotaSource
 from hamcall_db.sources.uke import UkeSource
@@ -339,26 +339,25 @@ def build(
                 f"Wrote {parks_count} POTA parks to {parks_path} (+ pota_parks table in {db_path})"
             )
 
-            # POTA park -> Maidenhead grid SETS (hdb-f53c, PHASE 1: US/PAD-US only). A
-            # SEPARATE additive child table keyed to the parks dataset by ``reference``;
-            # never touches the callsign or parks schema. RESILIENT and independently
-            # guarded: PAD-US is a separate large download, and reading it needs the
-            # build-time `padus` dependency group (GDAL via pyogrio) — if it's absent or
-            # the download fails, every park degrades to its point grid via
-            # compute_park_grids([]). The build never blocks on it.
+            # POTA park -> Maidenhead grid SETS (hdb-f53c). A SEPARATE additive child
+            # table keyed to the parks dataset by ``reference``; never touches the
+            # callsign or parks schema. US parks take their grids from a table in the
+            # repo, made from PAD-US, so this build downloads no boundaries and needs no
+            # GIS reader. Independently guarded: a missing or damaged table degrades
+            # every park to its point grid, and the build still publishes.
             try:
-                features = _load_padus_features(work_dir)
-            except Exception as exc:  # GDAL/group missing or download failed
+                grid_table = load_table()
+            except Exception as exc:
                 typer.echo(
-                    f"WARNING: PAD-US boundaries unavailable ({exc}); "
+                    f"WARNING: US park grid table unusable ({exc}); "
                     "park grids fall back to point grids",
                     err=True,
                 )
-                features = []
-            park_grid_rows = compute_park_grids(parks, features)
+                grid_table = {}
+            grid_rows = park_grid_rows(parks, grid_table)
             grids_path = parks_dir_out / _pota_park_grids_filename()
-            grids_count = write_pota_park_grids_parquet(park_grid_rows, grids_path)
-            write_pota_park_grids_sqlite(park_grid_rows, db_path)
+            grids_count = write_pota_park_grids_parquet(grid_rows, grids_path)
+            write_pota_park_grids_sqlite(grid_rows, db_path)
             typer.echo(
                 f"Wrote {grids_count} POTA park-grid rows to {grids_path} "
                 f"(+ pota_park_grids table in {db_path})"
@@ -368,7 +367,7 @@ def build(
             # SEGREGATION: OSM-derived grids are an ODbL DERIVATIVE database, incompatible
             # with the CC BY-NC artifact's terms — so they ship in their OWN files: a
             # SEPARATE ODbL Parquet AND a SEPARATE ODbL .db (table pota_park_grids_osm).
-            # They are NEVER written into the CC-BY-NC db_path or the PAD-US parquet above.
+            # They are NEVER written into the CC-BY-NC db_path or the park-grid parquet above.
             # Independently guarded and resilient: reading OSM extracts needs the build-time
             # `osm` dependency group (GDAL via pyogrio) and large regional downloads — if
             # absent or the download fails, there are simply no OSM rows. US parks are
@@ -499,19 +498,6 @@ def _load_osm_features(work_dir: Path) -> list:
     osm.require_reader()  # cheap pyogrio probe BEFORE the multi-GB Geofabrik download (hdb-66be)
     osm_paths = osm.download(work_dir)
     return osm.read_features(osm_paths)
-
-
-def _load_padus_features(work_dir: Path) -> list:
-    """Download + read PAD-US boundary features (build-time, GDAL via the padus group).
-
-    Isolated so the caller can guard it: any failure here (missing GDAL reader, download
-    error) degrades park grids to point grids without blocking the build. PAD-US updates
-    ~annually, so the cached file is reused across weekly builds.
-    """
-    padus = PadusSource()
-    padus.require_reader()  # cheap pyogrio probe BEFORE the ~1.7 GB GDB download (hdb-66be)
-    padus_path = padus.download(work_dir)
-    return padus.read_features(padus_path)
 
 
 if __name__ == "__main__":
