@@ -176,13 +176,19 @@ def _far_share(cell: BaseGeometry, line: BaseGeometry, land: shapely.STRtree) ->
         for piece in shapely.get_parts(shapely.polygonize([network]))
         if cell.covers(piece.representative_point())
     ]
-    far = 0.0
+    far = []
     for piece in pieces:
         parts = land.geometries[land.query(piece, predicate="intersects")]
         us_area = shapely.area(shapely.intersection(parts, piece)).sum()
         if us_area < _FAR_SIDE_MAX_US * piece.area:
-            far += piece.area
-    return _share(far) if far else None
+            far.append(piece.area)
+    # With hardly any US land in any piece, the shapes can't say which side is the far one. That
+    # happens where a line ends in a nearly landless cell, and on the Great Lakes.
+    if not far or len(far) == len(pieces):
+        return None
+    # The shapes hold land only. So in a cell that also has a piece with US land, another piece
+    # that is really US water still counts towards the neighbour's share.
+    return _share(sum(far))
 
 
 def _neighbour_rows(

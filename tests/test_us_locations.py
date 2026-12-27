@@ -293,6 +293,33 @@ def test_a_border_line_that_ends_in_the_cell_gives_no_share():
     assert only_neighbour(table, "DN13aa")["area_share"] is None
 
 
+NEAR_MISS = cells(0, 1 + 100 * METRE_NORTH / HEIGHT)  # 100 m north of DN13aa
+
+
+@pytest.mark.parametrize("land", [cells(0, 0, 0.05, 0.1), NEAR_MISS], ids=["0.5%", "near miss"])
+def test_a_line_that_ends_in_a_cell_with_hardly_any_us_land_gives_no_share(land):
+    table = grid_rows([county(land)], [BorderLine(1, line((0.5, 2), (0.5, 0.5)))])
+    row = only_neighbour(table, "DN13aa")
+    assert (row["country"], row["area_share"]) == ("Canada", None)
+
+
+def test_a_line_across_a_cell_with_no_us_land_gives_no_share():
+    # Water on both sides, as on the Great Lakes: nothing says which side is the far one.
+    table = grid_rows([county(NEAR_MISS)], [BorderLine(1, line((-1, 0.5), (2, 0.5)))])
+    row = only_neighbour(table, "DN13aa")
+    assert (row["country"], row["area_share"]) == ("Canada", None)
+    assert shares(table, "DN13aa")[0] == ("16001", 0.0, False)
+
+
+def test_a_small_us_piece_that_holds_us_land_still_settles_the_far_side():
+    # Like Peace Arch: the US piece is 2% of the cell, and a quarter of it is land.
+    table = grid_rows(
+        [county(cells(0, 0, 0.25, 0.02))], [BorderLine(1, line((-1, 0.02), (2, 0.02)))]
+    )
+    assert shares(table, "DN13aa")[0] == ("16001", 0.005, True)
+    assert only_neighbour(table, "DN13aa")["area_share"] == pytest.approx(0.98, abs=1e-6)
+
+
 def test_a_border_far_from_any_county_adds_no_cell():
     table = grid_rows([county(cells(0, 0))], [BorderLine(1, line((10, 10), (20, 10)))])
     assert table["country"].unique().to_list() == ["United States"]
