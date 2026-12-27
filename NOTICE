@@ -253,11 +253,13 @@ Upstream sources and their licenses
        Geological Survey data release, https://doi.org/10.5066/P96WBCHS.
        Credit: U.S. Geological Survey.
 
-   CURRENT STATE: US parks matched to a PAD-US 4.1 boundary have every grid its
-   PAD-US outlines touch (source='padus', confidence 'high' or 'medium'), about 8,400 of
+   CURRENT STATE: US parks matched to a PAD-US 4.1 boundary have every grid the
+   park touches (source='padus', confidence 'high' or 'medium'), about 8,400 of
    them as of December 2026. Every other park has the grid of POTA's single point
    (source='pota-point', confidence 'low'). A park can have several rows. The
-   nightly build reads the table above and does not download PAD-US.
+   nightly build reads the table above and does not download PAD-US. PAD-US's
+   proclamation outlines (the area within which an agency may acquire land) are
+   left out of the matching.
 
    SCOPE NOTE: PAD-US is US-only and was chosen because it is the only
    license-clean (public-domain) national boundary set for the CC BY-NC dataset.

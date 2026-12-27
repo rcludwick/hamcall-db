@@ -7,12 +7,12 @@ Session work goes in the **Claude Code task tracker** (`TaskCreate` / `TaskUpdat
 `completed` when it's done. Anything that outlives the session belongs in this file.
 
 Migrated off the **au** (`au`) tracker on 2026-07-29 — do NOT invoke `au`.
-The 20 open items below each carry their full description and design text
+The 21 open items below each carry their full description and design text
 inline. All 39 issues (35 of them closed) were exported to
 `docs/issues-archive.jsonl`, which is gitignored and local-only; a committed copy of the
 tracker's final state survives in git history at the migration commit.
 
-## Open items (20)
+## Open items (21)
 
 ### hdb-crawl — Private crawler for per-callsign sources, and the Australian name join
 *HIGH · feature · cx:3*
@@ -143,6 +143,18 @@ things must be done by a human before the nightly job can publish:
 Until Pages exists, `.github/workflows/reflectors.yml`'s `deploy` job will fail even
 though `refresh` and `release` succeed. The committed JSON under `docs/site/api/v1/` stays
 correct regardless.
+
+### hdb-park-names — Some US parks miss a PAD-US boundary because the names differ
+*LOW · task · cx:2*
+
+**Spec:** A park that can't be matched keeps its point grid, so these are gaps, not wrong
+grids. Seen on 2026-12-26 with PAD-US 4.1: PAD-US writes `D 'Arbonne National Wildlife
+Refuge` with a space before the apostrophe, so US-0307 does not match. The Appalachian
+Trail (US-4556) has boundaries under its own name, but none near POTA's point at the
+southern end. Several national rivers (US-0675, US-0681, US-0697, US-5622) have a boundary
+under a slightly different name that is more than 2 km from the point. Wetland management
+districts (for example US-0604) are drawn as county waterfowl production areas. Check
+any looser rule in `hamcall_db/sources/padus_match.py` against wrong matches first.
 
 ### hdb-6e95 — Note expired/removed callsigns in the DB (status field) instead of silently dropping them
 *MED · task · cx:2*
@@ -344,7 +356,8 @@ The national zip is now unpacked to disk and its Combined layer read in chunks b
 processes, with `OGR_ORGANIZE_POLYGONS=ONLY_CCW`; the download streams to disk. A run on
 PAD-US 4.1 (656,986 boundaries) with the zip already in place took under 2 minutes and about
 850 MB per worker. The nightly build does not read PAD-US: a monthly job writes
-`hamcall_db/data/us_park_grids.csv` (8,399 US parks on 2026-12-26).
+`hamcall_db/data/us_park_grids.csv` (8,368 US parks on 2026-12-26). PAD-US's proclamation outlines are
+left out of the matching.
 
 ### au-4248 — Full per-country postal/city grid tables from GeoNames (2026-12-22)
 

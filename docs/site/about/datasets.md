@@ -222,17 +222,16 @@ Its boundary touches DN13, DN14, DN23 and DN24, so it has four `padus` rows
 (`hamcall_db/data/us_park_grids.csv`, built 2026-12-26).
 
 PAD-US also records proclamation boundaries: the outer line of the area in which
-an agency may hold land for a park. The match uses them along with the other
-boundaries, so a list can include a square where the agency holds no land.
-Northern Tallgrass Prairie National Wildlife Refuge (`US-0367`) has 24 squares
-in the table of 2026-12-26, taken from such a line.
+an agency may acquire land for a park. Much of that area can be private land, so
+these rows are left out (`hamcall_db/sources/padus.py`). A park that PAD-US
+draws only that way keeps its point grid.
 
-That table holds a list for 8,399 of the 13,087 US parks on POTA's list of
-2026-12-26. Of those, 5,721 are `high` confidence: a boundary has the park's
-full name. The other 2,678 are `medium`: a boundary within 2 km of the park's
+That table holds a list for 8,368 of the 13,087 US parks on POTA's list of
+2026-12-26. Of those, 5,696 are `high` confidence: a boundary has the park's
+full name. The other 2,672 are `medium`: a boundary within 2 km of the park's
 point matches the distinctive part of the name
 (`hamcall_db/sources/padus_match.py`). With the point rows described below,
-1,078 parks had more than one row, and US parks had 15,020 rows in all.
+1,039 parks had more than one row, and US parks had 14,874 rows in all.
 
 Every other park has one `pota-point` row with `low` confidence. This covers
 parks outside the US and US parks without a match. Most trails and rivers are

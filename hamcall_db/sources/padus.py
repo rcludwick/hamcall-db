@@ -72,7 +72,10 @@ _USER_AGENT = "hamcall-db/0 (+https://github.com/rcludwick/hamcall-db)"
 # The Combined feature class unions Fee/Designation/Easement/Proclamation/Marine. Its full
 # name carries the edition, so it is picked by this word.
 _COMBINED = "Combined"
-_COLUMNS = ("Unit_Nm", "Loc_Nm", "State_Nm")
+_COLUMNS = ("Unit_Nm", "Loc_Nm", "State_Nm", "FeatClass")
+# A proclamation row outlines the area an agency may acquire land in, much of it private, so
+# matching it would give a park grids where it has no land. Its rows are not returned.
+_OUTLINE_ONLY = "Proclamation"
 _NEAR_METRES = 2000.0  # the layer is in US Albers, whose units are metres
 
 
@@ -173,7 +176,7 @@ def read_units(
     workers: int = 3,
     chunk: int = 500,
 ) -> tuple[list[PadusUnit], dict[str, list[int]]]:
-    """Read every boundary in the geodatabase's Combined layer.
+    """Read every boundary in the geodatabase's Combined layer, except proclamation outlines.
 
     ``points`` are parks as ``(reference, lat, lon)``. Returns the units in file order, and
     for each park with any, the indexes of the units within 2 km of its point.
@@ -255,7 +258,7 @@ def _start_worker(
 
 
 def _read_chunk(start: int) -> tuple[list[PadusUnit], list[tuple[int, list[str]]], int]:
-    """Read the rows from ``start``: their units, near parks by row, and unusable count.
+    """Read the rows from ``start``: their units, near parks by unit, and unusable count.
 
     This uses ``pyogrio.raw.read`` because some shapes are true curves, which it turns into
     straight segments; ``read_dataframe`` and the Arrow reader fail on the file.
@@ -276,17 +279,18 @@ def _read_chunk(start: int) -> tuple[list[PadusUnit], list[tuple[int, list[str]]
     units: list[PadusUnit] = []
     near: list[tuple[int, list[str]]] = []
     unusable = 0
-    for row, (unit_nm, loc_nm, state) in enumerate(
-        zip(*(columns[name] for name in _COLUMNS), strict=True)
+    for shape, unit_nm, loc_nm, state, feat_class in zip(
+        shapes, *(columns[name] for name in _COLUMNS), strict=True
     ):
-        shape = shapes[row]
+        if feat_class == _OUTLINE_ONLY:
+            continue
         grids = _grids(_reproject(shape, worker.to_wgs84))
         if grids is None:
             unusable += 1
         else:
             found = worker.tree.query(shape, predicate="dwithin", distance=_NEAR_METRES)
             if len(found):
-                near.append((row, [worker.references[i] for i in sorted(found)]))
+                near.append((len(units), [worker.references[i] for i in sorted(found)]))
         units.append(PadusUnit(unit_nm, loc_nm, state or "", grids or frozenset()))
     return units, near, unusable
 

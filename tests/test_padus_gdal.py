@@ -2,7 +2,7 @@
 
 The geodatabase mimics the national one: a version-suffixed ``PADUS4_1Combined_*`` layer
 plus a decoy ``Fee`` layer, geometry in EPSG:5070 (US Albers, metres) and the ``Unit_Nm``,
-``Loc_Nm`` and ``State_Nm`` columns.
+``Loc_Nm``, ``State_Nm`` and ``FeatClass`` columns.
 
 These SKIP when pyogrio is unavailable, so CI (which installs no GDAL) is unaffected; run
 them with ``uv run --group padus pytest tests/test_padus_gdal.py``.
@@ -42,14 +42,19 @@ def _albers(shape):
     )
 
 
-def _write_layer(gdb: Path, layer: str, rows: list[tuple], *, append: bool) -> None:
-    """Write ``(wkb, unit_nm, loc_nm, state)`` rows as one layer."""
+_FIELDS = ("Unit_Nm", "Loc_Nm", "State_Nm", "FeatClass")
+
+
+def _write_layer(
+    gdb: Path, layer: str, rows: list[tuple], *, append: bool, fields: tuple[str, ...] = _FIELDS
+) -> None:
+    """Write ``(wkb, *fields)`` rows as one layer."""
     geometry, *columns = (np.array(column, dtype=object) for column in zip(*rows, strict=True))
     pyogrio.raw.write(
         str(gdb),
         geometry=geometry,
         field_data=columns,
-        fields=["Unit_Nm", "Loc_Nm", "State_Nm"],
+        fields=list(fields),
         layer=layer,
         driver="OpenFileGDB",
         geometry_type="MultiPolygon",
@@ -61,11 +66,12 @@ def _write_layer(gdb: Path, layer: str, rows: list[tuple], *, append: bool) -> N
 def _gdb(tmp_path: Path, rows: list[tuple]) -> Path:
     """A geodatabase whose Combined layer holds ``(shape, unit_nm, loc_nm, state)`` rows.
 
-    ``shape`` is a shapely shape in WGS84, raw EPSG:5070 WKB, or None.
+    A fifth value gives the row's ``FeatClass``; without one it is ``Fee``. ``shape`` is a
+    shapely shape in WGS84, raw EPSG:5070 WKB, or None.
     """
     gdb = tmp_path / "PADUS4_1.gdb"
     decoy = shapely.to_wkb(MultiPolygon([_albers(_BOISE)]))
-    _write_layer(gdb, "Fee", [(decoy, "Decoy Fee Unit", "decoy", "ID")], append=False)
+    _write_layer(gdb, "Fee", [(decoy, "Decoy Fee Unit", "decoy", "ID", "Fee")], append=False)
 
     def _wkb(shape):
         if shape is None or isinstance(shape, bytes):
@@ -74,7 +80,10 @@ def _gdb(tmp_path: Path, rows: list[tuple]) -> Path:
             shape = MultiPolygon([shape])
         return shapely.to_wkb(_albers(shape))
 
-    _write_layer(gdb, _LAYER, [(_wkb(shape), *names) for shape, *names in rows], append=True)
+    features = [
+        (_wkb(shape), *values, "Fee")[: 1 + len(_FIELDS)] for shape, *values in rows
+    ]
+    _write_layer(gdb, _LAYER, features, append=True)
     return gdb
 
 
@@ -172,3 +181,29 @@ def test_read_units_counts_shapes_it_cannot_use(tmp_path: Path, capsys) -> None:
     assert units[0] == PadusUnit("Nowhere", None, "", frozenset())
     assert units[1].grids
     assert "1 of 2" in capsys.readouterr().err
+
+
+def test_read_units_leaves_out_proclamation_outlines(tmp_path: Path) -> None:
+    # A proclamation outline is the area an agency may acquire land in, not land it holds.
+    classes = ["Proclamation", "Fee", "Designation", "Easement", "Marine", None]
+    rows = [(_SQUARE, "Tallgrass Refuge", None, "MN", feat_class) for feat_class in classes]
+    rows[-1] = (_BOISE, "Unclassed", None, "ID", None)
+    gdb = _gdb(tmp_path, rows)
+
+    units, near = padus.read_units(gdb, [("US-IN", *_ref_point(-100))], workers=1, chunk=2)
+
+    assert [unit.unit_nm for unit in units] == ["Tallgrass Refuge"] * 4 + ["Unclassed"]
+    # The indexes count only the units returned, across chunks.
+    assert near["US-IN"][:4] == [0, 1, 2, 3]
+    assert max(near["US-IN"]) < len(units)
+
+
+@pytest.mark.parametrize("missing", _FIELDS)
+def test_read_units_needs_every_column(tmp_path: Path, missing: str) -> None:
+    fields = tuple(name for name in _FIELDS if name != missing)
+    row = (shapely.to_wkb(MultiPolygon([_albers(_BOISE)])), *("x" for _ in fields))
+    gdb = tmp_path / "PADUS4_1.gdb"
+    _write_layer(gdb, _LAYER, [row], append=False, fields=fields)
+
+    with pytest.raises(KeyError, match=missing):
+        padus.read_units(gdb, [], workers=1)

@@ -70,7 +70,10 @@ the grid of POTA's point when it builds the published rows.
 It is made from [PAD-US](https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-download)
 4.1 (USGS, public domain; NOTICE 7) and POTA's list of US parks. A park is in the table
 only when a boundary matches it safely, by the rules in `hamcall_db/sources/padus_match.py`.
-The table built on 2026-12-26 held 8,399 parks.
+The table built on 2026-12-26 held 8,368 parks.
+
+PAD-US's proclamation outlines, the areas within which an agency may acquire land, are
+left out: much of such an area can be private land.
 
 ### Rebuilding it
 
