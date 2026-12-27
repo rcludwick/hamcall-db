@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 1789,
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -440,10 +440,10 @@
     },
     {
       "country": "JP",
-      "dashboard": "http://153.195.252.62/",
+      "dashboard": "http://122.30.17.230/",
       "description": "XLX109F",
       "dial": {
-        "host": "153.195.252.62",
+        "host": "122.30.17.230",
         "kind": "ysf",
         "port": 42000
       },
@@ -4075,8 +4075,8 @@
     },
     {
       "country": "US",
-      "dashboard": "https://flexradio.net/db",
-      "description": "FLEXIBLE RADIO",
+      "dashboard": "https://flexradio.net/db/",
+      "description": "MULTIMODE",
       "dial": {
         "host": "flexradio.net",
         "kind": "ysf",
@@ -5123,22 +5123,6 @@
       "sponsor": "HB9HRD"
     },
     {
-      "country": "GB",
-      "dashboard": "https://m0adm.co.uk/",
-      "description": "Raynet_Liv",
-      "dial": {
-        "host": "67.208.54.142",
-        "kind": "ysf",
-        "port": 42010
-      },
-      "id": "01980",
-      "license": "CC-BY-4.0",
-      "name": "GB RAYNET LIV",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "M0ADM"
-    },
-    {
       "country": "GR",
       "description": "TESTREF",
       "dial": {
@@ -5442,20 +5426,6 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "W6LAD"
-    },
-    {
-      "country": "US",
-      "description": "US HAYABUSA 1",
-      "dial": {
-        "host": "64.121.36.162",
-        "kind": "ysf",
-        "port": 42003
-      },
-      "id": "02725",
-      "license": "CC-BY-4.0",
-      "name": "HAYABUSA1",
-      "network": "ysf",
-      "source": "dvref"
     },
     {
       "country": "US",
@@ -7408,6 +7378,22 @@
       "sponsor": "QuadNet"
     },
     {
+      "country": "GB",
+      "dashboard": "https://m0adm.co.uk/",
+      "description": "Merseyside RN",
+      "dial": {
+        "host": "67.208.54.142",
+        "kind": "ysf",
+        "port": 42010
+      },
+      "id": "10846",
+      "license": "CC-BY-4.0",
+      "name": "Raynet Zone10",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "M0ADM"
+    },
+    {
       "country": "US",
       "dashboard": "http://urfd.dvswitch.org/urf",
       "description": "URF902",
@@ -8755,7 +8741,7 @@
       "dashboard": "https://xlx.lucifernet.com/dashboard/index.php",
       "description": "YSF Malaysia",
       "dial": {
-        "host": "xlx.lucifernet.com",
+        "host": "tx.lucifernet.com",
         "kind": "ysf",
         "port": 42000
       },
@@ -10701,7 +10687,7 @@
     },
     {
       "country": "IT",
-      "dashboard": "http://xlx.iz3mez.it",
+      "dashboard": "http://ysf.iz3mez.it/",
       "description": "YSF XLX177",
       "dial": {
         "host": "xlx.iz3mez.it",
@@ -12554,6 +12540,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "M0IQF"
+    },
+    {
+      "country": "GB",
+      "dashboard": "http://m0adm.co.uk:8020/",
+      "description": "FM26102",
+      "dial": {
+        "host": "67.208.54.142",
+        "kind": "ysf",
+        "port": 42015
+      },
+      "id": "26102",
+      "license": "CC-BY-4.0",
+      "name": "Fajwokloki",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "M0ADM"
     },
     {
       "country": "TW",
@@ -18019,7 +18021,7 @@
       "dashboard": "https://ysf.lucifernet.com/",
       "description": "SINGAPORE-YSF",
       "dial": {
-        "host": "xlx.lucifernet.com",
+        "host": "tx.lucifernet.com",
         "kind": "ysf",
         "port": 42002
       },
