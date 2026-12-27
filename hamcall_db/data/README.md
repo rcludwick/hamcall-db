@@ -111,8 +111,14 @@ What to know about the table built on 2026-12-26:
 
 - 48 matched parks lack the county of POTA's point. The published rows add it, with `low`
   confidence.
-- 13 parks list a county in a state that POTA doesn't name for them, because the boundary
-  reaches there. Pisgah National Forest in Tennessee is one.
+- 13 parks list a county in a state that POTA doesn't name for them. For 10 of them the boundary
+  lies in a state POTA names and also reaches into a second one, as Pisgah National Forest does
+  into Tennessee.
+- For the other three the matched boundary lies only in the neighbouring state: Campbell Falls
+  State Park (US-1655: Connecticut by POTA, matched in Massachusetts), Allegheny Reservoir WMA
+  (US-9037: New York, matched in Pennsylvania) and Walls of Jericho (US-6275: Tennessee, matched
+  in Alabama). The match may be wrong, so all the published rows of these parks are `low`. An app
+  should ask the person, or compare `state` with the park's `location_desc`.
 - 4 matched parks have no county: small islands, a pier and an underwater preserve. They are
   missing from this file.
 - Parks in the territories are missing too. There are no county shapes for them here.

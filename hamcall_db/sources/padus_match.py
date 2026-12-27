@@ -40,7 +40,7 @@ from dataclasses import dataclass
 from hamcall_db.geocode import latlon_to_grid
 from hamcall_db.sources.pota import ParkRecord
 
-__all__ = ["PadusUnit", "ParkMatch", "UnitCounty", "adjacent", "match_parks"]
+__all__ = ["PadusUnit", "ParkMatch", "UnitCounty", "adjacent", "match_parks", "named_states"]
 
 _ABBREVIATIONS = {
     "nf": "national forest",
@@ -176,8 +176,8 @@ def _joined_to(start: str, grids: set[str]) -> set[str]:
     return grids - left
 
 
-def _states(location_desc: str) -> set[str]:
-    """``"US-ID,US-MT"`` -> ``{"ID", "MT"}``."""
+def named_states(location_desc: str) -> set[str]:
+    """The states in POTA's ``location_desc``: ``"US-ID,US-MT"`` -> ``{"ID", "MT"}``."""
     return {part.strip().removeprefix("US-") for part in location_desc.split(",")}
 
 
@@ -249,7 +249,7 @@ def match_parks(
         if not distinctive or not park.location_desc:
             continue
 
-        states = _states(park.location_desc)
+        states = named_states(park.location_desc)
         kinds = _kinds(words)
         point_grid = latlon_to_grid(lat, lon)
         nearby = set(near.get(park.reference, ()))

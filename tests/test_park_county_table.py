@@ -133,6 +133,40 @@ def test_a_matched_park_with_no_county_has_that_of_its_point() -> None:
     assert _rows(43.2, -115.5, counties={}) == [_row(_ELMORE, "pota-point", "low")]
 
 
+def test_a_match_wholly_outside_the_parks_states_is_low() -> None:
+    # The park is in Montana by POTA's word, and only its point is there.
+    grids = {"US-4567": ParkMatch(("DN44", "DN45"), "high")}
+    assert _rows(45.5, -110.5, grids=grids, location_desc="US-MT") == [
+        _row(_ADA, confidence="low"),
+        _row(_BOISE, confidence="low"),
+        _row(("MT", "30031", "Gallatin", "Gallatin"), "pota-point", "low"),
+    ]
+
+
+def test_a_match_partly_outside_the_parks_states_keeps_its_confidence() -> None:
+    counties = {"US-4567": ("16001", "30031")}
+    assert _rows(43.7, -116.1, counties=counties, location_desc="US-ID") == [
+        _row(_ADA),
+        _row(("MT", "30031", "Gallatin", "Gallatin")),
+    ]
+
+
+@pytest.mark.parametrize(
+    "location_desc",
+    [
+        pytest.param("US-MT,US-ID", id="second-state"),
+        pytest.param("US-MT, US-ID", id="second-state-after-a-space"),
+        pytest.param(None, id="none"),
+        pytest.param("", id="empty"),
+        pytest.param("US-PR", id="no-state-we-know"),
+    ],
+)
+def test_a_match_keeps_its_confidence_unless_pota_names_another_state(
+    location_desc: str | None,
+) -> None:
+    assert _rows(43.7, -116.1, location_desc=location_desc) == [_row(_ADA), _row(_BOISE)]
+
+
 def test_a_match_far_from_the_point_is_dropped() -> None:
     # The same rule as for the park's grids: DN45 neither belongs to nor borders the list.
     (row,) = _rows(45.5, -110.5)

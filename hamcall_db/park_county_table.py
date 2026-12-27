@@ -22,9 +22,10 @@ from dataclasses import dataclass, fields
 from pathlib import Path
 
 from hamcall_db.park_grid_table import has_point, read_rows, usable_match, write_rows
-from hamcall_db.sources.padus_match import ParkMatch
+from hamcall_db.sources.padus_match import ParkMatch, named_states
 from hamcall_db.sources.pota import ParkRecord
 from hamcall_db.us_locations import OutlineIndex
+from hamcall_db.us_places import STATES
 
 __all__ = [
     "COUNTY_TABLE_PATH",
@@ -51,7 +52,9 @@ class ParkCountyRecord:
     county: str  # the Census Bureau's name
     tqsl_county: str | None  # TQSL's spelling; None for DC, where TQSL has no county
     source: str  # "padus" | "pota-point"
-    confidence: str  # "high" | "medium" | "low"
+    # "high" | "medium" for a matched boundary, "low" for POTA's point. A boundary that lies
+    # wholly outside the states POTA names for the park is "low" too.
+    confidence: str
 
 
 PARK_COUNTY_SCHEMA_COLUMNS: tuple[str, ...] = tuple(f.name for f in fields(ParkCountyRecord))
@@ -98,7 +101,12 @@ def park_county_rows(
     ``grids`` and ``counties`` are the two tables in the repo. A park gets its stored counties,
     unless :func:`~hamcall_db.park_grid_table.usable_match` turns its match down. The county of
     POTA's point gets a ``pota-point`` row when it isn't among them, because a stored list can
-    be incomplete. ``ValueError`` when a stored county has no outline in ``index``.
+    be incomplete.
+
+    When none of the stored counties is in a state POTA names for the park, they are ``low``
+    too: the match may be wrong, and must not look surer than the point.
+
+    ``ValueError`` when a stored county has no outline in ``index``.
     """
     rows: list[ParkCountyRecord] = []
     for park in parks:
@@ -107,7 +115,11 @@ def park_county_rows(
         match = usable_match(park, grids)
         found: dict[str, tuple[str, str]] = {}  # county code -> (source, confidence)
         if match:
-            found = dict.fromkeys(counties.get(park.reference, ()), ("padus", match.confidence))
+            matched = counties.get(park.reference, ())
+            named = named_states(park.location_desc or "") & STATES
+            outlines = [index.county(fips) for fips in matched]
+            outside = named and not any(o and o.state in named for o in outlines)
+            found = dict.fromkeys(matched, ("padus", "low" if outside else match.confidence))
         if has_point(park) and (outline := index.at(park.lat, park.lon)):
             found.setdefault(outline.fips, ("pota-point", "low"))
 

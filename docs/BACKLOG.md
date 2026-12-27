@@ -7,12 +7,12 @@ Session work goes in the **Claude Code task tracker** (`TaskCreate` / `TaskUpdat
 `completed` when it's done. Anything that outlives the session belongs in this file.
 
 Migrated off the **au** (`au`) tracker on 2026-07-29 — do NOT invoke `au`.
-The 21 open items below each carry their full description and design text
+The 22 open items below each carry their full description and design text
 inline. All 39 issues (35 of them closed) were exported to
 `docs/issues-archive.jsonl`, which is gitignored and local-only; a committed copy of the
 tracker's final state survives in git history at the migration commit.
 
-## Open items (21)
+## Open items (22)
 
 ### hdb-crawl — Private crawler for per-callsign sources, and the Australian name join
 *HIGH · feature · cx:3*
@@ -168,6 +168,21 @@ A separate, smaller error is in `hamcall_db/sources/padus.py`: only the corners 
 are converted from US Albers to latitude and longitude, and the edges between them are drawn
 straight. On an edge 100 km long that can be about 200 m off, enough to gain or miss a grid
 along a grid line. Splitting long edges first with `shapely.segmentize` would fix it.
+
+### hdb-park-other-state — Decide what to do with a park match wholly outside POTA's state
+*LOW · data · cx:2*
+
+**Why:** three US parks match a PAD-US boundary that has no county in the state POTA gives
+(seen on 2026-12-26 with PAD-US 4.1): Campbell Falls State Park (US-1655, Connecticut; the
+boundary is in Berkshire County, Massachusetts, `high`), Allegheny Reservoir WMA (US-9037, New
+York; Warren County, Pennsylvania, `high`) and Walls of Jericho (US-6275, Tennessee; Jackson
+County, Alabama, `medium`). `park_county_rows` publishes their counties as `low`, but the grid
+table still gives their grids the confidence of the match.
+
+**Spec:** decide whether the monthly matcher (`hamcall_db/sources/padus_match.py`) should turn
+such a match down or lower its confidence. That changes `us_park_grids.csv` as well as
+`us_park_counties.csv`. Look at the three parks first: a park on a state line may really have
+its land on the other side.
 
 ### hdb-6e95 — Note expired/removed callsigns in the DB (status field) instead of silently dropping them
 *MED · task · cx:2*

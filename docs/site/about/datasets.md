@@ -281,7 +281,7 @@ rows in this file, one per county (`hamcall_db/data/us_park_counties.csv`, built
 | `county` | string | The Census Bureau's name for the county |
 | `tqsl_county` | string | The name as TQSL spells it, explained [below](#us-grid-table). Null for DC |
 | `source` | string | `padus` or `pota-point`, as in the park grids |
-| `confidence` | string | `high`, `medium` or `low`, as in the park grids |
+| `confidence` | string | `high`, `medium` or `low`, as in the park grids, with one more case for `low` (below) |
 
 The counties come from the same boundary pieces as the park grids. A park's
 boundary often follows a county line, and two maps never draw a line in quite
@@ -296,10 +296,24 @@ county is added as a `pota-point` row with `low` confidence. This happened for 4
 parks in the table built 2026-12-26. A US park without a match has that row alone
 (`hamcall_db/park_county_table.py`).
 
-Three more things about that table:
+In that table 13 parks list a county in a state that POTA does not name for them
+(`location_desc` in the park directory). There are two cases:
 
-- 13 parks list a county in a state that POTA does not name for them, because the
-  boundary reaches there. Pisgah National Forest in Tennessee is one.
+- For 10 of them the boundary lies in a state POTA names and also reaches into a
+  second one. Pisgah National Forest, which reaches into Tennessee, is one. These
+  rows keep the confidence of the match.
+- For the other three the matched boundary lies only in the neighbouring state:
+  Campbell Falls State Park (`US-1655`, Connecticut by POTA, matched in
+  Massachusetts), Allegheny Reservoir WMA (`US-9037`, New York, matched in
+  Pennsylvania) and Walls of Jericho (`US-6275`, Tennessee, matched in Alabama).
+  The match may be wrong, so its `padus` rows are `low`, like the row for POTA's
+  point (`hamcall_db/park_county_table.py`).
+
+When every row of a park is `low`, no row is a safe pick. Ask the person, or
+compare `state` with the park's `location_desc`.
+
+Two more things about the table:
+
 - 4 matched parks have no county in it: small islands, a pier and an underwater
   preserve.
 - Parks in the US territories have no rows, because the county shapes cover the
