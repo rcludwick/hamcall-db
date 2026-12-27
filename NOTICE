@@ -232,9 +232,9 @@ Upstream sources and their licenses
 7. PAD-US (Protected Areas Database of the United States) — USGS
    Coverage: US protected-area boundaries (national/state/local parks, forests,
              wilderness, etc.), used by a monthly job to compute the set of
-             4-char Maidenhead grid squares each matched US POTA park touches
-             (hamcall_db/data/us_park_grids.csv, published in the
-             pota_park_grids child table). Only the derived grid SETS are
+             4-char Maidenhead grid squares of the boundary pieces matched to
+             each US POTA park (hamcall_db/data/us_park_grids.csv, published in
+             the pota_park_grids child table). Only the derived grid SETS are
              published. The source polygons are NEVER redistributed.
    Source:   U.S. Geological Survey (USGS) Gap Analysis Project,
              Protected Areas Database of the United States (PAD-US),
@@ -253,13 +253,16 @@ Upstream sources and their licenses
        Geological Survey data release, https://doi.org/10.5066/P96WBCHS.
        Credit: U.S. Geological Survey.
 
-   CURRENT STATE: US parks matched to a PAD-US 4.1 boundary have every grid the
-   park touches (source='padus', confidence 'high' or 'medium'), about 8,400 of
-   them as of December 2026. Every other park has the grid of POTA's single point
-   (source='pota-point', confidence 'low'). A park can have several rows. The
-   nightly build reads the table above and does not download PAD-US. PAD-US's
+   CURRENT STATE: US parks matched to PAD-US 4.1 have the grids of the boundary
+   pieces that matched (source='padus', confidence 'high' or 'medium'), about
+   8,400 parks as of December 2026. A list can be incomplete, for long trails
+   and scattered wetland districts especially, even at 'high'. Every other park
+   has the grid of POTA's single point (source='pota-point', confidence 'low').
+   A park can have several rows. The nightly build reads the table above and
+   does not download PAD-US. PAD-US's
    proclamation outlines (the area within which an agency may acquire land) are
-   left out of the matching.
+   left out of the matching, and so are easements more than 2 km from the
+   park's point.
 
    SCOPE NOTE: PAD-US is US-only and was chosen because it is the only
    license-clean (public-domain) national boundary set for the CC BY-NC dataset.

@@ -63,17 +63,24 @@ more people. Attribution is required. The current table was built from the files
 
 ## us_park_grids.csv
 
-The full grid lists of US POTA parks. Each line is `reference,confidence,grids`, with the
+The grid lists of US POTA parks. Each line is `reference,confidence,grids`, with the
 4-character grids separated by spaces. `hamcall_db/park_grid_table.py` reads it, and adds
 the grid of POTA's point when it builds the published rows.
 
 It is made from [PAD-US](https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-download)
 4.1 (USGS, public domain; NOTICE 7) and POTA's list of US parks. A park is in the table
 only when a boundary matches it safely, by the rules in `hamcall_db/sources/padus_match.py`.
-The table built on 2026-12-26 held 8,368 parks.
+The table built on 2026-12-26 held 8,364 parks.
+
+A list holds the grids of the boundary pieces that matched, so it can be incomplete. PAD-US
+draws a park in pieces, and pieces recorded under another name are missed. Long trails and
+scattered wetland districts are affected most, even at `high` confidence, which describes
+the name match only.
 
 PAD-US's proclamation outlines, the areas within which an agency may acquire land, are
-left out: much of such an area can be private land.
+left out: much of such an area can be private land. Easements, which are agreements on land
+someone else owns, count only within 2 km of the park's point, because PAD-US often names
+them after a refuge that is far away.
 
 ### Rebuilding it
 

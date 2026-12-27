@@ -1,4 +1,4 @@
-"""The US park grid table: every 4-char grid each big US park covers.
+"""The US park grid table: the 4-char grids of the boundaries matched to each US park.
 
 The table is a small CSV in the repo, made from PAD-US, the US government's map of protected
 land. The nightly build only reads it: it downloads no boundaries and needs no GIS reader.

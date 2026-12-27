@@ -174,7 +174,7 @@ jobs:
             - `hamcall-db-history-${{ steps.date.outputs.date }}.parquet` — SCD2 change history (if present).
             - `hamcall-db-${{ steps.date.outputs.date }}.db` — SQLite convenience copy: `current` + `history` (+ `pota_parks`, `pota_park_grids`) in one file (stable, never-reused `id`).
             - `hamcall-db-pota-parks-${{ steps.date.outputs.date }}.parquet` — POTA park directory (places, not licensees).
-            - `hamcall-db-pota-park-grids-${{ steps.date.outputs.date }}.parquet`: POTA park → 4-char Maidenhead grid sets, **now with several rows for some parks**. US parks matched to a PAD-US 4.1 boundary list every grid the park touches (`source` = `padus`); every other park lists the grid of POTA's single point (`source` = `pota-point`, `confidence` = `low`).
+            - `hamcall-db-pota-park-grids-${{ steps.date.outputs.date }}.parquet`: POTA park → 4-char Maidenhead grid sets, **with several rows for some parks**. US parks matched to PAD-US 4.1 list the grids of the boundary pieces that matched (`source` = `padus`). A list can be incomplete, for long trails and scattered wetland districts especially, even when `confidence` is `high`. Every other park lists the grid of POTA's single point (`source` = `pota-point`, `confidence` = `low`).
 
             OpenStreetMap-derived park grids are **ODbL** (share-alike) and, when available, are published separately at the `hamcall-db-osm-${{ steps.date.outputs.date }}` / `latest-osm` release — never fold them into this CC BY-NC set.
 

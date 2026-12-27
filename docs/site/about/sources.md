@@ -156,7 +156,7 @@ non-commercially with attribution (NOTICE 6).
 Their boundaries say which ones. PAD-US (the USGS Protected Areas Database of
 the United States, edition 4.1) covers US parks. A monthly job matches it to
 POTA's parks, leaving out its proclamation outlines, and saves the grid lists in `hamcall_db/data/us_park_grids.csv`
-(`hamcall_db/build_park_grids.py`). The table built on 2026-12-26 held 8,368 US
+(`hamcall_db/build_park_grids.py`). The table built on 2026-12-26 held 8,364 US
 parks. Parks without a match keep the grid of POTA's single point. OpenStreetMap
 covers parks outside the US. The boundaries themselves are never published,
 only the grid squares derived from them. Grids derived from OpenStreetMap go in

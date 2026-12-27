@@ -1,4 +1,4 @@
-"""Rebuild ``hamcall_db/data/us_park_grids.csv``, the full grid lists of US parks.
+"""Rebuild ``hamcall_db/data/us_park_grids.csv``, the grid lists of US parks.
 
     uv run --group padus hamcall-db-park-grids
 

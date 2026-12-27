@@ -156,6 +156,19 @@ under a slightly different name that is more than 2 km from the point. Wetland m
 districts (for example US-0604) are drawn as county waterfowl production areas. Check
 any looser rule in `hamcall_db/sources/padus_match.py` against wrong matches first.
 
+Some parks that do match get a list that is too short, although it says `high`. A long trail
+or river can match a single piece of its length, and a wetland management district can match
+the one piece that carries its name. `high` describes the name match, not how complete the
+list is.
+
+Four parks have a full-name boundary only as an easement more than 2 km from the point, so
+they keep the point grid: US-0450, US-0952, US-9632 and US-11043.
+
+A separate, smaller error is in `hamcall_db/sources/padus.py`: only the corners of a shape
+are converted from US Albers to latitude and longitude, and the edges between them are drawn
+straight. On an edge 100 km long that can be about 200 m off, enough to gain or miss a grid
+along a grid line. Splitting long edges first with `shapely.segmentize` would fix it.
+
 ### hdb-6e95 — Note expired/removed callsigns in the DB (status field) instead of silently dropping them
 *MED · task · cx:2*
 

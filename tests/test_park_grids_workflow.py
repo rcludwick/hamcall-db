@@ -12,7 +12,7 @@ import os
 import subprocess
 from pathlib import Path
 
-import pytest
+import yaml
 
 _WORKFLOWS = Path(__file__).resolve().parents[1] / ".github" / "workflows"
 _WORKFLOW = _WORKFLOWS / "park-grids.yml"
@@ -24,7 +24,6 @@ def _text() -> str:
 
 
 def _document() -> dict:
-    yaml = pytest.importorskip("yaml")
     return yaml.safe_load(_text())
 
 
@@ -47,6 +46,11 @@ def test_runs_monthly_and_by_hand() -> None:
     triggers = document.get("on", document.get(True))  # YAML 1.1 reads `on` as true
     assert set(triggers) == {"schedule", "workflow_dispatch"}
     assert triggers["schedule"] == [{"cron": "40 3 2 * *"}]
+
+
+def test_runs_only_on_main() -> None:
+    # A run started by hand on another branch would commit the table to that branch.
+    assert _job()["if"] == "github.ref == 'refs/heads/main'"
 
 
 def test_may_only_write_contents() -> None:
@@ -189,4 +193,6 @@ def test_a_push_that_keeps_failing_ends_the_job_red(tmp_path: Path) -> None:
 def test_release_notes_no_longer_promise_only_point_grids() -> None:
     text = (_WORKFLOWS / "release.yml").read_text(encoding="utf-8")
     assert "Indicative point grids" not in text
+    assert "every grid the park touches" not in text
+    assert "can be incomplete" in text
     assert "PAD-US 4.1" in text

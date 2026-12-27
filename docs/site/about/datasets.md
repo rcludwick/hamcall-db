@@ -226,12 +226,26 @@ an agency may acquire land for a park. Much of that area can be private land, so
 these rows are left out (`hamcall_db/sources/padus.py`). A park that PAD-US
 draws only that way keeps its point grid.
 
-That table holds a list for 8,368 of the 13,087 US parks on POTA's list of
-2026-12-26. Of those, 5,696 are `high` confidence: a boundary has the park's
-full name. The other 2,672 are `medium`: a boundary within 2 km of the park's
+An easement is an agreement on land that someone else owns. PAD-US often names
+one after the refuge that runs it, even when the refuge is far away. An easement
+therefore counts only within 2 km of the park's point. A park without "national"
+in its name also keeps only the squares joined to its point's square, directly
+or through other squares in its list, because two state areas can share a name
+(`hamcall_db/sources/padus_match.py`).
+
+A list holds the squares of the boundary pieces that matched, so it can be
+incomplete. PAD-US draws a park in pieces, and a piece recorded under another
+name is missed. Long trails and scattered wetland districts are affected most.
+Devils Lake Wetland Management District (`US-0425`), for example, has a single
+square in the table built 2026-12-26. This also happens at `high` confidence,
+which describes how well the name matched.
+
+That table holds a list for 8,364 of the 13,087 US parks on POTA's list of
+2026-12-26. Of those, 5,691 are `high` confidence: a boundary has the park's
+full name. The other 2,673 are `medium`: a boundary within 2 km of the park's
 point matches the distinctive part of the name
 (`hamcall_db/sources/padus_match.py`). With the point rows described below,
-1,039 parks had more than one row, and US parks had 14,874 rows in all.
+1,036 parks had more than one row, and US parks had 14,868 rows in all.
 
 Every other park has one `pota-point` row with `low` confidence. This covers
 parks outside the US and US parks without a match. Most trails and rivers are
