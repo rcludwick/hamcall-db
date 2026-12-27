@@ -76,6 +76,7 @@ _COLUMNS = ("Unit_Nm", "Loc_Nm", "State_Nm", "FeatClass")
 # A proclamation row outlines the area an agency may acquire land in, much of it private, so
 # matching it would give a park grids where it has no land. Its rows are not returned.
 _OUTLINE_ONLY = "Proclamation"
+_EASEMENT = "Easement"
 _NEAR_METRES = 2000.0  # the layer is in US Albers, whose units are metres
 
 
@@ -291,7 +292,15 @@ def _read_chunk(start: int) -> tuple[list[PadusUnit], list[tuple[int, list[str]]
             found = worker.tree.query(shape, predicate="dwithin", distance=_NEAR_METRES)
             if len(found):
                 near.append((len(units), [worker.references[i] for i in sorted(found)]))
-        units.append(PadusUnit(unit_nm, loc_nm, state or "", grids or frozenset()))
+        units.append(
+            PadusUnit(
+                unit_nm,
+                loc_nm,
+                state or "",
+                grids or frozenset(),
+                easement=feat_class == _EASEMENT,
+            )
+        )
     return units, near, unusable
 
 

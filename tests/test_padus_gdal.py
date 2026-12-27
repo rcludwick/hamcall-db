@@ -198,6 +198,15 @@ def test_read_units_leaves_out_proclamation_outlines(tmp_path: Path) -> None:
     assert max(near["US-IN"]) < len(units)
 
 
+def test_read_units_marks_easements(tmp_path: Path) -> None:
+    classes = ["Fee", "Easement", "Designation", "Marine", None]
+    gdb = _gdb(tmp_path, [(_BOISE, "Refuge", None, "ID", feat_class) for feat_class in classes])
+
+    units, _ = padus.read_units(gdb, [], workers=1)
+
+    assert [unit.easement for unit in units] == [False, True, False, False, False]
+
+
 @pytest.mark.parametrize("missing", _FIELDS)
 def test_read_units_needs_every_column(tmp_path: Path, missing: str) -> None:
     fields = tuple(name for name in _FIELDS if name != missing)

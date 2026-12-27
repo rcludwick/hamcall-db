@@ -1,4 +1,4 @@
-"""Match POTA parks to PAD-US boundaries, to find every 4-char grid a park covers.
+"""Match POTA parks to PAD-US boundaries, to find the 4-char grids a park covers.
 
 POTA gives each park a single point. PAD-US, the US government's map of protected land, has
 the park's outline, usually in many pieces. This module decides which pieces belong to which
@@ -13,6 +13,17 @@ A match is one of two strengths:
   set of words once abbreviations are spelled out.
 * **medium**: a near piece has the same *distinctive part* (the name without words such as
   "state" or "forest") and does not name a different *kind* of place.
+
+Both strengths speak of the name, not of how complete the list is. It holds the grids of the
+pieces that matched, so a park whose other pieces go by other names gets a short list.
+
+Two kinds of far-off piece are left out:
+
+* An easement counts only within 2 km of the park's point. PAD-US names easements after the
+  office that runs them, which can be hundreds of kilometres away.
+* A park without "national" in its name keeps only the grids joined to its point's grid
+  through neighbouring grids. Two state areas can share a name, but national names rarely
+  repeat, and national parks and refuges can truly be scattered.
 """
 
 from __future__ import annotations
@@ -94,6 +105,7 @@ class PadusUnit:
     loc_nm: str | None
     state: str  # PAD-US State_Nm, e.g. "ID"
     grids: frozenset[str]  # 4-char grids
+    easement: bool = False  # an agreement on someone else's land, not land the park holds
 
 
 @dataclass(frozen=True, slots=True)
@@ -133,16 +145,19 @@ def adjacent(a: str, b: str) -> bool:
     return min(columns_apart, 180 - columns_apart) <= 1 and abs(row_a - row_b) <= 1
 
 
-def _connected(grids: set[str]) -> bool:
-    """True when every grid can be reached from every other through neighbours."""
+def _joined_to(start: str, grids: set[str]) -> set[str]:
+    """The ``grids`` that can be reached from ``start`` through neighbours, one by one.
+
+    ``start`` need not be one of ``grids``, and is in the result only if it is.
+    """
     left = set(grids)
-    reached = [left.pop()]
-    while reached:
-        here = reached.pop()
+    to_visit = [start]
+    while to_visit:
+        here = to_visit.pop()
         neighbours = {grid for grid in left if adjacent(here, grid)}
         left -= neighbours
-        reached.extend(neighbours)
-    return not left
+        to_visit.extend(neighbours)
+    return grids - left
 
 
 def _states(location_desc: str) -> set[str]:
@@ -207,6 +222,7 @@ def match_parks(
         found = set().union(*(index.get((words, state), ()) for state in states))
         if not words & _WIDE_NAME_WORDS:
             found &= nearby
+        found = {i for i in found if i in nearby or not units[i].easement}
         if not found & nearby and not any(
             adjacent(point_grid, grid) for i in found for grid in units[i].grids
         ):
@@ -221,9 +237,12 @@ def match_parks(
             }
 
         grids = set().union(*(units[i].grids for i in found))
-        if not grids:
+        joined = _joined_to(point_grid, grids)
+        if kinds & _CONTINUOUS_KINDS and joined != grids:
             continue
-        if kinds & _CONTINUOUS_KINDS and not _connected(grids | {point_grid}):
+        if "national" not in words:
+            grids = joined
+        if not grids:
             continue
         matches[park.reference] = ParkMatch(tuple(sorted(grids)), confidence)
 

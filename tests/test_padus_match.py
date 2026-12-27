@@ -27,9 +27,13 @@ def _park(
 
 
 def _unit(
-    unit_nm: str | None, *grids: str, state: str = "ID", loc_nm: str | None = None
+    unit_nm: str | None,
+    *grids: str,
+    state: str = "ID",
+    loc_nm: str | None = None,
+    easement: bool = False,
 ) -> PadusUnit:
-    return PadusUnit(unit_nm=unit_nm, loc_nm=loc_nm, state=state, grids=frozenset(grids))
+    return PadusUnit(unit_nm, loc_nm, state, frozenset(grids), easement=easement)
 
 
 def _match(park: ParkRecord, units: list[PadusUnit], *near: int) -> ParkMatch | None:
@@ -95,6 +99,69 @@ def test_full_name_match_without_near_piece_kept_if_grid_borders_point() -> None
     park = _park("Boise National Forest")
     units = [_unit("Boise National Forest", "DN24"), _unit("Boise National Forest", "DN53")]
     assert _match(park, units) == ParkMatch(("DN24", "DN53"), "high")
+
+
+def test_easement_counts_only_near_the_point() -> None:
+    # PAD-US names an easement after the refuge that runs it, however far away it lies.
+    park = _park("Deer Flat National Wildlife Refuge")
+    units = [
+        _unit("Deer Flat National Wildlife Refuge", "DN13"),
+        _unit("Deer Flat National Wildlife Refuge", "DN14", easement=True),
+        _unit("Deer Flat National Wildlife Refuge", "DN37", easement=True),
+        _unit("Easement", "DN38", loc_nm="Deer Flat NWR", easement=True),
+    ]
+    assert _match(park, units, 0, 1) == ParkMatch(("DN13", "DN14"), "high")
+
+
+def test_far_easement_does_not_place_a_match_beside_the_point() -> None:
+    park = _park("Boise National Forest")
+    units = [
+        _unit("Boise National Forest", "DN14", easement=True),
+        _unit("Boise National Forest", "DN53"),
+    ]
+    assert _match(park, units) is None
+    assert _match(park, units, 0) == ParkMatch(("DN14", "DN53"), "high")
+
+
+def test_far_easement_does_not_hide_a_weaker_near_match() -> None:
+    park = _park("Leidy Lake State Game Land")
+    units = [
+        _unit("Leidy Lake State Game Land", "DN14", easement=True),
+        _unit("Leidy Lake State Game Area", "DN13"),
+    ]
+    assert _match(park, units, 1) == ParkMatch(("DN13",), "medium")
+
+
+def test_second_place_with_the_same_name_is_left_out() -> None:
+    park = _park("West Lake State Wildlife Area")
+    units = [
+        _unit("West Lake State Wildlife Area", "DN13", "DN14"),
+        _unit("West Lake State Wildlife Area", "DN37"),
+    ]
+    assert _match(park, units, 0) == ParkMatch(("DN13", "DN14"), "high")
+
+
+def test_stray_part_of_a_nearby_piece_is_left_out() -> None:
+    park = _park("Leidy Lake State Game Land")
+    units = [_unit("Leidy Lake State Game Area", "DN13", "DN15")]
+    assert _match(park, units, 0) == ParkMatch(("DN13",), "medium")
+
+
+def test_grids_joined_through_the_point_do_not_gain_the_point_grid() -> None:
+    park = _park("West Lake State Wildlife Area")
+    units = [_unit("West Lake State Wildlife Area", "DN03", "DN23", "DN43")]
+    assert _match(park, units) == ParkMatch(("DN03", "DN23"), "high")
+
+
+def test_no_match_when_no_grid_joins_the_point() -> None:
+    park = _park("West Lake State Wildlife Area")
+    assert _match(park, [_unit("West Lake State Wildlife Area", "DN37")], 0) is None
+
+
+@pytest.mark.parametrize("name", ["Boise National Forest", "Deer Flat NWR"])
+def test_national_park_keeps_scattered_grids(name: str) -> None:
+    units = [_unit(name, "DN13"), _unit(name, "DN37")]
+    assert _match(_park(name), units, 0) == ParkMatch(("DN13", "DN37"), "high")
 
 
 def test_distinctive_part_match_is_medium() -> None:
