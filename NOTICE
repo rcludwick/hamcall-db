@@ -231,10 +231,11 @@ Upstream sources and their licenses
 
 7. PAD-US (Protected Areas Database of the United States) — USGS
    Coverage: US protected-area boundaries (national/state/local parks, forests,
-             wilderness, etc.), used at BUILD TIME to compute the set of 4-char
-             Maidenhead grid squares each US POTA park boundary intersects
-             (the pota_park_grids child table). Only the derived grid SETS are
-             published — the source polygons are NEVER redistributed.
+             wilderness, etc.), used by a monthly job to compute the set of
+             4-char Maidenhead grid squares each matched US POTA park touches
+             (hamcall_db/data/us_park_grids.csv, published in the
+             pota_park_grids child table). Only the derived grid SETS are
+             published. The source polygons are NEVER redistributed.
    Source:   U.S. Geological Survey (USGS) Gap Analysis Project,
              Protected Areas Database of the United States (PAD-US),
              https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-download
@@ -243,17 +244,20 @@ Upstream sources and their licenses
    the United States (17 U.S.C. § 105). No attribution is legally required; USGS
    PAD-US is credited here as a courtesy. Because the data is public domain it
    imposes no additional redistribution restriction on the combined dataset.
-   Citation:
+   Citation (as given on the edition's ScienceBase item page,
+   https://www.sciencebase.gov/catalog/item/652d4fc5d34e44db0e2ee45e,
+   publication date 2025-03-31):
 
        U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024,
-       Protected Areas Database of the United States (PAD-US) 4.0: U.S.
+       Protected Areas Database of the United States (PAD-US) 4.1: U.S.
        Geological Survey data release, https://doi.org/10.5066/P96WBCHS.
        Credit: U.S. Geological Survey.
 
-   CURRENT STATE: release builds currently ship POTA point grids
-   (source='pota-point'), not PAD-US polygon grids; the nightly build runs
-   without the PAD-US GIS step. PAD-US rows (source='padus') appear only in
-   builds that run it.
+   CURRENT STATE: US parks matched to a PAD-US 4.1 boundary have every grid its
+   PAD-US outlines touch (source='padus', confidence 'high' or 'medium'), about 8,400 of
+   them as of December 2026. Every other park has the grid of POTA's single point
+   (source='pota-point', confidence 'low'). A park can have several rows. The
+   nightly build reads the table above and does not download PAD-US.
 
    SCOPE NOTE: PAD-US is US-only and was chosen because it is the only
    license-clean (public-domain) national boundary set for the CC BY-NC dataset.

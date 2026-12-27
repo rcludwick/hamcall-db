@@ -1,6 +1,6 @@
 # Where the data comes from
 
-*Last reviewed: 2026-12-22. Row counts on this page were read on 2026-11-13,
+*Last reviewed: 2026-12-26. Row counts on this page were read on 2026-11-13,
 except where another date is given.*
 
 Open `hamcall-db-2026-11-13.parquet` from the
@@ -119,7 +119,7 @@ only shape the data at build time and are not published themselves.
 | [AD1C `cty.dat`](https://www.country-files.com/) | The `country` and `dxcc` columns | MIT licence ([country-files.com/copyright](https://www.country-files.com/copyright/)) | 4 |
 | [AllStarLink](https://www.allstarlink.org/) | The `allstar_nodes` column, and the AllStar directory file | "User Content" under the [AllStarLink Terms of Use](https://www.allstarlink.org/terms/) (effective 2026-09-22) | 5 |
 | [POTA](https://pota.app/) | The POTA parks and park-grid files | No licence or terms published | 6 |
-| [PAD-US](https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-download) | US park boundaries, used at build time only | Public domain | 7 |
+| [PAD-US](https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-download) | US park boundaries, used by a monthly job only | Public domain | 7 |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Non-US park boundaries, used at build time only | ODbL 1.0, in a separate release | 8 |
 | [GeoNames](https://www.geonames.org/) | The `grid` column | CC BY 4.0 | 28 |
 
@@ -153,14 +153,15 @@ licence or terms (checked 2026-11-02), so the park files are used
 non-commercially with attribution (NOTICE 6).
 
 **PAD-US and OpenStreetMap.** A park can span many 4-character grid squares.
-To list them, the build can intersect park boundaries with the grid: PAD-US
-(the USGS Protected Areas Database of the United States) for US parks, and
-OpenStreetMap for the rest. The boundaries themselves are never published,
-only the grid squares derived from them. Grids derived from OpenStreetMap go
-in a separate ODbL release, `latest-osm`, because ODbL is share-alike (NOTICE
-8). The newest `latest-osm` files are dated 2026-11-02. In the 2026-11-13
-callsign release, all 38,603 rows of the park-grid file have
-`source = pota-point`: the single point POTA gives for each park.
+Their boundaries say which ones. PAD-US (the USGS Protected Areas Database of
+the United States, edition 4.1) covers US parks. A monthly job matches it to
+POTA's parks and saves the grid lists in `hamcall_db/data/us_park_grids.csv`
+(`hamcall_db/build_park_grids.py`). The table built on 2026-12-26 held 8,399 US
+parks. Parks without a match keep the grid of POTA's single point. OpenStreetMap
+covers parks outside the US. The boundaries themselves are never published,
+only the grid squares derived from them. Grids derived from OpenStreetMap go in
+a separate ODbL release, `latest-osm`, because ODbL is share-alike (NOTICE 8).
+The newest `latest-osm` files are dated 2026-11-02.
 
 **GeoNames.** GeoNames is an open database of places and postcodes. The
 project turns its postcode files and its list of places with 500 or more

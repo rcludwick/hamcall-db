@@ -1,6 +1,6 @@
 # Published files
 
-*Last reviewed: 2026-12-22. Counts and sizes on this page were read from the
+*Last reviewed: 2026-12-26. Counts and sizes on this page were read from the
 published files on 2026-11-13, except where another date is given.*
 
 Run this and you have the whole callsign dataset on your disk:
@@ -206,19 +206,43 @@ below does not apply: `grid` is kept as POTA gives it, sometimes 6 characters.
 
 ### POTA park grids: `hamcall-db-pota-park-grids-YYYY-MM-DD.parquet`
 
-One row per park and grid square the park touches, with columns `reference`,
-`grid` (4 characters), `source` and `confidence` (`ParkGridRecord` in
-`hamcall_db/sources/padus_grids.py`). `source` says how the square was found:
+A park has one row per grid square, so a large park has several rows. The
+columns are `reference`, `grid` (4 characters), `source` and `confidence`
+(`ParkGridRecord` in `hamcall_db/sources/padus_grids.py`). `source` says how
+the square was found:
 
-- `padus`: the park's boundary from PAD-US, the US government's protected-area
-  database, intersected with the grid.
-- `pota-point`: the single representative point from POTA.
+- `padus`: the park's boundary in PAD-US 4.1, the US Geological Survey's map of
+  protected land, intersected with the grid.
+- `pota-point`: the single point POTA gives for the park.
 - `osm`: an OpenStreetMap boundary. These rows only appear in the separate
   ODbL files below.
 
-On 2026-11-13 all 38,603 rows had `source = pota-point`, because the nightly
-build runs without the PAD-US boundary step (`.github/workflows/release.yml`).
-Until that changes, treat the file as one square per park.
+For example, POTA puts Boise National Forest (`US-4474`) at one point in DN24.
+Its boundary touches DN13, DN14, DN23 and DN24, so it has four `padus` rows
+(`hamcall_db/data/us_park_grids.csv`, built 2026-12-26).
+
+PAD-US also records proclamation boundaries: the outer line of the area in which
+an agency may hold land for a park. The match uses them along with the other
+boundaries, so a list can include a square where the agency holds no land.
+Northern Tallgrass Prairie National Wildlife Refuge (`US-0367`) has 24 squares
+in the table of 2026-12-26, taken from such a line.
+
+That table holds a list for 8,399 of the 13,087 US parks on POTA's list of
+2026-12-26. Of those, 5,721 are `high` confidence: a boundary has the park's
+full name. The other 2,678 are `medium`: a boundary within 2 km of the park's
+point matches the distinctive part of the name
+(`hamcall_db/sources/padus_match.py`). With the point rows described below,
+1,078 parks had more than one row, and US parks had 15,020 rows in all.
+
+Every other park has one `pota-point` row with `low` confidence. This covers
+parks outside the US and US parks without a match. Most trails and rivers are
+in the second group. A matched park also gets a `pota-point` row when POTA's
+point is in a grid that only borders its list. If the point is farther away
+than that, the list is not used and the park has its point row alone
+(`hamcall_db/park_grid_table.py`).
+
+A monthly job rebuilds the table (`.github/workflows/park-grids.yml`), and the
+nightly build reads it.
 
 ### OpenStreetMap park grids: the `latest-osm` release
 

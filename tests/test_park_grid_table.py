@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from hamcall_db.build_park_grids import check_table
 from hamcall_db.park_grid_table import load_table, park_grid_rows, save_table
 from hamcall_db.sources.padus_grids import ParkGridRecord
 from hamcall_db.sources.padus_match import ParkMatch
@@ -62,8 +63,10 @@ def test_load_rejects_damaged_files(tmp_path: Path, text: str) -> None:
         load_table(path)
 
 
-def test_shipped_table_loads() -> None:
-    load_table()
+def test_shipped_table_is_publishable() -> None:
+    # The refresh command's own checks, with no older table to compare against. They must
+    # hold for every monthly refresh, so they name no exact park count.
+    assert check_table(load_table(), {}) == []
 
 
 def test_table_park_gets_every_grid() -> None:

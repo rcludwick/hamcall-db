@@ -7,12 +7,12 @@ Session work goes in the **Claude Code task tracker** (`TaskCreate` / `TaskUpdat
 `completed` when it's done. Anything that outlives the session belongs in this file.
 
 Migrated off the **au** (`au`) tracker on 2026-07-29 — do NOT invoke `au`.
-The 21 open items below each carry their full description and design text
+The 20 open items below each carry their full description and design text
 inline. All 39 issues (35 of them closed) were exported to
 `docs/issues-archive.jsonl`, which is gitignored and local-only; a committed copy of the
 tracker's final state survives in git history at the migration commit.
 
-## Open items (21)
+## Open items (20)
 
 ### hdb-crawl — Private crawler for per-callsign sources, and the Australian name join
 *HIGH · feature · cx:3*
@@ -143,26 +143,6 @@ things must be done by a human before the nightly job can publish:
 Until Pages exists, `.github/workflows/reflectors.yml`'s `deploy` job will fail even
 though `refresh` and `release` succeed. The committed JSON under `docs/site/api/v1/` stays
 correct regardless.
-
-### hdb-4b8c — PERF: real PAD-US GDB read is very slow (organizePolygons + /vsizip random access on the 651k-feature Combined layer)
-*MED · task · cx:2*
-
-**Spec:** FINDING (hdb-d90d validation): reading the REAL PAD-US 4.0 Combined feature class (651,088 MultiPolygon features, ESRI:102039 Albers) through padus._read_padus_features is very slow. Two compounding causes observed against data/raw/padus/2026-06-19/padus_national.gdb.zip:
-  1. GDAL 'organizePolygons() received a polygon with more than 100 parts' — the default polygon-organization does expensive ring-containment tests on the big national multipolygons. Setting OGR_ORGANIZE_POLYGONS=ONLY_CCW (assume hole rings are CCW per OGC) silences the warning and should be much faster WITHOUT losing holes — but a single bbox read STILL hadn't returned after ~2 min, so it is not the whole story.
-  2. /vsizip random access: reading a File Geodatabase (incl. its spatial index) IN PLACE from inside the zip via /vsizip is slow vs. an unzipped .gdb on disk. A targeted Unit_Nm where-filter scans all 651k features; even a bbox spatial filter was slow over /vsizip.
-
-The production _read_padus_features reads the WHOLE Combined layer (no filter) once, then matches every park — so a real --all build would be extremely slow / memory-heavy. This is why the public release runs WITHOUT the padus group (point grids only); enabling real polygon grids in the release is gated on solving this.
-
-OPTIONS to evaluate:
-  - Unzip the .gdb to disk once (data/work/) and read the directory .gdb (not /vsizip) so GDAL uses the spatial index efficiently.
-  - Set OGR_ORGANIZE_POLYGONS=ONLY_CCW (verify holes/inholdings still correct vs. the Bogus-Basin regression) via pyogrio.set_gdal_config_options.
-  - Read once into memory as a prepared spatial index (geopandas sindex / STRtree) and query per park, instead of re-scanning.
-  - Consider use_arrow=True in read_dataframe for faster IO.
-  - Possibly read only needed columns + geometry (already done) and skip features with null Unit_Nm early.
-
-ALSO surfaced same run: urllib _urllib_fetch reads the whole 1.7 GB into memory (response.read()) before writing — stream to disk instead (separate small fix; can fold in here or its own nugget).
-
-ACCEPTANCE: a real --all build with --group padus completes the park-grid step in reasonable time/memory and produces correct polygon grids (holes preserved) for a sample of parks (Boise NF inholding, Eagle Island single-cell).
 
 ### hdb-6e95 — Note expired/removed callsigns in the DB (status field) instead of silently dropping them
 *MED · task · cx:2*
@@ -357,6 +337,14 @@ for a public list with a stated or absent licence, add a parser under
 `hamcall_db/sources/`, register it, and credit it in NOTICE.
 
 ## Shipped
+
+### hdb-4b8c — PERF: real PAD-US GDB read is very slow (2026-12-26)
+
+The national zip is now unpacked to disk and its Combined layer read in chunks by 3 worker
+processes, with `OGR_ORGANIZE_POLYGONS=ONLY_CCW`; the download streams to disk. A run on
+PAD-US 4.1 (656,986 boundaries) with the zip already in place took under 2 minutes and about
+850 MB per worker. The nightly build does not read PAD-US: a monthly job writes
+`hamcall_db/data/us_park_grids.csv` (8,399 US parks on 2026-12-26).
 
 ### au-4248 — Full per-country postal/city grid tables from GeoNames (2026-12-22)
 

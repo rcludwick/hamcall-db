@@ -1,0 +1,84 @@
+name: Park grids
+
+# ============================================================================
+# Monthly rebuild of hamcall_db/data/us_park_grids.csv, the full grid lists of
+# US POTA parks, from POTA's park list and the PAD-US boundaries.
+#
+# The nightly build (release.yml) only reads that file. It never downloads
+# PAD-US (1.5 GB) and never installs the `padus` group. If the table changed,
+# this job commits it to main and the next nightly build uses it.
+#
+# NOBODY READS THE TABLE BEFORE IT IS COMMITTED. The refresh command checks its
+# own result and exits 1, leaving the old table alone, when a well-known park
+# comes out wrong or more than 5% of the matched parks are gone. Its option to
+# skip the shrink check is for a person to use after looking at the lost parks,
+# never for this job.
+#
+# A push made with GITHUB_TOKEN starts no other workflow, so CI does not run on
+# the new table. This job runs the table tests itself before committing.
+#
+# Moving to a new PAD-US edition is a hand change: see
+# hamcall_db/data/README.md.
+# ============================================================================
+
+on:
+  schedule:
+    # 03:40 UTC on the 2nd, which is 8:40 PM MST on the 1st.
+    - cron: "40 3 2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: park-grids
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.14
+
+      - name: Install dependencies
+        run: uv sync --locked --group padus
+
+      # PAD-US goes outside the checkout, so none of it can be committed.
+      - name: Refresh the table
+        run: uv run --group padus hamcall-db-park-grids --work-dir "$RUNNER_TEMP/park-grids"
+
+      - name: Test the new table
+        run: uv run --group padus pytest -n auto tests/test_park_grid_table.py
+
+      # main also moves under this job (the reflector directory is pushed to it
+      # from elsewhere), so rebase and try again a few times. Never force.
+      - name: Commit the table if it changed
+        run: |
+          set -euo pipefail
+          TABLE=hamcall_db/data/us_park_grids.csv
+          if git diff --quiet -- "$TABLE"; then
+            echo "The table is unchanged. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$TABLE"
+          git commit -m "park grids: refresh table ($(date -u +%Y-%m-%d))"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase && git push; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 15))
+          done
+          echo "::error::Could not push the new park grid table after 5 tries"
+          exit 1
