@@ -12,7 +12,7 @@ inline. All 39 issues (35 of them closed) were exported to
 `docs/issues-archive.jsonl`, which is gitignored and local-only; a committed copy of the
 tracker's final state survives in git history at the migration commit.
 
-## Open items (23)
+## Open items (24)
 
 ### hdb-park-county-slivers — List the counties a park only slightly overlaps
 *LOW · task · cx:2*
@@ -23,6 +23,15 @@ no row; in 69 such a county held at least 1% of the park, and in 15 at least 5% 
 Grant WV, 21%; US-2130: New York County, 14%; US-7154: Phillips AR, 24%). Consider adding
 `low` rows for unlisted counties above a small share of the park. This adds rows, not columns.
 The 200 m rule for listing a county at its match confidence stays.
+
+### hdb-atomic-parquet — A failed Parquet write can leave a cut-short file for the release
+*LOW · bug · cx:1*
+
+**Spec:** The Parquet writers in `hamcall_db/writer.py` write straight to the dated file name.
+A step that fails partway and is only warned about, such as the park counties, could leave a
+cut-short file in `dist/`, and `release.yml` publishes what it finds there. Write each file
+under a temporary name and rename it when it is complete, as `_copy_checked` in
+`hamcall_db/build.py` does.
 
 ### hdb-crawl — Private crawler for per-callsign sources, and the Australian name join
 *HIGH · feature · cx:3*
