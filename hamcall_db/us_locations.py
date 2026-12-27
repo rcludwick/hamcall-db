@@ -240,6 +240,7 @@ def grid_rows(counties: Sequence[County], border: Sequence[BorderLine]) -> pl.Da
     previous = None
     for row in rows:
         # The first row of a cell is its largest US piece, unless all it has is near misses.
+        # Shares equal to 4 places count as a tie, which goes to the lower fips.
         row["is_main"] = row["grid6"] != previous and row["area_share"] > 0
         previous = row["grid6"]
     return pl.DataFrame(rows, schema=GRID_SCHEMA)

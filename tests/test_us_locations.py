@@ -2,11 +2,20 @@
 
 import math
 
+import numpy as np
 import polars as pl
 import pytest
+import shapely
 from shapely.geometry import LineString, MultiLineString, MultiPolygon, Polygon, box
 
-from hamcall_db.us_locations import GRID_SCHEMA, BorderLine, County, cell_name, grid_rows
+from hamcall_db.us_locations import (
+    GRID_SCHEMA,
+    BorderLine,
+    County,
+    _wide_boxes,
+    cell_name,
+    grid_rows,
+)
 
 COLUMNS = [
     "grid6", "country", "dxcc", "state", "county_fips", "county", "tqsl_county",
@@ -272,6 +281,19 @@ def test_a_line_that_loops_outside_the_cell_adds_nothing():
     table = grid_rows([county(cells(0, 0, 1, 0.8))], [BorderLine(1, path)])
     row = only_neighbour(table, "DN13aa")
     assert row["area_share"] == pytest.approx(0.2 * 0.8, abs=1e-6)
+
+
+def test_a_border_line_that_also_touches_the_edge_of_the_widened_box():
+    # It crosses the cell, leaves, and comes back to touch the widened box at one vertex. So
+    # the part of it near the cell is a line and a point together.
+    (wide,) = _wide_boxes(np.array([WEST_COLUMN]), np.array([SOUTH_ROW]))
+    crossing = line((-1, 0.7), (2, 0.7), (2, 1.5))
+    touch = (WEST + WIDTH / 2, wide.bounds[3])
+    path = LineString([*crossing.coords, touch, (WEST - WIDTH, SOUTH + 1.5 * HEIGHT)])
+    assert shapely.intersection(path, wide).geom_type == "GeometryCollection"
+
+    table = grid_rows([county(cells(0, 0, 1, 0.7))], [BorderLine(1, path)])
+    assert only_neighbour(table, "DN13aa")["area_share"] == pytest.approx(0.3, abs=1e-6)
 
 
 def test_a_border_line_just_outside_a_cell():
