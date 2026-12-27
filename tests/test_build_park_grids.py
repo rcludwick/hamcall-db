@@ -6,6 +6,7 @@ tests need no network and no pyogrio.
 
 from __future__ import annotations
 
+import json
 import sys
 from collections.abc import Iterator
 from pathlib import Path
@@ -16,8 +17,9 @@ from typer.testing import CliRunner
 from hamcall_db import build_park_grids
 from hamcall_db.build_park_grids import app, check_table, summary
 from hamcall_db.park_grid_table import load_table, save_table
+from hamcall_db.sources import pota
 from hamcall_db.sources.padus_match import PadusUnit, ParkMatch
-from hamcall_db.sources.pota import ParkRecord
+from hamcall_db.sources.pota import ParkRecord, PotaSource
 
 REAL_MIN_POTA_PARKS = build_park_grids.MIN_POTA_PARKS  # before any test lowers it
 
@@ -133,7 +135,9 @@ def test_summary_cuts_a_long_list_of_parks() -> None:
 
 
 def _park(reference: str, name: str, state: str, lat: float, lon: float) -> ParkRecord:
-    return ParkRecord(reference, name=name, location_desc=f"US-{state}", lat=lat, lon=lon)
+    return ParkRecord(
+        reference, name=name, location_desc=f"US-{state}", country="US", lat=lat, lon=lon
+    )
 
 
 class Fakes:
@@ -141,7 +145,8 @@ class Fakes:
 
     def __init__(self) -> None:
         self.parks = [_park(ref, *known[:4]) for ref, known in KNOWN.items()]
-        self.parks.append(ParkRecord("US-9000", name="Nowhere State Park"))  # no point
+        # no point
+        self.parks.append(ParkRecord("US-9000", name="Nowhere State Park", country="US"))
         self.units = [
             PadusUnit(name, None, state, frozenset(grids))
             for name, state, _, _, grids in KNOWN.values()
@@ -317,3 +322,82 @@ def test_main_passes_the_worker_count(tmp_path: Path, fakes: Fakes) -> None:
 
     assert result.exit_code == 0, result.output
     assert fakes.workers == 5
+
+
+def _listing(prefix: str, count: int) -> bytes:
+    """A POTA program listing. Every park sits where Boise's boundary would match it."""
+    return json.dumps(
+        [
+            {
+                "reference": f"{prefix}-{n}",
+                "name": "Boise National Forest",
+                "locationDesc": "US-ID",
+                "latitude": 43.9,
+                "longitude": -115.9,
+            }
+            for n in range(1, count + 1)
+        ]
+    ).encode()
+
+
+def _real_pota_with_strays(monkeypatch: pytest.MonkeyPatch, us: bytes, strays: int) -> None:
+    """Use the real PotaSource, in a cache another build has left other programs' lists in."""
+
+    class SharedCache(PotaSource):
+        def download(self, work_dir: Path) -> Path:
+            cache = super().download(work_dir)
+            (cache / "parks_CA.json").write_bytes(_listing("CA", strays))
+            (cache / "parks_GB.json").write_bytes(_listing("GB", strays))
+            return cache
+
+    monkeypatch.setattr(pota, "_urllib_fetch", lambda url, since: us)
+    monkeypatch.setattr(build_park_grids, "PotaSource", SharedCache)
+
+
+def test_main_does_not_count_other_programs_towards_the_us_minimum(
+    tmp_path: Path, fakes: Fakes, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _real_pota_with_strays(monkeypatch, _listing("US", 3), strays=20)  # minimum is 4
+    out = _old_file(tmp_path, _table(0))
+    before = out.read_bytes()
+
+    result = _run(tmp_path)
+
+    assert result.exit_code == 1
+    assert "only 3 US parks" in result.output
+    assert fakes.calls == []
+    assert out.read_bytes() == before
+
+
+def test_main_matches_only_us_parks(
+    tmp_path: Path, fakes: Fakes, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _real_pota_with_strays(monkeypatch, _listing("US", 4), strays=3)
+    matched: list[str] = []
+    real_match = build_park_grids.match_parks
+
+    def spy(parks, units, near):
+        matched.extend(park.reference for park in parks)
+        return real_match(parks, units, near)
+
+    monkeypatch.setattr(build_park_grids, "match_parks", spy)
+
+    _run(tmp_path)  # refused by the known-park checks; only the inputs matter here
+
+    wanted = ["US-1", "US-2", "US-3", "US-4"]
+    assert [point[0] for point in fakes.points] == wanted
+    assert matched == wanted
+
+
+def test_main_stops_before_any_download_on_a_damaged_old_table(
+    tmp_path: Path, fakes: Fakes
+) -> None:
+    out = tmp_path / "table.csv"
+    out.write_text("not,the,header\n", encoding="utf-8")
+
+    result = _run(tmp_path)
+
+    assert result.exit_code != 0
+    assert "header" in str(result.exception)
+    assert fakes.calls == []
+    assert out.read_text(encoding="utf-8") == "not,the,header\n"

@@ -129,7 +129,9 @@ def build(
     old = load_table(out) if out.exists() else {}
 
     pota = PotaSource(programs=["US"])
-    parks = list(pota.parse(pota.download(work_dir)))
+    # parse() reads every list in the day's cache, where a nightly build run here leaves other
+    # programs' parks too. ``country`` is the program each park's list came from.
+    parks = [park for park in pota.parse(pota.download(work_dir)) if park.country == "US"]
     if len(parks) < MIN_POTA_PARKS:
         typer.echo(
             f"POTA returned only {len(parks):,} US parks (expected at least "
