@@ -9,6 +9,7 @@ DXCC enrichment → write current-state Parquet (+ history on --all).
 from __future__ import annotations
 
 import datetime as dt
+import os
 import shutil
 from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
@@ -383,7 +384,11 @@ def build(
             try:
                 _write_park_counties(parks, grid_table, outlines, parks_dir_out, db_path)
             except Exception as exc:
-                typer.echo(f"WARNING: no POTA park counties this build ({exc})", err=True)
+                # The Parquet file is written first, so it may exist and be released even
+                # when the SQLite table failed.
+                typer.echo(
+                    f"WARNING: POTA park counties not fully written this build ({exc})", err=True
+                )
 
             # OSM/international park -> Maidenhead grid SETS (hdb-438b, PHASE 2). LICENSE
             # SEGREGATION: OSM-derived grids are an ODbL DERIVATIVE database, incompatible
@@ -514,11 +519,20 @@ def _us_county_outlines_filename() -> str:
 def _copy_checked[T](load: Callable[[Path], T], source: Path, target: Path) -> T | None:
     """Copy a file of the repo into the release, byte for byte, if ``load`` can read it.
 
-    Returns what ``load`` gave. A missing or damaged file is a warning, and returns None.
+    Returns what ``load`` gave. A missing or damaged file is a warning, and returns None, and
+    so is a copy that fails.
+
+    The release takes whatever file has the dated name. So the copy is made under another name
+    in the same folder, and renamed only when it is complete.
     """
+    part = target.with_name(f".{target.name}.part")
     try:
         loaded = load(source)
-        shutil.copyfile(source, target)
+        try:
+            shutil.copyfile(source, part)
+            os.replace(part, target)
+        finally:
+            part.unlink(missing_ok=True)  # already gone when the rename worked
     except Exception as exc:
         typer.echo(f"WARNING: {source.name} unusable ({exc}); not published", err=True)
         return None

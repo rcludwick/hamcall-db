@@ -426,6 +426,7 @@ _LOCATION_FILES = {
     "GRID_TABLE_PATH": "hamcall-db-us-grid-lookup-*.parquet",
     "OUTLINES_PATH": "hamcall-db-us-county-outlines-*.geojson.gz",
 }
+_COUNTIES_FAILED = "WARNING: POTA park counties not fully written this build"
 _PARK_COUNTIES = "hamcall-db-pota-park-counties-*.parquet"
 
 
@@ -508,9 +509,33 @@ def test_a_bad_us_location_file_leaves_the_rest_of_the_release(
         assert len(list(out.glob(pattern))) == (name != constant)
     # The park counties need the outlines, but not the grid table.
     assert len(list(out.glob(_PARK_COUNTIES))) == (constant != "OUTLINES_PATH")
-    assert ("WARNING: no POTA park counties" in output) == (constant == "OUTLINES_PATH")
+    assert (_COUNTIES_FAILED in output) == (constant == "OUTLINES_PATH")
     assert list(out.glob("hamcall-db-pota-park-grids-*.parquet"))
     assert list(out.glob("hamcall-db-pota-park-grids-osm-*.parquet"))
+
+
+@pytest.mark.parametrize("constant", list(_LOCATION_FILES))
+def test_a_copy_that_fails_partway_leaves_no_file_behind(tmp_path, monkeypatch, constant):
+    """release.yml publishes whatever has the dated name, so half a file must never have it."""
+    _stub_parks_and_boundaries(tmp_path, monkeypatch)
+    good = getattr(build_mod, constant)
+    real_copyfile = build_mod.shutil.copyfile
+
+    def _disk_full(source, target):
+        if Path(source) != good:
+            return real_copyfile(source, target)
+        Path(target).write_bytes(good.read_bytes()[:1000])
+        raise OSError("No space left on device")
+
+    monkeypatch.setattr("hamcall_db.build.shutil.copyfile", _disk_full)
+
+    output, out = _build_all(tmp_path)
+
+    assert f"WARNING: {good.name} unusable (No space left on device)" in output
+    assert not list(out.glob(_LOCATION_FILES[constant]))
+    # Nor a temporary file under another name.
+    copies = [p.name for p in out.iterdir() if "us-grid" in p.name or "us-county" in p.name]
+    assert len(copies) == 1
 
 
 def test_a_grid_table_with_other_columns_is_not_published(tmp_path, monkeypatch):
@@ -541,10 +566,25 @@ def test_a_failure_in_the_park_counties_leaves_the_other_park_files(tmp_path, mo
     _stub_parks_and_boundaries(tmp_path, monkeypatch)
     monkeypatch.setattr("hamcall_db.build.load_counties", lambda: {"US-4567": ("99999",)})
     output, out = _build_all(tmp_path)
-    assert "WARNING: no POTA park counties" in output
+    assert _COUNTIES_FAILED in output
     assert "99999" in output
     assert not list(out.glob(_PARK_COUNTIES))
     assert list(out.glob("hamcall-db-pota-park-grids-osm-*.parquet"))
+
+
+def test_a_failed_sqlite_write_of_the_park_counties_warns_truthfully(tmp_path, monkeypatch):
+    _stub_parks_and_boundaries(tmp_path, monkeypatch)
+
+    def _locked(rows, path):
+        raise sqlite3.OperationalError("database is locked")
+
+    monkeypatch.setattr("hamcall_db.build.write_pota_park_counties_sqlite", _locked)
+    output, out = _build_all(tmp_path)
+
+    # The Parquet file was written before the failure, and release.yml publishes it.
+    assert list(out.glob(_PARK_COUNTIES))
+    assert f"{_COUNTIES_FAILED} (database is locked)" in output
+    assert "no POTA park counties" not in output
 
 
 def test_build_never_loads_the_padus_reader():
