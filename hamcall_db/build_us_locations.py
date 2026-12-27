@@ -15,9 +15,7 @@ The two files describe the same shapes, so they are only ever replaced together.
 
 from __future__ import annotations
 
-import os
 import random
-import shutil
 import tempfile
 from collections.abc import Iterable, Sequence
 from pathlib import Path
@@ -26,6 +24,7 @@ from typing import Annotated
 import polars as pl
 import typer
 
+from hamcall_db._files import replace_both
 from hamcall_db.sources import census
 from hamcall_db.sources._gis import require_pyogrio
 from hamcall_db.us_locations import (
@@ -201,28 +200,6 @@ def summary(table: pl.DataFrame, outlines: Sequence[Outline]) -> str:
     ))
 
 
-def _replace_both(new: Sequence[tuple[Path, Path]], spare_dir: Path) -> None:
-    """Move two new files over their targets, given as (new file, target). Both, or neither.
-
-    When the second can't be moved, the first target gets its old content back, from a copy
-    kept in ``spare_dir``. All the files are on one disk, so each move is a single step.
-    """
-    (first, first_target), (second, second_target) = new
-    old = None
-    if first_target.exists():
-        old = spare_dir / f"old-{first_target.name}"
-        shutil.copy2(first_target, old)
-    os.replace(first, first_target)
-    try:
-        os.replace(second, second_target)
-    except BaseException:  # Ctrl-C too
-        if old:
-            os.replace(old, first_target)
-        else:
-            first_target.unlink()
-        raise
-
-
 app = typer.Typer(
     add_completion=False, help="Rebuild the US grid table and county outlines from Census files."
 )
@@ -259,7 +236,7 @@ def build(
             raise typer.Exit(1)
 
         targets = [(new, out_dir / new.name) for new in (new_table, new_outlines)]
-        _replace_both(targets, new_dir)
+        replace_both(targets, new_dir)
     for _, target in targets:
         typer.echo(f"Wrote {target} ({target.stat().st_size:,} bytes)")
 

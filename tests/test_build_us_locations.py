@@ -359,7 +359,7 @@ def test_when_the_second_file_cannot_be_replaced_the_first_goes_back(
                 raise PermissionError("no")
         real_replace(source, target)
 
-    monkeypatch.setattr(build_us_locations.os, "replace", replace)
+    monkeypatch.setattr(os, "replace", replace)
 
     result = _run(tmp_path)
 

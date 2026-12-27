@@ -1,4 +1,4 @@
-"""Tests for the hamcall-db-park-grids command, which rebuilds the US park grid table.
+"""Tests for the hamcall-db-park-grids command, which rebuilds the two US park tables.
 
 The POTA list and the PAD-US download, unpack and read are all replaced by fakes, so these
 tests need no network and no pyogrio.
@@ -7,19 +7,24 @@ tests need no network and no pyogrio.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+import shapely
 from typer.testing import CliRunner
 
 from hamcall_db import build_park_grids
-from hamcall_db.build_park_grids import app, check_table, summary
+from hamcall_db.build_park_grids import app, check_counties, check_table, summary
+from hamcall_db.geocode import latlon_to_grid
+from hamcall_db.park_county_table import load_counties, save_counties
 from hamcall_db.park_grid_table import load_table, save_table
 from hamcall_db.sources import pota
-from hamcall_db.sources.padus_match import PadusUnit, ParkMatch
+from hamcall_db.sources.padus_match import PadusUnit, ParkMatch, UnitCounty
 from hamcall_db.sources.pota import ParkRecord, PotaSource
+from hamcall_db.us_locations import load_outlines
 
 REAL_MIN_POTA_PARKS = build_park_grids.MIN_POTA_PARKS  # before any test lowers it
 
@@ -28,6 +33,12 @@ KNOWN = {
     "US-0070": ("Yellowstone National Park", "WY", 44.6, -110.5, ("DN44", "DN45", "DN54", "DN55")),
     "US-0021": ("Death Valley National Park", "CA", 36.5, -117.0, ("DM06", "DM15", "DM16")),
     "US-2233": ("Eagle Island State Park", "ID", 43.68, -116.4, ("DN13",)),
+}
+KNOWN_COUNTIES = {
+    "US-4474": ("16001", "16015", "16039"),
+    "US-0070": ("16043", "30031", "56029", "56039"),
+    "US-0021": ("06027", "32023"),
+    "US-2233": ("16001",),
 }
 
 
@@ -109,6 +120,102 @@ def test_check_reports_too_few_parks_with_no_old_table() -> None:
     assert "7,000" in problems[0]
 
 
+def _with_counties(filler: int = 996) -> dict[str, ParkMatch]:
+    table = {
+        reference: ParkMatch(known[4], "high", KNOWN_COUNTIES[reference])
+        for reference, known in KNOWN.items()
+    }
+    return table | {
+        f"US-{n}": ParkMatch(("EM00",), "high", ("48001",)) for n in range(10000, 10000 + filler)
+    }
+
+
+def _counties(table: dict[str, ParkMatch]) -> dict[str, tuple[str, ...]]:
+    return {reference: match.counties for reference, match in table.items() if match.counties}
+
+
+def test_check_counties_accepts_a_good_table() -> None:
+    table = _with_counties()
+    assert check_counties(table, _counties(table)) == []
+    assert check_counties(table, {}) == []  # the first run has no old table
+
+
+@pytest.mark.parametrize(
+    ("reference", "counties", "named"),
+    [
+        ("US-2233", ("16001", "16027"), "16027"),
+        ("US-2233", ("16027",), "16001"),
+        ("US-2233", (), "16001"),
+        ("US-0070", ("16043", "30031"), "56029"),
+        ("US-0070", ("16043", "56029"), "30031"),
+        ("US-0070", ("30031", "56029"), "16043"),
+        ("US-0070", (), "56029"),
+    ],
+)
+def test_check_counties_reports_each_wrong_known_park(
+    reference: str, counties: tuple[str, ...], named: str
+) -> None:
+    table = _with_counties()
+    table[reference] = ParkMatch(KNOWN[reference][4], "high", counties)
+
+    problems = check_counties(table, {})
+
+    assert len(problems) == 1
+    assert reference in problems[0]
+    assert named in problems[0]
+
+
+def test_check_counties_reports_a_drop_of_more_than_5_percent() -> None:
+    old = _counties(_with_counties(996))  # 1,000 parks
+    assert check_counties(_with_counties(946), old) == []
+
+    problems = check_counties(_with_counties(945), old)
+
+    assert len(problems) == 1
+    assert "949 of the old county table's 1,000 parks" in problems[0]
+    assert "US-10945" in problems[0]
+    assert "--accept-shrink" in problems[0]
+
+
+def test_check_counties_reports_too_many_parks_without_a_county() -> None:
+    table = _with_counties(996)  # 1,000 parks
+    for n in range(10000, 10010):
+        table[f"US-{n}"] = _match("EM00")
+    assert check_counties(table, {}) == []
+
+    table["US-10010"] = _match("EM00")
+    problems = check_counties(table, {})
+
+    assert len(problems) == 1
+    assert "11 of 1,000" in problems[0]
+    assert "US-10010" in problems[0]
+
+
+def test_check_counties_leaves_out_parks_only_in_a_territory() -> None:
+    table = _with_counties(96)
+    # Puerto Rico, Guam and American Samoa.
+    table |= {f"US-{20000 + n}": _match(g) for n, g in enumerate(["FK68", "QK23", "AH45"] * 9)}
+    assert check_counties(table, {}) == []
+
+    # One with a grid in a state too is not left out.
+    table |= {f"US-{30000 + n}": _match("FK68", "EL98") for n in range(2)}
+    assert len(check_counties(table, {})) == 1
+
+
+def test_no_county_is_in_a_territory_grid_field() -> None:
+    fields = {
+        latlon_to_grid(lat, lon)[:2]
+        for outline in load_outlines()
+        for lon, lat in shapely.get_coordinates(outline.shape)[::20].tolist()
+    }
+    assert not fields & build_park_grids._TERRITORY_FIELDS
+
+
+def test_summary_counts_the_parks_with_counties() -> None:
+    table = _with_counties(10) | {"US-1": _match("FK68")}
+    assert "14 parks have a county, and 3 of them have several" in summary(table, {})
+
+
 def test_summary_names_parks_gained_lost_and_the_ten_biggest() -> None:
     grids = [f"EM{n:02d}" for n in range(20)]
     new = {f"US-{n:04d}": _match(*grids[:n]) for n in range(1, 13)}
@@ -140,6 +247,14 @@ def _park(reference: str, name: str, state: str, lat: float, lon: float) -> Park
     )
 
 
+def _unit_counties(reference: str) -> tuple[UnitCounty, ...]:
+    grids = frozenset(KNOWN[reference][4])
+    return tuple(UnitCounty(fips, grids, 1.0, True) for fips in KNOWN_COUNTIES[reference])
+
+
+OUTLINES = [object()]  # stands for the county outlines, which only the reader looks into
+
+
 class Fakes:
     """What the command fetches and reads, and a record of the calls it made."""
 
@@ -148,14 +263,15 @@ class Fakes:
         # no point
         self.parks.append(ParkRecord("US-9000", name="Nowhere State Park", country="US"))
         self.units = [
-            PadusUnit(name, None, state, frozenset(grids))
-            for name, state, _, _, grids in KNOWN.values()
+            PadusUnit(name, None, state, frozenset(grids), counties=_unit_counties(reference))
+            for reference, (name, state, _, _, grids) in KNOWN.items()
         ]
         self.near = {reference: [i] for i, reference in enumerate(KNOWN)}
         self.calls: list[str] = []
         self.fail: str | None = None  # the step that raises
         self.points: list[tuple[str, float, float]] = []
         self.workers: int | None = None
+        self.counties: object = None
 
     def step(self, name: str) -> None:
         self.calls.append(name)
@@ -186,13 +302,14 @@ def fakes(monkeypatch: pytest.MonkeyPatch) -> Fakes:
         state.step("unpack")
         return dest_dir / "padus.gdb"
 
-    def read_units(gdb: Path, points, *, workers: int):
+    def read_units(gdb: Path, points, *, counties, workers: int):
         state.step("read")
-        state.points, state.workers = list(points), workers
+        state.points, state.workers, state.counties = list(points), workers, counties
         return state.units, state.near
 
     monkeypatch.setattr(build_park_grids, "PotaSource", FakePota)
     monkeypatch.setattr(build_park_grids, "require_pyogrio", lambda group: None)
+    monkeypatch.setattr(build_park_grids, "load_outlines", lambda: OUTLINES)
     monkeypatch.setattr(build_park_grids.padus, "download", download)
     monkeypatch.setattr(build_park_grids.padus, "unpack", unpack)
     monkeypatch.setattr(build_park_grids.padus, "read_units", read_units)
@@ -205,6 +322,12 @@ def _old_file(tmp_path: Path, table: dict[str, ParkMatch]) -> Path:
     out = tmp_path / "table.csv"
     save_table(table, out)
     return out
+
+
+def _old_counties(tmp_path: Path, table: dict[str, tuple[str, ...]]) -> Path:
+    path = tmp_path / "us_park_counties.csv"
+    save_counties({ref: ParkMatch(("DN13",), "high", found) for ref, found in table.items()}, path)
+    return path
 
 
 def _run(tmp_path: Path, *extra: str):
@@ -221,10 +344,13 @@ def test_main_writes_the_table_and_prints_the_summary(tmp_path: Path, fakes: Fak
     assert load_table(tmp_path / "table.csv") == {
         reference: _match(*known[4]) for reference, known in KNOWN.items()
     }
+    assert load_counties(tmp_path / "us_park_counties.csv") == KNOWN_COUNTIES
+    assert sorted(path.name for path in tmp_path.iterdir()) == ["table.csv", "us_park_counties.csv"]
     assert "4 parks (was 0)" in result.output
     assert fakes.calls == ["pota", "download", "unpack", "read"]
     assert [point[0] for point in fakes.points] == list(KNOWN)
     assert fakes.workers == 3
+    assert fakes.counties is OUTLINES
 
 
 def test_main_refuses_a_short_pota_list_and_keeps_the_file(
@@ -257,7 +383,65 @@ def test_main_writes_nothing_when_a_check_fails(tmp_path: Path, fakes: Fakes) ->
     assert "Most grids:" in result.output
     assert result.output.index("US-4474") < result.output.index("Most grids:")
     assert out.read_bytes() == before
-    assert list(tmp_path.glob(".*.tmp")) == []
+    assert list(tmp_path.iterdir()) == [out]  # no county table, and no temporary file
+
+
+def test_main_writes_neither_table_when_a_county_check_fails(tmp_path: Path, fakes: Fakes) -> None:
+    grids = fakes.units[3].grids
+    wrong = (UnitCounty("16027", grids, 1.0, True),)
+    fakes.units[3] = PadusUnit("Eagle Island State Park", None, "ID", grids, counties=wrong)
+    out, counties = _old_file(tmp_path, {}), _old_counties(tmp_path, {"US-2233": ("16001",)})
+    before = out.read_bytes(), counties.read_bytes()
+
+    result = _run(tmp_path)
+
+    assert result.exit_code == 1
+    assert "US-2233" in result.output
+    assert "16027" in result.output
+    assert (out.read_bytes(), counties.read_bytes()) == before
+
+
+@pytest.mark.parametrize("had_old_tables", [True, False])
+def test_main_puts_the_first_table_back_when_the_second_cannot_be_replaced(
+    tmp_path: Path, fakes: Fakes, monkeypatch: pytest.MonkeyPatch, had_old_tables: bool
+) -> None:
+    before = {}
+    if had_old_tables:
+        files = _old_file(tmp_path, {}), _old_counties(tmp_path, {"US-2233": ("16001",)})
+        before = {path: path.read_bytes() for path in files}
+    real_replace, targets = os.replace, []
+
+    def replace(source, target) -> None:
+        if Path(target).parent == tmp_path:
+            targets.append(Path(target).name)
+            if len(targets) == 2:
+                raise PermissionError("no")
+        real_replace(source, target)
+
+    monkeypatch.setattr(os, "replace", replace)
+
+    result = _run(tmp_path)
+
+    assert isinstance(result.exception, PermissionError)
+    assert set(targets[:2]) == {"table.csv", "us_park_counties.csv"}
+    assert {path: path.read_bytes() for path in tmp_path.iterdir()} == before
+
+
+def test_main_accept_shrink_allows_a_drop_of_county_parks(tmp_path: Path, fakes: Fakes) -> None:
+    old = KNOWN_COUNTIES | {"US-5555": ("16001",)}
+    counties = _old_counties(tmp_path, old)
+
+    refused = _run(tmp_path)
+
+    assert refused.exit_code == 1
+    assert "old county table" in refused.output
+    assert load_counties(counties) == old
+    assert not (tmp_path / "table.csv").exists()
+
+    accepted = _run(tmp_path, "--accept-shrink")
+
+    assert accepted.exit_code == 0, accepted.output
+    assert load_counties(counties) == KNOWN_COUNTIES
 
 
 def test_main_accept_shrink_allows_a_drop_but_not_a_wrong_park(
@@ -401,3 +585,15 @@ def test_main_stops_before_any_download_on_a_damaged_old_table(
     assert "header" in str(result.exception)
     assert fakes.calls == []
     assert out.read_text(encoding="utf-8") == "not,the,header\n"
+
+
+def test_main_stops_before_any_download_on_a_damaged_old_county_table(
+    tmp_path: Path, fakes: Fakes
+) -> None:
+    (tmp_path / "us_park_counties.csv").write_text("not,the,header\n", encoding="utf-8")
+
+    result = _run(tmp_path)
+
+    assert result.exit_code != 0
+    assert "header" in str(result.exception)
+    assert fakes.calls == []

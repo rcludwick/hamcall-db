@@ -24,6 +24,10 @@ Two kinds of far-off piece are left out:
 * A park without "national" in its name keeps only the grids joined to its point's grid
   through neighbouring grids. Two state areas can share a name, but national names rarely
   repeat, and national parks and refuges can truly be scattered.
+
+Once a park's grids are settled, its counties are read off the same pieces. A park's edge often
+follows a county line, and two maps never draw a line in quite the same place, so a county
+counts only where a piece reaches well into it (:class:`UnitCounty`), in a grid the park kept.
 """
 
 from __future__ import annotations
@@ -36,7 +40,7 @@ from dataclasses import dataclass
 from hamcall_db.geocode import latlon_to_grid
 from hamcall_db.sources.pota import ParkRecord
 
-__all__ = ["PadusUnit", "ParkMatch", "adjacent", "match_parks"]
+__all__ = ["PadusUnit", "ParkMatch", "UnitCounty", "adjacent", "match_parks"]
 
 _ABBREVIATIONS = {
     "nf": "national forest",
@@ -98,6 +102,16 @@ _CONTINUOUS_KINDS = frozenset({"trail", "river"})
 
 
 @dataclass(frozen=True, slots=True)
+class UnitCounty:
+    """One county that a PAD-US piece lies in, at least partly."""
+
+    fips: str  # the county's 5-digit code
+    grids: frozenset[str]  # where it is deep, or everywhere in the county when it is not deep
+    area: float  # square metres of the piece in this county
+    deep: bool  # part of the piece here is more than 200 m from every other county
+
+
+@dataclass(frozen=True, slots=True)
 class PadusUnit:
     """One PAD-US piece, with its two names and the grids its shape truly touches."""
 
@@ -106,6 +120,7 @@ class PadusUnit:
     state: str  # PAD-US State_Nm, e.g. "ID"
     grids: frozenset[str]  # 4-char grids
     easement: bool = False  # an agreement on someone else's land, not land the park holds
+    counties: tuple[UnitCounty, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -114,6 +129,7 @@ class ParkMatch:
 
     grids: tuple[str, ...]  # sorted
     confidence: str  # "high" | "medium"
+    counties: tuple[str, ...] = ()  # 5-digit FIPS codes, sorted
 
 
 def _words(name: str | None) -> frozenset[str]:
@@ -190,6 +206,24 @@ def _same_distinctive_part(
     return False
 
 
+def _counties(units: Iterable[PadusUnit], grids: Collection[str]) -> tuple[str, ...]:
+    """The counties of a park with these pieces, looking only at the grids the park kept.
+
+    They are the counties a piece is deep in. A park along a county line may be deep in none;
+    it then gets the one that holds most of it, so that it doesn't end up without a county.
+    """
+    kept = [
+        county for unit in units for county in unit.counties if not county.grids.isdisjoint(grids)
+    ]
+    deep = {county.fips for county in kept if county.deep}
+    if deep or not kept:
+        return tuple(sorted(deep))
+    areas: dict[str, float] = {}
+    for county in kept:
+        areas[county.fips] = areas.get(county.fips, 0.0) + county.area
+    return (min(areas, key=lambda fips: (-areas[fips], fips)),)
+
+
 def match_parks(
     parks: Iterable[ParkRecord],
     units: Sequence[PadusUnit],
@@ -244,6 +278,8 @@ def match_parks(
             grids = joined
         if not grids:
             continue
-        matches[park.reference] = ParkMatch(tuple(sorted(grids)), confidence)
+        matches[park.reference] = ParkMatch(
+            tuple(sorted(grids)), confidence, _counties((units[i] for i in sorted(found)), grids)
+        )
 
     return matches

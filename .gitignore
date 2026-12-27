@@ -23,8 +23,9 @@ data/work/
 # `git add docs/site/api`, which must not commit them.
 docs/site/api/**/.*.json.*
 docs/site/api/**/.staging-*/
-# The same, from a killed hamcall_db/build_us_locations.py.
+# The same, from a killed hamcall_db/build_us_locations.py or build_park_grids.py.
 hamcall_db/data/.us-locations-*/
+hamcall_db/data/.park-grids-*/
 
 # OS / editor
 .DS_Store

@@ -11,11 +11,15 @@ import urllib.error
 import zipfile
 from pathlib import Path
 
+import numpy as np
 import pytest
 import shapely
+from pyproj import Transformer
 from shapely.geometry import MultiPolygon, Polygon, box
 
 from hamcall_db.sources import padus
+from hamcall_db.sources.padus_match import UnitCounty
+from hamcall_db.us_locations import Outline
 
 # --- download ------------------------------------------------------------------
 
@@ -239,3 +243,169 @@ def test_separate_parts_on_both_sides_of_180_are_usable() -> None:
     shape = MultiPolygon([box(179.2, 52.2, 179.8, 52.8), box(-179.8, 52.2, -179.2, 52.8)])
     assert shapely.is_valid(shape)
     assert padus._grids(shape) == frozenset({"RO92", "AO02"})
+
+
+# --- counties -------------------------------------------------------------------------
+
+_CRS = "EPSG:5070"  # US Albers in metres, like the real layer
+_TO_ALBERS = Transformer.from_crs("EPSG:4326", _CRS, always_xy=True)
+_TO_WGS84 = Transformer.from_crs(_CRS, "EPSG:4326", always_xy=True)
+_METRE_EAST = 1 / 80_700  # of longitude, at 43.5 degrees north
+_METRE_NORTH = 1 / 111_100
+
+# Two made-up counties that share the line at 115 degrees west, in the middle of DN23. They
+# have no county to the south, so their south edge is like a coast.
+_LINE, _COAST = -115.0, 43.2
+_WEST = box(-115.6, _COAST, _LINE, 43.8)
+_EAST = box(_LINE, _COAST, -114.4, 43.8)
+
+
+def _outline(fips: str, shape, itu_zone: int = 6) -> Outline:
+    return Outline(fips, f"County {fips}", "ID", "Ada", 291, 3, itu_zone, shape)
+
+
+_PAIR = [_outline("16001", _WEST), _outline("16003", _EAST)]
+
+
+def _albers(shape):
+    return shapely.transform(
+        shapely.segmentize(shape, 0.05),
+        lambda xy: np.column_stack(_TO_ALBERS.transform(xy[:, 0], xy[:, 1])),
+    )
+
+
+def _strip(west_metres: float, east_metres: float, south: float = 43.4, north: float = 43.6):
+    """A shape reaching these many metres west and east of the county line."""
+    return box(_LINE - west_metres * _METRE_EAST, south, _LINE + east_metres * _METRE_EAST, north)
+
+
+def _find(shape, outlines=_PAIR) -> tuple[UnitCounty, ...] | None:
+    finder = padus._CountyFinder(*padus._county_shapes(outlines, _CRS), _TO_WGS84)
+    return finder.find(_albers(shape), padus._grids(shape))
+
+
+def _deep(found) -> dict[str, bool]:
+    return {county.fips: county.deep for county in found}
+
+
+def test_a_unit_well_inside_a_county_has_only_that_county() -> None:
+    shape = box(-115.4, 43.4, -115.3, 43.5)
+    (county,) = _find(shape)
+    assert (county.fips, county.grids, county.deep) == ("16001", frozenset({"DN23"}), True)
+    assert county.area == pytest.approx(_albers(shape).area)
+
+
+@pytest.mark.parametrize(("reach", "deep"), [(150, False), (260, True)])
+def test_a_county_is_deep_only_past_200_metres_from_the_line(reach: float, deep: bool) -> None:
+    found = _find(_strip(5000, reach))
+    assert _deep(found) == {"16001": True, "16003": deep}
+    # The area is the whole overlap, not only the deep part.
+    assert found[1].area == pytest.approx(reach * 0.2 / _METRE_NORTH, rel=0.02)
+
+
+def test_a_small_park_on_the_line_is_deep_in_neither_county() -> None:
+    found = _find(_strip(150, 100, 43.4, 43.401))
+    assert _deep(found) == {"16001": False, "16003": False}
+    assert found[0].area > found[1].area > 0
+
+
+def test_a_small_park_beside_the_line_is_not_deep_in_its_only_county() -> None:
+    (county,) = _find(_strip(150, -50, 43.4, 43.401))
+    assert (county.fips, county.grids, county.deep) == ("16001", frozenset({"DN23"}), False)
+
+
+def test_the_coast_is_not_a_county_line() -> None:
+    # A beach 100 m wide along the south edge of both counties, which runs on into the sea.
+    beach = box(-115.1, _COAST - 0.01, -114.9, _COAST + 100 * _METRE_NORTH)
+    assert _deep(_find(beach)) == {"16001": True, "16003": True}
+
+
+def test_a_county_cut_by_an_itu_line_is_one_county() -> None:
+    halves = [_outline("16001", _WEST, 6), _outline("16001", _EAST, 7)]
+    shape = _strip(150, 100)
+    (county,) = _find(shape, halves)
+    assert (county.fips, county.deep) == ("16001", True)
+    assert county.area == pytest.approx(_albers(shape).area)
+
+
+def test_outlines_that_overlap_or_leave_a_gap_of_a_metre_change_nothing() -> None:
+    for shift in (-1, 1):
+        east = box(_LINE + shift * _METRE_EAST, _COAST, -114.4, 43.8)
+        counties = [_outline("16001", _WEST), _outline("16003", east)]
+        assert _deep(_find(_strip(5000, 150), counties)) == {"16001": True, "16003": False}
+        assert _deep(_find(_strip(5000, 260), counties)) == {"16001": True, "16003": True}
+
+
+def test_a_long_straight_line_keeps_its_place_when_it_is_projected() -> None:
+    # Along a parallel, Albers bends a line: by about 200 m in the middle of this one.
+    south = _outline("16001", box(-116, 43.0, -114.75, 43.5))
+    north = _outline("16003", box(-116, 43.5, -114.75, 44.0))
+    shape = box(-115.4, 43.4, -115.35, 43.5 + 100 * _METRE_NORTH)
+    assert _deep(_find(shape, [south, north])) == {"16001": True, "16003": False}
+
+
+def test_each_county_has_only_the_grids_the_unit_has_there() -> None:
+    # The grid line at 116 degrees west lies in the western county.
+    counties = [_outline("16001", box(-116.6, 43.2, _LINE, 43.8)), _outline("16003", _EAST)]
+    found = _find(box(-116.2, 43.4, -114.9, 43.6), counties)
+    assert {county.fips: county.grids for county in found} == {
+        "16001": frozenset({"DN13", "DN23"}),
+        "16003": frozenset({"DN23"}),
+    }
+
+
+def test_a_deep_county_has_only_the_grids_of_its_deep_part() -> None:
+    # A thin arm runs west along the county line, through DN13, and is nowhere deep there.
+    south = _outline("16001", box(-116.6, 43.0, -115.4, 43.5))
+    north = _outline("16003", box(-116.6, 43.5, -115.4, 44.0))
+    arm = box(-116.3, 43.5, -115.8, 43.5 + 100 * _METRE_NORTH)
+    body = box(-115.8, 43.5, -115.7, 43.6)
+    found = _find(shapely.union(arm, body), [south, north])
+    assert [(c.fips, c.grids, c.deep) for c in found if c.deep] == [
+        ("16003", frozenset({"DN23"}), True)
+    ]
+
+
+def test_counties_past_180_degrees_join_up() -> None:
+    # One county on both sides of 180 degrees, as in the far Aleutians.
+    both = [_outline("02016", MultiPolygon([box(179, 51, 180, 52), box(-180, 51, -179, 52)]))]
+    shape = MultiPolygon([box(179.9, 51.4, 180, 51.5), box(-180, 51.4, -179.9, 51.5)])
+    (county,) = _find(shape, both)
+    assert (county.fips, county.grids, county.deep) == ("02016", frozenset({"RO91", "AO01"}), True)
+
+
+def test_a_unit_outside_every_county_has_none() -> None:
+    assert _find(box(-66.3, 18.2, -66.2, 18.3)) == ()
+
+
+def _find_broken(corners: list[tuple[float, float]]) -> tuple[UnitCounty, ...] | None:
+    """The counties of a ring with these corners, in km from a point well inside a county.
+
+    It is drawn in metres, because splitting its edges in degrees would repair it.
+    """
+    x, y = _TO_ALBERS.transform(-115.3, 43.5)
+    shape = Polygon([(x + east * 1000, y + north * 1000) for east, north in corners])
+    assert not shape.is_valid
+    finder = padus._CountyFinder(*padus._county_shapes(_PAIR, _CRS), _TO_WGS84)
+    return finder.find(shape, frozenset({"DN23"}))
+
+
+_BOW_TIE = [(0, 0), (4, 4), (4, 0), (0, 4)]
+
+
+def test_an_invalid_shape_is_repaired_first() -> None:
+    (county,) = _find_broken(_BOW_TIE)
+    assert (county.fips, county.deep) == ("16001", True)
+    assert county.area == pytest.approx(8e6)  # both halves of the bow tie
+
+
+def test_a_shape_that_cannot_be_repaired_has_no_answer() -> None:
+    assert _find_broken([(0, 0), (4, 0), (2, 0)]) is None
+
+
+def test_a_shape_that_breaks_the_repair_has_no_answer(monkeypatch: pytest.MonkeyPatch) -> None:
+    def broken(*args, **kwargs):
+        raise shapely.GEOSException("no")
+
+    monkeypatch.setattr(padus.shapely, "make_valid", broken)
+    assert _find_broken(_BOW_TIE) is None

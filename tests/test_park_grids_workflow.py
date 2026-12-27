@@ -1,8 +1,8 @@
-"""Guard the monthly workflow that rebuilds the US park grid table and commits it to main.
+"""Guard the monthly workflow that rebuilds the US park tables and commits them to main.
 
-No person reads the table before it is committed, so these tests check what keeps a bad
+No person reads the tables before they are committed, so these tests check what keeps a bad
 run from publishing: the refresh command's own checks stay on, the table tests run before
-the commit (a push made with ``GITHUB_TOKEN`` starts no CI), and only the table is staged.
+the commit (a push made with ``GITHUB_TOKEN`` starts no CI), and only the tables are staged.
 The commit script is also run for real against throwaway local repositories.
 """
 
@@ -12,11 +12,13 @@ import os
 import subprocess
 from pathlib import Path
 
+import pytest
 import yaml
 
 _WORKFLOWS = Path(__file__).resolve().parents[1] / ".github" / "workflows"
 _WORKFLOW = _WORKFLOWS / "park-grids.yml"
 _TABLE = "hamcall_db/data/us_park_grids.csv"
+_COUNTIES = "hamcall_db/data/us_park_counties.csv"
 
 
 def _text() -> str:
@@ -71,21 +73,23 @@ def test_installs_the_padus_group_and_keeps_the_shrink_check() -> None:
     assert "--accept-shrink" not in _text()
 
 
-def test_tests_the_new_table_before_committing_it() -> None:
+@pytest.mark.parametrize("tests", ["test_park_grid_table.py", "test_park_county_table.py"])
+def test_tests_both_new_tables_before_committing_them(tests: str) -> None:
     runs = _runs()
     order = [
         next(i for i, run in enumerate(runs) if marker in run)
-        for marker in ("hamcall-db-park-grids", "tests/test_park_grid_table.py", "git commit")
+        for marker in ("hamcall-db-park-grids", f"tests/{tests}", "git commit")
     ]
     assert order == sorted(order)
     assert "continue-on-error" not in _text()
     assert "always()" not in _text()
 
 
-def test_stages_only_the_table_and_never_forces() -> None:
+def test_stages_only_the_two_tables_and_never_forces() -> None:
     adds = [line.strip() for run in _runs() for line in run.splitlines() if "git add" in line]
-    assert adds == ['git add -- "$TABLE"']
-    assert f"TABLE={_TABLE}" in _commit_script()
+    assert adds == ['git add -- "$GRIDS" "$COUNTIES"']
+    assert f"GRIDS={_TABLE}" in _commit_script()
+    assert f"COUNTIES={_COUNTIES}" in _commit_script()
     assert "--force" not in _text()
     assert "commit -a" not in _text()
 
@@ -115,14 +119,15 @@ def _env(*path_first: Path) -> dict[str, str]:
 
 
 def _repos(tmp_path: Path) -> tuple[Path, Path]:
-    """A bare "remote" holding the table, and the job's clone of it."""
+    """A bare "remote" holding the tables, and the job's clone of it."""
     remote, job = tmp_path / "remote.git", tmp_path / "job"
     _git(tmp_path, "init", "--bare", "--initial-branch=main", str(remote))
     _git(tmp_path, "clone", str(remote), str(job))
     table = job / _TABLE
     table.parent.mkdir(parents=True)
     table.write_text("old\n")
-    _git(job, "add", _TABLE)
+    (job / _COUNTIES).write_text("old\n")
+    _git(job, "add", _TABLE, _COUNTIES)
     _git(job, "commit", "-m", "start")
     _git(job, "push", "origin", "HEAD:main")
     _git(job, "branch", "--set-upstream-to=origin/main")
@@ -144,14 +149,17 @@ def _commit(tmp_path: Path, job: Path) -> subprocess.CompletedProcess[str]:
     )
 
 
-def test_unchanged_table_makes_no_commit(tmp_path: Path) -> None:
+def test_unchanged_tables_make_no_commit(tmp_path: Path) -> None:
     remote, job = _repos(tmp_path)
     before = _git(remote, "rev-parse", "main")
     assert _commit(tmp_path, job).returncode == 0
     assert _git(remote, "rev-parse", "main") == before
 
 
-def test_changed_table_is_pushed_alone_on_top_of_a_newer_main(tmp_path: Path) -> None:
+@pytest.mark.parametrize("changed", [[_TABLE], [_COUNTIES], [_COUNTIES, _TABLE]])
+def test_changed_tables_are_pushed_alone_on_top_of_a_newer_main(
+    tmp_path: Path, changed: list[str]
+) -> None:
     remote, job = _repos(tmp_path)
     other = tmp_path / "other"  # another job pushes while this one is running
     _git(tmp_path, "clone", str(remote), str(other))
@@ -160,15 +168,16 @@ def test_changed_table_is_pushed_alone_on_top_of_a_newer_main(tmp_path: Path) ->
     _git(other, "commit", "-m", "reflectors")
     _git(other, "push")
 
-    (job / _TABLE).write_text("new\n")
+    for name in changed:
+        (job / name).write_text("new\n")
     (job / "stray.txt").write_text("not for publishing\n")
     result = _commit(tmp_path, job)
 
     assert result.returncode == 0, result.stderr
-    assert _git(remote, "show", "--name-only", "--format=", "main") == _TABLE
+    assert _git(remote, "show", "--name-only", "--format=", "main").splitlines() == changed
     assert _git(remote, "log", "--format=%s", "main").splitlines()[1] == "reflectors"
     assert _git(remote, "log", "-1", "--format=%s", "main").startswith(
-        "park grids: refresh table ("
+        "park grids: refresh tables ("
     )
     assert _git(remote, "log", "-1", "--format=%an", "main") == "test"
 

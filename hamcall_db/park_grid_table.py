@@ -8,7 +8,8 @@ Each line is ``reference,confidence,grids``, with the grids separated by spaces:
     US-0000,high,DN13 DN14
 
 The grids are the ones PAD-US gives the park. POTA's own point grid is added when the rows
-are built, not stored here.
+are built, not stored here. The counties of the same parks are in a table of their own
+(:mod:`hamcall_db.park_county_table`), which is read and written the same way.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ from __future__ import annotations
 import csv
 import math
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from pathlib import Path
 
 from hamcall_db.geocode import latlon_to_grid
@@ -24,7 +25,14 @@ from hamcall_db.sources.padus_grids import ParkGridRecord
 from hamcall_db.sources.padus_match import ParkMatch, adjacent
 from hamcall_db.sources.pota import ParkRecord
 
-__all__ = ["TABLE_PATH", "load_table", "park_grid_rows", "save_table"]
+__all__ = [
+    "TABLE_PATH",
+    "load_table",
+    "park_grid_rows",
+    "read_rows",
+    "save_table",
+    "write_rows",
+]
 
 TABLE_PATH = Path(__file__).parent / "data" / "us_park_grids.csv"
 
@@ -33,25 +41,49 @@ _CONFIDENCES = frozenset({"high", "medium"})
 _GRID = re.compile(r"[A-R]{2}[0-9]{2}")  # 4 characters only, never a subsquare
 
 
-def load_table(path: Path = TABLE_PATH) -> dict[str, ParkMatch]:
-    """Read the table, keyed by park reference. Raises ``ValueError`` on a damaged file."""
+def read_rows(path: Path, header: Sequence[str]) -> Iterator[tuple[str, list[str]]]:
+    """The rows of a table whose first column is the park reference, below its header.
+
+    Each comes with a text that says where it stands in the file, for an error. Raises
+    ``ValueError`` on a damaged file.
+    """
     with path.open(encoding="utf-8", newline="") as file:
         try:
             lines = list(csv.reader(file, strict=True))
         except csv.Error as exc:
             raise ValueError(f"{path.name}: {exc}") from exc
-    if not lines or lines[0] != _HEADER:
-        raise ValueError(f"{path.name}: the header is not {','.join(_HEADER)}")
+    if not lines or lines[0] != list(header):
+        raise ValueError(f"{path.name}: the header is not {','.join(header)}")
 
-    table: dict[str, ParkMatch] = {}
+    seen: set[str] = set()
     for number, line in enumerate(lines[1:], start=2):
         where = f"{path.name} line {number}"
-        if len(line) != len(_HEADER):
-            raise ValueError(f"{where}: expected {len(_HEADER)} fields, found {len(line)}")
-        reference, confidence, joined = line
+        if len(line) != len(header):
+            raise ValueError(f"{where}: expected {len(header)} fields, found {len(line)}")
+        if line[0] in seen:
+            raise ValueError(f"{where}: {line[0]} is repeated")
+        seen.add(line[0])
+        yield where, line
+
+
+def write_rows(path: Path, header: Sequence[str], rows: Iterable[Sequence[str]]) -> None:
+    """Write a table that :func:`read_rows` reads.
+
+    It is written to a temporary file first, so a killed run never leaves half a table.
+    """
+    temporary = path.with_name(f".{path.name}.tmp")
+    with temporary.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(header)
+        writer.writerows(rows)
+    temporary.replace(path)
+
+
+def load_table(path: Path = TABLE_PATH) -> dict[str, ParkMatch]:
+    """Read the table, keyed by park reference. Raises ``ValueError`` on a damaged file."""
+    table: dict[str, ParkMatch] = {}
+    for where, (reference, confidence, joined) in read_rows(path, _HEADER):
         grids = tuple(joined.split())
-        if reference in table:
-            raise ValueError(f"{where}: {reference} is repeated")
         if confidence not in _CONFIDENCES:
             raise ValueError(f"{where}: unknown confidence {confidence!r}")
         if not grids or not all(_GRID.fullmatch(grid) for grid in grids):
@@ -61,17 +93,15 @@ def load_table(path: Path = TABLE_PATH) -> dict[str, ParkMatch]:
 
 
 def save_table(table: Mapping[str, ParkMatch], path: Path = TABLE_PATH) -> None:
-    """Write the table, sorted by reference, so the same table always gives the same bytes.
-
-    It is written to a temporary file first, so a killed run never leaves half a table.
-    """
-    temporary = path.with_name(f".{path.name}.tmp")
-    with temporary.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.writer(file, lineterminator="\n")
-        writer.writerow(_HEADER)
-        for reference, match in sorted(table.items()):
-            writer.writerow([reference, match.confidence, " ".join(match.grids)])
-    temporary.replace(path)
+    """Write the table, sorted by reference, so the same table always gives the same bytes."""
+    write_rows(
+        path,
+        _HEADER,
+        (
+            [reference, match.confidence, " ".join(match.grids)]
+            for reference, match in sorted(table.items())
+        ),
+    )
 
 
 def _point_grid(park: ParkRecord) -> str | None:

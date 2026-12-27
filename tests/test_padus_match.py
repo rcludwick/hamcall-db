@@ -9,7 +9,13 @@ from __future__ import annotations
 import pytest
 
 from hamcall_db.geocode import latlon_to_grid
-from hamcall_db.sources.padus_match import PadusUnit, ParkMatch, adjacent, match_parks
+from hamcall_db.sources.padus_match import (
+    PadusUnit,
+    ParkMatch,
+    UnitCounty,
+    adjacent,
+    match_parks,
+)
 from hamcall_db.sources.pota import ParkRecord
 
 # A point in DN13, used by every park that does not care where it is.
@@ -32,8 +38,11 @@ def _unit(
     state: str = "ID",
     loc_nm: str | None = None,
     easement: bool = False,
+    counties: tuple[UnitCounty, ...] = (),
 ) -> PadusUnit:
-    return PadusUnit(unit_nm, loc_nm, state, frozenset(grids), easement=easement)
+    return PadusUnit(
+        unit_nm, loc_nm, state, frozenset(grids), easement=easement, counties=counties
+    )
 
 
 def _match(park: ParkRecord, units: list[PadusUnit], *near: int) -> ParkMatch | None:
@@ -259,3 +268,58 @@ def test_adjacent_across_a_field_boundary() -> None:
 
 def test_adjacent_across_the_antimeridian() -> None:
     assert adjacent(latlon_to_grid(52.5, 179.0), latlon_to_grid(52.5, -179.0))
+
+
+def _county(fips: str, *grids: str, area: float = 1.0, deep: bool = True) -> UnitCounty:
+    return UnitCounty(fips, frozenset(grids), area, deep)
+
+
+def test_a_county_counts_when_any_piece_is_deep_in_it() -> None:
+    park = _park("Farragut State Park")
+    units = [
+        _unit("Farragut State Park", "DN13", counties=(
+            _county("16055", "DN13"), _county("16017", "DN13", area=9e9, deep=False),
+        )),
+        _unit("Farragut State Park", "DN13", "DN14", counties=(
+            _county("16055", "DN13", deep=False), _county("16021", "DN14"),
+        )),
+    ]
+    match = _match(park, units, 0, 1)
+    assert match == ParkMatch(("DN13", "DN14"), "high", ("16021", "16055"))
+
+
+def test_a_park_deep_in_no_county_gets_the_one_with_most_of_it() -> None:
+    # 16017 has the largest single piece, but 16055 has more in all.
+    park = _park("Farragut State Park")
+    shallow = [(("16055", 30), ("16017", 50)), (("16055", 40), ("16017", 10))]
+    units = [
+        _unit("Farragut State Park", "DN13", counties=tuple(
+            _county(fips, "DN13", area=area, deep=False) for fips, area in piece
+        ))
+        for piece in shallow
+    ]
+    assert _match(park, units, 0, 1).counties == ("16055",)
+
+
+def test_an_equal_split_goes_to_the_lower_county_code() -> None:
+    counties = tuple(_county(fips, "DN13", deep=False) for fips in ("16055", "16017"))
+    units = [_unit("Farragut State Park", "DN13", counties=counties)]
+    assert _match(_park("Farragut State Park"), units, 0).counties == ("16017",)
+
+
+@pytest.mark.parametrize("far_is_deep", [True, False])
+def test_a_county_in_a_grid_the_park_did_not_keep_is_left_out(far_is_deep: bool) -> None:
+    # DN17 isn't joined to the park's own grid, so it is another place with the same name.
+    park = _park("Rocky Point State Park")
+    units = [
+        _unit("Rocky Point State Park", "DN13", counties=(_county("16001", "DN13", deep=False),)),
+        _unit("Rocky Point State Park", "DN17", counties=(
+            _county("16079", "DN17", area=9e9, deep=far_is_deep),
+        )),
+    ]
+    assert _match(park, units, 0) == ParkMatch(("DN13",), "high", ("16001",))
+
+
+def test_a_park_whose_pieces_have_no_county_gets_none() -> None:
+    match = _match(_park("Farragut State Park"), [_unit("Farragut State Park", "DN13")], 0)
+    assert match == ParkMatch(("DN13",), "high", ())

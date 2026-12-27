@@ -10,6 +10,7 @@ them with ``uv run --group padus pytest tests/test_padus_gdal.py``.
 
 from __future__ import annotations
 
+import dataclasses
 import struct
 from pathlib import Path
 
@@ -25,6 +26,7 @@ from shapely.geometry import MultiPolygon, Polygon, box  # noqa: E402
 
 from hamcall_db.sources import padus  # noqa: E402
 from hamcall_db.sources.padus_match import PadusUnit  # noqa: E402
+from hamcall_db.us_locations import Outline  # noqa: E402
 
 _LAYER = "PADUS4_1Combined_Proclamation_Marine_Fee_Designation_Easement"
 _TO_5070 = Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True)
@@ -216,3 +218,51 @@ def test_read_units_needs_every_column(tmp_path: Path, missing: str) -> None:
 
     with pytest.raises(KeyError, match=missing):
         padus.read_units(gdb, [], workers=1)
+
+
+_COUNTIES = [
+    Outline("16001", "West", "ID", "Ada", 291, 3, 6, box(-116.5, 43.0, -115.5, 45.0)),
+    Outline("16003", "East", "ID", "Adams", 291, 3, 6, box(-115.5, 43.0, -114.5, 45.0)),
+]
+
+
+def test_read_units_adds_counties_and_leaves_the_rest_alone(tmp_path: Path) -> None:
+    rows = [
+        (_BOISE, "Both", None, "ID"),
+        (box(-116.2, 43.2, -115.9, 43.4), "West", None, "ID"),
+        (box(-66.3, 18.2, -66.2, 18.3), "Puerto Rico", None, "PR"),
+        (None, "Nowhere", None, "ID"),
+    ]
+    gdb = _gdb(tmp_path, rows)
+    points = [("US-1", 43.6, -115.6)]
+
+    plain, plain_near = padus.read_units(gdb, points, workers=1)
+    units, near = padus.read_units(gdb, points, counties=_COUNTIES, workers=2, chunk=1)
+
+    assert [[(c.fips, sorted(c.grids), c.deep) for c in unit.counties] for unit in units] == [
+        [("16001", ["DN23", "DN24"], True), ("16003", ["DN23", "DN24"], True)],
+        [("16001", ["DN13", "DN23"], True)],
+        [],
+        [],
+    ]
+    assert all(unit.counties == () for unit in plain)
+    assert [dataclasses.replace(unit, counties=()) for unit in units] == plain
+    assert near == plain_near
+
+
+def test_read_units_counts_shapes_with_no_counties(tmp_path: Path, capsys) -> None:
+    # A ring with no area at all touches a grid, but can't be laid over the counties.
+    ring = [(-1.3e6, 2.4e6), (-1.2e6, 2.4e6), (-1.1e6, 2.4e6)]
+    flat = shapely.to_wkb(MultiPolygon([Polygon(ring)]))
+    gdb = _gdb(tmp_path, [(flat, "Flat", None, "ID"), (_BOISE, "Good", None, "ID")])
+
+    padus.read_units(gdb, [], workers=1)
+    assert "count" not in capsys.readouterr().err
+
+    units, _ = padus.read_units(gdb, [], counties=_COUNTIES, workers=1)
+
+    assert units[0].counties == ()
+    assert units[0].grids
+    lines = [line for line in capsys.readouterr().err.splitlines() if "counties" in line]
+    assert len(lines) == 1
+    assert "1 of 2" in lines[0]
