@@ -44,6 +44,9 @@ hamcall-db-satellites = "hamcall_db.build_satellites:main"
 # Write starlink.txt and starlink.json (no stated licence) from CelesTrak, one request:
 #   uv run hamcall-db-starlink --out docs/site/api/v1
 hamcall-db-starlink = "hamcall_db.build_starlink:main"
+# Rebuild the US park grid table in the repo from PAD-US (needs the `padus` group):
+#   uv run --group padus hamcall-db-park-grids
+hamcall-db-park-grids = "hamcall_db.build_park_grids:main"
 
 [project.urls]
 Homepage = "https://github.com/rcludwick/hamcall-db"
