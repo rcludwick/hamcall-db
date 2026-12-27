@@ -9,23 +9,66 @@ The county shapes are slightly simplified, so a county that really clips the cor
 can miss it here. That is why a county or a border within 300 m of a cell is listed too, with
 an area share of 0.
 
+An app that knows an exact point needs the county shapes themselves. :func:`outlines` gives one
+shape per county, or two where an ITU zone line crosses it, each with the same facts.
+:func:`save_outlines` and :func:`load_outlines` keep them in a gzipped GeoJSON file, and
+:class:`OutlineIndex` finds the one that holds a point.
+
 Everything here works on shapes passed in, as longitude and latitude in degrees. Areas are
 compared in square degrees: a cell is so small that this changes a share very little.
 """
 
 from __future__ import annotations
 
+import gzip
+import json
+import os
+import tempfile
+import zlib
 from collections.abc import Sequence
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 import polars as pl
 import shapely
+from shapely.geometry import MultiPolygon, mapping, shape
 from shapely.geometry.base import BaseGeometry
+from shapely.geometry.polygon import orient
 
-from hamcall_db.us_places import cq_zone, dxcc, itu_zone, tqsl_county
+from hamcall_db.us_places import cq_zone, dxcc, itu_line, itu_zone, tqsl_county
 
-__all__ = ["GRID_SCHEMA", "BorderLine", "County", "cell_name", "grid_rows"]
+__all__ = [
+    "GRID_SCHEMA",
+    "GRID_TABLE_PATH",
+    "OUTLINES_PATH",
+    "BorderLine",
+    "County",
+    "Outline",
+    "OutlineIndex",
+    "cell_name",
+    "grid_rows",
+    "load_outlines",
+    "outlines",
+    "save_outlines",
+]
+
+_DATA = Path(__file__).parent / "data"
+OUTLINES_PATH = _DATA / "us_county_outlines.geojson.gz"
+GRID_TABLE_PATH = _DATA / "us_grid_lookup.parquet"
+
+_DECIMALS = 5  # of a degree in the outlines file, about a metre
+
+# The file's property names, the Outline field each one fills, and the types it may have.
+_PROPERTIES: dict[str, tuple[str, tuple[type, ...]]] = {
+    "county_fips": ("fips", (str,)),
+    "county": ("name", (str,)),
+    "state": ("state", (str,)),
+    "tqsl_county": ("tqsl_county", (str, type(None))),
+    "dxcc": ("dxcc", (int,)),
+    "cq_zone": ("cq_zone", (int,)),
+    "itu_zone": ("itu_zone", (int,)),
+}
 
 GRID_SCHEMA: dict[str, pl.DataType] = {
     "grid6": pl.String(),
@@ -244,3 +287,199 @@ def grid_rows(counties: Sequence[County], border: Sequence[BorderLine]) -> pl.Da
         row["is_main"] = row["grid6"] != previous and row["area_share"] > 0
         previous = row["grid6"]
     return pl.DataFrame(rows, schema=GRID_SCHEMA)
+
+
+@dataclass(frozen=True, slots=True)
+class Outline:
+    """The shape of a county, or of its part on one side of an ITU line, and what holds there.
+
+    ``fips`` and ``itu_zone`` together name an outline. ``shape`` is a Polygon or MultiPolygon.
+    """
+
+    fips: str
+    name: str
+    state: str
+    tqsl_county: str | None
+    dxcc: int
+    cq_zone: int
+    itu_zone: int
+    shape: BaseGeometry
+
+
+def _polygons(found: BaseGeometry) -> BaseGeometry | None:
+    """The polygons in a shape as a Polygon or MultiPolygon, without stray lines and points.
+
+    None when there is no polygon with any area.
+    """
+    # Twice, because a collection can hold a MultiPolygon.
+    parts = shapely.get_parts(shapely.get_parts(found))
+    kept = [part for part in parts if part.geom_type == "Polygon" and part.area > 0]
+    if not kept:
+        return None
+    return kept[0] if len(kept) == 1 else MultiPolygon(kept)
+
+
+def _split(county: County) -> list[tuple[int, BaseGeometry]]:
+    """The county's shape as (ITU zone, shape) pairs: one, or two where a zone line crosses it."""
+    line = itu_line(county.state)
+    if line is None:
+        return [(itu_zone(county.state, 0), county.shape)]
+    line_lon, west, east = line
+    western = shapely.box(-180, -90, line_lon, 90)
+    eastern = shapely.box(line_lon, -90, 180, 90)
+    if county.state == "AK":
+        # The far Aleutians are past 180 degrees, so they count as west (see `itu_zone`).
+        western = shapely.union(western, shapely.box(0, -90, 180, 90))
+        eastern = shapely.box(line_lon, -90, 0, 90)
+    sides = [
+        (zone, _polygons(shapely.intersection(county.shape, half)))
+        for zone, half in ((west, western), (east, eastern))
+    ]
+    sides = [(zone, side) for zone, side in sides if side is not None]
+    # A county on one side only keeps its shape just as it was.
+    return [(sides[0][0], county.shape)] if len(sides) == 1 else sides
+
+
+def outlines(counties: Sequence[County]) -> list[Outline]:
+    """The outlines of the counties, in order of FIPS code and then ITU zone."""
+    made = [
+        Outline(
+            county.fips,
+            county.name,
+            county.state,
+            tqsl_county(county.fips, county.name),
+            dxcc(county.state),
+            cq_zone(county.state),
+            zone,
+            side,
+        )
+        for county in counties
+        for zone, side in _split(county)
+    ]
+    return sorted(made, key=lambda outline: (outline.fips, outline.itu_zone))
+
+
+def _round_coordinates(found: BaseGeometry) -> BaseGeometry:
+    return shapely.transform(found, lambda points: np.round(points, _DECIMALS))
+
+
+def _rounded(found: BaseGeometry) -> BaseGeometry | None:
+    """A shape as the file holds it: polygons only, with coordinates of 5 decimals."""
+    rounded = _round_coordinates(found)
+    if not rounded.is_valid:
+        # Rounding can close a narrow gap, and leave a ring that touches or crosses itself.
+        # Repair that, keeping every piece that still has an area.
+        repaired = shapely.set_precision(shapely.make_valid(rounded), 10**-_DECIMALS)
+        rounded = _round_coordinates(repaired)
+    return _polygons(rounded)
+
+
+def _feature(outline: Outline, path: Path) -> dict:
+    rounded = _rounded(outline.shape)
+    if rounded is None:
+        raise ValueError(f"{path}: county {outline.fips} has no area left to write")
+    # GeoJSON asks for outer rings that run anticlockwise, and holes clockwise.
+    parts = [orient(part) for part in shapely.get_parts(rounded)]
+    return {
+        "type": "Feature",
+        "properties": {key: getattr(outline, field) for key, (field, _) in _PROPERTIES.items()},
+        "geometry": mapping(parts[0] if len(parts) == 1 else MultiPolygon(parts)),
+    }
+
+
+def save_outlines(outlines: Sequence[Outline], path: Path) -> None:
+    """Write the outlines as gzipped GeoJSON. The same outlines always give the same bytes.
+
+    The file appears under its name only once it is complete.
+    """
+    ordered = sorted(outlines, key=lambda outline: (outline.fips, outline.itu_zone))
+    document = {
+        "type": "FeatureCollection",
+        "features": [_feature(outline, path) for outline in ordered],
+    }
+    text = json.dumps(document, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False) as out:
+        temporary = Path(out.name)
+        try:
+            # No file name and no time in the gzip header, so the bytes depend on the text only.
+            with gzip.GzipFile(filename="", mode="wb", fileobj=out, mtime=0) as file:
+                file.write(text.encode("utf-8"))
+            out.close()
+            temporary.chmod(0o644)
+            os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def _load_shape(geometry: object) -> BaseGeometry | None:
+    """A GeoJSON geometry as a valid Polygon or MultiPolygon, or None when it can't be one."""
+    if not isinstance(geometry, dict) or geometry.get("type") not in ("Polygon", "MultiPolygon"):
+        return None
+    try:
+        found = shape(geometry)
+    except Exception:  # shapely raises many kinds of error for bad coordinates
+        return None
+    if not np.isfinite(shapely.get_coordinates(found)).all():
+        return None
+    return _polygons(found if found.is_valid else shapely.make_valid(found))
+
+
+def _load_outline(feature: object, number: int, path: Path) -> Outline:
+    properties = feature.get("properties") if isinstance(feature, dict) else None
+    if not isinstance(properties, dict):
+        raise ValueError(f"{path}: feature {number} has no properties")
+    fields = {}
+    for key, (field, types) in _PROPERTIES.items():
+        if key not in properties:
+            raise ValueError(f"{path}: feature {number} lacks the property {key}")
+        if not isinstance(properties[key], types):
+            raise ValueError(f"{path}: feature {number} has a wrong value for {key}")
+        fields[field] = properties[key]
+    found = _load_shape(feature.get("geometry"))
+    if found is None:
+        raise ValueError(f"{path}: feature {number} has no usable geometry")
+    return Outline(**fields, shape=found)
+
+
+def load_outlines(path: Path = OUTLINES_PATH) -> list[Outline]:
+    """Read an outlines file. A damaged one raises ``ValueError``."""
+    packed = path.read_bytes()
+    try:
+        data = gzip.decompress(packed)
+    except (OSError, EOFError, zlib.error) as error:
+        raise ValueError(f"{path}: damaged gzip data: {error}") from error
+    try:
+        document = json.loads(data.decode("utf-8"))
+    except (ValueError, RecursionError) as error:
+        raise ValueError(f"{path}: not UTF-8 JSON: {error}") from error
+    features = document.get("features") if isinstance(document, dict) else None
+    if not isinstance(features, list) or document.get("type") != "FeatureCollection":
+        raise ValueError(f"{path}: not a GeoJSON FeatureCollection")
+
+    loaded: dict[tuple[str, int], Outline] = {}
+    for number, feature in enumerate(features):
+        outline = _load_outline(feature, number, path)
+        key = (outline.fips, outline.itu_zone)
+        if key in loaded:
+            raise ValueError(f"{path}: county {key[0]} is there twice for ITU zone {key[1]}")
+        loaded[key] = outline
+    return list(loaded.values())
+
+
+class OutlineIndex:
+    """Finds the outline that holds a point. Build it once, then ask it many times."""
+
+    def __init__(self, outlines: Sequence[Outline]) -> None:
+        self._outlines = sorted(outlines, key=lambda outline: (outline.fips, outline.itu_zone))
+        self._tree = shapely.STRtree([outline.shape for outline in self._outlines])
+
+    def at(self, lat: float, lon: float) -> Outline | None:
+        """The outline at a point, or None where there is no county.
+
+        A point on an edge is in every outline along that edge. The one with the lowest FIPS
+        code is given, and of a county's two halves the western one.
+        """
+        found = self._tree.query(shapely.Point(lon, lat), predicate="intersects")
+        return self._outlines[found.min()] if found.size else None
