@@ -27,10 +27,12 @@ from hamcall_db.sources.pota import ParkRecord
 
 __all__ = [
     "TABLE_PATH",
+    "has_point",
     "load_table",
     "park_grid_rows",
     "read_rows",
     "save_table",
+    "usable_match",
     "write_rows",
 ]
 
@@ -104,15 +106,31 @@ def save_table(table: Mapping[str, ParkMatch], path: Path = TABLE_PATH) -> None:
     )
 
 
+def has_point(park: ParkRecord) -> bool:
+    """Whether POTA gives the park usable coordinates."""
+    lat, lon = park.lat, park.lon
+    return lat is not None and lon is not None and math.isfinite(lat) and math.isfinite(lon)
+
+
 def _point_grid(park: ParkRecord) -> str | None:
     """The 4-char grid of POTA's point, from latitude and longitude, as the matcher uses.
 
     POTA's separate ``grid`` field is not used. None when there are no usable coordinates.
     """
-    lat, lon = park.lat, park.lon
-    if lat is None or lon is None or not math.isfinite(lat) or not math.isfinite(lon):
+    return latlon_to_grid(park.lat, park.lon) if has_point(park) else None
+
+
+def usable_match(park: ParkRecord, table: Mapping[str, ParkMatch]) -> ParkMatch | None:
+    """The park's match in the table, or None when it has none or its point contradicts it.
+
+    That is when POTA's point grid neither belongs to nor borders the grids of the match: the
+    park has moved, or the match was wrong.
+    """
+    point = _point_grid(park)
+    match = table.get(park.reference)
+    if match and point and not any(adjacent(point, grid) for grid in match.grids):
         return None
-    return latlon_to_grid(lat, lon)
+    return match
 
 
 def park_grid_rows(
@@ -120,16 +138,14 @@ def park_grid_rows(
 ) -> list[ParkGridRecord]:
     """The ``pota_park_grids`` rows for every park, sorted by grid within a park.
 
-    A park in the table gets all its stored grids, unless POTA's point grid neither belongs
-    to nor borders them: then the park has moved, or the match was wrong, and only the point
-    is published. A point grid that only borders the list gets its own ``pota-point`` row.
+    A park in the table gets all its stored grids, unless :func:`usable_match` turns them down:
+    then only the point is published. A point grid that only borders the list gets its own
+    ``pota-point`` row.
     """
     rows: list[ParkGridRecord] = []
     for park in parks:
         point = _point_grid(park)
-        match = table.get(park.reference)
-        if match and point and not any(adjacent(point, grid) for grid in match.grids):
-            match = None
+        match = usable_match(park, table)
 
         by_grid: dict[str, tuple[str, str]] = {}  # grid -> (source, confidence)
         if match:

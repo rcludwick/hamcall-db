@@ -145,9 +145,10 @@ If a claim has none of those, it does not go on the site.
   excluded, restricted, or not published. Never write a sentence that
   lists one as part of the published dataset. A test enforces this
   (`tests/test_site_style.py`).
-- Never publish street addresses, 6-character grids, secrets, tokens or
-  hostnames of private infrastructure on the site, in examples or in
-  screenshots.
+- Never publish street addresses, 6-character grids of people or stations,
+  secrets, tokens or hostnames of private infrastructure on the site, in examples or in
+  screenshots. A cell of the US grid table, such as `DN13vo`, may be named:
+  that table is pure geography, with no callsign and no person in it.
 
 ## 7. Checklist before committing a page
 
@@ -159,6 +160,6 @@ If a claim has none of those, it does not go on the site.
 - [ ] Every count carries its date (section 5)
 - [ ] No apologetic hedging about gaps
 - [ ] LoTW, SOTA and NMHH appear only as excluded or restricted
-- [ ] No street addresses, 6-character grids or secrets
+- [ ] No street addresses, 6-character grids of people or stations, or secrets
 - [ ] "Last reviewed" date current
 - [ ] `uv run pytest tests/test_site_style.py` passes

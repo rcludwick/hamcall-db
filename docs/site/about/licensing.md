@@ -1,6 +1,6 @@
 # Licensing
 
-*Last reviewed: 2026-12-22. Counts on this page were read from the published
+*Last reviewed: 2026-12-26. Counts on this page were read from the published
 files on 2026-11-13.*
 
 Say you want to build an app that looks up a callsign in
@@ -22,7 +22,7 @@ NOTICE wins.
 | What you download | Licence | Commercial use |
 |---|---|---|
 | The build code in [this repository](https://github.com/rcludwick/hamcall-db) | [MIT](https://github.com/rcludwick/hamcall-db/blob/main/LICENSE) | Yes |
-| The [callsign dataset](../callsigns.md): the current and history Parquet files, the SQLite `.db`, the POTA parks and park-grid files | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | No |
+| The [callsign dataset](../callsigns.md): the current and history Parquet files, the SQLite `.db`, the POTA parks, park-grid and park-county files, the US grid table and the US county outlines | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | No |
 | The [reflector directory](../reflectors/index.md): DVRef rows, and the project's own schema and derived fields | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Yes |
 | The reflector directory: rows from the XLX registry and the Pi-Star host files | No licence stated upstream; labelled `none-stated` | Not granted by this project |
 | The AllStar directory, [`api/v1/allstar.json`](https://rcludwick.github.io/hamcall-db/api/v1/allstar.json) | No licence stated; labelled `none-stated` | Not granted by this project |
@@ -54,8 +54,8 @@ The licences in that table, in plain terms:
 
 The callsign dataset is everything in the nightly `hamcall-db-YYYY-MM-DD`
 release except the OpenStreetMap grids: the current Parquet, the history
-Parquet, the SQLite `.db`, and the POTA parks and park-grid files (NOTICE,
-"Combined dataset terms"). The licence was chosen on 2026-06-16 (NOTICE,
+Parquet, the SQLite `.db`, the POTA parks, park-grid and park-county files, the
+US grid table and the US county outlines (NOTICE, "Combined dataset terms"). The licence was chosen on 2026-06-16 (NOTICE,
 "PROJECT DECISION").
 
 The non-commercial term is required by ISED Canada, which allows its data to
@@ -71,6 +71,13 @@ of them at once (NOTICE, "Combined dataset terms"). One example: ACMA forbids
 reproducing a natural person's details in a derived work, so you may not add
 names or addresses back to Australian rows that publish a callsign only
 (NOTICE 3).
+
+The US grid table and the county outlines are built from Census Bureau files in
+the public domain (NOTICE 32). If you need county shapes for commercial use,
+take them from the Census Bureau directly. The county spellings in the
+`tqsl_county` column come from ARRL's TrustedQSL software. Its licence allows
+redistribution, changed or not, as long as its copyright notice, conditions and
+disclaimer are kept (NOTICE 33). ARRL does not endorse this dataset.
 
 The AllStarLink node numbers in the callsign dataset's `allstar_nodes` column
 are part of this CC BY-NC set. The separate `allstar.json` file is not; it is
@@ -233,11 +240,13 @@ NOTICE lists what a redistributor must reproduce:
 - the AD1C attribution and its MIT copyright and permission notice (NOTICE 4)
 - the AllStarLink attribution (NOTICE 5)
 - the POTA attribution (NOTICE 6)
-- a credit to USGS PAD-US where PAD-US grids are present (NOTICE 7)
+- a credit to USGS PAD-US where PAD-US grids or counties are present (NOTICE 7)
 - the attribution lines of Nkom, Bundesnetzagentur (with its edition date),
   Anatel, ENACOM, URSEC and UKE (NOTICE 15 to 20). For Bundesnetzagentur, do
   not alter the published entries.
 - the GeoNames attribution, for the `grid` column (NOTICE 28)
+- TrustedQSL's copyright notice, conditions and disclaimer, for the
+  `tqsl_county` column (NOTICE 33)
 
 CC BY-NC also asks you to credit this project and link the
 [licence](https://creativecommons.org/licenses/by-nc/4.0/).

@@ -403,9 +403,10 @@ def test_a_shape_that_cannot_be_repaired_has_no_answer() -> None:
     assert _find_broken([(0, 0), (4, 0), (2, 0)]) is None
 
 
-def test_a_shape_that_breaks_the_repair_has_no_answer(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_shape_that_breaks_the_repair_says_why(monkeypatch: pytest.MonkeyPatch) -> None:
     def broken(*args, **kwargs):
         raise shapely.GEOSException("no")
 
     monkeypatch.setattr(padus.shapely, "make_valid", broken)
-    assert _find_broken(_BOW_TIE) is None
+    with pytest.raises(shapely.GEOSException, match="no"):
+        _find_broken(_BOW_TIE)

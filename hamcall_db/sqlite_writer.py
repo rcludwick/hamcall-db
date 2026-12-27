@@ -39,6 +39,7 @@ from pathlib import Path
 
 from hamcall_db.history import HISTORY_SCHEMA_COLUMNS, HistoryRow, _identity
 from hamcall_db.models import SCHEMA_COLUMNS, Record
+from hamcall_db.park_county_table import PARK_COUNTY_SCHEMA_COLUMNS, ParkCountyRecord
 from hamcall_db.reflectors import (
     REFLECTOR_SCHEMA_COLUMNS,
     TALKGROUP_SCHEMA_COLUMNS,
@@ -552,6 +553,49 @@ def write_pota_park_grids_sqlite(grids: Iterable[ParkGridRecord], out_path: Path
         con.close()
 
     return len(grids)
+
+
+# --- POTA park-counties child table ---------------------------------------------
+#
+# The counties of each US park, keyed to pota_parks by ``reference`` like the park grids. A
+# park can have several rows. Every column is TEXT: a county code keeps its leading zero.
+_POTA_PARK_COUNTIES_DDL = (
+    "CREATE TABLE IF NOT EXISTS pota_park_counties (\n"
+    + ",\n".join(f"  {c} TEXT" for c in PARK_COUNTY_SCHEMA_COLUMNS)
+    + "\n)"
+)
+_POTA_PARK_COUNTIES_INDEX_DDL = (
+    "CREATE INDEX IF NOT EXISTS idx_pota_park_counties_reference "
+    "ON pota_park_counties (reference)"
+)
+
+
+def write_pota_park_counties_sqlite(rows: Iterable[ParkCountyRecord], out_path: Path) -> int:
+    """Write/refresh the ``pota_park_counties`` table in a SQLite file. Returns the row count.
+
+    ADDITIVE, like :func:`write_pota_park_grids_sqlite`: other tables in the file are left
+    alone, and running it again replaces the rows.
+    """
+    rows = list(rows)
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    con = sqlite3.connect(out)
+    try:
+        con.execute(_POTA_PARK_COUNTIES_DDL)
+        con.execute(_POTA_PARK_COUNTIES_INDEX_DDL)
+        con.execute("DELETE FROM pota_park_counties")
+        placeholders = ", ".join("?" for _ in PARK_COUNTY_SCHEMA_COLUMNS)
+        con.executemany(
+            f"INSERT INTO pota_park_counties ({', '.join(PARK_COUNTY_SCHEMA_COLUMNS)}) "
+            f"VALUES ({placeholders})",
+            [tuple(getattr(row, name) for name in PARK_COUNTY_SCHEMA_COLUMNS) for row in rows],
+        )
+        con.commit()
+    finally:
+        con.close()
+
+    return len(rows)
 
 
 # --- OSM/international park-grids table (hdb-438b, PHASE 2) ---------------------

@@ -14,6 +14,7 @@ import polars as pl
 
 from hamcall_db.history import HISTORY_SCHEMA_COLUMNS, HistoryRow
 from hamcall_db.models import SCHEMA_COLUMNS, Record
+from hamcall_db.park_county_table import PARK_COUNTY_SCHEMA_COLUMNS, ParkCountyRecord
 from hamcall_db.reflectors import (
     REFLECTOR_SCHEMA_COLUMNS,
     TALKGROUP_SCHEMA_COLUMNS,
@@ -115,6 +116,24 @@ def write_pota_park_grids_parquet(grids: Iterable[ParkGridRecord], out_path: Pat
     """
     rows = [asdict(g) for g in grids]
     frame = pl.DataFrame(rows, schema=_PARK_GRID_SCHEMA)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    frame.write_parquet(out_path)
+    return frame.height
+
+
+# Counties of the US parks: all strings, and a file of their own like the park grids.
+_PARK_COUNTY_SCHEMA: dict[str, pl.DataType] = {
+    col: pl.Utf8 for col in PARK_COUNTY_SCHEMA_COLUMNS
+}
+
+
+def write_pota_park_counties_parquet(rows: Iterable[ParkCountyRecord], out_path: Path) -> int:
+    """Write `ParkCountyRecord`s to `out_path` as Parquet. Returns the row count.
+
+    Additive artifact (hamcall-db-pota-park-counties-YYYY-MM-DD.parquet): one row per US park
+    and county.
+    """
+    frame = pl.DataFrame([asdict(row) for row in rows], schema=_PARK_COUNTY_SCHEMA)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     frame.write_parquet(out_path)
     return frame.height

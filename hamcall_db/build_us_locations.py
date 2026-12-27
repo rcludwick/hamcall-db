@@ -51,6 +51,18 @@ _KNOWN_POINTS = (
     ("Boise", 43.6150, -116.2023, "Ada"),
     ("Fairfax City", 38.8462, -77.3064, "Fairfax City"),
     ("Hartford", 41.7658, -72.6734, "Hartford"),
+    # A city and a county of the same name in one state. TQSL has both names, so comparing the
+    # lists of names can't show that they were swapped.
+    ("Baltimore City", 39.2904, -76.6122, "Baltimore City"),
+    ("Baltimore County", 39.4015, -76.6019, "Baltimore"),
+    ("Saint Louis City", 38.6270, -90.1994, "Saint Louis City"),
+    ("Saint Louis County", 38.6426, -90.3237, "Saint Louis"),
+    ("Richmond City", 37.5407, -77.4360, "Richmond City"),
+    ("Richmond County", 37.9587, -76.7580, "Richmond"),
+    ("Roanoke City", 37.2710, -79.9414, "Roanoke City"),
+    ("Roanoke County", 37.3420, -79.9500, "Roanoke"),
+    ("Franklin City", 36.6777, -76.9225, "Franklin City"),
+    ("Franklin County", 36.9976, -79.8920, "Franklin"),
 )
 # The cells just west and just east of each ITU zone line, with their state and zone.
 _KNOWN_ZONES = (
@@ -118,15 +130,12 @@ def _check_facts(file: str, facts: _Facts) -> Iterable[str]:
 
 def _check_known_cells(table: pl.DataFrame) -> Iterable[str]:
     # Peace Arch State Park, a sliver of US land on the Canadian border.
-    peace_arch = table.filter(grid6="CN89oa")
-    if "Whatcom" not in peace_arch["county"]:
+    if "Whatcom" not in table.filter(grid6="CN89oa")["county"]:
         yield "grid table: CN89oa should have Whatcom"
-    if 1 not in peace_arch["dxcc"]:
-        yield "grid table: CN89oa should have Canada, dxcc 1"
 
-    # Just north of 49 degrees north, with the border just south of it. The simplified shape of
-    # Okanogan County strays into the first one.
-    for cell in ("DN09ba", "DN19ma"):
+    # Peace Arch's cell again, and two just north of 49 degrees north, with the border just
+    # south of them. The simplified shape of Okanogan County strays into DN09ba.
+    for cell in ("CN89oa", "DN09ba", "DN19ma"):
         canada = table.filter(grid6=cell, dxcc=1)["area_share"].to_list()
         if len(canada) != 1 or canada[0] is None or canada[0] <= 0.9:
             yield f"grid table: {cell} should be nearly all Canada"

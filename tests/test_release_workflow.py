@@ -31,6 +31,9 @@ def test_release_workflow_references_every_build_artifact() -> None:
         "hamcall-db-pota-parks-",
         "hamcall-db-pota-park-grids-",
         "hamcall-db-pota-park-grids-osm-",
+        "hamcall-db-pota-park-counties-",
+        "hamcall-db-us-grid-lookup-",
+        "hamcall-db-us-county-outlines-",
     ):
         assert stem in text, f"release workflow never references {stem!r} artifacts"
 
@@ -175,7 +178,7 @@ def _run_collect(tmp_path: Path, osm_sources: list[str] | None) -> dict[str, str
 
     date = "2026-11-01"
     dist = tmp_path / "dist"
-    dist.mkdir()
+    dist.mkdir(exist_ok=True)
     (dist / f"hamcall-db-{date}.parquet").write_bytes(b"x")
     (tmp_path / "LICENSE-ODbL").write_text("odbl")
     if osm_sources is not None:
@@ -233,6 +236,38 @@ def test_gate_publishes_when_osm_rows_present(tmp_path: Path) -> None:
     assert out["has_odbl"] == "true"
     assert "hamcall-db-pota-park-grids-osm-2026-11-01.parquet" in out["odbl_files"]
     assert "LICENSE-ODbL" in out["odbl_files"]
+
+
+_LOCATION_ASSETS = [
+    "hamcall-db-pota-park-counties-2026-11-01.parquet",
+    "hamcall-db-us-grid-lookup-2026-11-01.parquet",
+    "hamcall-db-us-county-outlines-2026-11-01.geojson.gz",
+]
+
+
+def test_the_us_location_files_are_in_the_cc_by_nc_release(tmp_path: Path) -> None:
+    (tmp_path / "dist").mkdir()
+    for name in _LOCATION_ASSETS:
+        (tmp_path / "dist" / name).write_bytes(b"x")
+    out = _run_collect(tmp_path, ["osm"])
+    assert out["cc_files"].splitlines()[-3:] == [f"dist/{name}" for name in _LOCATION_ASSETS]
+    assert not any(name in out["odbl_files"] for name in _LOCATION_ASSETS)
+
+
+def test_a_missing_us_location_file_is_left_out(tmp_path: Path) -> None:
+    (tmp_path / "dist").mkdir()
+    (tmp_path / "dist" / _LOCATION_ASSETS[1]).write_bytes(b"x")
+    out = _run_collect(tmp_path, None)
+    assert out["cc_files"].splitlines() == [
+        "dist/hamcall-db-2026-11-01.parquet",
+        f"dist/{_LOCATION_ASSETS[1]}",
+    ]
+
+
+def test_the_release_text_describes_every_us_location_file() -> None:
+    body = _step("Publish dated release (CC BY-NC)")["with"]["body"]
+    for name in _LOCATION_ASSETS:
+        assert f"`{name.replace('2026-11-01', '${{ steps.date.outputs.date }}')}`" in body
 
 
 def test_gate_skips_when_no_osm_files(tmp_path: Path) -> None:

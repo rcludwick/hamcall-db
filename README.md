@@ -25,7 +25,9 @@ A Python build pipeline that aggregates free, openly-licensed amateur radio lice
 | ARRL LoTW | LoTW user activity per callsign (`uses_lotw`, last upload date) | **Redistribution prohibited** without written permission (ARRL Terms of Use); off by default, never published (see NOTICE) | Public CSV `lotw-user-activity.csv` |
 | POTA | Parks On The Air park directory (places, not licensees) | No licence or terms published; used non-commercially with attribution under the project policy for openly published, unlicensed data (see NOTICE) | Per-program JSON from `api.pota.app` |
 | SOTA | Summits on the Air summit directory (places, not licensees) | No licence published; off by default, never published (see NOTICE) | Static `summitslist.csv` from `storage.sota.org.uk` |
-| PAD-US | US protected-area boundaries → grid lists for US POTA parks (PAD-US 4.1, read by a monthly job; the nightly build reads the resulting table) | Public domain (USGS); cited in NOTICE | National File Geodatabase |
+| PAD-US | US protected-area boundaries → grid and county lists for US POTA parks (PAD-US 4.1, read by a monthly job; the nightly build reads the resulting table) | Public domain (USGS); cited in NOTICE | National File Geodatabase |
+| US Census Bureau | US county shapes and the national border → the US grid table, county outlines and park counties | Public domain (see NOTICE 32) | Shapefiles in ZIP, read about once a year |
+| TrustedQSL (ARRL) | County names as TQSL spells them, and each state's zones | TrustedQSL's permissive licence; its notice must be kept (see NOTICE 33) | `config.xml` in its source code |
 | OpenStreetMap | Non-US protected-area/park boundaries → **separate ODbL** POTA park grid sets (build-time only) | ODbL — shipped in its own file when there are OSM-derived rows, never mixed into the CC BY-NC dataset (see NOTICE / LICENSE-ODbL) | Geofabrik regional extracts |
 | DVRef | M17 / YSF / NXDN / P25 / URF / DMR reflector directory (places, not licensees) | **CC BY 4.0** — shipped in its own file, never mixed into the CC BY-NC dataset (see NOTICE / LICENSE-CC-BY) | REST API, token required |
 | GeoNames | Postcode and town coordinates → the 4-character `grid` column | CC BY 4.0 (see NOTICE 28) | Tab-separated files in ZIP |
@@ -180,6 +182,28 @@ A large park spans several grid squares, so a child table lists the 4-char Maide
 
 The lists are kept in [`hamcall_db/data/us_park_grids.csv`](hamcall_db/data/README.md#us_park_gridscsv), which a monthly job rebuilds. The matching rules are in [`hamcall_db/sources/padus_match.py`](hamcall_db/sources/padus_match.py). PAD-US polygons are **never** redistributed.
 
+### POTA park counties
+
+The counties of each US park are in `hamcall-db-pota-park-counties-YYYY-MM-DD.parquet` and a `pota_park_counties` table in the SQLite `.db`. Columns: `reference` (FK to `pota_parks`), `state`, `county_fips` (the Census Bureau's 5-digit code), `county`, `tqsl_county` (the name as ARRL's TQSL program spells it), `source`, `confidence`. **A park can have several rows**, one per county. Boise National Forest (`US-4474`) has seven.
+
+`source` and `confidence` mean the same as in the park grids, and a list can be incomplete in the same way. A county is listed for a matched park when the park reaches more than 200 m into it. The county of POTA's own point is added as a `pota-point` row with `low` confidence when the list lacks it, and is the only row of a park without a match. Parks in the territories, and points outside every county, have no rows. The details are in [`hamcall_db/data/README.md`](hamcall_db/data/README.md#us_park_countiescsv).
+
+### US grid table and county outlines
+
+Two files find the county of a place in the 50 states and DC, with its DXCC entity, CQ zone and ITU zone. They hold geography only: no callsign and no person.
+
+- `hamcall-db-us-grid-lookup-YYYY-MM-DD.parquet` lists every county in each 6-character grid cell. `DN13vo`, near Boise, is all Ada County. `DN13wr` is 95% Boise County and 5% Ada County. Columns: `grid6`, `country`, `dxcc`, `state`, `county_fips`, `county`, `tqsl_county`, `cq_zone`, `itu_zone`, `area_share` (0 to 1), `is_main` (true for the largest US piece).
+- `hamcall-db-us-county-outlines-YYYY-MM-DD.geojson.gz` has the shape of each county, for finding the county of an exact point. A county that an ITU zone line crosses has two shapes. Properties: `county_fips`, `county`, `state`, `tqsl_county`, `dxcc`, `cq_zone`, `itu_zone`.
+
+Four things to know before you use them:
+
+- The county lines are slightly simplified. A county or country within 300 m of a cell is listed too, with `area_share` 0. Don't treat such a row's zone as certain.
+- An empty `area_share` means the share isn't known. It occurs only on rows for Canada and Mexico.
+- A cell that isn't listed is not covered.
+- `country` is `United States` for Alaska and Hawaii too. Use `dxcc` to tell them apart.
+
+The grid table is not in the SQLite `.db`. Both files are kept in this repo and rebuilt by hand about once a year; [`hamcall_db/data/README.md`](hamcall_db/data/README.md#us_grid_lookupparquet-and-us_county_outlinesgeojsongz) has their sources, all their limits and the rebuild steps.
+
 ### POTA park grid sets — international (OpenStreetMap, ODbL — SEPARATE file)
 
 Non-US POTA parks get the same 4-char grid-set treatment from OpenStreetMap boundaries, but because OSM is **ODbL share-alike** (incompatible with this project's CC BY-NC terms) the OSM-derived grids are a **separate, ODbL-licensed dataset** that is **never** mixed into the CC BY-NC artifacts: `hamcall-db-pota-park-grids-osm-YYYY-MM-DD.parquet` plus a **separate** SQLite `hamcall-db-pota-park-grids-osm-YYYY-MM-DD.db` whose table is named `pota_park_grids_osm`. Schema mirrors the PAD-US set exactly: `reference` (FK to `pota_parks`), `grid` (4-char), `source` (always `osm`: only boundary matches are OSM-derived, so only those rows are written here), `confidence` (`high` when the park's point is inside a boundary with a matching name, `medium` when the point is inside a single boundary whose name doesn't match). `reference` is a POTA park identifier included solely as a join key. The file is published only when there are OSM-derived rows. Earlier ODbL releases held only POTA-derived single-point fallbacks mislabelled `osm-point` and never contained OSM data; they are kept as published. Boundaries come from [OpenStreetMap](https://www.openstreetmap.org/copyright) (© OpenStreetMap contributors, ODbL) via Geofabrik regional extracts; matching uses true geometric intersection with interior rings/inholdings honored (never filled), exactly like the PAD-US path — only the matching heuristic (OSM tags + `name`) differs. US parks are covered by the public-domain CC BY-NC set above and are **excluded** here, so the two sets never overlap. The OSM polygons themselves are used only at build time and are never redistributed.
@@ -236,7 +260,7 @@ lotw_last_activity TEXT -- ISO date of last LoTW upload; OFF by default (opt-in 
 
 **Notes**
 - Street address (line 1/2) is intentionally NOT included in the published artifact. City/county/state/postal_code is sufficient for the planned consumer use cases (QSO enrichment, grid inference, QSL routing hints).
-- `grid` is the 4-character Maidenhead **field+square** only (e.g. `DN13`), never the 6-character subsquare. The build works it out from the listed postal code or town, never from a street address, and keeps 4 characters. A 4-char grid is ~140 km × 70 km — coarse enough that it doesn't identify an individual, but precise enough for DXCC/zone inference and POTA/SOTA neighborhood hints.
+- `grid` is the 4-character Maidenhead **field+square** only (e.g. `DN13`), never the 6-character subsquare. (The US grid table has 6-character cells, but no callsign and no person in it.) The build works it out from the listed postal code or town, never from a street address, and keeps 4 characters. A 4-char grid is ~140 km × 70 km — coarse enough that it doesn't identify an individual, but precise enough for DXCC/zone inference and POTA/SOTA neighborhood hints.
 - Derivation priority at build time: postal code → town → NULL. Always truncated to 4 chars regardless of source.
 - `first_name` / `last_name` are best-effort splits of the licensee/trustee field. Club/trustee/business holders may put the entity name in `last_name` and leave `first_name` NULL.
 - `allstar_nodes` is a list of [AllStarLink](https://www.allstarlink.org/) node numbers registered to the callsign (one callsign may hold many nodes; sorted ascending, empty when none). In the SQLite convenience copy it is normalized into a child table `allstar_nodes(id, node)` keyed by the stable `id` (SQLite has no list type), not a column on `current`. It does not participate in history (a node change is not a holder/location change, so it never opens a new SCD2 interval).
@@ -248,9 +272,12 @@ Each nightly build publishes two releases, each with a rolling alias that always
 **CC BY-NC release** — tag `hamcall-db-YYYY-MM-DD`, alias `latest`:
 - `hamcall-db-YYYY-MM-DD.parquet` — current-state dataset (the schema above; the redistribution contract).
 - `hamcall-db-history-YYYY-MM-DD.parquet` — SCD2 change history (callsign holder/location changes over time).
-- `hamcall-db-YYYY-MM-DD.db` — SQLite convenience copy with the callsign tables plus the `pota_parks` / `pota_park_grids` tables in one file (see [Exploring the data with Datasette](#exploring-the-data-with-datasette)).
+- `hamcall-db-YYYY-MM-DD.db` — SQLite convenience copy with the callsign tables plus the `pota_parks` / `pota_park_grids` / `pota_park_counties` tables in one file (see [Exploring the data with Datasette](#exploring-the-data-with-datasette)).
 - `hamcall-db-pota-parks-YYYY-MM-DD.parquet` — POTA park directory ([above](#pota-parks-reference-dataset)).
 - `hamcall-db-pota-park-grids-YYYY-MM-DD.parquet` — POTA park → 4-char grid sets, several rows for some parks (PAD-US/point, [above](#pota-park-grid-sets-pad-us)).
+- `hamcall-db-pota-park-counties-YYYY-MM-DD.parquet` — US POTA park → counties, several rows for some parks ([above](#pota-park-counties)).
+- `hamcall-db-us-grid-lookup-YYYY-MM-DD.parquet` — the counties in each 6-character US grid cell ([above](#us-grid-table-and-county-outlines)).
+- `hamcall-db-us-county-outlines-YYYY-MM-DD.geojson.gz` — the shapes of the US counties ([above](#us-grid-table-and-county-outlines)).
 
 **ODbL release** (OpenStreetMap-derived grids, published when available — kept separate so its share-alike terms never touch the CC BY-NC set) — tag `hamcall-db-osm-YYYY-MM-DD`, alias `latest-osm`:
 - `hamcall-db-pota-park-grids-osm-YYYY-MM-DD.parquet` + `…-osm-YYYY-MM-DD.db` — OSM-derived park grid sets ([above](#pota-park-grid-sets--international-openstreetmap-odbl--separate-file)).

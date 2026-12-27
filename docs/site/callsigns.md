@@ -1,6 +1,6 @@
 # Callsign dataset
 
-*Last reviewed: 2026-12-22. Grid coverage was measured on 2026-12-22; other
+*Last reviewed: 2026-12-26. Grid coverage was measured on 2026-12-22; other
 counts were read on 2026-11-13.*
 
 These two commands download the callsign dataset and look up the ARRL's
@@ -31,8 +31,8 @@ The dataset is too large for this site, so it is published as files
 attached to a GitHub release. A **release** is a tag in the repository with
 downloadable files attached
 ([releases list](https://github.com/rcludwick/hamcall-db/releases)). Each
-nightly build publishes five files, all named with the build date
-(`.github/workflows/release.yml`). On 2026-11-13 they were:
+nightly build publishes eight files, all named with the build date
+(`.github/workflows/release.yml`). On 2026-11-13 the first five were:
 
 | File | Size | What it holds |
 |---|--:|---|
@@ -40,14 +40,23 @@ nightly build publishes five files, all named with the build date
 | `hamcall-db-history-2026-11-13.parquet` | 15.6 MB | Every past state of each callsign |
 | `hamcall-db-2026-11-13.db` | 326 MB | The same data as a SQLite database |
 | `hamcall-db-pota-parks-2026-11-13.parquet` | 0.9 MB | Parks on the Air park directory |
-| `hamcall-db-pota-park-grids-2026-11-13.parquet` | 0.1 MB | Grid squares each park covers |
+| `hamcall-db-pota-park-grids-2026-11-13.parquet` | 0.1 MB | Grid squares found for each park |
+
+The other three are new. Their sizes are from 2026-12-26
+(`hamcall_db/data/`, and a park-county file built from it):
+
+| File | Size | What it holds |
+|---|--:|---|
+| `hamcall-db-pota-park-counties-YYYY-MM-DD.parquet` | 0.1 MB | Counties found for each US park |
+| `hamcall-db-us-grid-lookup-YYYY-MM-DD.parquet` | 1.7 MB | Every county in each 6-character US grid cell |
+| `hamcall-db-us-county-outlines-YYYY-MM-DD.geojson.gz` | 6.5 MB | The shape of every US county |
 
 Most uses need only the first file. Parquet is a column-oriented file format
 that DuckDB, Polars, pandas and most data tools read directly.
 
 The download command at the top of the page uses the GitHub CLI, `gh`. The
 pattern `hamcall-db-2*.parquet` matches the current-state file and no other,
-because the other Parquet files have `history` or `pota` after
+because the other Parquet files have `history`, `pota` or `us` after
 `hamcall-db-`. To fetch every file, drop `--pattern`.
 
 Without `gh`, ask the GitHub API for the asset's address and pass it to
@@ -159,8 +168,8 @@ W1AW      2026-11-02            Newington  FN31
 ```
 
 An empty `valid_to` means that state is the current one. The database also
-holds the `allstar_nodes`, `pota_parks` and `pota_park_grids` tables. The
-SQLite file is a convenience copy; the Parquet files are the contract
+holds the `allstar_nodes`, `pota_parks`, `pota_park_grids` and
+`pota_park_counties` tables. The SQLite file is a convenience copy; the Parquet files are the contract
 (`hamcall_db/sqlite_writer.py`).
 
 ## What the file covers
@@ -241,17 +250,30 @@ mean places in different squares.
 
 ## Park files
 
-The two `pota` files describe Parks on the Air (POTA) parks, which are
+The three `pota` files describe Parks on the Air (POTA) parks, which are
 places rather than licensees, so they have their own columns
 (`hamcall_db/sources/pota.py`). On 2026-11-13 the park directory had 38,603
-parks. Park grids derived from OpenStreetMap are published separately in
+parks. The other two list the grid squares and the US counties found for each
+park. A list can be incomplete. Park grids derived from OpenStreetMap are published separately in
 the `latest-osm` release under the ODbL, a share-alike licence; the newest
 of those files are dated 2026-11-02. SOTA summits are not published. Both
 are described on the [published files page](about/datasets.md).
 
+## US county files
+
+Which county is a spot on the map in? The two `us` files answer that for the 50
+states and DC. The grid table lists every county in each 6-character grid cell:
+`DN13vo`, near Boise, is all Ada County. The county outlines give the exact
+shapes. Both add the DXCC entity, CQ zone and ITU zone
+(`hamcall_db/us_locations.py`).
+
+They hold geography only, with no callsign and no person, so the 4-character
+rule for people's grids does not apply. The columns and the limits are on the
+[published files page](about/datasets.md#us-grid-table).
+
 ## Licence
 
-The callsign dataset, including the park files, is licensed
+The callsign dataset, including the park and county files, is licensed
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/):
 non-commercial use, with attribution. It is non-commercial because ISED,
 Canada's regulator, allows reproduction of its data only for non-commercial

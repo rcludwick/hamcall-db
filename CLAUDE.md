@@ -58,6 +58,10 @@ These are non-negotiable because consumers depend on them. If a change would bre
 - **Output schema** is the contract. Adding columns is a minor bump and OK; removing or renaming is breaking. See [`docs/PROJECT-NOTES.md`](docs/PROJECT-NOTES.md) (mem-c6e0).
 - **No street addresses** in published output. Ever. Use them at build time for geocoding, then discard.
 - **Grid is 4-char only** (e.g. `DN13`). Never publish 6-char subsquare. Truncate after geocoding. See mem-e3fd.
+  Two exceptions, for geography only: a park's own grid is published as POTA gives it, and
+  a table of pure geography, with no callsign and no person in it, may be keyed by a
+  6-character grid (the US grid table). Neither loosens the rule for people: a licensee's grid
+  is 4 characters in every file.
 - **NOTICE file** must list every upstream source's license terms. Recheck before adding a new source. See mem-371f.
 - **Dataset is CC BY-NC 4.0; code is MIT** (decided 2026-06-16, au-f0ea). Published artifacts (Parquet + SQLite) are CC BY-NC 4.0 (non-commercial; required by ISED's non-commercial terms). Build code is MIT (`LICENSE`). Redistributing the data still requires the upstream attributions in NOTICE. Keep LICENSE/NOTICE/README in sync.
 

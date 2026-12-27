@@ -19,6 +19,8 @@ Output schema: callsign PK, first_name, last_name, city, county, state, postal_c
 
 Grid policy: published value is 4-char Maidenhead ONLY (e.g. DN13), never 6-char subsquare. Street addresses are not used for geocoding. Derivation priority: postal code > town > NULL, then TRUNCATE to 4 chars before publication. ~140km x 70km cell is intentionally coarse for privacy.
 
+Exceptions, for geography only. A park's own grid (`pota_parks.grid`) is published as POTA gives it, sometimes 6 characters. And a table of pure geography, with no callsign and no person in it, may be keyed by a 6-character grid (approved by Rob, 2026-12-26); the US grid table (mem-us-locations) is the only one. Neither loosens the rule for people: a licensee's grid is 4 characters in every file.
+
 Current implementation (2026-12-22): the postcode, then the town, is looked up in `hamcall_db/data/grids.json.gz`, built from GeoNames (CC BY 4.0, NOTICE 28). A grid-only change updates the open history row in place.
 
 Separate published files (2026-12-22): `echolink.json` (no stated licence, users never published), `satellites/` SatNOGS files (CC BY-SA 4.0) and Starlink files from CelesTrak (no stated licence; one query per two hours, never retried). None of them is ever merged into the CC BY-NC dataset.
@@ -44,6 +46,16 @@ Artifact model is TWO separate Parquet files (decided 2026-06-16, tracked in au-
 ### mem-34da
 
 Output artifacts are now THREE (as of 2026-06-16): (1) hamcall-db-YYYY-MM-DD.parquet current-state — the canonical, storage-neutral contract (mem-c6e0); (2) hamcall-db-history-YYYY-MM-DD.parquet SCD2 history (mem-4784); (3) hamcall-db-YYYY-MM-DD.db SQLite convenience copy holding current+history in one multi-table file (au-d824). SQLite is EXPLICITLY OPTIONAL — Parquet stays canonical/neutral; no FTS or query-pattern indexes baked in. The SQLite 'current' table uses a SURROGATE id INTEGER PRIMARY KEY that is STABLE and NEVER REUSED across successive builds (nightly since 2026-09-07; callsign is UNIQUE, not the PK); consumers may treat that id as a stable 'original id'. The nightly release passes --db-in (prior latest .db) and --history-in (prior history) so the id ledger and history persist across builds.
+
+### mem-us-locations
+
+Three files give the US counties (added 2026-12-26, for hamlog): `hamcall-db-us-grid-lookup-DATE.parquet`, `hamcall-db-us-county-outlines-DATE.geojson.gz` and `hamcall-db-pota-park-counties-DATE.parquet` (plus the `pota_park_counties` table in the .db). They cover the 50 states and DC. Their column and property names, and `pota_parks.location_desc`, are part of the published contract like mem-c6e0: adding is fine, removing or renaming is breaking, and hamlog is told first.
+
+- grid table: `grid6, country, dxcc, state, county_fips, county, tqsl_county, cq_zone, itu_zone, area_share, is_main`
+- outlines: `county_fips, county, state, tqsl_county, dxcc, cq_zone, itu_zone`; `county_fips` plus `itu_zone` is the key
+- park counties: `reference, state, county_fips, county, tqsl_county, source, confidence`
+
+The first two are kept in the repo, rebuilt by hand about once a year (`hamcall-db-us-locations`), and copied byte for byte by the nightly build, even when POTA is down. The grid table is not in the .db. A damaged file is a WARNING and is left out of the release. The guiding rule is that a wrong county must never look certain: an app may sign it into Logbook of The World, where an upload can't be deleted. So near misses are listed with share 0, an unknown share is left empty, and every known limit is in `hamcall_db/data/README.md`. TQSL's spellings are used under TrustedQSL's own BSD-style licence, whose text must stay in NOTICE (source 33).
 
 ### mem-ffc0
 

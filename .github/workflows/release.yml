@@ -70,7 +70,8 @@ jobs:
           uv run python -m hamcall_db.build $ARGS
 
       # Resolve the exact asset paths and split them by LICENSE into two lists:
-      #   * cc_files   — CC BY-NC 4.0: callsign dataset, POTA park directory, park-grids.
+      #   * cc_files   — CC BY-NC 4.0: callsign dataset, POTA park directory, park-grids,
+      #                  park counties, and the US grid table and county outlines.
       #   * odbl_files — ODbL (share-alike): OpenStreetMap-derived grids + LICENSE-ODbL.
       # These feed two SEPARATE releases so the ODbL set is never presented as part of the
       # CC BY-NC dataset (hdb-348e). Exact dated paths are used (never wildcards) because
@@ -88,6 +89,9 @@ jobs:
           SQLITE="dist/hamcall-db-${DATE}.db"
           PARKS="dist/hamcall-db-pota-parks-${DATE}.parquet"
           PARKGRIDS="dist/hamcall-db-pota-park-grids-${DATE}.parquet"
+          PARKCOUNTIES="dist/hamcall-db-pota-park-counties-${DATE}.parquet"
+          USGRIDS="dist/hamcall-db-us-grid-lookup-${DATE}.parquet"
+          USOUTLINES="dist/hamcall-db-us-county-outlines-${DATE}.geojson.gz"
 
           # ODbL set (OpenStreetMap-derived). LICENSE-ODbL is at the repo root and travels
           # with the OSM artifacts so the share-alike terms are never separated from the data.
@@ -114,6 +118,9 @@ jobs:
             emit "SQLite" "$SQLITE"
             emit "POTA parks" "$PARKS"
             emit "POTA park-grids" "$PARKGRIDS"
+            emit "POTA park counties" "$PARKCOUNTIES"
+            emit "US grid table" "$USGRIDS"
+            emit "US county outlines" "$USOUTLINES"
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
@@ -172,9 +179,14 @@ jobs:
             Assets:
             - `hamcall-db-${{ steps.date.outputs.date }}.parquet` — current-state callsign dataset (schema is the redistribution contract).
             - `hamcall-db-history-${{ steps.date.outputs.date }}.parquet` — SCD2 change history (if present).
-            - `hamcall-db-${{ steps.date.outputs.date }}.db` — SQLite convenience copy: `current` + `history` (+ `pota_parks`, `pota_park_grids`) in one file (stable, never-reused `id`).
+            - `hamcall-db-${{ steps.date.outputs.date }}.db` — SQLite convenience copy: `current` + `history` (+ `pota_parks`, `pota_park_grids`, `pota_park_counties`) in one file (stable, never-reused `id`).
             - `hamcall-db-pota-parks-${{ steps.date.outputs.date }}.parquet` — POTA park directory (places, not licensees).
             - `hamcall-db-pota-park-grids-${{ steps.date.outputs.date }}.parquet`: POTA park → 4-char Maidenhead grid sets, **with several rows for some parks**. US parks matched to PAD-US 4.1 list the grids of the boundary pieces that matched (`source` = `padus`). A list can be incomplete, for long trails and scattered wetland districts especially, even when `confidence` is `high`. Every other park lists the grid of POTA's single point (`source` = `pota-point`, `confidence` = `low`).
+            - `hamcall-db-pota-park-counties-${{ steps.date.outputs.date }}.parquet`: the counties of each US POTA park, one row per park and county. `source` and `confidence` mean the same as in the park grids, and a list can be incomplete in the same way.
+            - `hamcall-db-us-grid-lookup-${{ steps.date.outputs.date }}.parquet`: every county in each 6-character US grid cell, such as `DN13vo`, with its state, DXCC entity, CQ zone, ITU zone, and the county name as TQSL spells it. A row with `area_share` 0 is a near miss, within 300 m of the cell. An empty `area_share` means the share isn't known. A cell that isn't listed is not covered. The file is pure geography: no callsign and no person is in it.
+            - `hamcall-db-us-county-outlines-${{ steps.date.outputs.date }}.geojson.gz`: the shape of every US county (50 states and DC) with the same facts, for finding the county of an exact point. A county that an ITU zone line crosses has two shapes.
+
+            County shapes: U.S. Census Bureau (public domain). They are slightly simplified, so check a point close to a county line against a better map. County spellings: ARRL's TrustedQSL (licence in NOTICE, source 33); ARRL does not endorse this dataset.
 
             OpenStreetMap-derived park grids are **ODbL** (share-alike) and, when available, are published separately at the `hamcall-db-osm-${{ steps.date.outputs.date }}` / `latest-osm` release — never fold them into this CC BY-NC set.
 

@@ -111,7 +111,7 @@ every release.)
 
 ## Other sources in the callsign dataset
 
-Six more sources add columns or files to the callsign release. Two of them
+Eight more sources add columns or files to the callsign release. Two of them
 only shape the data at build time and are not published themselves.
 
 | Source | What it supplies | Licence | NOTICE |
@@ -122,6 +122,8 @@ only shape the data at build time and are not published themselves.
 | [PAD-US](https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-download) | US park boundaries, used by a monthly job only | Public domain | 7 |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Non-US park boundaries, used at build time only | ODbL 1.0, in a separate release | 8 |
 | [GeoNames](https://www.geonames.org/) | The `grid` column | CC BY 4.0 | 28 |
+| [US Census Bureau](https://www2.census.gov/geo/tiger/) | County shapes and names, in the US grid table, county outlines and park counties | Public domain | 32 |
+| [TrustedQSL](https://sourceforge.net/projects/trustedqsl/) | The `tqsl_county` names, and each state's zones, in the same three files | TrustedQSL's own permissive licence | 33 |
 
 **AD1C `cty.dat`.** [DXCC](https://www.arrl.org/dxcc) is the ARRL's list of "entities", the countries and
 territories that amateurs count for awards. Each entity has a number. Jim
@@ -159,7 +161,7 @@ POTA's parks, leaving out its proclamation outlines, and saves the grid lists in
 (`hamcall_db/build_park_grids.py`). The table built on 2026-12-26 held 8,364 US
 parks. Parks without a match keep the grid of POTA's single point. OpenStreetMap
 covers parks outside the US. The boundaries themselves are never published,
-only the grid squares derived from them. Grids derived from OpenStreetMap go in
+only the grid squares and US counties derived from them. Grids derived from OpenStreetMap go in
 a separate ODbL release, `latest-osm`, because ODbL is share-alike (NOTICE 8).
 The newest `latest-osm` files are dated 2026-11-02.
 
@@ -168,6 +170,22 @@ project turns its postcode files and its list of places with 500 or more
 people into a table of 4-character grid squares, which fills the `grid` column
 (`hamcall_db/build_grid_table.py`). CC BY 4.0 asks for credit and a statement
 of changes (NOTICE 28).
+
+**US Census Bureau.** The county shapes are the Census Bureau's 1:500,000
+boundaries of 2024. Connecticut's come from the 2021 edition, the last with its
+eight counties. A third file, the national border, shows which grid cells reach
+into Canada or Mexico (`hamcall_db/sources/census.py`). All three are works of
+the US government in the public domain (NOTICE 32). They are read about once a
+year, when the [US grid table](datasets.md#us-grid-table) and the
+[county outlines](datasets.md#us-county-outlines) are rebuilt by hand.
+
+**TrustedQSL.** TQSL, ARRL's program for signing logs, accepts a county only in
+its own spelling. The project copies the US states, counties and zones from the
+program's configuration file, version 11.34
+(`hamcall_db/data/tqsl_us_locations.json`). TrustedQSL's source code, that file
+included, has its own licence in the style of the BSD licences. It allows
+redistribution as long as its notice is kept, and forbids claiming ARRL's
+endorsement (checked 2026-12-26, NOTICE 33).
 
 ## Excluded from published builds
 

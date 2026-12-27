@@ -9,23 +9,53 @@ grid table (:mod:`hamcall_db.park_grid_table`). Each line is ``reference,countie
 A FIPS code is the number the US government gives a county; its first two digits are the
 state. A park is listed only when it has at least one county, so parks in the territories,
 for which we have no county shapes, are missing here.
+
+:func:`park_county_rows` turns the table into the rows that are published. It adds the names of
+the counties, and the county of POTA's own map point.
 """
 
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, fields
 from pathlib import Path
 
-from hamcall_db.park_grid_table import read_rows, write_rows
+from hamcall_db.park_grid_table import has_point, read_rows, usable_match, write_rows
 from hamcall_db.sources.padus_match import ParkMatch
+from hamcall_db.sources.pota import ParkRecord
+from hamcall_db.us_locations import OutlineIndex
 
-__all__ = ["COUNTY_TABLE_PATH", "load_counties", "save_counties"]
+__all__ = [
+    "COUNTY_TABLE_PATH",
+    "PARK_COUNTY_SCHEMA_COLUMNS",
+    "ParkCountyRecord",
+    "load_counties",
+    "park_county_rows",
+    "save_counties",
+]
 
 COUNTY_TABLE_PATH = Path(__file__).parent / "data" / "us_park_counties.csv"
 
 _HEADER = ["reference", "counties"]
 _FIPS = re.compile(r"[0-9]{5}")
+
+
+@dataclass(slots=True)
+class ParkCountyRecord:
+    """One published ``pota_park_counties`` row: a US park and a county it lies in."""
+
+    reference: str  # POTA park reference, e.g. "US-4567"
+    state: str  # two letters
+    county_fips: str
+    county: str  # the Census Bureau's name
+    tqsl_county: str | None  # TQSL's spelling; None for DC, where TQSL has no county
+    source: str  # "padus" | "pota-point"
+    confidence: str  # "high" | "medium" | "low"
+
+
+PARK_COUNTY_SCHEMA_COLUMNS: tuple[str, ...] = tuple(f.name for f in fields(ParkCountyRecord))
+"""Ordered column names of the pota_park_counties table. The writers rely on this."""
 
 
 def load_counties(path: Path = COUNTY_TABLE_PATH) -> dict[str, tuple[str, ...]]:
@@ -55,3 +85,45 @@ def save_counties(table: Mapping[str, ParkMatch], path: Path = COUNTY_TABLE_PATH
             if match.counties
         ),
     )
+
+
+def park_county_rows(
+    parks: Iterable[ParkRecord],
+    grids: Mapping[str, ParkMatch],
+    counties: Mapping[str, tuple[str, ...]],
+    index: OutlineIndex,
+) -> list[ParkCountyRecord]:
+    """The ``pota_park_counties`` rows of the US parks, sorted by county code within a park.
+
+    ``grids`` and ``counties`` are the two tables in the repo. A park gets its stored counties,
+    unless :func:`~hamcall_db.park_grid_table.usable_match` turns its match down. The county of
+    POTA's point gets a ``pota-point`` row when it isn't among them, because a stored list can
+    be incomplete. ``ValueError`` when a stored county has no outline in ``index``.
+    """
+    rows: list[ParkCountyRecord] = []
+    for park in parks:
+        if not park.reference.startswith("US-"):
+            continue
+        match = usable_match(park, grids)
+        found: dict[str, tuple[str, str]] = {}  # county code -> (source, confidence)
+        if match:
+            found = dict.fromkeys(counties.get(park.reference, ()), ("padus", match.confidence))
+        if has_point(park) and (outline := index.at(park.lat, park.lon)):
+            found.setdefault(outline.fips, ("pota-point", "low"))
+
+        for fips, (source, confidence) in sorted(found.items()):
+            county = index.county(fips)
+            if county is None:
+                raise ValueError(f"{park.reference}: there is no outline of county {fips}")
+            rows.append(
+                ParkCountyRecord(
+                    park.reference,
+                    county.state,
+                    fips,
+                    county.name,
+                    county.tqsl_county,
+                    source,
+                    confidence,
+                )
+            )
+    return rows

@@ -49,6 +49,7 @@ __all__ = [
     "OutlineIndex",
     "cell_name",
     "grid_rows",
+    "load_grid_table",
     "load_outlines",
     "outlines",
     "save_outlines",
@@ -343,6 +344,19 @@ def grid_rows(counties: Sequence[County], border: Sequence[BorderLine]) -> pl.Da
     return pl.DataFrame(rows, schema=GRID_SCHEMA)
 
 
+def load_grid_table(path: Path = GRID_TABLE_PATH) -> pl.DataFrame:
+    """Read a grid table. One with other columns, or without rows, raises ``ValueError``.
+
+    A file that isn't whole Parquet raises the error polars gives for it.
+    """
+    table = pl.read_parquet(path)
+    if dict(table.schema) != GRID_SCHEMA or table.columns != list(GRID_SCHEMA):
+        raise ValueError(f"{path}: the columns are not those of the grid table")
+    if table.is_empty():
+        raise ValueError(f"{path}: the grid table has no rows")
+    return table
+
+
 @dataclass(frozen=True, slots=True)
 class Outline:
     """The shape of a county, or of its part on one side of an ITU line, and what holds there.
@@ -540,6 +554,14 @@ class OutlineIndex:
         # Of a county's two halves the eastern one has the higher zone, and comes first.
         self._outlines = sorted(outlines, key=lambda outline: (outline.fips, -outline.itu_zone))
         self._tree = shapely.STRtree([outline.shape for outline in self._outlines])
+        self._by_fips = {outline.fips: outline for outline in self._outlines}
+
+    def county(self, fips: str) -> Outline | None:
+        """An outline of the county with this code, or None when there is none.
+
+        Of a county in two halves it is either half: only their zone and shape differ.
+        """
+        return self._by_fips.get(fips)
 
     def at(self, lat: float, lon: float) -> Outline | None:
         """The outline at a point, or None where there is no county.

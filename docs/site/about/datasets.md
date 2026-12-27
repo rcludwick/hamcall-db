@@ -18,7 +18,16 @@ On 2026-11-13 that fetched five files, all from the build of that night
 | `hamcall-db-history-2026-11-13.parquet` | 15.6 MB | Every past state of each callsign |
 | `hamcall-db-2026-11-13.db` | 326 MB | The same data as a SQLite database |
 | `hamcall-db-pota-parks-2026-11-13.parquet` | 0.9 MB | Parks on the Air park directory |
-| `hamcall-db-pota-park-grids-2026-11-13.parquet` | 0.1 MB | Grid squares each park covers |
+| `hamcall-db-pota-park-grids-2026-11-13.parquet` | 0.1 MB | Grid squares found for each park |
+
+Later builds add three more. Their sizes are from 2026-12-26
+(`hamcall_db/data/`, and a park-county file built from it):
+
+| File | Size | What it holds |
+|---|--:|---|
+| `hamcall-db-pota-park-counties-YYYY-MM-DD.parquet` | 0.1 MB | Counties found for each US park |
+| `hamcall-db-us-grid-lookup-YYYY-MM-DD.parquet` | 1.7 MB | Every county in each 6-character US grid cell |
+| `hamcall-db-us-county-outlines-YYYY-MM-DD.geojson.gz` | 6.5 MB | The shape of every US county |
 
 Sources are on the [sources page](sources.md) and licences on the
 [licensing page](licensing.md).
@@ -34,7 +43,7 @@ any program can fetch with no account or token.
 
 | Files | Where | Refreshed |
 |---|---|---|
-| Callsign dataset: current, history, SQLite, POTA parks, park grids | [`latest`](https://github.com/rcludwick/hamcall-db/releases/tag/latest) release, and a dated `hamcall-db-YYYY-MM-DD` release per build | Nightly (cron `17 0 * * *` in `.github/workflows/release.yml`) |
+| Callsign dataset: current, history, SQLite, POTA parks, park grids, park counties, US grid table, US county outlines | [`latest`](https://github.com/rcludwick/hamcall-db/releases/tag/latest) release, and a dated `hamcall-db-YYYY-MM-DD` release per build | Nightly (cron `17 0 * * *` in `.github/workflows/release.yml`) |
 | Park grids derived from OpenStreetMap | [`latest-osm`](https://github.com/rcludwick/hamcall-db/releases/tag/latest-osm) release, and dated `hamcall-db-osm-YYYY-MM-DD` releases | Only when the build produces OpenStreetMap rows; newest files dated 2026-11-02 |
 | Reflector directory as JSON | `api/v1/reflectors.json` and one file per network | Nightly, from a VPS (`deploy/vps/`) |
 | DMR talkgroup lists | `api/v1/reflectors/dmr/<system>/talkgroups.json` | Rotating, up to 40 lists a night |
@@ -183,6 +192,7 @@ convenience copy (`hamcall_db/sqlite_writer.py`).
 | `history` | `id` plus the 15 history columns |
 | `pota_parks` | The park directory |
 | `pota_park_grids` | The park grid sets |
+| `pota_park_counties` | The counties of the US parks |
 
 The `id` names one holder of one callsign, and it is stable across builds.
 The same holder keeps the same `id` forever. When a callsign is reissued to
@@ -256,6 +266,163 @@ than that, the list is not used and the park has its point row alone
 
 A monthly job rebuilds the table (`.github/workflows/park-grids.yml`), and the
 nightly build reads it.
+
+### POTA park counties: `hamcall-db-pota-park-counties-YYYY-MM-DD.parquet`
+
+Boise National Forest (`US-4474`) lies in seven Idaho counties, so it has seven
+rows in this file, one per county (`hamcall_db/data/us_park_counties.csv`, built
+2026-12-26). The file covers US parks only.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `reference` | string | The park's ID, as in the park directory |
+| `state` | string | Two-letter state code |
+| `county_fips` | string | The Census Bureau's 5-digit code for the county. The first two digits are the state |
+| `county` | string | The Census Bureau's name for the county |
+| `tqsl_county` | string | The name as TQSL spells it, explained [below](#us-grid-table). Null for DC |
+| `source` | string | `padus` or `pota-point`, as in the park grids |
+| `confidence` | string | `high`, `medium` or `low`, as in the park grids |
+
+The counties come from the same boundary pieces as the park grids. A park's
+boundary often follows a county line, and two maps never draw a line in quite
+the same place. So a county is listed only when the park reaches more than 200 m
+into it, measured from every other county (`hamcall_db/sources/padus.py`). In
+Alaska the map projection makes that about 165 to 240 m. A park that reaches
+that far into no county gets the one that holds most of it.
+
+A list can be incomplete, for the same reasons as a grid list, even at `high`
+confidence. When a matched park's list lacks the county of POTA's own point, that
+county is added as a `pota-point` row with `low` confidence. This happened for 48
+parks in the table built 2026-12-26. A US park without a match has that row alone
+(`hamcall_db/park_county_table.py`).
+
+Three more things about that table:
+
+- 13 parks list a county in a state that POTA does not name for them, because the
+  boundary reaches there. Pisgah National Forest in Tennessee is one.
+- 4 matched parks have no county in it: small islands, a pier and an underwater
+  preserve.
+- Parks in the US territories have no rows, because the county shapes cover the
+  50 states and DC. Neither has a park whose point lies outside every county.
+
+### US grid table: `hamcall-db-us-grid-lookup-YYYY-MM-DD.parquet` { #us-grid-table }
+
+Pick a spot on a map near Boise. Its 6-character grid square is `DN13vo`. This
+table says which county that is:
+
+```sql
+SELECT grid6, state, tqsl_county, cq_zone, itu_zone, area_share, is_main
+FROM 'hamcall-db-us-grid-lookup-*.parquet'
+WHERE grid6 IN ('DN13vo', 'DN13wr');
+```
+
+| `grid6` | `state` | `tqsl_county` | `cq_zone` | `itu_zone` | `area_share` | `is_main` |
+|---|---|---|--:|--:|--:|---|
+| `DN13vo` | ID | Ada | 3 | 6 | 1.0 | true |
+| `DN13wr` | ID | Boise | 3 | 6 | 0.9542 | true |
+| `DN13wr` | ID | Ada | 3 | 6 | 0.0458 | false |
+
+A **cell** here is a 6-character grid square: 5 minutes of longitude by 2.5
+minutes of latitude, about 7 km by 4.6 km near Boise. The first cell is all Ada
+County. The second is shared, so its grid alone cannot tell you the county. For
+that you need the exact point and the [county outlines](#us-county-outlines).
+
+The table has one row per cell and county, and one more for Canada or Mexico
+when a cell reaches the border. The file built 2026-12-26 has 405,249 rows for
+326,578 cells (`hamcall_db/data/us_grid_lookup.parquet`). It is not in the SQLite
+database. It holds geography only, with no callsign and no person, so the
+[4-character rule](#grids-stop-at-4-characters) for people's grids does not
+apply.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `grid6` | string | The cell, written like `DN13vo` |
+| `country` | string | `United States`, `Canada` or `Mexico`. Alaska and Hawaii are `United States` too; use `dxcc` to tell them apart |
+| `dxcc` | int16 | DXCC entity number: 291, 6 (Alaska), 110 (Hawaii), 1 (Canada) or 50 (Mexico) |
+| `state` | string | Two-letter state code. This and the next five columns are null for Canada and Mexico |
+| `county_fips` | string | The Census Bureau's 5-digit county code |
+| `county` | string | The Census Bureau's name for the county |
+| `tqsl_county` | string | The name as TQSL spells it. Null for DC, where TQSL has no county |
+| `cq_zone` | int8 | CQ zone |
+| `itu_zone` | int8 | ITU zone |
+| `area_share` | float32 | Roughly how much of the cell this piece covers, from 0 to 1. Null when unknown |
+| `is_main` | boolean | True for the largest US piece of the cell |
+
+**TQSL** is ARRL's program for signing logs. It accepts a county only in its own
+spelling, which often differs from the Census Bureau's: Doña Ana County is
+"Dona Ana" there (`hamcall_db/data/tqsl_county_names.csv`).
+
+What to know before you rely on a row:
+
+- **The county lines are slightly simplified.** A county that really clips the
+  corner of a cell could be missed. So a county or country within 300 m of a cell
+  is listed too, with `area_share` 0. Such a row is a near miss
+  (`hamcall_db/us_locations.py`).
+- **A cell that is not listed is not covered.** It is open water, or wholly
+  outside the US.
+- **A null `area_share` means the share is unknown.** Canada or Mexico is always
+  listed in a border cell, but for 176 rows in the file built 2026-12-26 its share
+  could not be settled. One is `BP99mp`, which is truly in Canada. Other cells
+  wholly or nearly in Canada or Mexico have the neighbour's real share.
+- **US water can count in a neighbour's share.** The county shapes hold land only.
+  When a cell also has a piece with US land, a piece that is really US water
+  counts as the neighbour's.
+- **The zone on a share-0 row is not certain.** `itu_zone` is the zone of the cell.
+  In 224 cells just east of 141° W, Alaska is only a near miss, and its row says
+  zone 2. A share-0 row may also have no matching shape in the county outlines
+  when you join on `county_fips` and `itu_zone`.
+
+**Where the ITU zone changes.** An ITU zone line crosses 13 states. The line is
+141° W in Alaska (zone 1 to the west, 2 to the east). It is 110° W in Montana,
+Utah, Arizona and Wyoming (6 and 7). It is 90° W in Michigan, Wisconsin, Illinois,
+Missouri, Arkansas, Tennessee, Mississippi and Louisiana (7 and 8). ARRL's
+contest zone table puts all of Wyoming in zone 7, while TQSL allows 6 or 7. This
+table splits Wyoming at 110° W, so its western strip is zone 6
+(`hamcall_db/us_places.py`).
+
+### US county outlines: `hamcall-db-us-county-outlines-YYYY-MM-DD.geojson.gz` { #us-county-outlines }
+
+When you know the exact point, look for the shape that contains it. This file is
+gzipped GeoJSON, a common format for map shapes, with coordinates as longitude
+and latitude. In Python, with [Shapely](https://shapely.readthedocs.io/):
+
+```python
+import gzip, json
+from shapely.geometry import Point, shape
+
+with gzip.open("hamcall-db-us-county-outlines-YYYY-MM-DD.geojson.gz") as file:
+    counties = json.load(file)["features"]
+
+boise = Point(-116.2023, 43.6150)  # longitude first
+for county in counties:
+    if shape(county["geometry"]).covers(boise):
+        print(county["properties"])
+```
+
+```text
+{'county_fips': '16001', 'county': 'Ada', 'state': 'ID', 'tqsl_county': 'Ada', 'dxcc': 291, 'cq_zone': 3, 'itu_zone': 6}
+```
+
+Each shape has those seven properties, with the same meanings as in the grid
+table. There is one shape per county, or two where an ITU zone line crosses it:
+3,223 shapes of 3,143 counties in the file built 2026-12-26
+(`hamcall_db/data/us_county_outlines.geojson.gz`). So `county_fips` alone does not
+name a shape. `county_fips` and `itu_zone` together do.
+
+- A point exactly on an ITU line touches two shapes. This project takes the
+  eastern one (`OutlineIndex` in `hamcall_db/us_locations.py`).
+- The lines are slightly simplified, so a point very close to one can come out in
+  the wrong county. Treat every county within 300 m of a point as possible.
+- Virginia's independent cities are holes in the counties around them, with
+  shapes of their own.
+- Connecticut has its eight former counties, which TQSL still uses, not the
+  planning regions that replaced them.
+- A point in no shape is not covered. It is in water, or outside the 50 states and
+  DC.
+
+Both files are kept in the repository and rebuilt by hand about once a year. Each
+nightly build publishes them unchanged (`hamcall_db/build_us_locations.py`,
+`hamcall_db/build.py`).
 
 ### OpenStreetMap park grids: the `latest-osm` release
 
@@ -380,6 +547,10 @@ So `latlon_to_grid` returns 4 characters and has no way to return 6
 (`hamcall_db/geocode.py`). The point it starts from is the centre of the
 postal code or the city, never a street address. On 2026-11-13 all 118,801
 grids in the current Parquet were 4 characters long.
+
+The one file with 6-character cells is the [US grid table](#us-grid-table). It
+lists counties, with no callsign and no person in it, so it says nothing about
+where anyone lives.
 
 ### No street addresses
 

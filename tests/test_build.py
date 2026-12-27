@@ -13,9 +13,11 @@ import urllib.error
 from pathlib import Path
 
 import polars as pl
+import pytest
 from shapely.geometry import Polygon
 from typer.testing import CliRunner
 
+from hamcall_db import build as build_mod
 from hamcall_db import enrich_allstar
 from hamcall_db.build import SKIPPED_SOURCES_FILENAME, SOURCES, _collect_streams, app
 from hamcall_db.models import Record
@@ -290,6 +292,9 @@ def _stub_parks_and_boundaries(tmp_path, monkeypatch):
     table = {"US-4567": ParkMatch(("DN13", "DN14", "DN23", "DN24"), "high")}
     monkeypatch.setattr("hamcall_db.build.load_table", lambda: table)
     monkeypatch.setattr(
+        "hamcall_db.build.load_counties", lambda: {"US-4567": ("16001", "16015")}
+    )
+    monkeypatch.setattr(
         "hamcall_db.build._load_osm_features",
         lambda wd: [OsmFeature("Bayerischer Wald", {"boundary": "protected_area"}, "r1", baywald)],
     )
@@ -415,6 +420,133 @@ def test_build_falls_back_to_points_when_the_table_is_bad(tmp_path, monkeypatch)
     assert set(frame["source"].to_list()) == {"pota-point"}
 
 
+# --- the US location files --------------------------------------------------------
+
+_LOCATION_FILES = {
+    "GRID_TABLE_PATH": "hamcall-db-us-grid-lookup-*.parquet",
+    "OUTLINES_PATH": "hamcall-db-us-county-outlines-*.geojson.gz",
+}
+_PARK_COUNTIES = "hamcall-db-pota-park-counties-*.parquet"
+
+
+def _build_all(tmp_path):
+    """Run an --all build and return (its output, the folder it wrote)."""
+    out = tmp_path / "dist"
+    result = CliRunner().invoke(app, ["--all", "--out", str(out), "--work-dir", str(tmp_path)])
+    assert result.exit_code == 0, result.output
+    return result.output, out
+
+
+def test_build_copies_the_us_location_files(tmp_path, monkeypatch):
+    _stub_parks_and_boundaries(tmp_path, monkeypatch)
+    _, out = _build_all(tmp_path)
+    for constant, pattern in _LOCATION_FILES.items():
+        (copy,) = out.glob(pattern)
+        assert copy.read_bytes() == getattr(build_mod, constant).read_bytes()
+
+    (db,) = (path for path in out.glob("hamcall-db-*.db") if "osm" not in path.name)
+    con = sqlite3.connect(db)
+    try:
+        tables = {name for (name,) in con.execute("SELECT name FROM sqlite_master")}
+        rows = con.execute("SELECT county_fips FROM pota_park_counties ORDER BY 1").fetchall()
+    finally:
+        con.close()
+    assert "us_grid_lookup" not in tables
+    assert rows == [("16001",), ("16015",)]
+
+
+def test_build_writes_the_park_counties(tmp_path, monkeypatch):
+    _stub_parks_and_boundaries(tmp_path, monkeypatch)
+    output, out = _build_all(tmp_path)
+    (path,) = out.glob(_PARK_COUNTIES)
+    # US-4567 only: the other park is in Germany.
+    assert pl.read_parquet(path).rows() == [
+        ("US-4567", "ID", "16001", "Ada", "Ada", "padus", "high"),
+        ("US-4567", "ID", "16015", "Boise", "Boise", "padus", "high"),
+    ]
+    assert "Wrote 2 POTA park-county rows" in output
+
+
+def test_build_copies_the_us_location_files_when_pota_is_down(tmp_path, monkeypatch):
+    _stub_parks_and_boundaries(tmp_path, monkeypatch)
+
+    class _DownPota:
+        def download(self, work_dir):
+            raise OSError("POTA is down")
+
+    monkeypatch.setattr("hamcall_db.build.PotaSource", _DownPota)
+    output, out = _build_all(tmp_path)
+    assert "POTA is down" in output
+    assert [len(list(out.glob(pattern))) for pattern in _LOCATION_FILES.values()] == [1, 1]
+    assert not list(out.glob(_PARK_COUNTIES))
+
+
+def test_a_single_source_build_has_no_us_location_files(tmp_path, monkeypatch):
+    monkeypatch.setitem(SOURCES, "fcc", _GoodSource())
+    out = tmp_path / "dist"
+    result = CliRunner().invoke(app, ["--source", "fcc", "--out", str(out)])
+    assert result.exit_code == 0, result.output
+    assert not list(out.glob("hamcall-db-us-*"))
+
+
+@pytest.mark.parametrize("damage", ["missing", "cut short"])
+@pytest.mark.parametrize("constant", list(_LOCATION_FILES))
+def test_a_bad_us_location_file_leaves_the_rest_of_the_release(
+    tmp_path, monkeypatch, constant, damage
+):
+    _stub_parks_and_boundaries(tmp_path, monkeypatch)
+    good = getattr(build_mod, constant)
+    bad = tmp_path / good.name
+    if damage == "cut short":
+        bad.write_bytes(good.read_bytes()[:-1000])
+    monkeypatch.setattr(build_mod, constant, bad)
+
+    output, out = _build_all(tmp_path)
+
+    assert f"WARNING: {good.name} unusable" in output
+    for name, pattern in _LOCATION_FILES.items():
+        assert len(list(out.glob(pattern))) == (name != constant)
+    # The park counties need the outlines, but not the grid table.
+    assert len(list(out.glob(_PARK_COUNTIES))) == (constant != "OUTLINES_PATH")
+    assert ("WARNING: no POTA park counties" in output) == (constant == "OUTLINES_PATH")
+    assert list(out.glob("hamcall-db-pota-park-grids-*.parquet"))
+    assert list(out.glob("hamcall-db-pota-park-grids-osm-*.parquet"))
+
+
+def test_a_grid_table_with_other_columns_is_not_published(tmp_path, monkeypatch):
+    _stub_parks_and_boundaries(tmp_path, monkeypatch)
+    other = tmp_path / "us_grid_lookup.parquet"
+    pl.read_parquet(build_mod.GRID_TABLE_PATH).drop("is_main").write_parquet(other)
+    monkeypatch.setattr(build_mod, "GRID_TABLE_PATH", other)
+    output, out = _build_all(tmp_path)
+    assert "WARNING: us_grid_lookup.parquet unusable" in output
+    assert not list(out.glob(_LOCATION_FILES["GRID_TABLE_PATH"]))
+
+
+def test_build_falls_back_to_points_when_the_county_table_is_bad(tmp_path, monkeypatch):
+    _stub_parks_and_boundaries(tmp_path, monkeypatch)
+
+    def _damaged():
+        raise ValueError("damaged table")
+
+    monkeypatch.setattr("hamcall_db.build.load_counties", _damaged)
+    output, out = _build_all(tmp_path)
+    assert "WARNING: US park county table unusable (damaged table)" in output
+    (path,) = out.glob(_PARK_COUNTIES)
+    (row,) = pl.read_parquet(path).rows()
+    assert (row[0], *row[-2:]) == ("US-4567", "pota-point", "low")
+
+
+def test_a_failure_in_the_park_counties_leaves_the_other_park_files(tmp_path, monkeypatch):
+    _stub_parks_and_boundaries(tmp_path, monkeypatch)
+    monkeypatch.setattr("hamcall_db.build.load_counties", lambda: {"US-4567": ("99999",)})
+    output, out = _build_all(tmp_path)
+    assert "WARNING: no POTA park counties" in output
+    assert "99999" in output
+    assert not list(out.glob(_PARK_COUNTIES))
+    assert list(out.glob("hamcall-db-pota-park-grids-osm-*.parquet"))
+
+
 def test_build_never_loads_the_padus_reader():
     # A fresh interpreter: other tests in this process import the reader themselves.
     code = (
@@ -431,11 +563,6 @@ def test_build_never_loads_the_padus_reader():
 # multi-GB Geofabrik OSM extracts (Germany+GB+Canada ≈ 10 GB read into memory) before the
 # read failed on the missing GIS reader. The cheap reader probe must run FIRST so the build
 # skips the download entirely and degrades to point grids.
-
-import pytest  # noqa: E402
-
-from hamcall_db import build as build_mod  # noqa: E402
-
 
 def test_load_osm_features_probes_reader_before_downloading(tmp_path, monkeypatch):
     def _no_reader(self):

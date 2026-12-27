@@ -152,6 +152,7 @@ def read_units(
     units: list[PadusUnit] = []
     near: dict[str, list[int]] = {}
     unusable = without_counties = 0
+    first_error: str | None = None
     county_shapes = _county_shapes(counties, info["crs"]) if counties else None
     # "spawn" starts each worker clean, without a copy of the parent's GDAL state.
     with ProcessPoolExecutor(
@@ -161,7 +162,7 @@ def read_units(
         initargs=(str(gdb), layer, info["crs"], list(points), chunk, county_shapes),
     ) as pool:
         # map() gives the chunks back in the order asked, whichever finishes first.
-        for chunk_units, chunk_near, chunk_unusable, chunk_without in pool.map(
+        for chunk_units, chunk_near, chunk_unusable, chunk_without, chunk_error in pool.map(
             _read_chunk, range(0, info["features"], chunk)
         ):
             for offset, references in chunk_near:
@@ -170,6 +171,7 @@ def read_units(
             units.extend(chunk_units)
             unusable += chunk_unusable
             without_counties += chunk_without
+            first_error = first_error or chunk_error
 
     if unusable:
         print(
@@ -178,9 +180,10 @@ def read_units(
             file=sys.stderr,
         )
     if without_counties:
+        reason = f"; first error: {first_error}" if first_error else ""
         print(
             f"padus: the shapes of {without_counties} of {len(units)} units could not be laid "
-            "over the counties (no counties)",
+            f"over the counties (no counties){reason}",
             file=sys.stderr,
         )
     return units, near
@@ -234,19 +237,15 @@ class _CountyFinder:
     def find(self, shape: BaseGeometry, grids: frozenset[str]) -> tuple[UnitCounty, ...] | None:
         """The counties of a shape in the layer's CRS that touches ``grids``, sorted by code.
 
-        None when the shape is broken beyond repair.
+        None when nothing with an area is left of the shape once it is repaired. Raises
+        ``shapely.GEOSException`` when the shape defeats the geometry library.
         """
-        try:
-            if not shape.is_valid:
-                # This method knows which rings are holes, and joins parts that overlap.
-                shape = shapely.make_valid(shape, method="structure", keep_collapsed=False)
-                if shape.is_empty:
-                    return None
-            return self._find(shape, grids)
-        except shapely.GEOSException:
-            return None
+        if not shape.is_valid:
+            # This method knows which rings are holes, and joins parts that overlap.
+            shape = shapely.make_valid(shape, method="structure", keep_collapsed=False)
+            if shape.is_empty:
+                return None
 
-    def _find(self, shape: BaseGeometry, grids: frozenset[str]) -> tuple[UnitCounty, ...]:
         close = self._tree.query(shape)
         # Most boundaries lie wholly inside one county, and then nothing needs cutting.
         inside = close[shapely.covers(self._cores[close], shape)]
@@ -336,11 +335,13 @@ def _start_worker(
     )
 
 
-def _read_chunk(start: int) -> tuple[list[PadusUnit], list[tuple[int, list[str]]], int, int]:
+def _read_chunk(
+    start: int,
+) -> tuple[list[PadusUnit], list[tuple[int, list[str]]], int, int, str | None]:
     """Read the rows from ``start``: their units, and near parks by unit.
 
     The two counts are of the shapes that can't be used at all, and of the others that can't
-    be laid over the counties.
+    be laid over the counties. Last comes the first error that kept a shape off the counties.
 
     This uses ``pyogrio.raw.read`` because some shapes are true curves, which it turns into
     straight segments; ``read_dataframe`` and the Arrow reader fail on the file.
@@ -361,6 +362,7 @@ def _read_chunk(start: int) -> tuple[list[PadusUnit], list[tuple[int, list[str]]
     units: list[PadusUnit] = []
     near: list[tuple[int, list[str]]] = []
     unusable = without_counties = 0
+    first_error: str | None = None
     for shape, unit_nm, loc_nm, state, feat_class in zip(
         shapes, *(columns[name] for name in _COLUMNS), strict=True
     ):
@@ -375,7 +377,11 @@ def _read_chunk(start: int) -> tuple[list[PadusUnit], list[tuple[int, list[str]]
             if len(found):
                 near.append((len(units), [worker.references[i] for i in sorted(found)]))
             if worker.counties:
-                counties = worker.counties.find(shape, grids)
+                try:
+                    counties = worker.counties.find(shape, grids)
+                except shapely.GEOSException as exc:
+                    counties = None
+                    first_error = first_error or str(exc)
                 without_counties += counties is None
         units.append(
             PadusUnit(
@@ -387,7 +393,7 @@ def _read_chunk(start: int) -> tuple[list[PadusUnit], list[tuple[int, list[str]]
                 counties=counties or (),
             )
         )
-    return units, near, unusable, without_counties
+    return units, near, unusable, without_counties, first_error
 
 
 def _transformer(to: Transformer) -> Callable[[np.ndarray], np.ndarray]:

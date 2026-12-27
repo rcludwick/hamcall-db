@@ -35,6 +35,16 @@ TABLE = "us_grid_lookup.parquet"
 OUTLINES = "us_county_outlines.geojson.gz"
 
 _FAIRFAX_CITY = box(-77.4, 38.8, -77.2, 38.9)
+
+
+def _pair(name: str, state: str, city: tuple, county: tuple) -> list[County]:
+    """A city and a county of the same name: (fips, latitude, longitude) of a point in each."""
+    return [
+        County(fips, name, state, box(lon - 0.02, lat - 0.02, lon + 0.02, lat + 0.02))
+        for fips, lat, lon in (city, county)
+    ]
+
+
 COUNTIES = [
     County("16001", "Ada", "ID", box(-116.6, 43.3, -116.0, 43.8)),
     County("51600", "Fairfax", "VA", _FAIRFAX_CITY),
@@ -52,6 +62,11 @@ COUNTIES = [
     County("30031", "Gallatin", "MT", box(-110.3, 45.9, -109.7, 46.2)),
     County("55073", "Marathon", "WI", box(-90.3, 43.9, -89.7, 44.2)),
     County("02282", "Yakutat", "AK", box(-141.3, 60, -140.7, 60.3)),
+    *_pair("Baltimore", "MD", ("24510", 39.2904, -76.6122), ("24005", 39.4015, -76.6019)),
+    *_pair("St. Louis", "MO", ("29510", 38.6270, -90.1994), ("29189", 38.6426, -90.3237)),
+    *_pair("Richmond", "VA", ("51760", 37.5407, -77.4360), ("51159", 37.9587, -76.7580)),
+    *_pair("Roanoke", "VA", ("51770", 37.2710, -79.9414), ("51161", 37.3420, -79.9500)),
+    *_pair("Franklin", "VA", ("51620", 36.6777, -76.9225), ("51067", 36.9976, -79.8920)),
 ]
 BORDER = [
     BorderLine(1, LineString([(-123.2, 49.002), (-122.4, 49.002)])),
@@ -184,10 +199,39 @@ def test_a_known_point_in_the_wrong_place(
 
 
 @pytest.mark.parametrize(
+    ("city", "county", "city_name", "county_name"),
+    [
+        ("24510", "24005", "Baltimore City", "Baltimore"),
+        ("29510", "29189", "Saint Louis City", "Saint Louis"),
+        ("51760", "51159", "Richmond City", "Richmond"),
+        ("51770", "51161", "Roanoke City", "Roanoke"),
+        ("51620", "51067", "Franklin City", "Franklin"),
+    ],
+)
+def test_a_city_and_a_county_with_their_names_swapped(
+    table: pl.DataFrame,
+    shapes: list[Outline],
+    city: str,
+    county: str,
+    city_name: str,
+    county_name: str,
+) -> None:
+    # TQSL has both names, so comparing the lists of names can't show this.
+    swapped = _changed(
+        _changed(shapes, city, tqsl_county=county_name), county, tqsl_county=city_name
+    )
+
+    assert check_locations(table, swapped) == [
+        f"outlines: {city_name} should be in {city_name}, found {county_name}",
+        f"outlines: {county_name} County should be in {county_name}, found {city_name}",
+    ]
+
+
+@pytest.mark.parametrize(
     ("where", "start"),
     [
         (pl.col("county_fips") == "53073", "grid table: CN89oa should have Whatcom"),
-        (pl.col("country") == "Canada", "grid table: CN89oa should have Canada"),
+        (pl.col("country") == "Canada", "grid table: CN89oa should be nearly all Canada"),
         (pl.col("county_fips") == "16001", "grid table: DN13vo should be all Ada"),
     ],
 )
@@ -205,7 +249,7 @@ def test_a_known_cell_that_is_only_partly_ada(table: pl.DataFrame, shapes: list[
     assert check_locations(partly, shapes) == ["grid table: DN13vo should be all Ada"]
 
 
-@pytest.mark.parametrize("cell", ["DN09ba", "DN19ma"])
+@pytest.mark.parametrize("cell", ["CN89oa", "DN09ba", "DN19ma"])
 @pytest.mark.parametrize("share", [0, 0.9, None])
 def test_a_canadian_cell_that_canada_hardly_covers(
     table: pl.DataFrame, shapes: list[Outline], cell: str, share: float | None

@@ -42,7 +42,34 @@ def test_published_credit_and_licence_link_are_backed(file: str) -> None:
 
 def test_notice_credits_geonames_as_part_of_the_dataset() -> None:
     assert "28. GeoNames" in NOTICE
-    assert "sources 1-7, 15-20 and 28" in _words(NOTICE)
+    assert "sources 1-7, 15-20, 28, 32 and 33" in _words(NOTICE)
+
+
+def _entry(number: int) -> str:
+    """The text of one numbered source."""
+    text = NOTICE[NOTICE.index(f"\n{number}. ") :]
+    return _words(text.split(f"\n{number + 1}. ")[0].split("\n\n\n")[0])
+
+
+def test_notice_credits_the_census_files() -> None:
+    entry = _entry(32)
+    assert "Census Bureau" in entry
+    assert "Public domain" in entry
+    for name in ("us-grid-lookup", "us-county-outlines", "pota-park-counties"):
+        assert f"hamcall-db-{name}-YYYY-MM-DD" in entry
+
+
+def test_notice_carries_the_whole_tqsl_licence() -> None:
+    # Its first condition is that copies keep the copyright notice, the conditions and the
+    # disclaimer. Some of our files copy its county names.
+    entry = _entry(33)
+    assert "TrustedQSL" in entry
+    assert "Copyright (C) 2001-2015 American Radio Relay League, Inc." in entry
+    assert "Redistribution and use in source and binary forms" in entry
+    for condition in ("1. Any redistribution", "2. Redistribution", "3. Products", "4. Use of"):
+        assert condition in entry
+    assert '5. Disclaimer: This software is provided "as-is"' in entry
+    assert "has been advised of the possibility of such damages." in entry
 
 
 def test_notice_exists_and_nonempty() -> None:

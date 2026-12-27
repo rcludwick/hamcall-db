@@ -363,6 +363,15 @@ for a public list with a stated or absent licence, add a parser under
 
 ## Shipped
 
+### hdb-us-locations — US grid table, county outlines and park counties (2026-12-26)
+
+Three new files in each nightly release tell an app which US county a place or a park is in,
+with its state, DXCC entity and zones, spelled the way TQSL wants it. The first two are made
+from Census files by `hamcall-db-us-locations`, run by hand about once a year; the park counties
+come from the monthly `Park grids` job. Columns, limits and rebuild steps are in
+`hamcall_db/data/README.md`, and the promises to consumers in `docs/PROJECT-NOTES.md`
+(mem-us-locations). A 6-character grid is allowed there because the table is pure geography.
+
 ### hdb-4b8c — PERF: real PAD-US GDB read is very slow (2026-12-26)
 
 The national zip is now unpacked to disk and its Combined layer read in chunks by 3 worker

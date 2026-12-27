@@ -211,6 +211,8 @@ def _counties(units: Iterable[PadusUnit], grids: Collection[str]) -> tuple[str, 
 
     They are the counties a piece is deep in. A park along a county line may be deep in none;
     it then gets the one that holds most of it, so that it doesn't end up without a county.
+
+    A county that the pieces are deep in only within a grid the park didn't keep is not listed.
     """
     kept = [
         county for unit in units for county in unit.counties if not county.grids.isdisjoint(grids)

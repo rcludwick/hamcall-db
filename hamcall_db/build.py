@@ -9,6 +9,8 @@ DXCC enrichment → write current-state Parquet (+ history on --all).
 from __future__ import annotations
 
 import datetime as dt
+import shutil
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Annotated
 
@@ -19,6 +21,7 @@ from hamcall_db.enrich import enrich, load_cty
 from hamcall_db.geocode import LookupGeocoder
 from hamcall_db.history import diff_history
 from hamcall_db.merge import MergeStats, merge
+from hamcall_db.park_county_table import load_counties, park_county_rows
 from hamcall_db.park_grid_table import load_table, park_grid_rows
 from hamcall_db.sources import ad1c
 from hamcall_db.sources.acma import AcmaSource, withhold_prior_history
@@ -32,21 +35,31 @@ from hamcall_db.sources.ised import scrub_prior_history as scrub_ised_prior_hist
 from hamcall_db.sources.nkom import NkomSource
 from hamcall_db.sources.nmhh import NmhhSource
 from hamcall_db.sources.osm import OsmSource, compute_osm_park_grids
-from hamcall_db.sources.pota import PotaSource
+from hamcall_db.sources.padus_match import ParkMatch
+from hamcall_db.sources.pota import ParkRecord, PotaSource
 from hamcall_db.sources.sota import SotaSource
 from hamcall_db.sources.uke import UkeSource
 from hamcall_db.sources.ursec import UrsecSource
 from hamcall_db.sqlite_writer import (
+    write_pota_park_counties_sqlite,
     write_pota_park_grids_osm_sqlite,
     write_pota_park_grids_sqlite,
     write_pota_parks_sqlite,
     write_sota_summits_sqlite,
     write_sqlite,
 )
+from hamcall_db.us_locations import (
+    GRID_TABLE_PATH,
+    OUTLINES_PATH,
+    OutlineIndex,
+    load_grid_table,
+    load_outlines,
+)
 from hamcall_db.writer import (
     read_history_parquet,
     write_history_parquet,
     write_parquet,
+    write_pota_park_counties_parquet,
     write_pota_park_grids_osm_parquet,
     write_pota_park_grids_parquet,
     write_pota_parks_parquet,
@@ -322,6 +335,10 @@ def build(
             f"rows to {db_path}"
         )
 
+        # The US grid table and county outlines are kept in the repo, so they are published
+        # even on a night when POTA is down. The park counties below need the outlines.
+        outlines = _copy_us_locations(out if out_dir else out.parent)
+
         # POTA parks: a SEPARATE additive reference dataset (places, not licensees,
         # hdb-9640). Written as its own Parquet file AND a pota_parks table appended to
         # the SAME .db — it NEVER touches the callsign current/history schema (the
@@ -362,6 +379,11 @@ def build(
                 f"Wrote {grids_count} POTA park-grid rows to {grids_path} "
                 f"(+ pota_park_grids table in {db_path})"
             )
+
+            try:
+                _write_park_counties(parks, grid_table, outlines, parks_dir_out, db_path)
+            except Exception as exc:
+                typer.echo(f"WARNING: no POTA park counties this build ({exc})", err=True)
 
             # OSM/international park -> Maidenhead grid SETS (hdb-438b, PHASE 2). LICENSE
             # SEGREGATION: OSM-derived grids are an ODbL DERIVATIVE database, incompatible
@@ -469,6 +491,80 @@ def _pota_park_grids_filename() -> str:
     """Dated park-grids artifact name: hamcall-db-pota-park-grids-YYYY-MM-DD.parquet."""
     today = dt.date.today().isoformat()
     return f"hamcall-db-pota-park-grids-{today}.parquet"
+
+
+def _pota_park_counties_filename() -> str:
+    """Dated park-counties artifact name: hamcall-db-pota-park-counties-YYYY-MM-DD.parquet."""
+    today = dt.date.today().isoformat()
+    return f"hamcall-db-pota-park-counties-{today}.parquet"
+
+
+def _us_grid_lookup_filename() -> str:
+    """Dated US grid table name: hamcall-db-us-grid-lookup-YYYY-MM-DD.parquet."""
+    today = dt.date.today().isoformat()
+    return f"hamcall-db-us-grid-lookup-{today}.parquet"
+
+
+def _us_county_outlines_filename() -> str:
+    """Dated US county outlines name: hamcall-db-us-county-outlines-YYYY-MM-DD.geojson.gz."""
+    today = dt.date.today().isoformat()
+    return f"hamcall-db-us-county-outlines-{today}.geojson.gz"
+
+
+def _copy_checked[T](load: Callable[[Path], T], source: Path, target: Path) -> T | None:
+    """Copy a file of the repo into the release, byte for byte, if ``load`` can read it.
+
+    Returns what ``load`` gave. A missing or damaged file is a warning, and returns None.
+    """
+    try:
+        loaded = load(source)
+        shutil.copyfile(source, target)
+    except Exception as exc:
+        typer.echo(f"WARNING: {source.name} unusable ({exc}); not published", err=True)
+        return None
+    typer.echo(f"Copied {source.name} to {target}")
+    return loaded
+
+
+def _copy_us_locations(out_dir: Path) -> OutlineIndex | None:
+    """Publish the US grid table and the county outlines. Returns the outlines, if usable."""
+    _copy_checked(load_grid_table, GRID_TABLE_PATH, out_dir / _us_grid_lookup_filename())
+    outlines = _copy_checked(
+        load_outlines, OUTLINES_PATH, out_dir / _us_county_outlines_filename()
+    )
+    return OutlineIndex(outlines) if outlines else None
+
+
+def _write_park_counties(
+    parks: Sequence[ParkRecord],
+    grid_table: Mapping[str, ParkMatch],
+    outlines: OutlineIndex | None,
+    out_dir: Path,
+    db_path: Path,
+) -> None:
+    """Write the counties of the US parks as a Parquet file and a table in the SQLite file.
+
+    Raises when they can't be worked out. An unusable county table is only a warning: like the
+    park grids, the parks then keep what POTA's own point gives.
+    """
+    if outlines is None:
+        raise ValueError("the county outlines are unusable")
+    try:
+        county_table = load_counties()
+    except Exception as exc:
+        typer.echo(
+            f"WARNING: US park county table unusable ({exc}); "
+            "park counties fall back to the county of the point",
+            err=True,
+        )
+        county_table = {}
+    rows = park_county_rows(parks, grid_table, county_table, outlines)
+    path = out_dir / _pota_park_counties_filename()
+    count = write_pota_park_counties_parquet(rows, path)
+    write_pota_park_counties_sqlite(rows, db_path)
+    typer.echo(
+        f"Wrote {count} POTA park-county rows to {path} (+ pota_park_counties table in {db_path})"
+    )
 
 
 def _pota_park_grids_osm_filename() -> str:

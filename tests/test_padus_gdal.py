@@ -266,3 +266,41 @@ def test_read_units_counts_shapes_with_no_counties(tmp_path: Path, capsys) -> No
     lines = [line for line in capsys.readouterr().err.splitlines() if "counties" in line]
     assert len(lines) == 1
     assert "1 of 2" in lines[0]
+
+
+class _SameProcess:
+    """Stands in for the pool of processes, so that a test can change what the workers do."""
+
+    def __init__(self, *, initializer, initargs, **_kwargs) -> None:
+        initializer(*initargs)
+
+    def __enter__(self) -> _SameProcess:
+        return self
+
+    def __exit__(self, *_exc) -> None:
+        pass
+
+    map = staticmethod(map)
+
+
+def test_read_units_says_why_shapes_have_no_counties(
+    tmp_path: Path, capsys, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    reasons = iter(["side location conflict", "another reason"])
+
+    def broken(self, shape, grids):
+        raise shapely.GEOSException(next(reasons))
+
+    monkeypatch.setattr(padus, "ProcessPoolExecutor", _SameProcess)
+    monkeypatch.setattr(padus, "_worker", None)
+    monkeypatch.setenv("OGR_ORGANIZE_POLYGONS", "")
+    monkeypatch.setattr(padus._CountyFinder, "find", broken)
+    gdb = _gdb(tmp_path, [(_BOISE, "One", None, "ID"), (_BOISE, "Two", None, "ID")])
+
+    units, _ = padus.read_units(gdb, [], counties=_COUNTIES, chunk=1)
+
+    assert [unit.counties for unit in units] == [(), ()]
+    error = capsys.readouterr().err
+    assert "2 of 2" in error
+    assert "first error: side location conflict" in error
+    assert "another reason" not in error

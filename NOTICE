@@ -9,14 +9,16 @@ attribution it requires.
 The licenses in play cover different things:
 
   * BUILD CODE — the Python build pipeline in this repository — is licensed
-    under the MIT License (see LICENSE).
+    under the MIT License (see LICENSE). The two data files that hold
+    TrustedQSL's county names stay under TrustedQSL's licence (source 33).
 
   * PUBLISHED DATASET — the Parquet artifacts released from this project
     (hamcall-db-YYYY-MM-DD.parquet and hamcall-db-history-YYYY-MM-DD.parquet),
-    the SQLite .db, and the POTA parks / park-grid tables — is a combined/derived
-    work of the upstream sources below, released under CC BY-NC 4.0. It is
-    distributed under the UNION of all upstream source terms. To redistribute
-    the dataset you must satisfy every attribution-required license listed here
+    the SQLite .db, the POTA parks / park-grid / park-county tables, and the US
+    grid table and county outlines (source 32) — is a combined/derived work of
+    the upstream sources below, released under CC BY-NC 4.0. It is distributed
+    under the UNION of all upstream source terms. To redistribute the dataset
+    you must satisfy every attribution-required license listed here
     simultaneously.
 
   * OSM PARK GRIDS (source 8) are a separate ODbL release (see LICENSE-ODbL),
@@ -42,7 +44,8 @@ The licenses in play cover different things:
     they are NOT under CC BY-SA.
 
 Licence review: every entry below was re-checked against the upstream's
-published terms on 2026-11-02. Entries 28-31 were added on 2026-12-22.
+published terms on 2026-11-02. Entries 28-31 were added on 2026-12-22, and
+entries 32-33 on 2026-12-26.
 
 
 Upstream sources and their licenses
@@ -234,8 +237,11 @@ Upstream sources and their licenses
              wilderness, etc.), used by a monthly job to compute the set of
              4-char Maidenhead grid squares of the boundary pieces matched to
              each US POTA park (hamcall_db/data/us_park_grids.csv, published in
-             the pota_park_grids child table). Only the derived grid SETS are
-             published. The source polygons are NEVER redistributed.
+             the pota_park_grids child table), and the set of counties those
+             pieces lie in (hamcall_db/data/us_park_counties.csv, published in
+             the pota_park_counties child table). Only the derived SETS of grids
+             and counties are published. The source polygons are NEVER
+             redistributed.
    Source:   U.S. Geological Survey (USGS) Gap Analysis Project,
              Protected Areas Database of the United States (PAD-US),
              https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-download
@@ -501,11 +507,12 @@ Combined dataset terms
 -----------------------
 
 The CC BY-NC published dataset (the callsign current/history Parquet + SQLite,
-the POTA parks table, and the US pota_park_grids set — i.e. everything EXCEPT
-the separate OSM file, source 8, the reflector directory, sources 11-14 and
-22-27, the EchoLink directory, source 29, and the satellite files, sources 30
-and 31) is a derived work that combines sources 1-7, 15-20 and 28. Anyone who redistributes it must
-comply with the union of these terms, which means:
+the POTA parks table, the US pota_park_grids and pota_park_counties sets, and
+the US grid table and county outlines — i.e. everything EXCEPT the separate OSM
+file, source 8, the reflector directory, sources 11-14 and 22-27, the EchoLink
+directory, source 29, and the satellite files, sources 30 and 31) is a derived
+work that combines sources 1-7, 15-20, 28, 32 and 33. Anyone who redistributes
+it must comply with the union of these terms, which means:
 
   * Reproduce the ISED attribution statement (source 2), and observe ISED's
     non-commercial reproduction terms (commercial redistribution needs ISED's
@@ -520,11 +527,13 @@ comply with the union of these terms, which means:
     within AllStarLink's "reasonable use of published directories".
   * Reproduce the POTA attribution statement (source 6) and use it
     non-commercially (POTA publishes no terms).
-  * Credit USGS PAD-US (source 7) where PAD-US grids are present.
+  * Credit USGS PAD-US (source 7) where PAD-US grids or counties are present.
   * Reproduce the attribution statements of sources 15-20 (Nkom, BNetzA with
     its edition date, Anatel, ENACOM, URSEC, UKE). For BNetzA (source 16), do
     not alter the published entries (§ 62 UrhG).
   * Reproduce the GeoNames attribution statement (source 28, CC BY 4.0).
+  * Keep TrustedQSL's copyright notice, conditions and disclaimer (source 33)
+    with the files that hold its county spellings, and claim no ARRL endorsement.
 
 Opt-in builds made with --include-restricted also contain SOTA (source 10,
 no licence published; not to be published without SOTA's permission), LoTW
@@ -872,6 +881,99 @@ Sources added 2026-12-22
 
    These files are NOT part of the CC BY-SA set (source 30) although they sit
    in the same folder.
+
+
+Sources added 2026-12-26
+------------------------
+
+32. U.S. Census Bureau — county shapes and the national border
+   Coverage: The counties of the 50 states and DC. Three published files are
+             made from them:
+               hamcall-db-us-grid-lookup-YYYY-MM-DD.parquet
+               hamcall-db-us-county-outlines-YYYY-MM-DD.geojson.gz
+               hamcall-db-pota-park-counties-YYYY-MM-DD.parquet (also the
+               pota_park_counties table in the SQLite .db)
+   Source:   U.S. Census Bureau, https://www2.census.gov/geo/tiger/
+               Cartographic boundary file of counties, 1:500,000, 2024
+               The same file for 2021, for Connecticut only
+               TIGER/Line international boundary, 2024
+   License:  Public domain.
+   The files are works of the U.S. Government and are not subject to copyright
+   protection in the United States (17 U.S.C. § 105). No attribution is legally
+   required; the Census Bureau is credited as a courtesy. It does not endorse
+   this project.
+
+   CHANGES MADE: Connecticut has its eight former counties, from the 2021 file.
+   Counties that an ITU zone line crosses are cut in two there. Coordinates are
+   rounded to 5 decimals. State, DXCC entity, zones and the TQSL spelling
+   (source 33) are added. The border lines are used only to work out which grid
+   cells reach into Canada or Mexico, and are not published.
+
+
+33. TrustedQSL (TQSL) — county spellings and zones, American Radio Relay League
+   Coverage: The spelling of each US county in the tqsl_county column or
+             property of the three files of source 32, and the CQ and ITU zones
+             allowed in each state. They come from src/config.xml in the
+             TrustedQSL source code, configuration version 11.34. The US part is
+             copied to hamcall_db/data/tqsl_us_locations.json, and
+             hamcall_db/data/tqsl_county_names.csv pairs its names with the
+             Census Bureau's.
+   Source:   TrustedQSL, https://sourceforge.net/projects/trustedqsl/
+   License:  TrustedQSL's own permissive licence, in the style of the BSD
+             licences (LICENSE.txt in its source code). It allows
+             redistribution, changed or not, if the notice below is kept.
+             (Checked 2026-12-26 in the source code, commit c0f57d1. config.xml
+             states no separate terms. The copy of the licence beside it,
+             src/LICENSE, has the same terms, with the copyright years
+             2001-2020 and without the "Portions" line.)
+   CHANGES MADE: only the US states and counties are kept, as JSON and CSV.
+
+   Neither this project nor its files are endorsed by ARRL. The licence's
+   notice, conditions and disclaimer follow in full. Its paragraph 6, ARRL's
+   contact details, is in LICENSE.txt.
+
+       Copyright (C) 2001-2015 American Radio Relay League, Inc. All rights
+       reserved.
+
+       Portions (C) 2003-2026 The TrustedQSL Developers. Please see the AUTHORS.txt
+       file for contributors.
+
+       Redistribution and use in source and binary forms, with or without
+       modification, are permitted provided that the following conditions
+       are met:
+
+       1. Any redistribution of source code must retain the above copyright
+       notice, this list of conditions and the disclaimer shown in
+       Paragraph 5 (below).
+
+       2. Redistribution in binary form must reproduce the above copyright
+       notice, this list of conditions and the disclaimer shown in
+       Paragraph 5 (below) in the documentation and/or other materials
+       provided with the distribution.
+
+       3. Products derived from or including this software may not use
+       "Logbook of the World" or "LoTW" or any other American Radio Relay
+       League, Incorporated trademarks or servicemarks in their names
+       without prior written permission of the ARRL. See Paragraph 6
+       (below) for contact information.
+
+       4. Use of this software does not imply endorsement by ARRL of
+       products derived from or including this software and vendors may not
+       claim such endorsement.
+
+       5. Disclaimer: This software is provided "as-is" without
+       representation, guarantee or warranty of any kind, either express or
+       implied, including but not limited to the implied warranties of
+       merchantability or of fitness for a particular purpose. The entire
+       risk as to the quality and performance of the software is solely
+       with you. Should the software prove defective, you (and not the
+       American Radio Relay League, its officers, directors, employees or
+       agents) assume the entire cost of all necessary servicing, repair or
+       correction. In no event will ARRL be liable to you or to any third
+       party for any damages, whether direct or indirect, including lost
+       profits, lost savings, or other incidental or consequential damages
+       arising out of the use or inability to use such software, regardless
+       of whether ARRL has been advised of the possibility of such damages.
 
 
 The SEPARATE OSM park-grids file (source 8, published when available) is NOT
