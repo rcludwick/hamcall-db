@@ -9,9 +9,10 @@ county only in its own spelling, which is often not the Census Bureau's: "Saint 
   pairs TQSL allows, and the county names it accepts.
 - ``data/tqsl_county_names.csv`` lists the counties whose TQSL name is not their Census name,
   and every county that shares its Census name with another in its state. The names are those
-  of the 2024 Census county file, except Connecticut's, which are from 2021: TQSL still has
-  its eight counties, not the planning regions that replaced them. The pairs were checked one
-  by one, because TQSL's spelling follows no rule.
+  of the 2024 Census county file. The pairs were checked one by one, because TQSL's spelling
+  follows no rule. Connecticut has no rows: TQSL still has its eight counties, under their
+  Census names, but the 2024 file has the planning regions that replaced them. The counties
+  are in the Census file of 2021.
 
 States are two-letter postal codes. The 50 states and DC are known; asking about anything
 else raises ``KeyError``.
@@ -157,7 +158,12 @@ def _county_exceptions() -> dict[str, str]:
 
 
 def tqsl_county(fips: str, name: str) -> str | None:
-    """TQSL's name for a county, given its FIPS code and Census name. None for DC."""
+    """TQSL's name for a county, given its FIPS code and Census name. None for DC.
+
+    For Connecticut, ask about the eight counties of the 2021 Census file (09001 to 09015).
+    TQSL doesn't know the planning regions in later files, and this function can't tell: it
+    gives such a region's name back unchanged.
+    """
     if fips == _DC_FIPS:
         return None
     return _county_exceptions().get(fips, name)

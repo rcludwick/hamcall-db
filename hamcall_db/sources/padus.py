@@ -17,13 +17,10 @@ PAD-US as a courtesy (mem-371f).
 
 from __future__ import annotations
 
-import http.client
 import multiprocessing
 import os
-import ssl
 import sys
 import time
-import urllib.error
 import urllib.request
 import zipfile
 from collections.abc import Iterable, Sequence
@@ -36,6 +33,7 @@ import shapely
 from pyproj import Transformer
 from shapely.geometry.base import BaseGeometry
 
+from hamcall_db.sources._download import download_zip
 from hamcall_db.sources._gis import require_pyogrio
 from hamcall_db.sources.padus_grids import grid_cells_for_geometry
 from hamcall_db.sources.padus_match import PadusUnit
@@ -61,12 +59,6 @@ PADUS_DOWNLOAD_URL = (
     f"652d4fc5d34e44db0e2ee45e?name={PADUS_FILE_NAME}"
 )
 
-DOWNLOAD_TIMEOUT = 600  # the file is large; allow a generous read timeout
-_PIECE = 1024 * 1024
-# Seconds to wait before each new try. The server sometimes fails for a few minutes
-# (HTTP 524 has been seen) and ignores Range, so every try starts from the beginning.
-_RETRY_WAITS = (30, 60, 120, 240)
-
 _USER_AGENT = "hamcall-db/0 (+https://github.com/rcludwick/hamcall-db)"
 
 # The Combined feature class unions Fee/Designation/Easement/Proclamation/Marine. Its full
@@ -80,64 +72,21 @@ _EASEMENT = "Easement"
 _NEAR_METRES = 2000.0  # the layer is in US Albers, whose units are metres
 
 
-class _BadFile(Exception):
-    """The server answered, but not with the whole zip."""
-
-
 def download(dest_dir: Path, *, opener=urllib.request.urlopen, sleep=time.sleep) -> Path:
     """Download the national zip into ``dest_dir`` and return its path.
 
     A good zip already there is reused without a request. ``opener`` and ``sleep`` let the
     tests run without the network.
     """
-    dest = dest_dir / PADUS_FILE_NAME
-    if zipfile.is_zipfile(dest):
-        return dest
-    dest_dir.mkdir(parents=True, exist_ok=True)
-    part = dest_dir / f"{PADUS_FILE_NAME}.part"
-    request = urllib.request.Request(PADUS_DOWNLOAD_URL, headers={"User-Agent": _USER_AGENT})
-
-    for wait in (*_RETRY_WAITS, None):
-        try:
-            _fetch(request, part, opener)
-            break
-        except urllib.error.HTTPError as exc:
-            if exc.code < 500 and exc.code != 429:
-                raise
-            error: Exception = exc
-        except (
-            urllib.error.URLError,
-            TimeoutError,
-            ConnectionError,
-            ssl.SSLError,
-            http.client.HTTPException,
-            _BadFile,
-        ) as exc:
-            error = exc
-        if wait is None:
-            part.unlink(missing_ok=True)
-            tries = len(_RETRY_WAITS) + 1
-            raise RuntimeError(
-                f"PAD-US download failed after {tries} tries: {error}"
-            ) from error
-        print(f"padus: download failed ({error}); retrying in {wait} s", file=sys.stderr)
-        sleep(wait)
-
-    part.replace(dest)
-    return dest
-
-
-def _fetch(request: urllib.request.Request, part: Path, opener) -> None:
-    """One try: stream the response to ``part`` and check that it is the whole zip."""
-    with opener(request, timeout=DOWNLOAD_TIMEOUT) as response, part.open("wb") as out:
-        expected = response.headers.get("Content-Length")
-        while piece := response.read(_PIECE):
-            out.write(piece)
-    size = part.stat().st_size
-    if expected is not None and size != int(expected):
-        raise _BadFile(f"short file: {size} of {expected} bytes")
-    if not zipfile.is_zipfile(part):
-        raise _BadFile(f"the {size} bytes received are not a zip")
+    return download_zip(
+        PADUS_DOWNLOAD_URL,
+        dest_dir / PADUS_FILE_NAME,
+        source="PAD-US",
+        log_name="padus",
+        headers={"User-Agent": _USER_AGENT},
+        opener=opener,
+        sleep=sleep,
+    )
 
 
 def unpack(zip_path: Path, dest_dir: Path) -> Path:

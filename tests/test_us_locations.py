@@ -342,6 +342,40 @@ def test_a_small_us_piece_that_holds_us_land_still_settles_the_far_side():
     assert only_neighbour(table, "DN13aa")["area_share"] == pytest.approx(0.98, abs=1e-6)
 
 
+def test_a_far_piece_may_hold_a_little_us_land():
+    # The county shape strays over the line, and covers 2.7% of the piece beyond it.
+    land = cells(0.1, 0, 0.9, 0.709)
+    table = grid_rows([county(land)], [BorderLine(1, line((-1, 0.7), (2, 0.7)))])
+    assert only_neighbour(table, "DN13aa")["area_share"] == pytest.approx(0.3, abs=1e-6)
+
+
+def test_a_far_piece_with_a_little_us_land_counts_beside_one_with_none():
+    # As at a river bend: the piece south of 0.1 is clean, and the larger one north of 0.7 has
+    # the same 2.7% of US land as above.
+    border = [BorderLine(50, line((-1, y), (2, y))) for y in (0.1, 0.7)]
+    table = grid_rows([county(cells(0.1, 0.1, 0.9, 0.609))], border)
+    assert only_neighbour(table, "DN13aa")["area_share"] == pytest.approx(0.4, abs=1e-6)
+
+
+def test_a_us_piece_with_little_land_is_not_taken_for_the_far_side():
+    # The US piece is half the cell, and only 3% of it is land. The other half has none.
+    table = grid_rows(
+        [county(cells(0, 0, 0.15, 0.1))], [BorderLine(1, line((-1, 0.5), (2, 0.5)))]
+    )
+    assert shares(table, "DN13aa")[0] == ("16001", 0.015, True)
+    assert only_neighbour(table, "DN13aa")["area_share"] == pytest.approx(0.5, abs=1e-6)
+
+
+def test_the_far_side_gets_no_more_than_the_us_leaves():
+    # The county reaches 0.002 of the cell over the line, which would count on both sides.
+    table = grid_rows(
+        [county(cells(0, 0, 1, 0.4)), county(cells(0, 0.4, 1, 0.302), "16027", "Canyon")],
+        [BorderLine(1, line((-1, 0.7), (2, 0.7)))],
+    )
+    assert only_neighbour(table, "DN13aa")["area_share"] == pytest.approx(0.298, abs=1e-6)
+    assert table.filter(grid6="DN13aa")["area_share"].sum() == pytest.approx(1, abs=1e-6)
+
+
 def test_a_border_far_from_any_county_adds_no_cell():
     table = grid_rows([county(cells(0, 0))], [BorderLine(1, line((10, 10), (20, 10)))])
     assert table["country"].unique().to_list() == ["United States"]

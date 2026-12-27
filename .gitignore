@@ -14,6 +14,8 @@ dist/
 data/raw/
 data/work/
 *.parquet
+# Built by hand and kept in the repo (hamcall_db/build_us_locations.py).
+!hamcall_db/data/us_grid_lookup.parquet
 *.zip
 
 # Left next to the published files by a build that was killed mid-write
@@ -21,6 +23,8 @@ data/work/
 # `git add docs/site/api`, which must not commit them.
 docs/site/api/**/.*.json.*
 docs/site/api/**/.staging-*/
+# The same, from a killed hamcall_db/build_us_locations.py.
+hamcall_db/data/.us-locations-*/
 
 # OS / editor
 .DS_Store

@@ -25,7 +25,7 @@ import json
 import os
 import tempfile
 import zlib
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -92,7 +92,13 @@ _NEAR_METRES = 300
 _METRES_PER_DEGREE = 111_320  # of latitude, and of longitude at the equator
 
 _NEIGHBOURS = {1: "Canada", 50: "Mexico"}  # by DXCC entity number
-_FAR_SIDE_MAX_US = 0.01  # a piece of a cell with less US land than this is across the border
+
+# The border line cuts a cell into pieces. A piece with less US land than one of these limits,
+# as a share of the piece, is across the border. The far side should have none at all, but the
+# simplified county shapes stray a little over the exact line, so up to 5% is let pass. That can
+# be too much where the US side is nearly all water: its bit of land is under 5% too, and then
+# every piece looks foreign. For such a cell the stricter 1% can still tell the sides apart.
+_FAR_SIDE_MAX_US = (0.05, 0.01)
 
 
 @dataclass(frozen=True, slots=True)
@@ -219,25 +225,32 @@ def _far_share(cell: BaseGeometry, line: BaseGeometry, land: shapely.STRtree) ->
         for piece in shapely.get_parts(shapely.polygonize([network]))
         if cell.covers(piece.representative_point())
     ]
-    far = []
-    for piece in pieces:
+    areas = shapely.area(pieces)
+    us_parts = np.zeros(len(pieces))  # how much of each piece is US land
+    for index, piece in enumerate(pieces):
         parts = land.geometries[land.query(piece, predicate="intersects")]
-        us_area = shapely.area(shapely.intersection(parts, piece)).sum()
-        if us_area < _FAR_SIDE_MAX_US * piece.area:
-            far.append(piece.area)
+        us_parts[index] = shapely.area(shapely.intersection(parts, piece)).sum() / areas[index]
+    for limit in _FAR_SIDE_MAX_US:
+        far = us_parts < limit
+        if not far.all():
+            break
     # With hardly any US land in any piece, the shapes can't say which side is the far one. That
     # happens where a line ends in a nearly landless cell, and on the Great Lakes.
-    if not far or len(far) == len(pieces):
+    if not far.any() or far.all():
         return None
     # The shapes hold land only. So in a cell that also has a piece with US land, another piece
     # that is really US water still counts towards the neighbour's share.
-    return _share(sum(far))
+    return _share(areas[far].sum())
 
 
 def _neighbour_rows(
-    us_cells: np.ndarray, counties: Sequence[County], border: Sequence[BorderLine]
+    us_shares: Mapping[int, float], counties: Sequence[County], border: Sequence[BorderLine]
 ) -> list[dict]:
-    """A row for each cell and the country whose border comes within 300 m of it."""
+    """A row for each cell and the country whose border comes within 300 m of it.
+
+    ``us_shares`` gives, for every cell with a US row, the sum of its US area shares.
+    """
+    us_cells = np.array(sorted(us_shares), dtype=np.int64)
     land = shapely.STRtree(shapely.get_parts([county.shape for county in counties]))
     columns, rows = us_cells // _ROWS, us_cells % _ROWS
     boxes, wide_boxes = _boxes(columns, rows), _wide_boxes(columns, rows)
@@ -248,11 +261,16 @@ def _neighbour_rows(
         shapely.prepare(line)
         for index in np.flatnonzero(shapely.intersects(line, wide_boxes)):
             nearby = shapely.intersection(line, wide_boxes[index])
+            cell = int(us_cells[index])
+            share = _far_share(boxes[index], nearby, land)
+            if share is not None:
+                # US land that strays over the line would otherwise count on both sides.
+                share = min(share, max(round(1 - us_shares[cell], 4), 0.0))
             found.append({
-                "cell": int(us_cells[index]),
+                "cell": cell,
                 "country": _NEIGHBOURS[number],
                 "dxcc": number,
-                "area_share": _far_share(boxes[index], nearby, land),
+                "area_share": share,
             })
     return found
 
@@ -264,11 +282,13 @@ def grid_rows(counties: Sequence[County], border: Sequence[BorderLine]) -> pl.Da
     order of the input makes no difference.
     """
     rows = _county_rows(counties)
-    us_cells = np.array(sorted({row["cell"] for row in rows}), dtype=np.int64)
+    us_shares: dict[int, float] = {}
+    for row in rows:
+        us_shares[row["cell"]] = us_shares.get(row["cell"], 0.0) + row["area_share"]
     if border and rows:
-        rows += _neighbour_rows(us_cells, counties, border)
+        rows += _neighbour_rows(us_shares, counties, border)
 
-    names = {cell: cell_name(*divmod(cell, _ROWS)) for cell in us_cells.tolist()}
+    names = {cell: cell_name(*divmod(cell, _ROWS)) for cell in us_shares}
     for row in rows:
         row["grid6"] = names[row["cell"]]
     rows.sort(

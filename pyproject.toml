@@ -47,6 +47,10 @@ hamcall-db-starlink = "hamcall_db.build_starlink:main"
 # Rebuild the US park grid table in the repo from PAD-US (needs the `padus` group):
 #   uv run --group padus hamcall-db-park-grids
 hamcall-db-park-grids = "hamcall_db.build_park_grids:main"
+# Rebuild the US grid table and county outlines in the repo from Census files (needs the
+# `padus` group):
+#   uv run --group padus hamcall-db-us-locations
+hamcall-db-us-locations = "hamcall_db.build_us_locations:main"
 
 [project.urls]
 Homepage = "https://github.com/rcludwick/hamcall-db"
@@ -61,10 +65,11 @@ dev = [
     "pyyaml>=6.0",
     "ruff>=0.6",
 ]
-# Build-time ONLY: reading the real PAD-US File Geodatabase needs a GDAL-backed reader.
-# Only hamcall_db.sources.padus.read_units uses it, to rebuild the US park grid table; the
-# nightly build reads that table and never installs this. pyogrio.raw needs no geopandas.
-# Install with `uv sync --group padus`.
+# Build-time ONLY: reading the real PAD-US File Geodatabase and the Census Bureau's shapefiles
+# needs a GDAL-backed reader. Two commands use it, to rebuild files kept in the repo:
+# hamcall_db.build_park_grids (through sources/padus.py) and hamcall_db.build_us_locations
+# (through sources/census.py). The nightly build reads those files and never installs this.
+# pyogrio.raw needs no geopandas. Install with `uv sync --group padus`.
 padus = [
     "pyogrio>=0.7",
 ]
