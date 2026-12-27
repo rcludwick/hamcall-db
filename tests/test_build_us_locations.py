@@ -47,11 +47,16 @@ COUNTIES = [
     County("09003", "Hartford", "CT", box(-73, 41.6, -72.5, 42)),
     County("11001", "District of Columbia", "DC", box(-77.05, 38.8, -76.9, 39)),
     County("53073", "Whatcom", "WA", box(-123, 48.9, -122.6, 49.002)),
+    County("53047", "Okanogan", "WA", box(-120, 48.95, -119.8, 48.9995)),
+    County("16021", "Boundary", "ID", box(-117.05, 48.95, -116.8, 48.9995)),
     County("30031", "Gallatin", "MT", box(-110.3, 45.9, -109.7, 46.2)),
     County("55073", "Marathon", "WI", box(-90.3, 43.9, -89.7, 44.2)),
     County("02282", "Yakutat", "AK", box(-141.3, 60, -140.7, 60.3)),
 ]
-BORDER = [BorderLine(1, LineString([(-123.2, 49.002), (-122.4, 49.002)]))]
+BORDER = [
+    BorderLine(1, LineString([(-123.2, 49.002), (-122.4, 49.002)])),
+    BorderLine(1, LineString([(-120.2, 48.9995), (-116.6, 48.9995)])),
+]
 
 
 @pytest.fixture(autouse=True)
@@ -134,9 +139,9 @@ def test_a_county_of_tqsl_that_is_missing(table: pl.DataFrame, shapes: list[Outl
     from_outlines = check_locations(table, [o for o in shapes if o.fips != "51059"])
 
     assert "grid table: TQSL's county VA Fairfax is missing" in from_table
-    assert "grid table: 8 counties, expected 9" in from_table
+    assert f"grid table: {len(COUNTIES) - 1} counties, expected {len(COUNTIES)}" in from_table
     assert "outlines: TQSL's county VA Fairfax is missing" in from_outlines
-    assert "outlines: 8 counties, expected 9" in from_outlines
+    assert f"outlines: {len(COUNTIES) - 1} counties, expected {len(COUNTIES)}" in from_outlines
 
 
 def test_a_zone_pair_tqsl_does_not_allow(table: pl.DataFrame, shapes: list[Outline]) -> None:
@@ -198,6 +203,18 @@ def test_a_known_cell_that_is_only_partly_ada(table: pl.DataFrame, shapes: list[
     partly = _change(table, pl.col("grid6") == "DN13vo", area_share=0.9)
 
     assert check_locations(partly, shapes) == ["grid table: DN13vo should be all Ada"]
+
+
+@pytest.mark.parametrize("cell", ["DN09ba", "DN19ma"])
+@pytest.mark.parametrize("share", [0, 0.9, None])
+def test_a_canadian_cell_that_canada_hardly_covers(
+    table: pl.DataFrame, shapes: list[Outline], cell: str, share: float | None
+) -> None:
+    in_canada = (pl.col("grid6") == cell) & (pl.col("country") == "Canada")
+
+    problems = check_locations(_change(table, in_canada, area_share=share), shapes)
+
+    assert problems == [f"grid table: {cell} should be nearly all Canada"]
 
 
 @pytest.mark.parametrize(

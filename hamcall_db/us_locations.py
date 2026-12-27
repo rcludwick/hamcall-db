@@ -6,8 +6,9 @@ every cell, with the facts a Logbook of The World station needs, and says which 
 the most. A cell on the border also gets a row for Canada or Mexico.
 
 The county shapes are slightly simplified, so a county that really clips the corner of a cell
-can miss it here. That is why a county or a border within 300 m of a cell is listed too, with
-an area share of 0.
+can miss it here. That is why a county within 300 m of a cell is listed too, with an area share
+of 0. So is a neighbouring country whose border comes that near. Its share is what lies across
+the border: 0 for a cell on the US side, and all that the US leaves for a cell on the far side.
 
 An app that knows an exact point needs the county shapes themselves. :func:`outlines` gives one
 shape per county, or two where an ITU zone line crosses it, each with the same facts.
@@ -91,13 +92,16 @@ _CELL_AREA = 1 / (12 * 24)  # square degrees
 _NEAR_METRES = 300
 _METRES_PER_DEGREE = 111_320  # of latitude, and of longitude at the equator
 
+_LINE_MARGIN = 0.004  # degrees the border line is followed past an area it cuts
+
 _NEIGHBOURS = {1: "Canada", 50: "Mexico"}  # by DXCC entity number
 
-# The border line cuts a cell into pieces. A piece with less US land than one of these limits,
-# as a share of the piece, is across the border. The far side should have none at all, but the
-# simplified county shapes stray a little over the exact line, so up to 5% is let pass. That can
-# be too much where the US side is nearly all water: its bit of land is under 5% too, and then
-# every piece looks foreign. For such a cell the stricter 1% can still tell the sides apart.
+# The border line cuts a cell, or the area around it, into pieces. A piece with less US land than
+# one of these limits, as a share of the piece, is across the border. The far side should have
+# none at all, but the simplified county shapes stray a little over the exact line, so up to 5% is
+# let pass. That can be too much where the US side is nearly all water: its bit of land is under
+# 5% too, and then every piece looks foreign. There the stricter 1% can still tell the sides
+# apart.
 _FAR_SIDE_MAX_US = (0.05, 0.01)
 
 
@@ -136,6 +140,16 @@ def _boxes(columns: np.ndarray, rows: np.ndarray) -> np.ndarray:
     """The cells as shapes. Neighbouring cells get exactly the same edge."""
     return shapely.box(
         columns / 12 - 180, rows / 24 - 90, (columns + 1) / 12 - 180, (rows + 1) / 24 - 90
+    )
+
+
+def _surroundings(columns: np.ndarray, rows: np.ndarray) -> np.ndarray:
+    """The cells with the eight cells around each: three by three."""
+    return shapely.box(
+        (columns - 1) / 12 - 180,
+        (rows - 1) / 24 - 90,
+        (columns + 2) / 12 - 180,
+        (rows + 2) / 24 - 90,
     )
 
 
@@ -213,23 +227,23 @@ def _county_rows(counties: Sequence[County]) -> list[dict]:
     return rows
 
 
-def _far_share(cell: BaseGeometry, line: BaseGeometry, land: shapely.STRtree) -> float | None:
-    """How much of a cell lies across the border line. None when the line doesn't settle it."""
-    if not shapely.relate_pattern(line, cell, "T********"):
-        return 0.0  # it passes by, or runs along the edge
-    # The line reaches a little past the cell, so that it surely crosses the cell's edge. That
-    # can close off pieces outside the cell, which are left out here.
-    network = shapely.union_all([cell.boundary, line])
+def _far_pieces(
+    area: BaseGeometry, line: BaseGeometry, land: shapely.STRtree
+) -> list[BaseGeometry] | None:
+    """The pieces of an area across the border line. None when the line doesn't settle it."""
+    # The line reaches a little past the area, so that it surely crosses its edge. That can close
+    # off pieces outside the area, which are left out here.
+    nearby = shapely.intersection(line, area.buffer(_LINE_MARGIN, join_style="mitre"))
+    network = shapely.union_all([area.boundary, nearby])
     pieces = [
         piece
         for piece in shapely.get_parts(shapely.polygonize([network]))
-        if cell.covers(piece.representative_point())
+        if area.covers(piece.representative_point())
     ]
-    areas = shapely.area(pieces)
     us_parts = np.zeros(len(pieces))  # how much of each piece is US land
     for index, piece in enumerate(pieces):
         parts = land.geometries[land.query(piece, predicate="intersects")]
-        us_parts[index] = shapely.area(shapely.intersection(parts, piece)).sum() / areas[index]
+        us_parts[index] = shapely.area(shapely.intersection(parts, piece)).sum() / piece.area
     for limit in _FAR_SIDE_MAX_US:
         far = us_parts < limit
         if not far.all():
@@ -238,9 +252,28 @@ def _far_share(cell: BaseGeometry, line: BaseGeometry, land: shapely.STRtree) ->
     # happens where a line ends in a nearly landless cell, and on the Great Lakes.
     if not far.any() or far.all():
         return None
-    # The shapes hold land only. So in a cell that also has a piece with US land, another piece
-    # that is really US water still counts towards the neighbour's share.
-    return _share(areas[far].sum())
+    return [piece for piece, is_far in zip(pieces, far, strict=True) if is_far]
+
+
+def _far_share(
+    cell: BaseGeometry, around: BaseGeometry, line: BaseGeometry, land: shapely.STRtree
+) -> float | None:
+    """How much of a cell lies across the border line. None when the line doesn't settle it.
+
+    ``around`` is the cell with its surroundings. The line comes near the cell, or enters it.
+    """
+    if shapely.relate_pattern(line, cell, "T********"):
+        far = _far_pieces(cell, line, land)
+        # The shapes hold land only. So in a cell that also has a piece with US land, another
+        # piece that is really US water still counts towards the neighbour's share.
+        return None if far is None else _share(shapely.area(far).sum())
+    # The line passes by, or runs along the cell's edge, as it does for long stretches at 49
+    # degrees north and 141 degrees west. The whole cell is then on one side, and the line cuts
+    # its surroundings instead.
+    far = _far_pieces(around, line, land)
+    if far is None:
+        return None
+    return 1.0 if shapely.contains(far, cell.centroid).any() else 0.0
 
 
 def _neighbour_rows(
@@ -254,17 +287,18 @@ def _neighbour_rows(
     land = shapely.STRtree(shapely.get_parts([county.shape for county in counties]))
     columns, rows = us_cells // _ROWS, us_cells % _ROWS
     boxes, wide_boxes = _boxes(columns, rows), _wide_boxes(columns, rows)
+    surroundings = _surroundings(columns, rows)
 
     found: list[dict] = []
     for number in sorted({line.dxcc for line in border}):
         line = shapely.union_all([line.shape for line in border if line.dxcc == number])
         shapely.prepare(line)
         for index in np.flatnonzero(shapely.intersects(line, wide_boxes)):
-            nearby = shapely.intersection(line, wide_boxes[index])
             cell = int(us_cells[index])
-            share = _far_share(boxes[index], nearby, land)
+            share = _far_share(boxes[index], surroundings[index], line, land)
             if share is not None:
-                # US land that strays over the line would otherwise count on both sides.
+                # The neighbour gets no more than the US leaves. US land that strays over the line
+                # would otherwise count on both sides.
                 share = min(share, max(round(1 - us_shares[cell], 4), 0.0))
             found.append({
                 "cell": cell,

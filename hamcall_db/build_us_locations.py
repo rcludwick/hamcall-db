@@ -125,6 +125,13 @@ def _check_known_cells(table: pl.DataFrame) -> Iterable[str]:
     if 1 not in peace_arch["dxcc"]:
         yield "grid table: CN89oa should have Canada, dxcc 1"
 
+    # Just north of 49 degrees north, with the border just south of it. The simplified shape of
+    # Okanogan County strays into the first one.
+    for cell in ("DN09ba", "DN19ma"):
+        canada = table.filter(grid6=cell, dxcc=1)["area_share"].to_list()
+        if len(canada) != 1 or canada[0] is None or canada[0] <= 0.9:
+            yield f"grid table: {cell} should be nearly all Canada"
+
     if table.filter(grid6="DN13vo").select("county", "area_share").rows() != [("Ada", 1.0)]:
         yield "grid table: DN13vo should be all Ada"
 

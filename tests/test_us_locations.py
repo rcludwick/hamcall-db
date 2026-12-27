@@ -44,8 +44,10 @@ def cells(column: float, row: float, columns: float = 1, rows: float = 1) -> Pol
 
 
 def line(*points: tuple[float, float]) -> LineString:
-    """A line through points given in cells, counted like `cells`."""
-    return LineString([(WEST + x * WIDTH, SOUTH + y * HEIGHT) for x, y in points])
+    """A line through points given in cells, counted and computed like `cells`."""
+    return LineString(
+        [((WEST_COLUMN + x) / 12 - 180, (SOUTH_ROW + y) / 24 - 90) for x, y in points]
+    )
 
 
 def county(shape, fips="16001", name="Ada", state="ID") -> County:
@@ -308,6 +310,64 @@ def test_a_border_line_just_outside_a_cell():
 def test_a_border_line_along_the_edge_does_not_enter_the_cell():
     table = grid_rows([county(cells(0, 0))], [BorderLine(1, line((-1, 1), (2, 1)))])
     assert only_neighbour(table, "DN13aa")["area_share"] == 0.0
+
+
+FOREIGN_CELL = "DN13bb"  # the cell at column 1, row 1
+JUST_OUTSIDE = 100 * METRE_NORTH / HEIGHT
+
+
+@pytest.mark.parametrize("gap", [0, JUST_OUTSIDE], ids=["along the edge", "just outside"])
+@pytest.mark.parametrize("side", ["south", "north"])
+@pytest.mark.parametrize("dxcc", [1, 50])
+def test_a_cell_across_a_border_that_does_not_enter_it_is_all_the_neighbours(gap, side, dxcc):
+    # The US land ends at the line, south or north of the cell, and is a near miss for it.
+    if side == "south":
+        land, y = cells(-1, -1, 5, 2 - gap), 1 - gap
+    else:
+        land, y = cells(-1, 2 + gap, 5, 2 - gap), 2 + gap
+    table = grid_rows([county(land)], [BorderLine(dxcc, line((-2, y), (5, y)))])
+    assert shares(table, FOREIGN_CELL)[0] == ("16001", 0.0, False)
+    assert only_neighbour(table, FOREIGN_CELL)["area_share"] == 1.0
+
+
+@pytest.mark.parametrize("gap", [0, JUST_OUTSIDE], ids=["along the edge", "just outside"])
+@pytest.mark.parametrize("side", ["south", "north"])
+def test_a_us_cell_beside_the_border_leaves_the_neighbour_nothing(gap, side):
+    if side == "south":
+        land, y = cells(-1, 1 - gap, 5, 3), 1 - gap
+    else:
+        land, y = cells(-1, -1, 5, 3 + gap), 2 + gap
+    table = grid_rows([county(land)], [BorderLine(1, line((-2, y), (5, y)))])
+    assert shares(table, FOREIGN_CELL) == [("16001", 1.0, True), (None, 0.0, False)]
+
+
+def test_a_cell_across_an_upright_border():
+    # As along 141 degrees west, with Alaska on the left.
+    table = grid_rows([county(cells(-1, -1, 2, 5))], [BorderLine(1, line((1, -2), (1, 5)))])
+    assert only_neighbour(table, "DN13bb")["area_share"] == 1.0
+    assert only_neighbour(table, "DN13ab")["area_share"] == 0.0
+
+
+def test_a_us_sliver_in_a_cell_across_the_border_is_taken_off_the_neighbours_share():
+    # The county shape strays over the line, and so over the edge of the cell.
+    table = grid_rows(
+        [county(cells(-1, -1, 5, 2.0085))],
+        [BorderLine(1, line((-2, 1 - JUST_OUTSIDE), (5, 1 - JUST_OUTSIDE)))],
+    )
+    assert shares(table, FOREIGN_CELL) == [("16001", 0.0085, True), (None, 0.9915, False)]
+
+
+def test_a_border_beside_a_cell_with_hardly_any_us_land_around_gives_no_share():
+    # A speck of land, and water on both sides: nothing says which side the cell is on.
+    speck = cells(1.5, 1 - JUST_OUTSIDE, 0.01, 0.01)
+    table = grid_rows([county(speck)], [BorderLine(1, line((-2, 1), (5, 1)))])
+    assert only_neighbour(table, FOREIGN_CELL)["area_share"] is None
+
+
+def test_a_border_that_ends_beside_a_cell_gives_no_share():
+    # The line stops next to the cell, and so divides nothing.
+    table = grid_rows([county(cells(-1, -1, 5, 5))], [BorderLine(1, line((-2, 1), (1.5, 1)))])
+    assert only_neighbour(table, FOREIGN_CELL)["area_share"] is None
 
 
 def test_a_border_line_that_ends_in_the_cell_gives_no_share():
