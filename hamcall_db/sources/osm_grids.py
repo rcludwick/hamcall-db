@@ -27,8 +27,8 @@ REUSE, not fork
 The pure, license-agnostic geometry CORE ``grid_cells_for_geometry`` (TRUE polygon
 intersection; interior rings / multipolygons honored natively; NO bbox / convex-hull /
 hole-fill shortcut; 4-char Maidenhead only, mem-e3fd) is REUSED VERBATIM from
-``padus_grids`` via the seam documented at the bottom of that file. We do NOT import or
-extend the PAD-US *matching* — OSM features have different shape (OSM tags + a single
+``padus_grids``, which holds the geometry both paths share. We do NOT import or extend the
+PAD-US *matching* (``padus_match``) — OSM features have different shape (OSM tags + a single
 ``name`` rather than PAD-US Unit_Nm/Loc_Nm), so matching is written here.
 
 Holes / inholdings (same requirement as PAD-US)
@@ -58,8 +58,8 @@ from shapely.geometry import Point
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 
-# REUSE the shared, license-agnostic geometry core (the seam in padus_grids.py). We import
-# the helpers we need so callers can drive the OSM path without touching the PAD-US adapter.
+# REUSE the shared, license-agnostic geometry core. padus_grids.py is pure shapely, so this
+# brings in neither the PAD-US reader (padus.py) nor its matching (padus_match.py).
 from hamcall_db.sources.padus_grids import (
     ParkGridRecord,
     grid_cells_for_geometry,

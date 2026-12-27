@@ -1,8 +1,8 @@
 name: Park grids
 
 # ============================================================================
-# Monthly rebuild of hamcall_db/data/us_park_grids.csv, the full grid lists of
-# US POTA parks, from POTA's park list and the PAD-US boundaries.
+# Monthly rebuild of hamcall_db/data/us_park_grids.csv, the grid lists of US
+# POTA parks, from POTA's park list and the PAD-US boundaries.
 #
 # The nightly build (release.yml) only reads that file. It never downloads
 # PAD-US (1.5 GB) and never installs the `padus` group. If the table changed,
@@ -36,6 +36,9 @@ concurrency:
 
 jobs:
   refresh:
+    # A run started by hand on another branch would commit the table there, so
+    # it is skipped.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
