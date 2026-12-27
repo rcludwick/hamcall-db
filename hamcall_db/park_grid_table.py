@@ -75,10 +75,10 @@ def save_table(table: Mapping[str, ParkMatch], path: Path = TABLE_PATH) -> None:
 
 
 def _point_grid(park: ParkRecord) -> str | None:
-    """The 4-char grid of POTA's point: its own ``grid``, else from latitude and longitude."""
-    grid = (park.grid or "")[:4].upper()
-    if _GRID.fullmatch(grid):
-        return grid
+    """The 4-char grid of POTA's point, from latitude and longitude, as the matcher uses.
+
+    POTA's separate ``grid`` field is not used. None when there are no usable coordinates.
+    """
     lat, lon = park.lat, park.lon
     if lat is None or lon is None or not math.isfinite(lat) or not math.isfinite(lon):
         return None
