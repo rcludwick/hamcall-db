@@ -1,137 +1,241 @@
-"""Tests for the PAD-US reader (hdb-f53c): download/cache and layer selection.
+"""Tests for the PAD-US download, unpacking and layer selection.
 
-Reading the real geodatabase needs GDAL (pyogrio), which these tests DO NOT exercise; see
-``test_padus_gdal.py`` for that. No GDAL, no multi-GB download in the test path.
+None of these need GDAL (pyogrio) or the network: the downloader takes a fake ``opener``
+and ``sleep``. Reading a geodatabase is tested in ``test_padus_gdal.py``.
 """
 
 from __future__ import annotations
 
-import datetime as dt
+import io
+import urllib.error
+import zipfile
 from pathlib import Path
+
+import pytest
+import shapely
+from shapely.geometry import MultiPolygon, Polygon, box
 
 from hamcall_db.sources import padus
 
-# --- download/cache seam (no network; injected fetcher) ------------------------
+# --- download ------------------------------------------------------------------
 
 
-def test_download_caches_under_dated_dir(tmp_path: Path) -> None:
-    def fetcher(url: str, since: float | None) -> bytes | None:
-        return b"FAKE-PADUS-GEOPACKAGE-BYTES"
-
-    src = padus.PadusSource()
-    path = src.download(tmp_path, on=dt.date(2026, 6, 17), fetcher=fetcher)
-    assert path.exists()
-    assert "padus" in path.parts
-    assert "2026-06-17" in path.parts
+def _zip_bytes(*names: str) -> bytes:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        for name in names or ("PADUS.gdb/gdb",):
+            archive.writestr(name, b"data")
+    return buffer.getvalue()
 
 
-def test_download_reuses_cache_on_not_modified(tmp_path: Path) -> None:
-    calls = {"n": 0}
+class _Response:
+    def __init__(self, body: bytes, length: int | None = None) -> None:
+        self._body = io.BytesIO(body)
+        self.headers = {"Content-Length": str(len(body) if length is None else length)}
+        self.read_sizes: list[int] = []
 
-    def fetcher(url: str, since: float | None) -> bytes | None:
-        calls["n"] += 1
-        if calls["n"] == 1:
-            return b"FAKE-PADUS-GEOPACKAGE-BYTES"
-        return None  # 304 Not Modified — reuse cache
+    def read(self, size: int = -1) -> bytes:
+        self.read_sizes.append(size)
+        return self._body.read(size)
 
-    src = padus.PadusSource()
-    day = dt.date(2026, 6, 17)
-    p1 = src.download(tmp_path, on=day, fetcher=fetcher)
-    p2 = src.download(tmp_path, on=day, fetcher=fetcher)
-    assert p1 == p2
-    assert p1.read_bytes() == b"FAKE-PADUS-GEOPACKAGE-BYTES"
+    def __enter__(self) -> _Response:
+        return self
 
-
-def test_read_features_seam_is_present_but_gdal_gated() -> None:
-    # The real reader lives behind _read_padus_features; without pyogrio installed it
-    # should raise a clear, actionable error rather than a bare ImportError. (We do not
-    # install GDAL in CI, so we only assert the seam exists and is documented.)
-    assert hasattr(padus, "_read_padus_features")
+    def __exit__(self, *exc: object) -> None:
+        return None
 
 
-# --- hdb-b6a7: real PAD-US national download pinned (zipped File Geodatabase) ---
+class _Opener:
+    """Hands out the given responses in turn; an exception is raised instead."""
+
+    def __init__(self, *outcomes: object) -> None:
+        self.outcomes = list(outcomes)
+        self.urls: list[str] = []
+
+    def __call__(self, request, timeout=None):
+        self.urls.append(request.full_url)
+        outcome = self.outcomes.pop(0)
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
 
 
-def test_padus_download_url_is_pinned_not_placeholder() -> None:
-    # The default must be a real USGS ScienceBase download, not the scaffolding
-    # placeholder. PAD-US 4.0's national distribution is a File Geodatabase ZIP.
-    url = padus.PADUS_DOWNLOAD_URL
-    assert url.startswith("https://")
-    assert "placeholder" not in url.lower()
-    assert "sciencebase" in url
-    # The national distribution is a File Geodatabase, not a GeoPackage; the scaffolding
-    # placeholder pointed at a fictional "padus_national_geopackage.zip".
-    assert "geopackage" not in url.lower()
+def _http_error(code: int) -> urllib.error.HTTPError:
+    return urllib.error.HTTPError(padus.PADUS_DOWNLOAD_URL, code, "nope", {}, None)
 
 
-def test_download_caches_zipped_geodatabase_extension(tmp_path: Path) -> None:
-    # PAD-US national ships as a zipped File Geodatabase (.gdb.zip), NOT a .gpkg —
-    # GDAL reads the .gdb inside the zip via /vsizip/. The cached file name must
-    # reflect that so the reader opens it correctly.
-    def fetcher(url: str, since: float | None) -> bytes | None:
-        return b"PK\x03\x04FAKE-PADUS-GDB-ZIP"
-
-    path = padus.PadusSource().download(tmp_path, on=dt.date(2026, 6, 17), fetcher=fetcher)
-    assert path.name.endswith(".gdb.zip")
-
-
-def test_select_combined_layer_picks_integrated_feature_class() -> None:
-    # The GDB has 6 feature classes; the Combined layer integrates them all, so the
-    # reader must select it (by its PADUS*Combined* prefix) regardless of the exact,
-    # version-suffixed name.
-    names = [
-        "Fee",
-        "Designation",
-        "Easement",
-        "Proclamation",
-        "Marine",
-        "PADUS4_0Combined_Proclamation_Marine_Fee_Designation_Easement",
-    ]
-    assert (
-        padus._select_combined_layer(names)
-        == "PADUS4_0Combined_Proclamation_Marine_Fee_Designation_Easement"
+def test_download_url_is_the_pinned_edition() -> None:
+    assert padus.PADUS_EDITION == "4.1"
+    assert padus.PADUS_DOWNLOAD_URL == (
+        "https://www.sciencebase.gov/catalog/file/get/652d4fc5d34e44db0e2ee45e"
+        "?name=PADUS4_1Geodatabase.zip"
+    )
+    assert padus.PADUS_ITEM_URL == (
+        "https://www.sciencebase.gov/catalog/item/652d4fc5d34e44db0e2ee45e"
     )
 
 
-def test_select_combined_layer_raises_clearly_when_absent() -> None:
-    import pytest
+def test_download_streams_and_renames(tmp_path: Path) -> None:
+    body = _zip_bytes()
+    response = _Response(body)
+    opener = _Opener(response)
 
+    path = padus.download(tmp_path / "raw", opener=opener, sleep=pytest.fail)
+
+    assert path == tmp_path / "raw" / "PADUS4_1Geodatabase.zip"
+    assert path.read_bytes() == body
+    assert list(path.parent.iterdir()) == [path]  # no .part left
+    assert opener.urls == [padus.PADUS_DOWNLOAD_URL]
+    assert set(response.read_sizes) == {1024 * 1024}
+
+
+def test_download_retries_a_524_then_succeeds(tmp_path: Path) -> None:
+    body = _zip_bytes()
+    waits: list[float] = []
+    opener = _Opener(
+        _http_error(524),
+        _http_error(429),
+        urllib.error.URLError("reset"),
+        TimeoutError(),
+        _Response(body),
+    )
+
+    path = padus.download(tmp_path, opener=opener, sleep=waits.append)
+
+    assert path.read_bytes() == body
+    assert waits == [30, 60, 120, 240]
+
+
+def test_download_gives_up_after_five_tries(tmp_path: Path) -> None:
+    waits: list[float] = []
+    opener = _Opener(*[_http_error(503) for _ in range(5)])
+
+    with pytest.raises(RuntimeError, match="5 tries"):
+        padus.download(tmp_path, opener=opener, sleep=waits.append)
+
+    assert waits == [30, 60, 120, 240]
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_download_refuses_an_html_page_sent_as_200(tmp_path: Path) -> None:
+    opener = _Opener(*[_Response(b"<html>busy</html>") for _ in range(5)])
+
+    with pytest.raises(RuntimeError, match="not a zip"):
+        padus.download(tmp_path, opener=opener, sleep=lambda _: None)
+
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_download_refuses_a_short_file(tmp_path: Path) -> None:
+    body = _zip_bytes()
+    opener = _Opener(*[_Response(body, length=len(body) + 1) for _ in range(5)])
+
+    with pytest.raises(RuntimeError, match="short"):
+        padus.download(tmp_path, opener=opener, sleep=lambda _: None)
+
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_download_does_not_retry_a_404(tmp_path: Path) -> None:
+    opener = _Opener(_http_error(404))
+
+    with pytest.raises(urllib.error.HTTPError):
+        padus.download(tmp_path, opener=opener, sleep=pytest.fail)
+
+    assert len(opener.urls) == 1
+
+
+def test_download_reuses_a_good_file(tmp_path: Path) -> None:
+    dest = tmp_path / "PADUS4_1Geodatabase.zip"
+    dest.write_bytes(_zip_bytes())
+
+    assert padus.download(tmp_path, opener=_Opener(), sleep=pytest.fail) == dest
+
+
+def test_download_replaces_a_bad_file(tmp_path: Path) -> None:
+    body = _zip_bytes()
+    (tmp_path / "PADUS4_1Geodatabase.zip").write_bytes(b"<html>")
+
+    path = padus.download(tmp_path, opener=_Opener(_Response(body)), sleep=pytest.fail)
+
+    assert path.read_bytes() == body
+
+
+# --- unpack --------------------------------------------------------------------
+
+
+def test_unpack_returns_the_gdb_and_skips_siblings(tmp_path: Path) -> None:
+    zip_path = tmp_path / "padus.zip"
+    zip_path.write_bytes(
+        _zip_bytes(
+            "PADUS_Metadata.xml",
+            "PADUS4_1.gdb/gdb",
+            "PADUS4_1.gdb/a00000001.gdbtable",
+            "Layer_files/PADUS.lyrx",
+        )
+    )
+    dest = tmp_path / "out"
+
+    gdb = padus.unpack(zip_path, dest)
+
+    assert gdb == dest / "PADUS4_1.gdb"
+    assert sorted(p.relative_to(dest).as_posix() for p in dest.rglob("*")) == [
+        "PADUS4_1.gdb",
+        "PADUS4_1.gdb/a00000001.gdbtable",
+        "PADUS4_1.gdb/gdb",
+    ]
+
+
+@pytest.mark.parametrize("bad", ["PADUS.gdb/../../escaped", "/tmp/escaped", "../escaped"])
+def test_unpack_refuses_paths_that_escape(tmp_path: Path, bad: str) -> None:
+    zip_path = tmp_path / "padus.zip"
+    zip_path.write_bytes(_zip_bytes("PADUS.gdb/gdb", bad))
+
+    with pytest.raises(RuntimeError, match="unsafe path"):
+        padus.unpack(zip_path, tmp_path / "out")
+
+    assert not (tmp_path / "out").exists()
+
+
+@pytest.mark.parametrize("names", [("data.gpkg",), ("A.gdb/gdb", "B.gdb/gdb")])
+def test_unpack_wants_exactly_one_gdb(tmp_path: Path, names: tuple[str, ...]) -> None:
+    zip_path = tmp_path / "padus.zip"
+    zip_path.write_bytes(_zip_bytes(*names))
+
+    with pytest.raises(RuntimeError, match=r"\.gdb"):
+        padus.unpack(zip_path, tmp_path / "out")
+
+
+# --- layer and shape handling --------------------------------------------------
+
+
+def test_select_combined_layer_picks_integrated_feature_class() -> None:
+    name = "PADUS4_1Combined_Proclamation_Marine_Fee_Designation_Easement"
+    names = ["Fee", "Designation", "Easement", "Proclamation", "Marine", name]
+    assert padus._select_combined_layer(names) == name
+
+
+def test_select_combined_layer_raises_clearly_when_absent() -> None:
     with pytest.raises(RuntimeError, match="Combined"):
         padus._select_combined_layer(["Fee", "Designation"])
 
 
-def test_vsizip_path_wraps_zip_for_gdal() -> None:
-    p = Path("/data/raw/padus/2026-06-17/padus_national.gdb.zip")
-    assert padus._vsizip_path(p) == f"/vsizip/{p}"
+@pytest.mark.parametrize(
+    "shape",
+    [
+        None,
+        Polygon(),
+        Polygon([(-116, 43), (float("inf"), 43), (-115, 44)]),
+        Polygon([(-116, 43), (float("nan"), 43), (-115, 44)]),
+        # A ring that crossed 180° and came out stretched the long way round the globe.
+        Polygon([(179.5, 52), (-179.5, 52), (-179.5, 52.5), (179.5, 52.5)]),
+    ],
+)
+def test_an_unusable_shape_has_no_grids(shape) -> None:
+    assert padus._grids(shape) is None
 
 
-def test_vsizip_path_targets_inner_gdb_when_given() -> None:
-    p = Path("/data/raw/padus/2026-06-17/padus_national.gdb.zip")
-    assert padus._vsizip_path(p, "PADUS4_0_Geodatabase.gdb") == (
-        f"/vsizip/{p}/PADUS4_0_Geodatabase.gdb"
-    )
-
-
-def test_inner_gdb_finds_gdb_dir_among_siblings(tmp_path: Path) -> None:
-    # The real PAD-US zip holds the .gdb ALONGSIDE metadata XML + .lyrx siblings, so GDAL
-    # won't auto-descend into it from the zip root (hdb-d90d: it picked a stray layer). The
-    # reader must locate the .gdb directory among the siblings and target it explicitly.
-    import zipfile
-
-    zp = tmp_path / "padus_national.gdb.zip"
-    with zipfile.ZipFile(zp, "w") as z:
-        z.writestr("PADUS40_MetadataXML_FGDC.xml", "<metadata/>")
-        z.writestr("PADUS4_0_GAPStatusCode.lyrx", "{}")
-        z.writestr("PADUS4_0_Geodatabase.gdb/a00000001.gdbtable", b"\x00")
-        z.writestr("PADUS4_0_Geodatabase.gdb/gdb", b"\x00")
-    assert padus._inner_gdb(zp) == "PADUS4_0_Geodatabase.gdb"
-
-
-def test_inner_gdb_none_when_no_gdb(tmp_path: Path) -> None:
-    # A bare zipped single-file dataset (no .gdb dir) -> None; the reader opens the zip root.
-    import zipfile
-
-    zp = tmp_path / "x.zip"
-    with zipfile.ZipFile(zp, "w") as z:
-        z.writestr("data.gpkg", b"\x00")
-    assert padus._inner_gdb(zp) is None
+def test_separate_parts_on_both_sides_of_180_are_usable() -> None:
+    shape = MultiPolygon([box(179.2, 52.2, 179.8, 52.8), box(-179.8, 52.2, -179.2, 52.8)])
+    assert shapely.is_valid(shape)
+    assert padus._grids(shape) == frozenset({"RO92", "AO02"})

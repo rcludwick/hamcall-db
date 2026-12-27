@@ -56,15 +56,12 @@ dev = [
     "pytest-xdist>=3.6",
     "ruff>=0.6",
 ]
-# Build-time ONLY: reading the real PAD-US GeoPackage/GDB needs a GDAL-backed reader.
-# This is the THIN adapter seam (hamcall_db.sources.padus._read_padus_features) — the
-# geometry CORE in padus_grids.py is pure shapely and unit-tested without GDAL or the
-# multi-GB national download. Install with `uv sync --group padus` for a real build.
+# Build-time ONLY: reading the real PAD-US File Geodatabase needs a GDAL-backed reader.
+# Only hamcall_db.sources.padus.read_units uses it, to rebuild the US park grid table; the
+# nightly build reads that table and never installs this. pyogrio.raw needs no geopandas.
+# Install with `uv sync --group padus`.
 padus = [
     "pyogrio>=0.7",
-    # _read_padus_features uses pyogrio.read_dataframe + GeoDataFrame.to_crs (the EPSG:5070
-    # -> WGS84 reproject), both of which require geopandas — pyogrio alone is not enough.
-    "geopandas>=1.0",
 ]
 # Build-time ONLY: reading real OpenStreetMap regional extracts (Geofabrik .osm.pbf) for
 # the SEPARATE ODbL international park-grids (hdb-438b) needs a GDAL-backed reader. This is
@@ -74,7 +71,7 @@ padus = [
 # `padus` group; kept a separate group so the ODbL-derived path is opted into explicitly.)
 osm = [
     "pyogrio>=0.7",
-    # _read_osm_features uses pyogrio.read_dataframe (needs geopandas), same as the padus seam.
+    # _read_osm_features uses pyogrio.read_dataframe, which needs geopandas.
     "geopandas>=1.0",
 ]
 # Optional: only needed to browse the SQLite artifact locally with Datasette.

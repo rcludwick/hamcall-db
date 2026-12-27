@@ -4,8 +4,8 @@ It holds the Maidenhead lattice intersection (``grid_cells_for_geometry``) and t
 ``pota_park_grids`` row type. It is pure shapely: no GDAL and no network, so it is
 unit-tested with small hand-built shapes. The OpenStreetMap path (``osm_grids``) uses both.
 The US park grids come from a table in the repo (``hamcall_db.park_grid_table``), which the
-nightly build turns into the same rows. ``PadusFeature`` is what the PAD-US reader
-(``hamcall_db.sources.padus``) yields.
+nightly build turns into the same rows. The PAD-US reader (``hamcall_db.sources.padus``)
+that rebuilds that table uses ``grid_cells_for_geometry`` too.
 
 Holes / inholdings (spec DECISION, user 2026-06-17)
 ---------------------------------------------------
@@ -41,7 +41,6 @@ __all__ = [
     "GRID_LON_DEG",
     "GRID_LAT_DEG",
     "PARK_GRID_SCHEMA_COLUMNS",
-    "PadusFeature",
     "ParkGridRecord",
     "grid_cells_for_geometry",
 ]
@@ -52,19 +51,6 @@ GRID_LON_DEG = 2.0
 GRID_LAT_DEG = 1.0
 _LON_ORIGIN = -180.0
 _LAT_ORIGIN = -90.0
-
-
-@dataclass(slots=True)
-class PadusFeature:
-    """One PAD-US boundary feature, as the reader yields it.
-
-    ``geometry`` is a shapely (Multi)Polygon already reprojected to WGS84 (EPSG:4326).
-    ``unit_nm`` / ``loc_nm`` are PAD-US's Unit_Nm / Loc_Nm name columns.
-    """
-
-    unit_nm: str | None
-    loc_nm: str | None
-    geometry: BaseGeometry
 
 
 @dataclass(slots=True)

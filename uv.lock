@@ -234,7 +234,6 @@ osm = [
     { name = "pyogrio" },
 ]
 padus = [
-    { name = "geopandas" },
     { name = "pyogrio" },
 ]
 serve = [
@@ -262,10 +261,7 @@ osm = [
     { name = "geopandas", specifier = ">=1.0" },
     { name = "pyogrio", specifier = ">=0.7" },
 ]
-padus = [
-    { name = "geopandas", specifier = ">=1.0" },
-    { name = "pyogrio", specifier = ">=0.7" },
-]
+padus = [{ name = "pyogrio", specifier = ">=0.7" }]
 serve = [{ name = "datasette", specifier = ">=0.64" }]
 
 [[package]]
