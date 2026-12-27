@@ -336,6 +336,10 @@ def _split(county: County) -> list[tuple[int, BaseGeometry]]:
         for zone, half in ((west, western), (east, eastern))
     ]
     sides = [(zone, side) for zone, side in sides if side is not None]
+    if len(sides) == 2:
+        # A sliver across the line that is too thin for the file makes no piece of its own. When
+        # both sides are that thin, both stay, and saving them reports the county.
+        sides = [(zone, side) for zone, side in sides if _rounded(side) is not None] or sides
     # A county on one side only keeps its shape just as it was.
     return [(sides[0][0], county.shape)] if len(sides) == 1 else sides
 
@@ -359,6 +363,13 @@ def outlines(counties: Sequence[County]) -> list[Outline]:
     return sorted(made, key=lambda outline: (outline.fips, outline.itu_zone))
 
 
+def _repair(found: BaseGeometry) -> BaseGeometry:
+    """An invalid shape made valid, with its holes still holes and its islands still there."""
+    # The default method rebuilds areas from the lines alone, and can fill a hole or lose an
+    # island. This one knows which rings are holes.
+    return shapely.make_valid(found, method="structure", keep_collapsed=False)
+
+
 def _round_coordinates(found: BaseGeometry) -> BaseGeometry:
     return shapely.transform(found, lambda points: np.round(points, _DECIMALS))
 
@@ -369,7 +380,7 @@ def _rounded(found: BaseGeometry) -> BaseGeometry | None:
     if not rounded.is_valid:
         # Rounding can close a narrow gap, and leave a ring that touches or crosses itself.
         # Repair that, keeping every piece that still has an area.
-        repaired = shapely.set_precision(shapely.make_valid(rounded), 10**-_DECIMALS)
+        repaired = shapely.set_precision(_repair(rounded), 10**-_DECIMALS)
         rounded = _round_coordinates(repaired)
     return _polygons(rounded)
 
@@ -423,7 +434,7 @@ def _load_shape(geometry: object) -> BaseGeometry | None:
         return None
     if not np.isfinite(shapely.get_coordinates(found)).all():
         return None
-    return _polygons(found if found.is_valid else shapely.make_valid(found))
+    return _polygons(found if found.is_valid else _repair(found))
 
 
 def _load_outline(feature: object, number: int, path: Path) -> Outline:
@@ -472,14 +483,15 @@ class OutlineIndex:
     """Finds the outline that holds a point. Build it once, then ask it many times."""
 
     def __init__(self, outlines: Sequence[Outline]) -> None:
-        self._outlines = sorted(outlines, key=lambda outline: (outline.fips, outline.itu_zone))
+        # Of a county's two halves the eastern one has the higher zone, and comes first.
+        self._outlines = sorted(outlines, key=lambda outline: (outline.fips, -outline.itu_zone))
         self._tree = shapely.STRtree([outline.shape for outline in self._outlines])
 
     def at(self, lat: float, lon: float) -> Outline | None:
         """The outline at a point, or None where there is no county.
 
         A point on an edge is in every outline along that edge. The one with the lowest FIPS
-        code is given, and of a county's two halves the western one.
+        code is given, and of a county's two halves the eastern one, as `itu_zone` has it.
         """
         found = self._tree.query(shapely.Point(lon, lat), predicate="intersects")
         return self._outlines[found.min()] if found.size else None

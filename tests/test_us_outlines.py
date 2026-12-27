@@ -18,6 +18,7 @@ from hamcall_db.us_locations import (
     outlines,
     save_outlines,
 )
+from hamcall_db.us_places import itu_zone
 
 PROPERTIES = ["county_fips", "county", "state", "tqsl_county", "dxcc", "cq_zone", "itu_zone"]
 
@@ -88,6 +89,26 @@ def test_a_county_that_only_touches_the_line_stays_one(shape, zone):
     (only,) = outlines([county(shape, "30067", "Park", "MT")])
     assert (only.itu_zone, only.shape.geom_type) == (zone, "Polygon")
     assert only.shape.equals(shape)
+
+
+@pytest.mark.parametrize(
+    ("shape", "zone"),
+    [(box(-112, 45, -109.999997, 46), 6), (box(-110.000003, 45, -108, 46), 7)],
+    ids=["reaches east", "reaches west"],
+)
+def test_a_sliver_across_the_line_makes_no_second_piece(tmp_path, shape, zone):
+    made = outlines([county(shape, "30067", "Park", "MT")])
+    assert [o.itu_zone for o in made] == [zone]
+    (loaded,) = load_outlines(saved(tmp_path, made))
+    assert loaded.itu_zone == zone
+    assert shapely.hausdorff_distance(loaded.shape, shape) < 0.00001
+
+
+def test_a_county_on_the_line_with_nothing_left_is_still_refused(tmp_path):
+    speck = box(-110.0000001, 45, -109.9999999, 45.0000001)
+    made = outlines([county(speck, "30067", "Park", "MT")])
+    with pytest.raises(ValueError, match="30067"):
+        save_outlines(made, tmp_path / "outlines.geojson.gz")
 
 
 def test_a_split_leaves_no_stray_lines_or_points():
@@ -223,6 +244,58 @@ def test_a_shape_that_rounding_would_break_is_still_right(tmp_path, shape):
     assert (index.at(0.6, 0.5) is None) == (shape is NOTCH)
 
 
+# A square with a hole that all but reaches its edge, filled by a city.
+CITY = box(0.2, 0.000002, 0.8, 0.200002)
+AROUND = box(0, 0, 1, 1).difference(CITY)
+# A square with a hole, and in the hole an island that all but reaches the shore.
+ISLAND = box(0.200003, 0.3, 0.600003, 0.7)
+LAKE_AND_ISLAND = MultiPolygon([box(0, 0, 1, 1).difference(box(0.2, 0.2, 0.8, 0.8)), ISLAND])
+
+
+def rounded(shape):
+    return shapely.transform(shape, lambda points: points.round(5))
+
+
+def through_save(tmp_path, shape):
+    """The shape as `save_outlines` writes it."""
+    path = saved(tmp_path, outlines([county(shape)]))
+    assert shapely.geometry.shape(document(path)["features"][0]["geometry"]).is_valid
+    (loaded,) = load_outlines(path)
+    return loaded
+
+
+def through_load(tmp_path, shape):
+    """A shape that is already rounded, and so invalid, as `load_outlines` reads it."""
+    assert not rounded(shape).is_valid
+    path, content = one_square(tmp_path)
+    content["features"][0]["geometry"] = shapely.geometry.mapping(rounded(shape))
+    write_document(path, content)
+    (loaded,) = load_outlines(path)
+    return loaded
+
+
+@pytest.mark.parametrize("read", [through_save, through_load])
+def test_a_repair_keeps_a_hole(tmp_path, read):
+    loaded = read(tmp_path, AROUND)
+    assert loaded.shape.is_valid
+    assert loaded.shape.area == pytest.approx(0.88, abs=1e-4)
+    (city,) = outlines([county(CITY, "16999", "City")])
+    index = OutlineIndex([loaded, city])
+    assert index.at(0.1, 0.5).fips == "16999"
+    assert index.at(0.5, 0.5).fips == "16001"
+
+
+@pytest.mark.parametrize("read", [through_save, through_load])
+def test_a_repair_keeps_an_island(tmp_path, read):
+    loaded = read(tmp_path, LAKE_AND_ISLAND)
+    assert loaded.shape.is_valid
+    assert loaded.shape.area == pytest.approx(0.80, abs=1e-4)
+    index = OutlineIndex([loaded])
+    assert index.at(0.5, 0.4) == loaded  # on the island
+    assert index.at(0.5, 0.7) is None  # in the water
+    assert index.at(0.5, 0.1) == loaded  # on the shore
+
+
 def test_an_invalid_shape_in_a_file_is_repaired(tmp_path):
     path, content = one_square(tmp_path)
     bowtie = [[[0, 0], [1, 1], [1, 0], [0, 1], [0, 0]]]
@@ -331,12 +404,12 @@ def test_a_point_on_a_shared_edge_gets_the_lowest_fips(order):
     assert OutlineIndex(made).at(43.5, -115.5).fips == "16027"
 
 
-def test_a_point_on_an_itu_line_gets_the_western_piece(tmp_path):
+def test_a_point_on_an_itu_line_gets_the_eastern_piece(tmp_path):
     slanted = Polygon([(-111, 45), (-109, 45.3), (-109.2, 46), (-111, 46.2)])
     made = load_outlines(
         saved(tmp_path, outlines([county(slanted, "30067", "Park", "MT")]))
     )
     for index in (OutlineIndex(made), OutlineIndex(made[::-1])):
-        assert index.at(45.5, -110).itu_zone == 6
-        assert index.at(45.5, -109.99999).itu_zone == 7
+        assert index.at(45.5, -110).itu_zone == itu_zone("MT", -110) == 7
+        assert index.at(45.5, -110.00001).itu_zone == 6
     assert all(o.shape.intersects(Point(-110, 45.5)) for o in made)

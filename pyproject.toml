@@ -15,7 +15,7 @@ dependencies = [
     # EPSG:5070 boundaries to WGS84 before the grid math. Both are pure-Python-callable
     # (no GDAL); reading the actual PAD-US GeoPackage/GDB needs the build-time `padus`
     # group below.
-    "shapely>=2.0",
+    "shapely>=2.1",
     "pyproj>=3.6",
     # Text extraction for the BNetzA Rufzeichenliste (Germany ships only a PDF). Pure
     # Python with no required dependencies (BSD-3-Clause, py-pdf org); it returns each
