@@ -141,6 +141,10 @@ month, Mountain time, and can be started by hand. To run it yourself:
 uv run --group padus hamcall-db-park-grids
 ```
 
+If the PAD-US server is down, the command gives up after about 8 minutes, or at once when the
+server says the file isn't there (a 404). The monthly job adds `--retry-hours 4`: it keeps
+trying for 4 hours, through a 404 too, because an outage can look like a missing file.
+
 It downloads PAD-US (about 1.5 GB) into `data/work/`, or reuses a copy already there. Each
 of its 3 reading processes needs about 1.75 GB of memory, and the whole run about 5.1 GB. On a
 Mac with 14 cores it took 197 seconds. It leaves both old tables alone, and exits 1, when a

@@ -198,6 +198,10 @@ def build(
         Path, typer.Option(help="Grid table to replace. The county table is next to it.")
     ] = TABLE_PATH,
     workers: Annotated[int, typer.Option(min=1, help="Processes reading PAD-US.")] = 3,
+    retry_hours: Annotated[
+        float,
+        typer.Option(min=0, help="Hours to keep trying the PAD-US download, even after a 404."),
+    ] = 0,
     accept_shrink: Annotated[
         bool, typer.Option("--accept-shrink", help="Allow many old parks to be gone.")
     ] = False,
@@ -220,7 +224,7 @@ def build(
         raise typer.Exit(1)
 
     padus_dir = work_dir / "data" / "raw" / "padus" / padus.PADUS_EDITION
-    gdb = padus.unpack(padus.download(padus_dir), padus_dir)
+    gdb = padus.unpack(padus.download(padus_dir, retry_for=retry_hours * 3600), padus_dir)
     points = [
         (park.reference, park.lat, park.lon)
         for park in parks

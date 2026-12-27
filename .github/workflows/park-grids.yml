@@ -41,7 +41,9 @@ jobs:
     # it is skipped.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    # Up to 4 hours of download tries, then 2 hours for the work. This is the most a GitHub
+    # runner allows.
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
 
@@ -56,9 +58,10 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --group padus
 
-      # PAD-US goes outside the checkout, so none of it can be committed.
+      # PAD-US goes outside the checkout, so none of it can be committed. Its server is
+      # sometimes out for an hour or so, and the next run is a month away, so keep trying.
       - name: Refresh the tables
-        run: uv run --group padus hamcall-db-park-grids --work-dir "$RUNNER_TEMP/park-grids"
+        run: uv run --group padus hamcall-db-park-grids --retry-hours 4 --work-dir "$RUNNER_TEMP/park-grids"
 
       - name: Test the new tables
         run: uv run --group padus pytest -n auto tests/test_park_grid_table.py tests/test_park_county_table.py

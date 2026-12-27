@@ -62,8 +62,13 @@ def test_may_only_write_contents() -> None:
 
 def test_runs_on_a_github_runner_with_a_time_limit() -> None:
     assert _job()["runs-on"] == "ubuntu-latest"
-    assert _job()["timeout-minutes"] == 180
+    assert _job()["timeout-minutes"] == 360  # the most a GitHub runner allows
     assert "concurrency" in _document()
+
+
+def test_keeps_trying_the_download_for_4_hours() -> None:
+    (refresh,) = [run for run in _runs() if "hamcall-db-park-grids" in run]
+    assert "--retry-hours 4" in refresh
 
 
 def test_installs_the_padus_group_and_keeps_the_shrink_check() -> None:

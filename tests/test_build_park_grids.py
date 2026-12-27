@@ -271,6 +271,7 @@ class Fakes:
         self.fail: str | None = None  # the step that raises
         self.points: list[tuple[str, float, float]] = []
         self.workers: int | None = None
+        self.retry_for: float | None = None
         self.counties: object = None
 
     def step(self, name: str) -> None:
@@ -294,8 +295,9 @@ def fakes(monkeypatch: pytest.MonkeyPatch) -> Fakes:
         def parse(self, path: Path) -> Iterator[ParkRecord]:
             return iter(state.parks)
 
-    def download(dest_dir: Path) -> Path:
+    def download(dest_dir: Path, *, retry_for: float) -> Path:
         state.step("download")
+        state.retry_for = retry_for
         return dest_dir / "padus.zip"
 
     def unpack(zip_path: Path, dest_dir: Path) -> Path:
@@ -333,6 +335,16 @@ def _old_counties(tmp_path: Path, table: dict[str, tuple[str, ...]]) -> Path:
 def _run(tmp_path: Path, *extra: str):
     args = ["--out", str(tmp_path / "table.csv"), "--work-dir", str(tmp_path / "work"), *extra]
     return CliRunner().invoke(app, args)
+
+
+@pytest.mark.parametrize(("extra", "seconds"), [([], 0), (["--retry-hours", "4"], 4 * 3600)])
+def test_main_passes_the_retry_time_on(
+    tmp_path: Path, fakes: Fakes, extra: list[str], seconds: float
+) -> None:
+    result = _run(tmp_path, *extra)
+
+    assert result.exit_code == 0, result.output
+    assert fakes.retry_for == seconds
 
 
 def test_main_writes_the_table_and_prints_the_summary(tmp_path: Path, fakes: Fakes) -> None:

@@ -149,6 +149,65 @@ def test_download_does_not_retry_a_404(tmp_path: Path) -> None:
     assert len(opener.urls) == 1
 
 
+class _Clock:
+    """A clock that only ``sleep`` and slow tries move."""
+
+    def __init__(self) -> None:
+        self.now = 1000.0
+        self.waits: list[float] = []
+
+    def __call__(self) -> float:
+        return self.now
+
+    def sleep(self, seconds: float) -> None:
+        self.waits.append(seconds)
+        self.now += seconds
+
+
+def test_download_with_a_retry_time_outlasts_a_404(tmp_path: Path) -> None:
+    # The outage of 2026-12-26: two 524s, then 404 for a file that came back within the hour.
+    body = _zip_bytes()
+    clock = _Clock()
+    outcomes = [_http_error(524), _http_error(524), *[_http_error(404)] * 5, _Response(body)]
+
+    path = padus.download(
+        tmp_path, retry_for=4 * 3600, opener=_Opener(*outcomes), sleep=clock.sleep, clock=clock
+    )
+
+    assert path.read_bytes() == body
+    assert clock.waits == [30, 60, 120, 240, 900, 900, 900]
+
+
+def test_download_makes_its_last_try_when_the_retry_time_ends(tmp_path: Path) -> None:
+    clock = _Clock()
+    start = clock.now
+    tries: list[float] = []
+
+    def opener(request, timeout=None):
+        tries.append(clock.now - start)
+        clock.now += 100  # a 524 takes this long to arrive
+        raise _http_error(524)
+
+    with pytest.raises(RuntimeError, match="PAD-US download failed after .* tries"):
+        padus.download(tmp_path, retry_for=4 * 3600, opener=opener, sleep=clock.sleep, clock=clock)
+
+    assert tries[-1] == 4 * 3600
+    assert max(clock.waits) == 900
+    assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize("code", [401, 403, 410])
+def test_download_with_a_retry_time_still_stops_at_other_refusals(
+    tmp_path: Path, code: int
+) -> None:
+    opener = _Opener(_http_error(code))
+
+    with pytest.raises(urllib.error.HTTPError):
+        padus.download(tmp_path, retry_for=4 * 3600, opener=opener, sleep=pytest.fail)
+
+    assert len(opener.urls) == 1
+
+
 def test_download_reuses_a_good_file(tmp_path: Path) -> None:
     dest = tmp_path / "PADUS4_1Geodatabase.zip"
     dest.write_bytes(_zip_bytes())

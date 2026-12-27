@@ -12,7 +12,7 @@ inline. All 39 issues (35 of them closed) were exported to
 `docs/issues-archive.jsonl`, which is gitignored and local-only; a committed copy of the
 tracker's final state survives in git history at the migration commit.
 
-## Open items (25)
+## Open items (24)
 
 ### hdb-park-county-slivers — List the counties a park only slightly overlaps
 *LOW · task · cx:2*
@@ -32,16 +32,6 @@ A step that fails partway and is only warned about, such as the park counties, c
 cut-short file in `dist/`, and `release.yml` publishes what it finds there. Write each file
 under a temporary name and rename it when it is complete, as `_copy_checked` in
 `hamcall_db/build.py` does.
-
-### hdb-park-retry — A ScienceBase outage skips the month's park table refresh
-*LOW · bug · cx:1*
-
-**Spec:** `park-grids.yml` runs once a month and downloads PAD-US from ScienceBase. On
-2026-12-26 the server answered 524 twice, then 404 for a file that was still listed. The file
-came back within the hour. `_download.py` gives up at once on a 404, and its retries span only
-about 8 minutes, so an outage like this one fails the run and the tables stay as they were
-until the next month or a run by hand. Give the workflow a second scheduled day that does
-nothing when the first run succeeded, or retry a 404 for this URL over a longer time.
 
 ### hdb-crawl — Private crawler for per-callsign sources, and the Australian name join
 *HIGH · feature · cx:3*

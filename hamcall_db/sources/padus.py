@@ -79,11 +79,19 @@ _DEEP_METRES = 200.0
 _EDGE_DEGREES = 0.05  # at most about 5 km: Albers bends an edge this short by under a metre
 
 
-def download(dest_dir: Path, *, opener=urllib.request.urlopen, sleep=time.sleep) -> Path:
+def download(
+    dest_dir: Path,
+    *,
+    retry_for: float = 0,
+    opener=urllib.request.urlopen,
+    sleep=time.sleep,
+    clock=time.monotonic,
+) -> Path:
     """Download the national zip into ``dest_dir`` and return its path.
 
-    A good zip already there is reused without a request. ``opener`` and ``sleep`` let the
-    tests run without the network.
+    A good zip already there is reused without a request. ``retry_for`` is how many seconds to
+    keep trying through an outage (see ``download_zip``). ``opener``, ``sleep`` and ``clock``
+    let the tests run without the network.
     """
     return download_zip(
         PADUS_DOWNLOAD_URL,
@@ -91,8 +99,10 @@ def download(dest_dir: Path, *, opener=urllib.request.urlopen, sleep=time.sleep)
         source="PAD-US",
         log_name="padus",
         headers={"User-Agent": _USER_AGENT},
+        retry_for=retry_for,
         opener=opener,
         sleep=sleep,
+        clock=clock,
     )
 
 

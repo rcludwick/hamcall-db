@@ -23,6 +23,7 @@ _PIECE = 1024 * 1024
 # PAD-US one has answered HTTP 524). Every try starts from the beginning, because the PAD-US
 # server ignores Range.
 _RETRY_WAITS = (30, 60, 120, 240)
+_LONG_RETRY_WAIT = 900  # between the later tries, when the caller gives a retry time
 
 
 class _BadFile(Exception):
@@ -36,14 +37,20 @@ def download_zip(
     source: str,
     log_name: str,
     headers: Mapping[str, str] | None = None,
+    retry_for: float = 0,
     opener=urllib.request.urlopen,
     sleep=time.sleep,
+    clock=time.monotonic,
 ) -> Path:
     """Download the zip at ``url`` to ``dest`` and return ``dest``.
 
     A good zip already there is reused without a request. ``source`` names the data in the
-    final error, and ``log_name`` starts each line about a failed try. ``opener`` and ``sleep``
-    let the tests run without the network.
+    final error, and ``log_name`` starts each line about a failed try. ``opener``, ``sleep`` and
+    ``clock`` let the tests run without the network.
+
+    Five tries are made over about 8 minutes, and a 404 ends them at once. With ``retry_for``,
+    new tries start for that many seconds instead, and a 404 is tried again too: during an
+    outage the PAD-US server has answered 404 for a file that came back within the hour.
     """
     if zipfile.is_zipfile(dest):
         return dest
@@ -51,12 +58,16 @@ def download_zip(
     part = dest.with_name(f"{dest.name}.part")
     request = urllib.request.Request(url, headers=dict(headers or {}))
 
-    for wait in (*_RETRY_WAITS, None):
+    started = clock()
+    tries = 0
+    while True:
+        tries += 1
         try:
             _fetch(request, part, opener)
             break
         except urllib.error.HTTPError as exc:
-            if exc.code < 500 and exc.code != 429:
+            passing = exc.code >= 500 or exc.code == 429 or (exc.code == 404 and retry_for > 0)
+            if not passing:
                 raise
             error: Exception = exc
         except (
@@ -68,11 +79,15 @@ def download_zip(
             _BadFile,
         ) as exc:
             error = exc
+        wait = _RETRY_WAITS[tries - 1] if tries <= len(_RETRY_WAITS) else None
+        if retry_for > 0:
+            # The last wait is cut short, so that the last try starts as the time runs out.
+            left = started + retry_for - clock()
+            wait = min(wait or _LONG_RETRY_WAIT, left) if left > 0 else None
         if wait is None:
             part.unlink(missing_ok=True)
-            tries = len(_RETRY_WAITS) + 1
             raise RuntimeError(f"{source} download failed after {tries} tries: {error}") from error
-        print(f"{log_name}: download failed ({error}); retrying in {wait} s", file=sys.stderr)
+        print(f"{log_name}: download failed ({error}); retrying in {wait:.0f} s", file=sys.stderr)
         sleep(wait)
 
     part.replace(dest)
