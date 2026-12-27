@@ -122,7 +122,15 @@ What to know about the table built on 2026-12-26:
 - 4 matched parks have no county: small islands, a pier and an underwater preserve. They are
   missing from this file.
 - Parks in the territories are missing too. There are no county shapes for them here.
-- The lists can be incomplete, for the reasons given above for the grids.
+- A list can be incomplete, so one `high` row does not prove that a park lies in one county. A
+  county the park reaches 200 m or less into gets no row, though the park may hold a long strip
+  of it. Fairfax Stone (US-1812) lists Tucker County as `high`, and Grant County holds 21% of it.
+  Roberto Clemente (US-2130) lists Bronx County as `high`, and New York County holds 14%.
+  US-7154 lists Monroe County, Arkansas as `medium`, and Phillips County holds 24%.
+- 768 parks overlap at least one county that has no row. In 69 such a county holds at least 1% of
+  the park, and in 15 at least 5%.
+- Boundary pieces that PAD-US records under another name are missed, as for the grids.
+- Near a county line, use the exact point and the county outlines.
 
 ### Rebuilding both park tables
 
@@ -191,6 +199,9 @@ is under TrustedQSL's own permissive licence (NOTICE 33).
   wrong county. That is why the grid table also lists every county and country within 300 m of a
   cell, with `area_share` 0. Such a row is a near miss.
 - **A cell that isn't listed is not covered.** It is open water, or wholly outside the US.
+- **Some cells have no `is_main` row**, because every US row in them is a near miss. There are
+  1,170 such cells, and 647 of them have no Canada or Mexico row either. Don't fill in a county
+  from them without asking the operator.
 - **An empty `area_share` means the share isn't known.** The neighbouring country is always listed
   in a border cell, but in 176 of them its share couldn't be settled. `BP99mp`, for example, is
   truly in Canada. Other cells that lie wholly or nearly in Canada or Mexico have the
@@ -233,5 +244,10 @@ To move to newer Census files:
    that TrustedQSL's licence is still the one in NOTICE 33.
 3. Run the rebuild. A new or renamed county shows up as a name TQSL lacks. Find TQSL's name for it
    and add a line to `tqsl_county_names.csv`.
-4. Compare the printed summary with the numbers above, and change the years and numbers here, in
+4. Rebuild the [park tables](#rebuilding-both-park-tables), which reads the new outlines, and run
+   the tests (`uv run --group padus pytest -n auto`). Then commit `us_grid_lookup.parquet`,
+   `us_county_outlines.geojson.gz`, `us_park_grids.csv` and `us_park_counties.csv` together. If
+   the outlines drop a county code that the old park county table still lists, every nightly
+   build ships no park counties until the park tables are rebuilt.
+5. Compare the printed summary with the numbers above, and change the years and numbers here, in
    NOTICE 32 and on the site.

@@ -7,12 +7,22 @@ Session work goes in the **Claude Code task tracker** (`TaskCreate` / `TaskUpdat
 `completed` when it's done. Anything that outlives the session belongs in this file.
 
 Migrated off the **au** (`au`) tracker on 2026-07-29 — do NOT invoke `au`.
-The 22 open items below each carry their full description and design text
+The 23 open items below each carry their full description and design text
 inline. All 39 issues (35 of them closed) were exported to
 `docs/issues-archive.jsonl`, which is gitignored and local-only; a committed copy of the
 tracker's final state survives in git history at the migration commit.
 
-## Open items (22)
+## Open items (23)
+
+### hdb-park-county-slivers — List the counties a park only slightly overlaps
+*LOW · task · cx:2*
+
+**Spec:** A county is listed for a park only when the park reaches more than 200 m into it
+(`hamcall_db/sources/padus.py`). On 2026-12-26, 768 parks overlapped at least one county with
+no row; in 69 such a county held at least 1% of the park, and in 15 at least 5% (US-1812:
+Grant WV, 21%; US-2130: New York County, 14%; US-7154: Phillips AR, 24%). Consider adding
+`low` rows for unlisted counties above a small share of the park. This adds rows, not columns.
+The 200 m rule for listing a county at its match confidence stays.
 
 ### hdb-crawl — Private crawler for per-callsign sources, and the Australian name join
 *HIGH · feature · cx:3*

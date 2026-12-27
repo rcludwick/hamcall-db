@@ -290,8 +290,24 @@ into it, measured from every other county (`hamcall_db/sources/padus.py`). In
 Alaska the map projection makes that about 165 to 240 m. A park that reaches
 that far into no county gets the one that holds most of it.
 
-A list can be incomplete, for the same reasons as a grid list, even at `high`
-confidence. When a matched park's list lacks the county of POTA's own point, that
+A list can be incomplete, even at `high` confidence. One `high` row does not
+prove that the park lies in one county. Two things leave a county out:
+
+- A county the park reaches 200 m or less into gets no row, though the park may
+  hold a long strip of it. Fairfax Stone (`US-1812`) lists Tucker County, West
+  Virginia as `high`, and Grant County holds 21% of it. Roberto Clemente
+  (`US-2130`) lists Bronx County as `high`, and New York County holds 14%.
+  `US-7154` lists Monroe County, Arkansas as `medium`, and Phillips County holds
+  24%.
+- Boundary pieces that PAD-US records under another name are missed, as in the
+  park grids.
+
+In the table built 2026-12-26, 768 parks overlap at least one county that has no
+row. In 69 of them such a county holds at least 1% of the park, and in 15 at
+least 5% (the 200 m rule is in `hamcall_db/sources/padus.py`). Near a county
+line, use the exact point and the [county outlines](#us-county-outlines).
+
+When a matched park's list lacks the county of POTA's own point, that
 county is added as a `pota-point` row with `low` confidence. This happened for 48
 parks in the table built 2026-12-26. A US park without a match has that row alone
 (`hamcall_db/park_county_table.py`).
@@ -361,6 +377,11 @@ apply.
 | `itu_zone` | int8 | ITU zone |
 | `area_share` | float32 | Roughly how much of the cell this piece covers, from 0 to 1. Null when unknown |
 | `is_main` | boolean | True for the largest US piece of the cell |
+
+Some cells have no row with `is_main` true, because every US row in them is a
+near miss (`area_share` 0, explained below). The file built 2026-12-26 has 1,170
+such cells, and 647 of them have no row for Canada or Mexico either. Do not fill
+in a county from these rows without asking the operator.
 
 **TQSL** is ARRL's program for signing logs. It accepts a county only in its own
 spelling, which often differs from the Census Bureau's: Doña Ana County is
@@ -562,9 +583,11 @@ So `latlon_to_grid` returns 4 characters and has no way to return 6
 postal code or the city, never a street address. On 2026-11-13 all 118,801
 grids in the current Parquet were 4 characters long.
 
-The one file with 6-character cells is the [US grid table](#us-grid-table). It
-lists counties, with no callsign and no person in it, so it says nothing about
-where anyone lives.
+Two files can hold 6 characters, and neither says where anyone lives. The
+[US grid table](#us-grid-table) is keyed by 6-character cells and lists counties,
+with no callsign and no person in it. In the park directory, `pota_parks.grid` is
+the park's own grid as POTA gives it, which can have 6 characters
+(`hamcall_db/sources/pota.py`).
 
 ### No street addresses
 

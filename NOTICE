@@ -9,8 +9,11 @@ attribution it requires.
 The licenses in play cover different things:
 
   * BUILD CODE — the Python build pipeline in this repository — is licensed
-    under the MIT License (see LICENSE). The two data files that hold
-    TrustedQSL's county names stay under TrustedQSL's licence (source 33).
+    under the MIT License (see LICENSE). The data files that hold
+    TrustedQSL's county names (tqsl_us_locations.json, tqsl_county_names.csv,
+    us_grid_lookup.parquet and us_county_outlines.geojson.gz, all in
+    hamcall_db/data/) are not under MIT. Those names stay under TrustedQSL's
+    licence (source 33).
 
   * PUBLISHED DATASET — the Parquet artifacts released from this project
     (hamcall-db-YYYY-MM-DD.parquet and hamcall-db-history-YYYY-MM-DD.parquet),
