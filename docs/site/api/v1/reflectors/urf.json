@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 166,
-  "generated": "2026-12-27",
+  "count": 165,
+  "generated": "2026-12-28",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -2232,19 +2232,6 @@
       "sponsor": "G3AGM & MX0ONL"
     },
     {
-      "country": "RU",
-      "dashboard": "https://157.228.138.240",
-      "dial": {
-        "host": "157.228.138.240",
-        "kind": "urf"
-      },
-      "id": "995",
-      "license": "CC-BY-4.0",
-      "name": "XLX995",
-      "network": "urf",
-      "source": "dvref"
-    },
-    {
       "country": "US",
       "dashboard": "https://urfd.n9ald.radio",
       "dial": {
@@ -2847,10 +2834,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://xlx.w9winxlx.us//",
+      "dashboard": "http://xlx.w9winxlx.us",
       "description": "<p>Part of the W9WIN Linked Digital Repeater System and The Southern Indiana Network</p>",
       "dial": {
-        "host": "64.112.234.163",
+        "host": "w9winxlx.us",
         "kind": "urf",
         "modules": [
           "A",
@@ -2887,7 +2874,7 @@
       "country": "TR",
       "dashboard": "https://dvs.pistar.com.tr/",
       "dial": {
-        "host": "141.144.206.211",
+        "host": "dvs.pistar.com.tr",
         "kind": "urf"
       },
       "id": "TRK",
@@ -2899,9 +2886,9 @@
     },
     {
       "country": "TR",
-      "dashboard": "http://141.148.224.184:8080/",
+      "dashboard": "https://dvs.pistar.com.tr/urf/",
       "dial": {
-        "host": "141.148.224.184",
+        "host": "dvs.pistar.com.tr",
         "kind": "urf"
       },
       "id": "TUR",

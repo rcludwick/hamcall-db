@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 190,
-  "generated": "2026-12-27",
+  "count": 192,
+  "generated": "2026-12-28",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1680,6 +1680,34 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "NC4ES"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://xlx.poa.nyc/",
+      "description": "<p>XLX349 multimode: M17, D-STAR, DMR, YSF, NXDN, P25; B = HKC, C = BrandMeister 3166218</p>",
+      "dial": {
+        "callsign": "M17-349",
+        "host": "xlx.poa.nyc",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I"
+        ],
+        "port": 17000
+      },
+      "id": "M17-349",
+      "license": "CC-BY-4.0",
+      "name": "XLX349",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "NK2I"
     },
     {
       "country": "US",
@@ -4310,27 +4338,6 @@
       "sponsor": "N9KRG"
     },
     {
-      "country": "FR",
-      "dashboard": "https://dashboard.f4mzi.fr/m17/",
-      "dial": {
-        "callsign": "M17-MZI",
-        "host": "dashboard.f4mzi.fr",
-        "kind": "m17",
-        "modules": [
-          "A",
-          "B",
-          "C",
-          "D"
-        ],
-        "port": 17000
-      },
-      "id": "M17-MZI",
-      "license": "CC-BY-4.0",
-      "name": "M17 Linux France",
-      "network": "m17",
-      "source": "dvref"
-    },
-    {
       "country": "US",
       "dashboard": "http://m17-nca.dyndns.org",
       "dial": {
@@ -5127,6 +5134,71 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "HS5TQA"
+    },
+    {
+      "country": "TR",
+      "dashboard": "https://dvs.pistar.com.tr/m17/",
+      "description": "Turkiye M17-TRK Reflector (Sysop: TA2BBE)",
+      "dial": {
+        "callsign": "M17-TRK",
+        "host": "dvs.pistar.com.tr",
+        "kind": "m17",
+        "modules": [
+          "A"
+        ],
+        "port": 17000
+      },
+      "id": "M17-TRK",
+      "license": "CC-BY-4.0",
+      "name": "M17-TRK Turkiye",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
+    },
+    {
+      "country": "TR",
+      "dashboard": "https://dvs.pistar.com.tr/m17-tur/",
+      "description": "Turkiye M17-TUR Multi-Module Reflector (Sysop: TA2BBE)",
+      "dial": {
+        "callsign": "M17-TUR",
+        "host": "dvs.pistar.com.tr",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "port": 17001
+      },
+      "id": "M17-TUR",
+      "license": "CC-BY-4.0",
+      "name": "M17-TUR Turkiye",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
     },
     {
       "country": "TW",

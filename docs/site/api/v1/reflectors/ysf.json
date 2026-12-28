@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1789,
-  "generated": "2026-12-27",
+  "count": 1788,
+  "generated": "2026-12-28",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -849,10 +849,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://44.27.129.166",
+      "dashboard": "http://44.27.141.236",
       "description": "Link to wires",
       "dial": {
-        "host": "44.27.129.166",
+        "host": "44.27.141.236",
         "kind": "ysf",
         "port": 42000
       },
@@ -2135,22 +2135,6 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "DH9YAP"
-    },
-    {
-      "country": "FI",
-      "dashboard": "https://5.61.88.113/dashboard/",
-      "description": "Cross-mode",
-      "dial": {
-        "host": "5.61.88.113",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "00244",
-      "license": "CC-BY-4.0",
-      "name": "DMRLINK",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "OH7NFC"
     },
     {
       "country": "JP",
@@ -7567,10 +7551,10 @@
     },
     {
       "country": "TR",
-      "dashboard": "http://141.148.224.184:8080/",
+      "dashboard": "https://dvs.pistar.com.tr/urf/",
       "description": "URFTUR",
       "dial": {
-        "host": "141.148.224.184",
+        "host": "dvs.pistar.com.tr",
         "kind": "ysf",
         "port": 42950
       },
@@ -9708,7 +9692,7 @@
       "dashboard": "https://ysfbrazilx.com",
       "description": "Wires-X  Link",
       "dial": {
-        "host": "180.199.49.153",
+        "host": "180.199.67.177",
         "kind": "ysf",
         "port": 42395
       },
@@ -11044,6 +11028,21 @@
       "id": "22299",
       "license": "CC-BY-4.0",
       "name": "COMMNET",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
+      "country": "IT",
+      "dashboard": "http://iu3gqh.professionistapc.it/ysf3/main.php",
+      "description": "<p>Link Tg222345 BM - Dstar XLX414 - Room C4fm 27345</p>",
+      "dial": {
+        "host": "185.170.138.28",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "22345",
+      "license": "CC-BY-4.0",
+      "name": "MP/Dolomiti",
       "network": "ysf",
       "source": "dvref"
     },
@@ -13358,21 +13357,6 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "km4fza"
-    },
-    {
-      "country": "IT",
-      "dashboard": "http://iu3gqh.professionistapc.it/ysf3/main.php",
-      "description": "<p>Link TG222345 BM - Room 41424 C4FM - Dstar XLX414 modulo B</p>",
-      "dial": {
-        "host": "185.170.138.28",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "27345",
-      "license": "CC-BY-4.0",
-      "name": "MP/Dolomiti",
-      "network": "ysf",
-      "source": "dvref"
     },
     {
       "country": "IT",
@@ -15767,16 +15751,32 @@
     },
     {
       "country": "US",
-      "dashboard": "http://xlx.w9winxlx.us//",
+      "dashboard": "http://xlx.w9winxlx.us",
       "description": "URFSIN",
       "dial": {
-        "host": "64.112.234.163",
+        "host": "w9winxlx.us",
         "kind": "ysf",
         "port": 42000
       },
       "id": "31188",
       "license": "CC-BY-4.0",
       "name": "URFSIN",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "Southern Indiana Network"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://urfdng.na9vy.us",
+      "description": "URFNA9",
+      "dial": {
+        "host": "na9vy.us",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "31189",
+      "license": "CC-BY-4.0",
+      "name": "URFNA9",
       "network": "ysf",
       "source": "dvref",
       "sponsor": "Southern Indiana Network"
@@ -20969,7 +20969,7 @@
       "country": "MX",
       "description": "Monterrey",
       "dial": {
-        "host": "189.152.90.20",
+        "host": "189.152.41.235",
         "kind": "ysf",
         "port": 42000
       },
@@ -26744,20 +26744,6 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "9a3ejj"
-    },
-    {
-      "country": "RU",
-      "dashboard": "https://157.228.138.240",
-      "dial": {
-        "host": "157.228.138.240",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "90000",
-      "license": "CC-BY-4.0",
-      "name": "XLX995",
-      "network": "ysf",
-      "source": "dvref"
     },
     {
       "country": "IT",
