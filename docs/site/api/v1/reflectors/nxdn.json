@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 492,
-  "generated": "2026-12-28",
+  "count": 497,
+  "generated": "2026-12-29",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -407,7 +407,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://nxdn.kd9fuw.com:4000",
+      "dashboard": "http://nxdn.kd9fuw.com",
       "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>\r\n<p>P25 TG 1311 | Tac 1</p>\r\n<p>P25 TG 1312 | Tac 2</p>\r\n<p>NXDN TG 131 | Call</p>\r\n<p>NXDN TG 1311 | Tac 1</p>\r\n<p>NXDN TG 1312 | Tac 2</p>",
       "dial": {
         "host": "nxdn.kd9fuw.com",
@@ -874,6 +874,22 @@
     },
     {
       "country": "GR",
+      "dashboard": "https://nxdn10.sv2hwl.gr/",
+      "description": "<p>GR-Hellas-ADN-NXDN</p>\r\n<hr>\r\n<p>https://live.sv2hwl.gr/</p>",
+      "dial": {
+        "host": "nxdnref.sv2hwl.gr",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "20210",
+      "license": "CC-BY-4.0",
+      "name": "NXDN-2021.ADN.Systems.Greece",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "2021_ADN_SYSTEMS_GREECE"
+    },
+    {
+      "country": "GR",
       "dashboard": "https://nxdn18.sv2hwl.gr/",
       "description": "<p>GR-Hellas-ADN-NXDN</p>",
       "dial": {
@@ -1335,6 +1351,21 @@
     },
     {
       "country": "IT",
+      "dashboard": "https://nxdn222.iz2qcp.it",
+      "dial": {
+        "host": "nxdn.iz2qcp.it",
+        "kind": "nxdn",
+        "port": 41402
+      },
+      "id": "222",
+      "license": "CC-BY-4.0",
+      "name": "IT NXDN Reflector",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "IZ2QCP"
+    },
+    {
+      "country": "IT",
       "dashboard": "https://urfita.freedmr.it",
       "dial": {
         "host": "urfita.freedmr.it",
@@ -1444,6 +1475,21 @@
     },
     {
       "country": "IT",
+      "dashboard": "https://nxdn22221.iz2qcp.it",
+      "dial": {
+        "host": "nxdn.iz2qcp.it",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "22221",
+      "license": "CC-BY-4.0",
+      "name": "Regionale Lombardia",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "IZ2QCP"
+    },
+    {
+      "country": "IT",
       "description": "<p>Brescia Network</p>",
       "dial": {
         "host": "ysf.dmrbrescia.it",
@@ -1456,6 +1502,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "dmrbrescia.it"
+    },
+    {
+      "country": "IT",
+      "dashboard": "https://nxdn22228.iz2qcp.it",
+      "dial": {
+        "host": "nxdn.iz2qcp.it",
+        "kind": "nxdn",
+        "port": 41403
+      },
+      "id": "22228",
+      "license": "CC-BY-4.0",
+      "name": "RF Only",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "IZ2QCP"
     },
     {
       "country": "IT",
@@ -1598,6 +1659,21 @@
     },
     {
       "country": "IT",
+      "dashboard": "https://nxdn22275.iz2qcp.it",
+      "dial": {
+        "host": "nxdn.iz2qcp.it",
+        "kind": "nxdn",
+        "port": 41405
+      },
+      "id": "22275",
+      "license": "CC-BY-4.0",
+      "name": "IT NXDN technical group",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "IZ2QCP"
+    },
+    {
+      "country": "IT",
       "dashboard": "http://aritrani.does-it.net/",
       "description": "<p>Riflettore Universale connesso a \"<em><strong>Trani Conference</strong></em>\"<br>Server DMR&nbsp; basato sul&nbsp; HBLINK , col TG 8,&nbsp; interconnesso a sua volta con le<br>reti DMR: FREEDMR, ADN, TGIF, col TG 22276.<br>Connesso anche al sistema AllStarLink nodo n. 556990, Echolink I7IGX-R ed al sistema SVXlink italiano, col TG 76.</p>",
       "dial": {
@@ -1670,22 +1746,6 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "xreflector.es"
-    },
-    {
-      "country": "IT",
-      "dashboard": "http://www.ysf22222.it/",
-      "description": "<p>YSF #22222<br>D-Star XLXEMO<br>C4FM IR4UA-ROOM<br>DMR TG 222456 @BM<br>SVXLINK IR4UAV-L</p>",
-      "dial": {
-        "host": "217.160.38.80",
-        "kind": "nxdn",
-        "port": 41400
-      },
-      "id": "22456",
-      "license": "CC-BY-4.0",
-      "name": "Emilia Ovest Network",
-      "network": "nxdn",
-      "source": "dvref",
-      "sponsor": "Emilia Ovest Multiprotocol Team"
     },
     {
       "country": "RO",
@@ -1868,6 +1928,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "N8DMH"
+    },
+    {
+      "country": "CH",
+      "dashboard": "https://nxdn22821.iz2qcp.it",
+      "dial": {
+        "host": "xlx775.iz2qcp.it",
+        "kind": "nxdn",
+        "port": 41404
+      },
+      "id": "22821",
+      "license": "CC-BY-4.0",
+      "name": "HB9FG RAF - BM22821",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "IZ2QCP"
     },
     {
       "country": "CH",
@@ -4249,9 +4324,9 @@
     },
     {
       "country": "US",
-      "dashboard": "http://kingsland-network.net",
+      "dashboard": "http://hotspot.cbridge.net:8363",
       "dial": {
-        "host": "kingsland-network.net",
+        "host": "hotspot.cbridge.net",
         "kind": "nxdn",
         "port": 41400
       },
@@ -6710,7 +6785,7 @@
       "country": "AR",
       "dashboard": "http://nxdn.argentinanetwork.ar",
       "dial": {
-        "host": "64.176.17.106",
+        "host": "nxdn.argentinanetwork.ar",
         "kind": "nxdn",
         "port": 41400
       },

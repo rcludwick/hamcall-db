@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1788,
-  "generated": "2026-12-28",
+  "count": 1791,
+  "generated": "2026-12-29",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -4231,6 +4231,22 @@
       "sponsor": "ON7HH"
     },
     {
+      "country": "BG",
+      "dashboard": "https://xlx.kamenitza.org",
+      "description": "Kamenitza.ORG",
+      "dial": {
+        "host": "xlx.kamenitza.org",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "00900",
+      "license": "CC-BY-4.0",
+      "name": "XLX900",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "LZ5AE"
+    },
+    {
       "country": "GB",
       "description": "FDMR TG 907",
       "dial": {
@@ -5288,21 +5304,6 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "G7RZU"
-    },
-    {
-      "country": "GB",
-      "dashboard": "https://ysf-london.com",
-      "description": "London, UK",
-      "dial": {
-        "host": "reflector.ysf-london.com",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "02358",
-      "license": "CC-BY-4.0",
-      "name": "YSF-LONDON",
-      "network": "ysf",
-      "source": "dvref"
     },
     {
       "country": "GB",
@@ -9372,7 +9373,7 @@
       },
       "id": "20460",
       "license": "CC-BY-4.0",
-      "name": "GB7OK-LONDON",
+      "name": "LONDON-UK",
       "network": "ysf",
       "source": "dvref"
     },
@@ -11266,6 +11267,21 @@
     },
     {
       "country": "CH",
+      "description": "Reseau HB9FG",
+      "dial": {
+        "host": "147.135.212.105",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "22822",
+      "license": "CC-BY-4.0",
+      "name": "HB9FG-RAF",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "IZ2QCP"
+    },
+    {
+      "country": "CH",
       "description": "Bullet",
       "dial": {
         "host": "xlxbul.net",
@@ -12212,6 +12228,21 @@
       "name": "DMR248",
       "network": "ysf",
       "source": "dvref"
+    },
+    {
+      "country": "EE",
+      "description": "Narva Radio",
+      "dial": {
+        "host": "ysf.es4rvn.ee",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "24814",
+      "license": "CC-BY-4.0",
+      "name": "NARVA",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "Narva Raadioklubi NGO"
     },
     {
       "country": "UA",
@@ -13360,6 +13391,7 @@
     },
     {
       "country": "IT",
+      "dashboard": "https://ysf.4labs.it",
       "description": "Cisar Milano",
       "dial": {
         "host": "ysf.4labs.it",
@@ -15705,10 +15737,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://kingsland-network.net",
+      "dashboard": "http://hotspot.cbridge.net:8363",
       "description": "kingsLand Loca",
       "dial": {
-        "host": "kingsland-network.net",
+        "host": "hotspot.cbridge.net",
         "kind": "ysf",
         "port": 42000
       },
@@ -26819,6 +26851,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "JE1JGC"
+    },
+    {
+      "country": "US",
+      "description": "WN1R RADIO NET",
+      "dial": {
+        "host": "184.190.68.76",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "91000",
+      "license": "CC-BY-4.0",
+      "name": "WN1R",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "WN1R Radio Network"
     },
     {
       "country": "GR",

@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 165,
-  "generated": "2026-12-28",
+  "count": 166,
+  "generated": "2026-12-29",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1212,8 +1212,6 @@
         "modules": [
           "A",
           "F",
-          "H",
-          "N",
           "R",
           "S",
           "Z"
@@ -2842,7 +2840,12 @@
         "modules": [
           "A",
           "B",
-          "C"
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "Z"
         ]
       },
       "id": "SIN",
@@ -2869,6 +2872,21 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "RA1AO"
+    },
+    {
+      "country": "TR",
+      "dashboard": "https://dstar.hammade.net",
+      "description": "<p>TR-ARC D-Star Reflector. Module A: D-Star, Module C: YSF bridge</p>",
+      "dial": {
+        "host": "192.3.10.53",
+        "kind": "urf"
+      },
+      "id": "TRA",
+      "license": "CC-BY-4.0",
+      "name": "TR-ARC D-Star Reflector",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "TA2GBO"
     },
     {
       "country": "TR",

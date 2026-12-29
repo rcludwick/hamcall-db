@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 199,
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1175,7 +1175,7 @@
     {
       "country": "FI",
       "dashboard": "https://5.61.88.113",
-      "description": "<p>FI-DMRLINK is a small self-hosted DMR network in Finland run by OH7NFC. It is a standalone server with no link to BrandMeister or other DMR networks. Hotspots connect with the Homebrew protocol (MMDVMHost, Pi-Star, WPSD) or the SharkRF IP Connector protocol (openSPOT). Talkgroup 9 is a cross-mode bridge: DMR calls are converted to Fusion (YSF 244) and NXDN (TG 244) and back, so DMR, Fusion and NXDN users can talk to each other. A Parrot echo test is on private call 9990.</p>",
+      "description": "<p>FI-DMRLINK is an independently operated, self-hosted digital amateur radio network based in Finland, maintained by OH7NFC. The network supports DMR hotspots and repeaters. It provides a platform for amateur radio communication, cross-mode connectivity and technical experimentation.</p>\r\n<p>&nbsp;</p>",
       "dial": {
         "host": "5.61.88.113",
         "kind": "mmdvm",
