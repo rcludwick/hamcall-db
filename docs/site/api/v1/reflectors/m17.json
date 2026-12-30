@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 192,
-  "generated": "2026-12-29",
+  "count": 193,
+  "generated": "2026-12-30",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -4315,6 +4315,31 @@
       "network": "m17",
       "source": "dvref",
       "sponsor": "XE1E"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "callsign": "M17-MGS",
+        "host": "34900.mspencer.co",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "port": 17000
+      },
+      "id": "M17-MGS",
+      "license": "CC-BY-4.0",
+      "name": "K0MGS",
+      "network": "m17",
+      "source": "dvref",
+      "sponsor": "K0MGS"
     },
     {
       "country": "US",

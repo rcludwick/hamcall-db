@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 199,
-  "generated": "2026-12-29",
+  "count": 198,
+  "generated": "2026-12-30",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -4299,30 +4299,6 @@
       "sponsor": "F8KGK HamClub Station",
       "system": "xlx976",
       "talkgroups": "reflectors/dmr/xlx976/talkgroups.json"
-    },
-    {
-      "country": "US",
-      "dashboard": "https://digital-america.org/",
-      "description": "<p>XLXDAM \"Dgital-America\" is link with XLXTEN\"Tennessee Reflector System\" https://tnrs.net/</p>",
-      "dial": {
-        "host": "15.204.116.55",
-        "kind": "mmdvm",
-        "port": 62030,
-        "requires": [
-          "dmr_id",
-          "password"
-        ],
-        "system": "xlxdam",
-        "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/xlxdam/talkgroups/"
-      },
-      "id": "xlxdam-server-xlxdam",
-      "license": "CC-BY-4.0",
-      "name": "XLXDAM",
-      "network": "dmr",
-      "source": "dvref",
-      "sponsor": "KR4EMG",
-      "system": "xlxdam",
-      "talkgroups": "reflectors/dmr/xlxdam/talkgroups.json"
     },
     {
       "country": "GB",

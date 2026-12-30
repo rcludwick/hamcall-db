@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 166,
-  "generated": "2026-12-29",
+  "count": 169,
+  "generated": "2026-12-30",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -1057,7 +1057,8 @@
         "modules": [
           "A",
           "B",
-          "D"
+          "D",
+          "Z"
         ]
       },
       "id": "308",
@@ -2425,6 +2426,20 @@
       "sponsor": "N8DMH"
     },
     {
+      "country": "US",
+      "dashboard": "https://digital-america.org/",
+      "dial": {
+        "host": "15.204.116.55",
+        "kind": "urf"
+      },
+      "id": "DAM",
+      "license": "CC-BY-4.0",
+      "name": "URFDAM DIGITAL AMERICA",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "KR4EMG"
+    },
+    {
       "country": "IT",
       "dashboard": "http://iz7ddc.duckdns.org/urf/",
       "description": "<p>TEST</p>",
@@ -2473,6 +2488,27 @@
       "name": "XLX497 Transcoding reflector",
       "network": "urf",
       "source": "dvref"
+    },
+    {
+      "country": "IT",
+      "dashboard": "http://www.ysf22222.it",
+      "dial": {
+        "host": "217.160.38.80",
+        "kind": "urf",
+        "modules": [
+          "A",
+          "B",
+          "D",
+          "E",
+          "F"
+        ]
+      },
+      "id": "EMO",
+      "license": "CC-BY-4.0",
+      "name": "Multi reflector",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "Emilia Ovest Multiprotocol Team"
     },
     {
       "country": "US",
@@ -2710,6 +2746,19 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "G6PHF"
+    },
+    {
+      "country": "US",
+      "dial": {
+        "host": "34900.mspencer.co",
+        "kind": "urf"
+      },
+      "id": "MGS",
+      "license": "CC-BY-4.0",
+      "name": "K0MGS",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "K0MGS"
     },
     {
       "country": "US",

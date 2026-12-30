@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 549,
-  "generated": "2026-12-29",
+  "count": 548,
+  "generated": "2026-12-30",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -823,10 +823,10 @@
     },
     {
       "country": "US",
-      "dashboard": "http://p25.kd9fuw.com:4001",
+      "dashboard": "http://call.kd9fuw.com:4000",
       "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>",
       "dial": {
-        "host": "p25.kd9fuw.com",
+        "host": "call.kd9fuw.com",
         "kind": "p25",
         "port": 41000
       },
@@ -2235,9 +2235,10 @@
     },
     {
       "country": "US",
-      "description": "<p>Dedicated native P25 Phase 1 network. No cross-mode bridging. Open to licensed ameteur radio operators useing compatible P25 hotspots and repeaters.</p>\r\n<p>&nbsp;</p>\r\n<p style=\"text-align: center;\">STILL WORKING ON SETTING UP</p>",
+      "dashboard": "https://northamericap25.duckdns.org:8443/p25/",
+      "description": "<p>North America Native P25 Phase 1 network</p>\r\n<p>. Open to licensed ameteur radio operators useing compatible P25 hotspots and repeaters.</p>\r\n<p>&nbsp;</p>\r\n<p style=\"text-align: center;\">S</p>",
       "dial": {
-        "host": "146.12.36.252",
+        "host": "northamericap25.duckdns.org",
         "kind": "p25",
         "port": 41000
       },
@@ -5251,19 +5252,6 @@
     },
     {
       "country": "US",
-      "dial": {
-        "host": "44.27.144.40",
-        "kind": "p25",
-        "port": 41000
-      },
-      "id": "32178",
-      "license": "CC-BY-4.0",
-      "name": "drycreek east tn",
-      "network": "p25",
-      "source": "dvref"
-    },
-    {
-      "country": "US",
       "dashboard": "http://66492.ip.hamvoip.org",
       "dial": {
         "host": "66492.ip.hamvoip.org",
@@ -7670,7 +7658,7 @@
     },
     {
       "country": "US",
-      "dashboard": "https://p25.digital-america.org",
+      "dashboard": "https://digital-america.org/",
       "dial": {
         "host": "15.204.116.55",
         "kind": "p25",
@@ -7678,9 +7666,10 @@
       },
       "id": "76",
       "license": "CC-BY-4.0",
-      "name": "P25TNHAMS",
+      "name": "URFDAM",
       "network": "p25",
-      "source": "dvref"
+      "source": "dvref",
+      "sponsor": "KR4EMG"
     },
     {
       "country": "US",
