@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1794,
-  "generated": "2026-12-30",
+  "count": 1795,
+  "generated": "2026-12-31",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -7148,15 +7148,15 @@
     {
       "country": "US",
       "dashboard": "https://digital-america.org/",
-      "description": "URFDAM",
+      "description": "URF739",
       "dial": {
-        "host": "15.204.116.55",
+        "host": "urf.digital-america.org",
         "kind": "ysf",
         "port": 42000
       },
       "id": "10176",
       "license": "CC-BY-4.0",
-      "name": "URFDAM",
+      "name": "URF739",
       "network": "ysf",
       "source": "dvref",
       "sponsor": "KR4EMG"
@@ -8926,6 +8926,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "KD9DD"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://64.176.206.150",
+      "description": "Casual Talk",
+      "dial": {
+        "host": "64.176.206.150",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "19710",
+      "license": "CC-BY-4.0",
+      "name": "Worldwide-QSO",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "W1ACB"
     },
     {
       "country": "US",
@@ -11799,10 +11815,10 @@
     },
     {
       "country": "GB",
-      "dashboard": "https://194.146.49.25/ysf-status.html",
-      "description": "YORKSHIRE HUB",
+      "dashboard": "https://hub.yorkshirelink.uk",
+      "description": "YORKSHIRE LINK",
       "dial": {
-        "host": "194.146.49.25",
+        "host": "82.21.58.196",
         "kind": "ysf",
         "port": 42000
       },
@@ -16197,7 +16213,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://m17mke.ddns.net/",
+      "dashboard": "http://414dv.net",
       "description": "URFMKE",
       "dial": {
         "host": "m17mke.ddns.net",
@@ -19393,54 +19409,6 @@
       "sponsor": "BI8SPS, BH8UOU."
     },
     {
-      "country": "CN",
-      "dashboard": "http://42.194.130.14/BI4PCS",
-      "description": "TG46001",
-      "dial": {
-        "host": "42.194.130.14",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "46090",
-      "license": "CC-BY-4.0",
-      "name": "BI4PCS",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "BI4PCS"
-    },
-    {
-      "country": "CN",
-      "dashboard": "http://42.194.130.14/BI4PCS",
-      "description": "TG460688",
-      "dial": {
-        "host": "42.194.130.14",
-        "kind": "ysf",
-        "port": 43000
-      },
-      "id": "46091",
-      "license": "CC-BY-4.0",
-      "name": "BI4PCS C4FM",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "BI4PCS"
-    },
-    {
-      "country": "CN",
-      "dashboard": "http://42.194.130.14/BI4PCS",
-      "description": "TG91",
-      "dial": {
-        "host": "42.194.130.14",
-        "kind": "ysf",
-        "port": 44000
-      },
-      "id": "46092",
-      "license": "CC-BY-4.0",
-      "name": "BI4PCS TG91",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "BI4PCS"
-    },
-    {
       "country": "US",
       "dashboard": "http://45.76.255.163",
       "description": "GA TX HAMS",
@@ -19577,6 +19545,22 @@
       "name": "jinan",
       "network": "ysf",
       "source": "dvref"
+    },
+    {
+      "country": "CN",
+      "dashboard": "http://60.210.103.226:7900",
+      "description": "TG46004",
+      "dial": {
+        "host": "60.210.103.226",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "46533",
+      "license": "CC-BY-4.0",
+      "name": "C4FM",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "BG4IAJ"
     },
     {
       "country": "CN",
@@ -22672,7 +22656,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://217.154.97.237/alco/main.php",
+      "dashboard": "http://217.154.97.237/qcw/",
       "description": "Chapter 147",
       "dial": {
         "host": "217.154.97.237",
@@ -22736,7 +22720,7 @@
       "country": "US",
       "dashboard": "http://w8hej.com",
       "dial": {
-        "host": "47.26.115.128",
+        "host": "w8hej.com",
         "kind": "ysf",
         "port": 42000
       },
@@ -23112,8 +23096,9 @@
       "sponsor": "Alliance Amateur Radio Network (KE9EZI)"
     },
     {
-      "country": "US",
-      "description": "AARN to Canada",
+      "country": "CA",
+      "dashboard": "https://xlxall.org/tch-ysf/",
+      "description": "Canada Hub YSF",
       "dial": {
         "host": "44.27.143.69",
         "kind": "ysf",
@@ -23121,10 +23106,10 @@
       },
       "id": "66486",
       "license": "CC-BY-4.0",
-      "name": "AARN-CANADA",
+      "name": "CanadaHub-YSF",
       "network": "ysf",
       "source": "dvref",
-      "sponsor": "Alliance Amateur Radio Network (KE9EZI)"
+      "sponsor": "VE7NFR - Hosted by AARN (KE9EZI)"
     },
     {
       "country": "US",
@@ -24598,6 +24583,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "HC1LNM"
+    },
+    {
+      "country": "EC",
+      "dashboard": "https://dev.hc1lnm.ampr.org/ameriboard",
+      "description": "HP Corei5 Dev",
+      "dial": {
+        "host": "dev.hc1lnm.ampr.org",
+        "kind": "ysf",
+        "port": 42003
+      },
+      "id": "74004",
+      "license": "CC-BY-4.0",
+      "name": "HC1LNM",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "US",
@@ -26824,6 +26824,20 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "it9fng"
+    },
+    {
+      "country": "IT",
+      "description": "YSF PALERMO",
+      "dial": {
+        "host": "mikylan.ddns.net",
+        "kind": "ysf",
+        "port": 42390
+      },
+      "id": "90100",
+      "license": "CC-BY-4.0",
+      "name": "PALERMO",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "IT",

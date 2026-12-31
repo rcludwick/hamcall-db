@@ -2,19 +2,19 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/\nXLX reflector data from the XLX registry maintained by Luc Engelmann, LX1IQ (http://xlxapi.rlx.lu/).\nStandalone XRF reflector data from the Pi-Star DExtra host file (http://www.pistar.uk/downloads/DExtra_Hosts.txt).\nREF and DCS reflector names from the Pi-Star DPlus and DCS host files (http://www.pistar.uk/downloads/), which compile them from dstargateway.org and xreflector.net DNS.",
   "client_refresh_days": 7,
-  "count": 4387,
-  "generated": "2026-12-30",
+  "count": 4395,
+  "generated": "2026-12-31",
   "license": "mixed \u2014 see per-row license and NOTICE",
   "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
   "networks": {
     "dmr": 198,
-    "dstar": 986,
+    "dstar": 989,
     "m17": 193,
-    "nxdn": 499,
-    "p25": 548,
-    "urf": 169,
-    "ysf": 1794
+    "nxdn": 500,
+    "p25": 549,
+    "urf": 171,
+    "ysf": 1795
   },
   "reflectors": [
     {
@@ -4310,10 +4310,10 @@
     },
     {
       "country": "GB",
-      "dashboard": "https://dvhub.2e0lxy.uk/",
-      "description": "Yorkshire Link Hub public DMR HomeBrew master. Connect to dvhub.2e0lxy.uk on UDP 62030 and use talkgroup 23530 (Yorkshire Link). Clients must use a valid RadioID DMR ID, a unique ESSID, and the Yorkshire Link master password supplied by the operator; the BrandMeister Hotspot Security password is not used here. Dashboard and system status: https://dvhub.2e0lxy.uk/. Standard MMDVM/HomeBrew client authentication is supported, with interconnection to the hub\u2019s supported amateur-radio digital voice modes.",
+      "dashboard": "https://hub.yorkshirelink.uk/",
+      "description": "<p data-pm-slice=\"1 1 []\"><strong>YORKSHIRE LINK &mdash; THE ORIGINAL. OFTEN COPIED, NEVER BEATEN.</strong></p>\r\n<p>Yorkshire Link is an independently developed UK amateur-radio multimode digital voice network, proudly operated by 2E0LXY.</p>\r\n<p>Combining years of practical radio experience with our own software codec technology and advanced transcoding architecture, Yorkshire Link brings together DMR, D-STAR, YSF, NXDN, P25, M17 and AllStarLink.</p>\r\n<p>Our latest generation represents a major evolution in digital voice networking, featuring enhanced audio processing, improved cross-mode compatibility, intelligent traffic routing, advanced loop prevention, latency monitoring and automated fault diagnostics.</p>\r\n<p>Our independently developed systems are designed for exceptional speech clarity, efficient operation and reliable worldwide connectivity, with continuous improvements to our network infrastructure and real-time monitoring capabilities.</p>\r\n<p><strong>Connection details</strong></p>\r\n<p>DMR Master: hub.yorkshirelink.uk</p>\r\n<p>UDP Port: 62030</p>\r\n<p>Primary Talkgroup: 23530 &mdash; Yorkshire Link</p>\r\n<p>Compatible with standard MMDVM/Homebrew hotspots using authorised credentials.</p>\r\n<p><strong>Yorkshire Link &mdash; The Original. Often Copied, Never Beaten.</strong></p>\r\n<p>2E0LXY | yorkshirelink.uk</p>",
       "dial": {
-        "host": "dvhub.2e0lxy.uk",
+        "host": "hub.yorkshirelink.uk",
         "kind": "mmdvm",
         "port": 62030,
         "requires": [
@@ -6537,7 +6537,7 @@
         "DCS101"
       ],
       "country": "Coggeshall, GB",
-      "dashboard": "http://xlx101.ddns.net:8080/",
+      "dashboard": "http://xlx101.ddns.net:8080/db/",
       "description": "Derek G0WJD",
       "dial": {
         "callsign": "XRF101",
@@ -7193,12 +7193,12 @@
         "REF131",
         "DCS131"
       ],
-      "country": "United States",
+      "country": "USA",
       "dashboard": "http://xlx.kd9fuw.com",
       "description": "Central Wisconsin Digital Network",
       "dial": {
         "callsign": "XRF131",
-        "host": "68.115.14.213",
+        "host": "129.121.167.16",
         "kind": "dextra",
         "port": 30001
       },
@@ -7819,6 +7819,28 @@
       "id": "XLX161",
       "license": "none-stated",
       "name": "XLX161",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF162",
+        "REF162",
+        "DCS162"
+      ],
+      "country": "Thailand",
+      "dashboard": "http://44.32.81.27",
+      "description": "Digital ham Thai",
+      "dial": {
+        "callsign": "XRF162",
+        "host": "27.130.220.238",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX162",
+      "license": "none-stated",
+      "name": "XLX162",
       "network": "dstar",
       "source": "xlx"
     },
@@ -9800,28 +9822,6 @@
     {
       "alias_source": "pistar",
       "aliases": [
-        "XRF261",
-        "REF261",
-        "DCS261"
-      ],
-      "country": "US",
-      "dashboard": "http://kr4fsn.net",
-      "description": "XLX261 Multiprotocol Reflector by KR4FSN, info: [email removed]",
-      "dial": {
-        "callsign": "XRF261",
-        "host": "100.4.77.249",
-        "kind": "dextra",
-        "port": 30001
-      },
-      "id": "XLX261",
-      "license": "none-stated",
-      "name": "XLX261",
-      "network": "dstar",
-      "source": "xlx"
-    },
-    {
-      "alias_source": "pistar",
-      "aliases": [
         "REF262",
         "DCS262"
       ],
@@ -10318,6 +10318,28 @@
       "id": "XLX286",
       "license": "none-stated",
       "name": "XLX286",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF287",
+        "REF287",
+        "DCS287"
+      ],
+      "country": "USA",
+      "dashboard": "http://108.214.66.59:85/",
+      "description": "Blacksheep repeater xlxd287 DMR DTAR YSF",
+      "dial": {
+        "callsign": "XRF287",
+        "host": "108.66.214.59",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX287",
+      "license": "none-stated",
+      "name": "XLX287",
       "network": "dstar",
       "source": "xlx"
     },
@@ -15395,6 +15417,28 @@
     {
       "alias_source": "pistar",
       "aliases": [
+        "XRF592",
+        "REF592",
+        "DCS592"
+      ],
+      "country": "Canada",
+      "dashboard": "http://216.128.178.234/",
+      "description": "59 Multimode Network - Windsor, Ontario - VA3NFR",
+      "dial": {
+        "callsign": "XRF592",
+        "host": "216.128.178.234",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX592",
+      "license": "none-stated",
+      "name": "XLX592",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
         "XRF595",
         "REF595",
         "DCS595"
@@ -16069,6 +16113,12 @@
       "source": "xlx"
     },
     {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF647",
+        "REF647",
+        "DCS647"
+      ],
       "country": "Thailand",
       "dashboard": "http://hs5blo.fortiddns.com:81",
       "description": "XLX647 : REF647, DMR TG52007, YSF 55191, M17-647 Operate by HS5BLO",
@@ -17350,6 +17400,30 @@
       "id": "XLX738",
       "license": "none-stated",
       "name": "XLX738",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
+        "XRF739",
+        "REF739",
+        "REFDAM",
+        "DCS739",
+        "DCSDAM"
+      ],
+      "country": "USA",
+      "dashboard": "http://digital-americaiorg:8363",
+      "description": "URF739 DIGITAL-AMERICA.ORG",
+      "dial": {
+        "callsign": "XRF739",
+        "host": "15.204.116.55",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLX739",
+      "license": "none-stated",
+      "name": "XLX739",
       "network": "dstar",
       "source": "xlx"
     },
@@ -21939,7 +22013,9 @@
       "alias_source": "pistar",
       "aliases": [
         "XRFDAM",
+        "REF739",
         "REFDAM",
+        "DCS739",
         "DCSDAM"
       ],
       "country": "UNITED STATES",
@@ -22839,6 +22915,28 @@
     {
       "alias_source": "pistar",
       "aliases": [
+        "XRFLTS",
+        "REFLTS",
+        "DCSLTS"
+      ],
+      "country": "RU",
+      "dashboard": "http://ua3lts.ddns.net:8118",
+      "description": "RU, Smolensk obl. local Reflector",
+      "dial": {
+        "callsign": "XRFLTS",
+        "host": "92.241.103.46",
+        "kind": "dextra",
+        "port": 30001
+      },
+      "id": "XLXLTS",
+      "license": "none-stated",
+      "name": "XLXLTS",
+      "network": "dstar",
+      "source": "xlx"
+    },
+    {
+      "alias_source": "pistar",
+      "aliases": [
         "XRFLWT",
         "REFLWT",
         "DCSLWT"
@@ -23547,7 +23645,7 @@
       ],
       "country": "US",
       "dashboard": "https://urfsem.n9ald.radio",
-      "description": "IndyAUX",
+      "description": "Indiana AUXCOMM",
       "dial": {
         "callsign": "XRFSEM",
         "host": "44.27.35.195",
@@ -25023,7 +25121,7 @@
     {
       "dial": {
         "callsign": "XRF321",
-        "host": "104.21.57.126",
+        "host": "172.67.163.225",
         "kind": "dextra",
         "port": 30001
       },
@@ -25126,24 +25224,6 @@
       "id": "XRF600",
       "license": "none-stated",
       "name": "XRF600",
-      "network": "dstar",
-      "source": "dextra"
-    },
-    {
-      "alias_source": "pistar",
-      "aliases": [
-        "REF647",
-        "DCS647"
-      ],
-      "dial": {
-        "callsign": "XRF647",
-        "host": "110.169.142.219",
-        "kind": "dextra",
-        "port": 30001
-      },
-      "id": "XRF647",
-      "license": "none-stated",
-      "name": "XRF647",
       "network": "dstar",
       "source": "dextra"
     },
@@ -29708,6 +29788,7 @@
     },
     {
       "country": "US",
+      "description": "<p>Module D: Linked to SW Missouri TG 31291 DMR/NXDN/P25</p>",
       "dial": {
         "callsign": "M17-MGS",
         "host": "34900.mspencer.co",
@@ -29733,7 +29814,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://m17mke.ddns.net/",
+      "dashboard": "https://414dv.net",
       "description": "<p data-pm-slice=\"1 1 []\">Milwaukee, Wisconsin M17 digital voice reflector. Open to all licensed amateur radio operators worldwide. Promoting digital voice communications, experimentation, and the M17 amateur radio community.</p>",
       "dial": {
         "callsign": "M17-MKE",
@@ -30879,11 +30960,11 @@
     },
     {
       "country": "GB",
-      "dashboard": "https://dvhub.2e0lxy.uk/",
-      "description": "Yorkshire Link M17 reflector module A, connected to the shared TG23530 conference.",
+      "dashboard": "https://hub.yorkshirelink.uk/",
+      "description": "<p><strong>Yorkshire Link &mdash; The Original. Often Copied, Never Beaten.</strong></p>\r\n<p>Yorkshire Link is the original UK amateur-radio multimode digital voice network, proudly developed and operated by 2E0LXY.</p>\r\n<p>Built on years of practical radio experience and continuous innovation, Yorkshire Link brings DMR, D-STAR, YSF, NXDN, P25, M17 and AllStarLink together through our independently developed voice codec and advanced transcoding architecture.</p>\r\n<p>Our latest generation introduces significant improvements in digital audio processing, cross-mode interoperability, speech clarity, latency management, intelligent routing, loop prevention and real-time network diagnostics.</p>\r\n<p>With automated fault detection, adaptive performance monitoring and resilient infrastructure, Yorkshire Link continues to push the boundaries of what an independently developed amateur-radio network can achieve.</p>\r\n<p>Our technology is developed with a focus on performance, reliability and exceptional audio quality. The engineering behind it remains proprietary, but the results speak for themselves.</p>\r\n<p>Yorkshire Link &mdash; Often Copied. Never Beaten.</p>\r\n<p>2E0LXY | Yorkshire Link | yorkshirelink.uk</p>",
       "dial": {
         "callsign": "M17-YLH",
-        "host": "dvhub.2e0lxy.uk",
+        "host": "hub.yorkshirelink.uk",
         "kind": "m17",
         "modules": [
           "A"
@@ -31335,12 +31416,12 @@
     },
     {
       "country": "US",
-      "dashboard": "http://nxdn.kd9fuw.com",
+      "dashboard": "http://tac1.kd9fuw.com:4000",
       "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>",
       "dial": {
-        "host": "nx01311.kd9fuw.com",
+        "host": "tac1.kd9fuw.com",
         "kind": "nxdn",
-        "port": 41401
+        "port": 41400
       },
       "id": "1311",
       "license": "CC-BY-4.0",
@@ -31351,12 +31432,12 @@
     },
     {
       "country": "US",
-      "dashboard": "http://nxdn.kd9fuw.com",
+      "dashboard": "http://tac2.kd9fuw.com:4000",
       "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>",
       "dial": {
-        "host": "nx01312.kd9fuw.com",
+        "host": "tac2.kd9fuw.com",
         "kind": "nxdn",
-        "port": 41402
+        "port": 41400
       },
       "id": "1312",
       "license": "CC-BY-4.0",
@@ -33085,10 +33166,10 @@
     },
     {
       "country": "GB",
-      "dashboard": "https://dvhub.2e0lxy.uk/",
-      "description": "Yorkshire Link NXDN reflector on talkgroup 23530.",
+      "dashboard": "https://hub.yorkshirelink.uk/",
+      "description": "<p data-pm-slice=\"1 1 []\">Yorkshire Link NXDN 23530 &mdash; part of the original Yorkshire Link multimode digital voice network, developed and operated by 2E0LXY.</p>\r\n<p>Featuring our independently developed codec and advanced cross-mode transcoding architecture, Yorkshire Link connects NXDN with DMR, P25, YSF, M17, D-STAR and AllStarLink.</p>\r\n<p>Enhanced audio processing, intelligent routing, loop prevention and continuous performance monitoring help deliver reliable digital voice communications.</p>\r\n<p><strong>Yorkshire Link &mdash; The Original. Often Copied, Never Beaten.</strong></p>\r\n<p>Dashboard: <a href=\"https://hub.yorkshirelink.uk/\" data-rich-text-autolink=\"\">https://hub.yorkshirelink.uk/</a></p>",
       "dial": {
-        "host": "dvhub.2e0lxy.uk",
+        "host": "hub.yorkshirelink.uk",
         "kind": "nxdn",
         "port": 41400
       },
@@ -34927,6 +35008,21 @@
     },
     {
       "country": "TR",
+      "description": "NXDN Bartin Reflektoru",
+      "dial": {
+        "host": "digital.pistar.com.tr",
+        "kind": "nxdn",
+        "port": 41474
+      },
+      "id": "28674",
+      "license": "CC-BY-4.0",
+      "name": "NXDN Bartin",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
+    },
+    {
+      "country": "TR",
       "description": "NXDN Ardahan Reflektoru",
       "dial": {
         "host": "digital.pistar.com.tr",
@@ -35624,7 +35720,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://m17mke.ddns.net/",
+      "dashboard": "http://414dv.net",
       "description": "<p>Milwaukee, Wisconsin Universal Digital Voice Reflector. Module D provides cross-mode digital voice communications between M17, DMR, YSF, P25 and NXDN using software-based transcoding. Open to all licensed amateur radio operators worldwide.</p>\r\n<p>Operated by N9KRG.</p>",
       "dial": {
         "host": "m17mke.ddns.net",
@@ -37950,13 +38046,13 @@
       "country": "US",
       "dashboard": "https://digital-america.org/",
       "dial": {
-        "host": "15.204.116.55",
+        "host": "urf.digital-america.org",
         "kind": "nxdn",
         "port": 41400
       },
       "id": "76",
       "license": "CC-BY-4.0",
-      "name": "URFDAM",
+      "name": "URF739",
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "KR4EMG"
@@ -39340,12 +39436,12 @@
     },
     {
       "country": "US",
-      "dashboard": "http://p2501311.kd9fuw.com:4002",
+      "dashboard": "http://tac1.kd9fuw.com:4000",
       "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>",
       "dial": {
-        "host": "p2501311.kd9fuw.com",
+        "host": "tac1.kd9fuw.com",
         "kind": "p25",
-        "port": 41001
+        "port": 41000
       },
       "id": "1311",
       "license": "CC-BY-4.0",
@@ -39356,12 +39452,12 @@
     },
     {
       "country": "US",
-      "dashboard": "http://p2501312.kd9fuw.com:4003",
+      "dashboard": "http://tac2.kd9fuw.com:4000",
       "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>",
       "dial": {
-        "host": "p2501312.kd9fuw.com",
+        "host": "tac2.kd9fuw.com",
         "kind": "p25",
-        "port": 41002
+        "port": 41000
       },
       "id": "1312",
       "license": "CC-BY-4.0",
@@ -40587,16 +40683,16 @@
     },
     {
       "country": "GB",
-      "dashboard": "https://dvhub.2e0lxy.uk/",
-      "description": "Yorkshire Link P25 reflector mapped to the shared TG23530 conference.",
+      "dashboard": "https://hub.yorkshirelink.uk",
+      "description": "<p><strong>Yorkshire Link P25 23530 &mdash; The Original. Often Copied, Never Beaten.</strong></p>\r\n<p>Part of the original Yorkshire Link multimode digital voice network, independently developed and operated in the United Kingdom by 2E0LXY.</p>\r\n<p>Our advanced software-based voice codec and transcoding technology brings P25 together with DMR, NXDN, YSF, M17, D-STAR and AllStarLink through a unified digital communications platform.</p>\r\n<p>Yorkshire Link has evolved with enhanced speech processing, improved cross-mode audio quality, intelligent routing, advanced loop prevention, latency optimisation and automated network diagnostics.</p>\r\n<p>Our continuously developed infrastructure combines innovative engineering, real-time monitoring and intelligent fault management to deliver reliable, high-quality digital voice communications while keeping our underlying technology confidential.</p>\r\n<p><strong>Connection Details</strong></p>\r\n<ul>\r\n<li>\r\n<p><strong>P25 Talkgroup:</strong> 23530</p>\r\n</li>\r\n<li>\r\n<p><strong>Reflector:</strong> Yorkshire Link</p>\r\n</li>\r\n<li>\r\n<p><strong>Hostname:</strong> hub.yorkshirelink.uk</p>\r\n</li>\r\n<li>\r\n<p><strong>UDP Port:</strong> 41000</p>\r\n</li>\r\n<li>\r\n<p><strong>Dashboard:</strong> <a href=\"https://hub.yorkshirelink.uk/\">https://hub.yorkshirelink.uk/</a></p>\r\n</li>\r\n</ul>\r\n<p><strong>Yorkshire Link &mdash; Often Copied. Never Beaten.</strong></p>\r\n<p><em>2E0LXY | yorkshirelink.uk</em></p>",
       "dial": {
-        "host": "dvhub.2e0lxy.uk",
+        "host": "hub.yorkshirelink.uk",
         "kind": "p25",
         "port": 41000
       },
       "id": "23530",
       "license": "CC-BY-4.0",
-      "name": "Yorkshire Link P25",
+      "name": "Yorkshire Link",
       "network": "p25",
       "source": "dvref",
       "sponsor": "2E0LXY"
@@ -41137,6 +41233,22 @@
       "id": "28600",
       "license": "CC-BY-4.0",
       "name": "P25 Turkiye",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
+    },
+    {
+      "country": "TR",
+      "dashboard": "http://dmr.pistar.com.tr:28201/",
+      "description": "<p>P25 Adana Reflector - YM2KT</p>",
+      "dial": {
+        "host": "digital.pistar.com.tr",
+        "kind": "p25",
+        "port": 41001
+      },
+      "id": "28601",
+      "license": "CC-BY-4.0",
+      "name": "P25 Adana",
       "network": "p25",
       "source": "dvref",
       "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
@@ -43090,7 +43202,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://m17mke.ddns.net/",
+      "dashboard": "http://414dv.net",
       "description": "<p>Milwaukee, Wisconsin Universal Digital Voice Reflector. Module D provides cross-mode digital voice communications between M17, DMR, YSF, P25 and NXDN using software-based transcoding. Open to all licensed amateur radio operators worldwide.</p>\r\n<p>Operated by N9KRG.</p>",
       "dial": {
         "host": "m17mke.ddns.net",
@@ -46161,13 +46273,13 @@
       "country": "US",
       "dashboard": "https://digital-america.org/",
       "dial": {
-        "host": "15.204.116.55",
+        "host": "urf.digital-america.org",
         "kind": "p25",
         "port": 41000
       },
       "id": "76",
       "license": "CC-BY-4.0",
-      "name": "URFDAM",
+      "name": "URF739",
       "network": "p25",
       "source": "dvref",
       "sponsor": "KR4EMG"
@@ -48159,6 +48271,25 @@
       "sponsor": "VE2SUS"
     },
     {
+      "country": "DE",
+      "dashboard": "https://dl-nordwest.com/urf",
+      "description": "<p><strong>DL-Nordwest Multigateway</strong></p>\r\n<p>DMR: BM TG26429, IPSC2 TG8421 (DMR-DL, DL-Rptr, DL-Hotspot, Ham-Cloud)<br>YSF: 54919, 26200 DG-ID 79<br>YCS: 262, DG-ID 79<br>Wires-X: 27741<br>D-Star: DCS421DL, XLX421DL<br>NXDN: TG20421<br>P25: TG10421<br>M17: URF421 D<br>Peanut: YSF-DLNW</p>\r\n<p>&nbsp;</p>\r\n<p>Sysops: Bernd DK5BS, Stephan 9V1LH/DG1BGS<br><em>for more information visit dl-nordwest.com</em></p>",
+      "dial": {
+        "host": "dl-nordwest.com",
+        "kind": "urf",
+        "modules": [
+          "D",
+          "T"
+        ]
+      },
+      "id": "421",
+      "license": "CC-BY-4.0",
+      "name": "DL-Nordwest",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "dl-nordwest.com"
+    },
+    {
       "country": "US",
       "description": "<p>Parker County Regional Radio &amp; Meshtastic Network</p>",
       "dial": {
@@ -48610,6 +48741,20 @@
       "name": "Vola Basso Multimodo",
       "network": "urf",
       "source": "dvref"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://digital-america.org/",
+      "dial": {
+        "host": "urf.digital-america.org",
+        "kind": "urf"
+      },
+      "id": "739",
+      "license": "CC-BY-4.0",
+      "name": "DIGITAL-AMERICA",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "KR4EMG"
     },
     {
       "country": "EC",
@@ -49258,20 +49403,6 @@
       "sponsor": "N8DMH"
     },
     {
-      "country": "US",
-      "dashboard": "https://digital-america.org/",
-      "dial": {
-        "host": "15.204.116.55",
-        "kind": "urf"
-      },
-      "id": "DAM",
-      "license": "CC-BY-4.0",
-      "name": "URFDAM DIGITAL AMERICA",
-      "network": "urf",
-      "source": "dvref",
-      "sponsor": "KR4EMG"
-    },
-    {
       "country": "IT",
       "dashboard": "http://iz7ddc.duckdns.org/urf/",
       "description": "<p>TEST</p>",
@@ -49594,7 +49725,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://m17mke.ddns.net/",
+      "dashboard": "http://414dv.net",
       "description": "<p>Milwaukee, Wisconsin Universal Digital Voice Reflector. Module D provides cross-mode digital voice communications between M17, DMR, YSF, P25 and NXDN using software-based transcoding. Open to all licensed amateur radio operators worldwide.</p>\r\n<p>Operated by N9KRG.</p>",
       "dial": {
         "host": "m17mke.ddns.net",
@@ -49872,6 +50003,29 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "JG3HLX"
+    },
+    {
+      "country": "GB",
+      "dashboard": "https://hub.yorkshirelink.uk/",
+      "description": "<p>The original Yorkshire Link &mdash; often copied, never beaten.</p>\r\n<p>Yorkshire Link is an independently developed multimode amateur radio network, bringing together digital and analogue communications through our own advanced codec and intelligent audio management system.</p>\r\n<p>Designed and continually refined for improved voice quality, low latency, reliability and seamless interoperability, Yorkshire Link represents our ongoing commitment to innovation in amateur radio communications.</p>",
+      "dial": {
+        "host": "hub.yorkshirelink.uk",
+        "kind": "urf",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      },
+      "id": "YLH",
+      "license": "CC-BY-4.0",
+      "name": "URFYLH Yorkshire Link Multimode Reflector",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "2E0LXY"
     },
     {
       "country": "TR",
@@ -57034,15 +57188,15 @@
     {
       "country": "US",
       "dashboard": "https://digital-america.org/",
-      "description": "URFDAM",
+      "description": "URF739",
       "dial": {
-        "host": "15.204.116.55",
+        "host": "urf.digital-america.org",
         "kind": "ysf",
         "port": 42000
       },
       "id": "10176",
       "license": "CC-BY-4.0",
-      "name": "URFDAM",
+      "name": "URF739",
       "network": "ysf",
       "source": "dvref",
       "sponsor": "KR4EMG"
@@ -58812,6 +58966,22 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "KD9DD"
+    },
+    {
+      "country": "US",
+      "dashboard": "http://64.176.206.150",
+      "description": "Casual Talk",
+      "dial": {
+        "host": "64.176.206.150",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "19710",
+      "license": "CC-BY-4.0",
+      "name": "Worldwide-QSO",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "W1ACB"
     },
     {
       "country": "US",
@@ -61685,10 +61855,10 @@
     },
     {
       "country": "GB",
-      "dashboard": "https://194.146.49.25/ysf-status.html",
-      "description": "YORKSHIRE HUB",
+      "dashboard": "https://hub.yorkshirelink.uk",
+      "description": "YORKSHIRE LINK",
       "dial": {
-        "host": "194.146.49.25",
+        "host": "82.21.58.196",
         "kind": "ysf",
         "port": 42000
       },
@@ -66083,7 +66253,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://m17mke.ddns.net/",
+      "dashboard": "http://414dv.net",
       "description": "URFMKE",
       "dial": {
         "host": "m17mke.ddns.net",
@@ -69279,54 +69449,6 @@
       "sponsor": "BI8SPS, BH8UOU."
     },
     {
-      "country": "CN",
-      "dashboard": "http://42.194.130.14/BI4PCS",
-      "description": "TG46001",
-      "dial": {
-        "host": "42.194.130.14",
-        "kind": "ysf",
-        "port": 42000
-      },
-      "id": "46090",
-      "license": "CC-BY-4.0",
-      "name": "BI4PCS",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "BI4PCS"
-    },
-    {
-      "country": "CN",
-      "dashboard": "http://42.194.130.14/BI4PCS",
-      "description": "TG460688",
-      "dial": {
-        "host": "42.194.130.14",
-        "kind": "ysf",
-        "port": 43000
-      },
-      "id": "46091",
-      "license": "CC-BY-4.0",
-      "name": "BI4PCS C4FM",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "BI4PCS"
-    },
-    {
-      "country": "CN",
-      "dashboard": "http://42.194.130.14/BI4PCS",
-      "description": "TG91",
-      "dial": {
-        "host": "42.194.130.14",
-        "kind": "ysf",
-        "port": 44000
-      },
-      "id": "46092",
-      "license": "CC-BY-4.0",
-      "name": "BI4PCS TG91",
-      "network": "ysf",
-      "source": "dvref",
-      "sponsor": "BI4PCS"
-    },
-    {
       "country": "US",
       "dashboard": "http://45.76.255.163",
       "description": "GA TX HAMS",
@@ -69463,6 +69585,22 @@
       "name": "jinan",
       "network": "ysf",
       "source": "dvref"
+    },
+    {
+      "country": "CN",
+      "dashboard": "http://60.210.103.226:7900",
+      "description": "TG46004",
+      "dial": {
+        "host": "60.210.103.226",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "46533",
+      "license": "CC-BY-4.0",
+      "name": "C4FM",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "BG4IAJ"
     },
     {
       "country": "CN",
@@ -72558,7 +72696,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://217.154.97.237/alco/main.php",
+      "dashboard": "http://217.154.97.237/qcw/",
       "description": "Chapter 147",
       "dial": {
         "host": "217.154.97.237",
@@ -72622,7 +72760,7 @@
       "country": "US",
       "dashboard": "http://w8hej.com",
       "dial": {
-        "host": "47.26.115.128",
+        "host": "w8hej.com",
         "kind": "ysf",
         "port": 42000
       },
@@ -72998,8 +73136,9 @@
       "sponsor": "Alliance Amateur Radio Network (KE9EZI)"
     },
     {
-      "country": "US",
-      "description": "AARN to Canada",
+      "country": "CA",
+      "dashboard": "https://xlxall.org/tch-ysf/",
+      "description": "Canada Hub YSF",
       "dial": {
         "host": "44.27.143.69",
         "kind": "ysf",
@@ -73007,10 +73146,10 @@
       },
       "id": "66486",
       "license": "CC-BY-4.0",
-      "name": "AARN-CANADA",
+      "name": "CanadaHub-YSF",
       "network": "ysf",
       "source": "dvref",
-      "sponsor": "Alliance Amateur Radio Network (KE9EZI)"
+      "sponsor": "VE7NFR - Hosted by AARN (KE9EZI)"
     },
     {
       "country": "US",
@@ -74484,6 +74623,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "HC1LNM"
+    },
+    {
+      "country": "EC",
+      "dashboard": "https://dev.hc1lnm.ampr.org/ameriboard",
+      "description": "HP Corei5 Dev",
+      "dial": {
+        "host": "dev.hc1lnm.ampr.org",
+        "kind": "ysf",
+        "port": 42003
+      },
+      "id": "74004",
+      "license": "CC-BY-4.0",
+      "name": "HC1LNM",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "US",
@@ -76710,6 +76864,20 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "it9fng"
+    },
+    {
+      "country": "IT",
+      "description": "YSF PALERMO",
+      "dial": {
+        "host": "mikylan.ddns.net",
+        "kind": "ysf",
+        "port": 42390
+      },
+      "id": "90100",
+      "license": "CC-BY-4.0",
+      "name": "PALERMO",
+      "network": "ysf",
+      "source": "dvref"
     },
     {
       "country": "IT",

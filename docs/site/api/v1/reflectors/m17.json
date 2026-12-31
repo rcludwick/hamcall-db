@@ -3,7 +3,7 @@
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
   "count": 193,
-  "generated": "2026-12-30",
+  "generated": "2026-12-31",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -4318,6 +4318,7 @@
     },
     {
       "country": "US",
+      "description": "<p>Module D: Linked to SW Missouri TG 31291 DMR/NXDN/P25</p>",
       "dial": {
         "callsign": "M17-MGS",
         "host": "34900.mspencer.co",
@@ -4343,7 +4344,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://m17mke.ddns.net/",
+      "dashboard": "https://414dv.net",
       "description": "<p data-pm-slice=\"1 1 []\">Milwaukee, Wisconsin M17 digital voice reflector. Open to all licensed amateur radio operators worldwide. Promoting digital voice communications, experimentation, and the M17 amateur radio community.</p>",
       "dial": {
         "callsign": "M17-MKE",
@@ -5489,11 +5490,11 @@
     },
     {
       "country": "GB",
-      "dashboard": "https://dvhub.2e0lxy.uk/",
-      "description": "Yorkshire Link M17 reflector module A, connected to the shared TG23530 conference.",
+      "dashboard": "https://hub.yorkshirelink.uk/",
+      "description": "<p><strong>Yorkshire Link &mdash; The Original. Often Copied, Never Beaten.</strong></p>\r\n<p>Yorkshire Link is the original UK amateur-radio multimode digital voice network, proudly developed and operated by 2E0LXY.</p>\r\n<p>Built on years of practical radio experience and continuous innovation, Yorkshire Link brings DMR, D-STAR, YSF, NXDN, P25, M17 and AllStarLink together through our independently developed voice codec and advanced transcoding architecture.</p>\r\n<p>Our latest generation introduces significant improvements in digital audio processing, cross-mode interoperability, speech clarity, latency management, intelligent routing, loop prevention and real-time network diagnostics.</p>\r\n<p>With automated fault detection, adaptive performance monitoring and resilient infrastructure, Yorkshire Link continues to push the boundaries of what an independently developed amateur-radio network can achieve.</p>\r\n<p>Our technology is developed with a focus on performance, reliability and exceptional audio quality. The engineering behind it remains proprietary, but the results speak for themselves.</p>\r\n<p>Yorkshire Link &mdash; Often Copied. Never Beaten.</p>\r\n<p>2E0LXY | Yorkshire Link | yorkshirelink.uk</p>",
       "dial": {
         "callsign": "M17-YLH",
-        "host": "dvhub.2e0lxy.uk",
+        "host": "hub.yorkshirelink.uk",
         "kind": "m17",
         "modules": [
           "A"

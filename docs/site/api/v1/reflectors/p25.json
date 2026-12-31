@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 548,
-  "generated": "2026-12-30",
+  "count": 549,
+  "generated": "2026-12-31",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -839,12 +839,12 @@
     },
     {
       "country": "US",
-      "dashboard": "http://p2501311.kd9fuw.com:4002",
+      "dashboard": "http://tac1.kd9fuw.com:4000",
       "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>",
       "dial": {
-        "host": "p2501311.kd9fuw.com",
+        "host": "tac1.kd9fuw.com",
         "kind": "p25",
-        "port": 41001
+        "port": 41000
       },
       "id": "1311",
       "license": "CC-BY-4.0",
@@ -855,12 +855,12 @@
     },
     {
       "country": "US",
-      "dashboard": "http://p2501312.kd9fuw.com:4003",
+      "dashboard": "http://tac2.kd9fuw.com:4000",
       "description": "<p>Central Wisconsin Digital Network</p>\r\n<p>Call - TG 4001 | DG-ID 10 | P25 TG 131 | NXDN TG 131</p>\r\n<p>Tac 1 - TG 4002 | DG-ID 11 | P25 TG 1311 | NXDN TG 1311</p>\r\n<p>Tac 2 - TG 4003 | DG-ID 12 | P25 TG 1312 | NXDN TG 1312&nbsp;</p>\r\n<p>&nbsp;</p>",
       "dial": {
-        "host": "p2501312.kd9fuw.com",
+        "host": "tac2.kd9fuw.com",
         "kind": "p25",
-        "port": 41002
+        "port": 41000
       },
       "id": "1312",
       "license": "CC-BY-4.0",
@@ -2086,16 +2086,16 @@
     },
     {
       "country": "GB",
-      "dashboard": "https://dvhub.2e0lxy.uk/",
-      "description": "Yorkshire Link P25 reflector mapped to the shared TG23530 conference.",
+      "dashboard": "https://hub.yorkshirelink.uk",
+      "description": "<p><strong>Yorkshire Link P25 23530 &mdash; The Original. Often Copied, Never Beaten.</strong></p>\r\n<p>Part of the original Yorkshire Link multimode digital voice network, independently developed and operated in the United Kingdom by 2E0LXY.</p>\r\n<p>Our advanced software-based voice codec and transcoding technology brings P25 together with DMR, NXDN, YSF, M17, D-STAR and AllStarLink through a unified digital communications platform.</p>\r\n<p>Yorkshire Link has evolved with enhanced speech processing, improved cross-mode audio quality, intelligent routing, advanced loop prevention, latency optimisation and automated network diagnostics.</p>\r\n<p>Our continuously developed infrastructure combines innovative engineering, real-time monitoring and intelligent fault management to deliver reliable, high-quality digital voice communications while keeping our underlying technology confidential.</p>\r\n<p><strong>Connection Details</strong></p>\r\n<ul>\r\n<li>\r\n<p><strong>P25 Talkgroup:</strong> 23530</p>\r\n</li>\r\n<li>\r\n<p><strong>Reflector:</strong> Yorkshire Link</p>\r\n</li>\r\n<li>\r\n<p><strong>Hostname:</strong> hub.yorkshirelink.uk</p>\r\n</li>\r\n<li>\r\n<p><strong>UDP Port:</strong> 41000</p>\r\n</li>\r\n<li>\r\n<p><strong>Dashboard:</strong> <a href=\"https://hub.yorkshirelink.uk/\">https://hub.yorkshirelink.uk/</a></p>\r\n</li>\r\n</ul>\r\n<p><strong>Yorkshire Link &mdash; Often Copied. Never Beaten.</strong></p>\r\n<p><em>2E0LXY | yorkshirelink.uk</em></p>",
       "dial": {
-        "host": "dvhub.2e0lxy.uk",
+        "host": "hub.yorkshirelink.uk",
         "kind": "p25",
         "port": 41000
       },
       "id": "23530",
       "license": "CC-BY-4.0",
-      "name": "Yorkshire Link P25",
+      "name": "Yorkshire Link",
       "network": "p25",
       "source": "dvref",
       "sponsor": "2E0LXY"
@@ -2636,6 +2636,22 @@
       "id": "28600",
       "license": "CC-BY-4.0",
       "name": "P25 Turkiye",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
+    },
+    {
+      "country": "TR",
+      "dashboard": "http://dmr.pistar.com.tr:28201/",
+      "description": "<p>P25 Adana Reflector - YM2KT</p>",
+      "dial": {
+        "host": "digital.pistar.com.tr",
+        "kind": "p25",
+        "port": 41001
+      },
+      "id": "28601",
+      "license": "CC-BY-4.0",
+      "name": "P25 Adana",
       "network": "p25",
       "source": "dvref",
       "sponsor": "T\u00fcrk Amat\u00f6r Dijital A\u011f\u0131"
@@ -4589,7 +4605,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://m17mke.ddns.net/",
+      "dashboard": "http://414dv.net",
       "description": "<p>Milwaukee, Wisconsin Universal Digital Voice Reflector. Module D provides cross-mode digital voice communications between M17, DMR, YSF, P25 and NXDN using software-based transcoding. Open to all licensed amateur radio operators worldwide.</p>\r\n<p>Operated by N9KRG.</p>",
       "dial": {
         "host": "m17mke.ddns.net",
@@ -7660,13 +7676,13 @@
       "country": "US",
       "dashboard": "https://digital-america.org/",
       "dial": {
-        "host": "15.204.116.55",
+        "host": "urf.digital-america.org",
         "kind": "p25",
         "port": 41000
       },
       "id": "76",
       "license": "CC-BY-4.0",
-      "name": "URFDAM",
+      "name": "URF739",
       "network": "p25",
       "source": "dvref",
       "sponsor": "KR4EMG"

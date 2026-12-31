@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "EchoLink station list from EchoLink (https://www.echolink.org/).",
   "client_refresh_days": 7,
-  "count": 6390,
-  "generated": "2026-12-30",
+  "count": 6425,
+  "generated": "2026-12-31",
   "license": "none-stated",
   "license_url": "https://github.com/rcludwick/hamcall-db/blob/main/NOTICE",
   "modifications": "Users are left out. Connection counts, connection status and online status removed; locations that look like street addresses removed; email addresses removed. Sightings are merged over time: first_seen and last_seen are added, last_seen is accurate to a week, and a station not seen for 90 days is dropped.",
@@ -11,7 +11,7 @@
   "schema_version": 1,
   "sources": [
     {
-      "fetched": "2026-12-30",
+      "fetched": "2026-12-31",
       "name": "echolink",
       "url": "https://www.echolink.org/logins.jsp"
     }
@@ -212,7 +212,7 @@
     {
       "callsign": "G0TPZ-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Cradley, West Midlands",
       "node": "2385",
       "type": "link"
@@ -324,7 +324,7 @@
     {
       "callsign": "*GAUCHO*",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "GAUCHO - Ano XX.",
       "node": "3356",
       "type": "conference"
@@ -372,7 +372,7 @@
     {
       "callsign": "WB1R-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "WB1R-L",
       "node": "3489",
       "type": "link"
@@ -469,7 +469,7 @@
       "callsign": "W1MRA-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Marlborough, MA",
+      "location": "Boston/Marlboro MA 449.925",
       "node": "4133",
       "type": "repeater"
     },
@@ -724,7 +724,7 @@
     {
       "callsign": "EA5GVP-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "4856",
       "type": "link"
@@ -869,7 +869,7 @@
       "callsign": "JG3YDN-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "SHIGA.JP/WIRES-X.FM.GW",
+      "location": "SHIGA.JP/WIRES-X.FM.",
       "node": "5878",
       "type": "link"
     },
@@ -973,7 +973,7 @@
       "callsign": "*NEWSLINE*",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Report2565",
+      "location": "Report2566",
       "node": "6397",
       "type": "conference"
     },
@@ -1165,7 +1165,7 @@
       "callsign": "IR4UBA-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "[Svx] 431.4125Mhz M.Cavallo",
+      "location": "[Svx] 431.4125Mhz M.Cav",
       "node": "7103",
       "type": "repeater"
     },
@@ -1244,7 +1244,7 @@
     {
       "callsign": "OK4MD-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "mobile/portable",
       "node": "7359",
       "type": "link"
@@ -2844,8 +2844,8 @@
     {
       "callsign": "IN3EQA-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "location": "Besetzt - Busy",
+      "last_seen": "2026-12-31",
+      "location": "Levico - 433.050 MHz",
       "node": "51030",
       "type": "link"
     },
@@ -2872,6 +2872,14 @@
       "location": "Tsaka Tsaka",
       "node": "51144",
       "type": "repeater"
+    },
+    {
+      "callsign": "JR1NNV-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Tokyo",
+      "node": "51736",
+      "type": "link"
     },
     {
       "callsign": "M1JCB-L",
@@ -3530,6 +3538,14 @@
       "type": "link"
     },
     {
+      "callsign": "DB0WTR-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "145.3375MHz, JN49de",
+      "node": "76764",
+      "type": "link"
+    },
+    {
       "callsign": "IR4UCJ-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
@@ -3860,7 +3876,7 @@
     {
       "callsign": "K9ILS-L",
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-31",
       "location": "Canton IL",
       "node": "90660",
       "type": "link"
@@ -4500,7 +4516,7 @@
     {
       "callsign": "PY2KGL-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "439.975-BRAGANCA-PTA",
       "node": "118591",
       "type": "repeater"
@@ -5362,6 +5378,14 @@
       "type": "repeater"
     },
     {
+      "callsign": "LU1GJ-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "146825GRSP",
+      "node": "137712",
+      "type": "link"
+    },
+    {
       "callsign": "JQ3HRS-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
@@ -6154,6 +6178,14 @@
       "type": "repeater"
     },
     {
+      "callsign": "JI1MPO-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Kanagawa, Japan",
+      "node": "152208",
+      "type": "link"
+    },
+    {
       "callsign": "W6DAJ-L",
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28",
@@ -6333,7 +6365,7 @@
       "callsign": "WD4SCD-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "St.Pete/Clearwater,",
+      "location": "St.Pete/Clearwater, Fl",
       "node": "155568",
       "type": "repeater"
     },
@@ -6477,7 +6509,7 @@
       "callsign": "KB4JDE-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Fla. .linked repeate",
+      "location": "Fla. .linked repeaters",
       "node": "158400",
       "type": "repeater"
     },
@@ -6692,7 +6724,7 @@
     {
       "callsign": "JA1YJF-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "TACHIKAWA",
       "node": "161817",
       "type": "link"
@@ -7380,7 +7412,7 @@
     {
       "callsign": "IS0YXL-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "San Vito 145.350 T67",
       "node": "173044",
       "type": "link"
@@ -7810,6 +7842,14 @@
       "type": "link"
     },
     {
+      "callsign": "HJ2MCM-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Valledupar,Colombia",
+      "node": "179592",
+      "type": "link"
+    },
+    {
       "callsign": "IW1QLL-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
@@ -8212,7 +8252,7 @@
     {
       "callsign": "XE2KI-R",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "Torreon, Coahuila, Mexico",
       "node": "187523",
       "type": "repeater"
@@ -8220,7 +8260,7 @@
     {
       "callsign": "XE2KI-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "Torreon, Coahuila",
       "node": "187536",
       "type": "link"
@@ -8836,7 +8876,7 @@
     {
       "callsign": "PY5AMZ-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "200474",
       "type": "repeater"
@@ -8922,6 +8962,14 @@
       "type": "link"
     },
     {
+      "callsign": "DL5APR-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Selm [NRW]",
+      "node": "201888",
+      "type": "link"
+    },
+    {
       "callsign": "KB3KOW-R",
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-24",
@@ -8941,7 +8989,7 @@
       "callsign": "JG2YYT-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Agui,Aichi/R430.90T67.0",
+      "location": "Agui,Aichi/R430.90T6",
       "node": "201985",
       "type": "link"
     },
@@ -9396,8 +9444,8 @@
     {
       "callsign": "WB9CSP-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "location": null,
+      "last_seen": "2026-12-31",
+      "location": "paris tx",
       "node": "206891",
       "type": "link"
     },
@@ -10189,15 +10237,15 @@
       "callsign": "KQ4CCM-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "King, NC",
+      "location": "INVALID",
       "node": "219957",
       "type": "link"
     },
     {
       "callsign": "HC6AC-R",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "location": null,
+      "last_seen": "2026-12-31",
+      "location": "Ambato Ecuador",
       "node": "219969",
       "type": "repeater"
     },
@@ -10296,6 +10344,14 @@
       "location": "Lake Oswego, OR.",
       "node": "221539",
       "type": "repeater"
+    },
+    {
+      "callsign": "MB7ITG-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Telford Shropshire",
+      "node": "221544",
+      "type": "link"
     },
     {
       "callsign": "N4HZX-R",
@@ -10684,7 +10740,7 @@
     {
       "callsign": "EA8DGO-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Tenerife Canary Island",
       "node": "228698",
       "type": "link"
@@ -11084,7 +11140,7 @@
     {
       "callsign": "PY2EQJ-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "234463",
       "type": "link"
@@ -11244,7 +11300,7 @@
     {
       "callsign": "SV3MSX-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "PATRAS 433.525 T77.0",
       "node": "236965",
       "type": "link"
@@ -11396,7 +11452,7 @@
     {
       "callsign": "VE3TJL-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Lindsay, ON",
       "node": "240240",
       "type": "link"
@@ -11452,7 +11508,7 @@
     {
       "callsign": "PY3LK-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "241204",
       "type": "link"
@@ -11949,7 +12005,7 @@
       "callsign": "KA6VHA-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": null,
+      "location": "W Covina - California",
       "node": "249103",
       "type": "repeater"
     },
@@ -12012,7 +12068,7 @@
     {
       "callsign": "DB0OVA-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "439.1375, Link zu DB0OVA",
       "node": "249862",
       "type": "repeater"
@@ -12148,7 +12204,7 @@
     {
       "callsign": "DL2FDL-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "MIKE/LAUBACH/JO40LN",
       "node": "252662",
       "type": "link"
@@ -12485,7 +12541,7 @@
       "callsign": "KJ4GNO-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "*LAGRANDE*Radio Club",
+      "location": "*LAGRANDE* Radio Club",
       "node": "256981",
       "type": "repeater"
     },
@@ -12749,7 +12805,7 @@
       "callsign": "IZ7KYS-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "[Svx] Maglie",
+      "location": "Maglie",
       "node": "260280",
       "type": "link"
     },
@@ -12836,7 +12892,7 @@
     {
       "callsign": "W0PE-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "OC California RATS",
       "node": "261526",
       "type": "repeater"
@@ -13140,7 +13196,7 @@
     {
       "callsign": "PP5IN-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "*SC-SANTA*",
       "node": "265337",
       "type": "link"
@@ -13248,6 +13304,14 @@
       "location": "Ortisei/St.Ulrich",
       "node": "266856",
       "type": "link"
+    },
+    {
+      "callsign": "*KC4QLP*",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "General Use&WX-Net",
+      "node": "267137",
+      "type": "conference"
     },
     {
       "callsign": "*145MHZ*",
@@ -13388,7 +13452,7 @@
     {
       "callsign": "MB7IKN-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "St Helens",
       "node": "269493",
       "type": "link"
@@ -14172,7 +14236,7 @@
     {
       "callsign": "DM0ZAV-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "[Svx] 145.2375,EmCom-HESSEN",
       "node": "282208",
       "type": "link"
@@ -14404,7 +14468,7 @@
     {
       "callsign": "W7UF-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Scottsdale, AZ",
       "node": "285375",
       "type": "repeater"
@@ -14580,7 +14644,7 @@
     {
       "callsign": "LU2VV-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "RPT UHF Cipolletti RN",
       "node": "288032",
       "type": "link"
@@ -14716,7 +14780,7 @@
     {
       "callsign": "DB0ULM-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[Svx] Ulm Universitaet",
       "node": "289983",
       "type": "repeater"
@@ -14852,8 +14916,8 @@
     {
       "callsign": "XE2DHA-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "location": null,
+      "last_seen": "2026-12-31",
+      "location": "Tijuana Mexico",
       "node": "291149",
       "type": "link"
     },
@@ -14877,7 +14941,7 @@
       "callsign": "KC2PKG-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "East Machias",
+      "location": "East Machias, ME",
       "node": "291298",
       "type": "link"
     },
@@ -15188,7 +15252,7 @@
     {
       "callsign": "SR6L-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Legnica",
       "node": "296866",
       "type": "link"
@@ -15292,7 +15356,7 @@
     {
       "callsign": "YM3VMN-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "298193",
       "type": "repeater"
@@ -15524,7 +15588,7 @@
     {
       "callsign": "IW0FFQ-L",
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-31",
       "location": "Rome 144.650--88.5",
       "node": "303352",
       "type": "link"
@@ -15655,6 +15719,14 @@
       "last_seen": "2026-12-29",
       "location": null,
       "node": "304618",
+      "type": "link"
+    },
+    {
+      "callsign": "VK4MDP-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "QLD Australia",
+      "node": "304785",
       "type": "link"
     },
     {
@@ -16733,7 +16805,7 @@
       "callsign": "LU7VO-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "San Carlos de Bariloche",
+      "location": "San Carlos de Barilo",
       "node": "320646",
       "type": "link"
     },
@@ -16892,7 +16964,7 @@
     {
       "callsign": "K6LSU-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Porter,TX",
       "node": "323516",
       "type": "repeater"
@@ -16948,7 +17020,7 @@
     {
       "callsign": "PU5FIG-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "S\u00c3O JOSE - SC",
       "node": "323904",
       "type": "link"
@@ -17204,7 +17276,7 @@
     {
       "callsign": "KB7ITU-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "REXBURG, IDAHO",
       "node": "328034",
       "type": "link"
@@ -17292,7 +17364,7 @@
     {
       "callsign": "GB3XO-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Redditch, UK",
       "node": "328875",
       "type": "repeater"
@@ -17381,7 +17453,7 @@
       "callsign": "EA6AMI-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": null,
+      "location": "Mallorca",
       "node": "330216",
       "type": "link"
     },
@@ -17412,7 +17484,7 @@
     {
       "callsign": "VA3DUK-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "Akron, Ohio",
       "node": "330519",
       "type": "link"
@@ -17516,7 +17588,7 @@
     {
       "callsign": "BM6HEC-R",
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-31",
       "location": "[DJS], Chiayi City",
       "node": "331855",
       "type": "repeater"
@@ -17613,7 +17685,7 @@
       "callsign": "DG1FBA-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "[Svx] 430.100, Weroth",
+      "location": "Weroth / Westerwald",
       "node": "333584",
       "type": "link"
     },
@@ -17732,7 +17804,7 @@
     {
       "callsign": "BV5DJ-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[DJS]Changhua, Tiwan",
       "node": "335009",
       "type": "repeater"
@@ -17804,7 +17876,7 @@
     {
       "callsign": "DG7NAO-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[Svx] Kersbach",
       "node": "335996",
       "type": "link"
@@ -18460,7 +18532,7 @@
     {
       "callsign": "BH2UFZ-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[Svx] 144.975MHz Dalian",
       "node": "345796",
       "type": "link"
@@ -18762,6 +18834,14 @@
       "type": "link"
     },
     {
+      "callsign": "OM0OUW-R",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Snina 438.975",
+      "node": "352912",
+      "type": "repeater"
+    },
+    {
       "callsign": "JO3XVQ-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
@@ -18925,7 +19005,7 @@
       "callsign": "JE7ZBA-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "TEST",
+      "location": "AizuWakamatsu",
       "node": "357056",
       "type": "link"
     },
@@ -18949,7 +19029,7 @@
       "callsign": "*SC-SANTA*",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Santa Catarina, BR",
+      "location": "Santa Catarina, BR.",
       "node": "357343",
       "type": "conference"
     },
@@ -19044,7 +19124,7 @@
     {
       "callsign": "IW2JXY-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "DR 3000 REPEATER DMR",
       "node": "358775",
       "type": "repeater"
@@ -19236,7 +19316,7 @@
     {
       "callsign": "DB0ZW-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[Svx] Weiden 145.7125 MHz",
       "node": "362649",
       "type": "repeater"
@@ -19396,7 +19476,7 @@
     {
       "callsign": "EA1AU-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "lugo",
       "node": "365856",
       "type": "repeater"
@@ -19444,7 +19524,7 @@
     {
       "callsign": "IQ8GZ-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "RU5 CISAR CAMPOBASSO",
       "node": "367394",
       "type": "repeater"
@@ -19596,7 +19676,7 @@
     {
       "callsign": "E25GA-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "374504",
       "type": "link"
@@ -19960,6 +20040,14 @@
       "location": "New Delhi, India",
       "node": "385038",
       "type": "repeater"
+    },
+    {
+      "callsign": "TA4UZE-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "NAZILLI",
+      "node": "385264",
+      "type": "link"
     },
     {
       "callsign": "AD0HO-L",
@@ -20370,6 +20458,14 @@
       "type": "repeater"
     },
     {
+      "callsign": "KA8KCH-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Kimball, MI 51.54 Mhz",
+      "node": "395001",
+      "type": "link"
+    },
+    {
       "callsign": "KC3LYZ-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
@@ -20512,6 +20608,14 @@
       "location": "Franklin, NC",
       "node": "400632",
       "type": "repeater"
+    },
+    {
+      "callsign": "LU3EVL-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "MDQ - Buenos Aires",
+      "node": "400959",
+      "type": "link"
     },
     {
       "callsign": "K5DCC-L",
@@ -20964,7 +21068,7 @@
     {
       "callsign": "BG4IAJ-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "china mmdvm C4FM\u670d\u52a1\u5668",
       "node": "415406",
       "type": "repeater"
@@ -21508,7 +21612,7 @@
     {
       "callsign": "EA6AMG-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "436368",
       "type": "repeater"
@@ -21524,7 +21628,7 @@
     {
       "callsign": "ZL2RC-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Link to Gisborne 950",
       "node": "436568",
       "type": "repeater"
@@ -22277,7 +22381,7 @@
       "callsign": "AF6BY-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Beautiful Poway",
+      "location": "Poway, CA",
       "node": "446687",
       "type": "repeater"
     },
@@ -22596,7 +22700,7 @@
     {
       "callsign": "YM3VED-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "449373",
       "type": "repeater"
@@ -22860,7 +22964,7 @@
     {
       "callsign": "AD0UG-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Richmond, Ky",
       "node": "451988",
       "type": "repeater"
@@ -23149,7 +23253,7 @@
       "callsign": "EA5IIG-L",
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27",
-      "location": "ALMUSSAFES",
+      "location": "144825 T88.5 Almussafes",
       "node": "454336",
       "type": "link"
     },
@@ -23340,7 +23444,7 @@
     {
       "callsign": "VK3PCD-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Clydebank, VIC",
       "node": "455687",
       "type": "link"
@@ -23836,8 +23940,8 @@
     {
       "callsign": "PY1KYB-R",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "location": "439.100/88.5 - Macae",
+      "last_seen": "2026-12-31",
+      "location": "439.100/88.5 - Macae/RJ",
       "node": "461281",
       "type": "repeater"
     },
@@ -24036,7 +24140,7 @@
     {
       "callsign": "F0GXD-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Mietesheim-67",
       "node": "463366",
       "type": "link"
@@ -24252,7 +24356,7 @@
     {
       "callsign": "KO6DLV-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Santa Rosa, California",
       "node": "465285",
       "type": "link"
@@ -24268,7 +24372,7 @@
     {
       "callsign": "CE4CC-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "REDCHILE-Constitucion",
       "node": "465399",
       "type": "repeater"
@@ -24444,7 +24548,7 @@
     {
       "callsign": "PE1OAC-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Grootebroek 438.775MHz",
       "node": "467360",
       "type": "repeater"
@@ -24484,7 +24588,7 @@
     {
       "callsign": "E21YGC-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Lopburi",
       "node": "467902",
       "type": "repeater"
@@ -24564,7 +24668,7 @@
     {
       "callsign": "9W4GPA-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "435.350MHz, OJ03rf",
       "node": "468693",
       "type": "link"
@@ -24605,14 +24709,14 @@
       "callsign": "4Z1BO-L",
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-29",
-      "location": null,
+      "location": "AllStar 673281 Israel",
       "node": "468898",
       "type": "link"
     },
     {
       "callsign": "HK3VXX-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "Mesitas del Colegio",
       "node": "468960",
       "type": "link"
@@ -24772,7 +24876,7 @@
     {
       "callsign": "IZ3WWG-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[Svx] 435.200 Lendinara",
       "node": "470426",
       "type": "repeater"
@@ -24781,7 +24885,7 @@
       "callsign": "N0TCA-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Toledo, IA",
+      "location": "IWARN",
       "node": "470554",
       "type": "repeater"
     },
@@ -25036,7 +25140,7 @@
     {
       "callsign": "YO6MSA-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "R7-Sibiu",
       "node": "473162",
       "type": "repeater"
@@ -25085,7 +25189,7 @@
       "callsign": "PD3LKN-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Amsterdam",
+      "location": "Amsterdam 438.7375 -7.6",
       "node": "473526",
       "type": "repeater"
     },
@@ -25108,7 +25212,7 @@
     {
       "callsign": "E74GR-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[E7Link] JN94FV",
       "node": "473664",
       "type": "link"
@@ -25124,7 +25228,7 @@
     {
       "callsign": "DV1UK-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "MANILA",
       "node": "473948",
       "type": "repeater"
@@ -25364,7 +25468,7 @@
     {
       "callsign": "SP2EOE-L",
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-31",
       "location": "Inowroclaw",
       "node": "476497",
       "type": "link"
@@ -25536,6 +25640,14 @@
       "location": "Gloucester MA, USA",
       "node": "480139",
       "type": "repeater"
+    },
+    {
+      "callsign": "HS8GMN-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": null,
+      "node": "480212",
+      "type": "link"
     },
     {
       "callsign": "RA1AIE-L",
@@ -25868,7 +25980,7 @@
     {
       "callsign": "CA7VHX-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "REDCHILE-Ancud",
       "node": "483223",
       "type": "link"
@@ -26172,7 +26284,7 @@
     {
       "callsign": "YN1ZES-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Chiquilistagua, Managua",
       "node": "486669",
       "type": "link"
@@ -26621,7 +26733,7 @@
       "callsign": "DB0NP-R",
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25",
-      "location": "439.150 MHz,Sinsheim,JN",
+      "location": "439.150 MHz,Sinsheim,JN49KF",
       "node": "490964",
       "type": "repeater"
     },
@@ -26746,6 +26858,14 @@
       "type": "link"
     },
     {
+      "callsign": "K9MTV-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Chicagoland Ragchew",
+      "node": "492456",
+      "type": "link"
+    },
+    {
       "callsign": "YO4CIL-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
@@ -26783,6 +26903,14 @@
       "last_seen": "2026-12-29",
       "location": "San Francisco Bay Area",
       "node": "492770",
+      "type": "link"
+    },
+    {
+      "callsign": "N6KNE-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Chinauta Colombia",
+      "node": "492855",
       "type": "link"
     },
     {
@@ -27084,7 +27212,7 @@
     {
       "callsign": "W0KGB-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[DJS]WY, USA",
       "node": "495812",
       "type": "repeater"
@@ -27260,7 +27388,7 @@
     {
       "callsign": "SV2CUC-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "497166",
       "type": "link"
@@ -27453,7 +27581,7 @@
       "callsign": "SV2SNH-L",
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
-      "location": "Digital Voice GREECE",
+      "location": "GREECE Digital Voice",
       "node": "499014",
       "type": "link"
     },
@@ -27770,6 +27898,14 @@
       "type": "repeater"
     },
     {
+      "callsign": "KO6ICY-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Mountain View, CA",
+      "node": "503077",
+      "type": "link"
+    },
+    {
       "callsign": "DB0DAU-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
@@ -27930,6 +28066,14 @@
       "type": "link"
     },
     {
+      "callsign": "YM6KCD-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "[DMR-28637] Kastamonu",
+      "node": "504356",
+      "type": "link"
+    },
+    {
       "callsign": "KB9GDY-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
@@ -27964,7 +28108,7 @@
     {
       "callsign": "CA7LVC-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "REDCHILE-Castro",
       "node": "504800",
       "type": "link"
@@ -28140,7 +28284,7 @@
     {
       "callsign": "PY2LAR-R",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "Repetidora-Mairipor\u00e3",
       "node": "506555",
       "type": "repeater"
@@ -28588,7 +28732,7 @@
     {
       "callsign": "F5KOB-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Montgueux (Troyes)",
       "node": "510514",
       "type": "repeater"
@@ -28882,9 +29026,17 @@
       "type": "link"
     },
     {
+      "callsign": "JG1XWV-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Hitachi Japan",
+      "node": "513008",
+      "type": "link"
+    },
+    {
       "callsign": "KK5CBY-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Security, TX",
       "node": "513016",
       "type": "repeater"
@@ -29044,7 +29196,7 @@
     {
       "callsign": "XQ2TPL-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "COQUIMBO",
       "node": "514457",
       "type": "repeater"
@@ -29405,7 +29557,7 @@
       "callsign": "MB7IBO-L",
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30",
-      "location": "Eyemouth Scottish Borders",
+      "location": "eyemouth",
       "node": "517172",
       "type": "link"
     },
@@ -29556,7 +29708,7 @@
     {
       "callsign": "SM5ZBS-L",
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-31",
       "location": "Finspang JO78tr",
       "node": "518703",
       "type": "link"
@@ -29573,7 +29725,7 @@
       "callsign": "PU2PMS-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": null,
+      "location": "S\u00c3O JO\u00c3O DA BOA VISTA",
       "node": "519191",
       "type": "link"
     },
@@ -29892,7 +30044,7 @@
     {
       "callsign": "HK5KVZ-R",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "POPAYAN",
       "node": "521414",
       "type": "repeater"
@@ -30172,7 +30324,7 @@
     {
       "callsign": "E71EMO-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Mostar E7/YU/9A/DL/TA/VK",
       "node": "523569",
       "type": "link"
@@ -30228,7 +30380,7 @@
     {
       "callsign": "YN1ZSC-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "523987",
       "type": "link"
@@ -30360,6 +30512,14 @@
       "location": "[ORP] Marion, Ohio",
       "node": "524904",
       "type": "repeater"
+    },
+    {
+      "callsign": "EA1AU-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Lugo",
+      "node": "524991",
+      "type": "link"
     },
     {
       "callsign": "KE7EEM-R",
@@ -31100,7 +31260,7 @@
     {
       "callsign": "PY2WOA-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "CANITAR-SP svxlink.com.br",
       "node": "531464",
       "type": "repeater"
@@ -31204,7 +31364,7 @@
     {
       "callsign": "YM5VKB-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "532232",
       "type": "repeater"
@@ -31245,7 +31405,7 @@
       "callsign": "XE2DHA-R",
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25",
-      "location": null,
+      "location": "Tijuana Mexico",
       "node": "532836",
       "type": "repeater"
     },
@@ -31621,7 +31781,7 @@
       "callsign": "HJ6IHP-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-30",
-      "location": "ASOEM",
+      "location": "COL",
       "node": "536719",
       "type": "link"
     },
@@ -31892,7 +32052,7 @@
     {
       "callsign": "DU1VBY-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "New, Westminster BC",
       "node": "539855",
       "type": "link"
@@ -32068,7 +32228,7 @@
     {
       "callsign": "KC8PZX-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "South Charleston, OH",
       "node": "541066",
       "type": "link"
@@ -32236,8 +32396,8 @@
     {
       "callsign": "N5NZZ-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "location": "[Svx] Austin, TX U",
+      "last_seen": "2026-12-31",
+      "location": "Austin, TX",
       "node": "543077",
       "type": "link"
     },
@@ -32852,7 +33012,7 @@
     {
       "callsign": "EA3GKP-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "R6 Tenerife",
       "node": "548648",
       "type": "repeater"
@@ -32981,7 +33141,7 @@
       "callsign": "KM6USO-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Thousand Oaks, CA",
+      "location": "Greater Los Angeles",
       "node": "549348",
       "type": "link"
     },
@@ -33405,7 +33565,7 @@
       "callsign": "PY3VVS-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "CCanoa",
+      "location": "GG40XF",
       "node": "553402",
       "type": "link"
     },
@@ -33692,7 +33852,7 @@
     {
       "callsign": "JS1YFY-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Kunitachi,Tokyo,Japan",
       "node": "555410",
       "type": "link"
@@ -33727,6 +33887,14 @@
       "last_seen": "2026-12-30",
       "location": "Rangpur, Bangladesh",
       "node": "555632",
+      "type": "link"
+    },
+    {
+      "callsign": "XQ5OS-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "REDCHILE",
+      "node": "555652",
       "type": "link"
     },
     {
@@ -34044,7 +34212,7 @@
     {
       "callsign": "DB0SWR-R",
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-31",
       "location": "[Svx] Wertheim/Main 438,725",
       "node": "557890",
       "type": "repeater"
@@ -34072,6 +34240,14 @@
       "location": "JO10VE Avesnois",
       "node": "558059",
       "type": "repeater"
+    },
+    {
+      "callsign": "W8CJB-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Traverse City, MI",
+      "node": "558154",
+      "type": "link"
     },
     {
       "callsign": "W7YRC-R",
@@ -34316,7 +34492,7 @@
     {
       "callsign": "PU5CTZ-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "*SC-SANTA*",
       "node": "560212",
       "type": "link"
@@ -35242,6 +35418,14 @@
       "type": "link"
     },
     {
+      "callsign": "IK2UCJ-R",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Milano",
+      "node": "566668",
+      "type": "repeater"
+    },
+    {
       "callsign": "IK3MUI-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
@@ -35269,7 +35453,7 @@
       "callsign": "M0KFS-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "ECHOLINK-HAM",
+      "location": "OZ-DMR Chat News",
       "node": "566817",
       "type": "link"
     },
@@ -35434,9 +35618,9 @@
       "type": "repeater"
     },
     {
-      "callsign": "KI5LIP-R",
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-30",
+      "callsign": "K5DLA-R",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
       "location": "Louisiana",
       "node": "568055",
       "type": "repeater"
@@ -35452,7 +35636,7 @@
     {
       "callsign": "WB4UEE-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Huntsville, AL",
       "node": "568137",
       "type": "repeater"
@@ -35634,12 +35818,28 @@
       "type": "link"
     },
     {
+      "callsign": "G7PSJ-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "[Svx] Fq, Southend-On-Sea",
+      "node": "569153",
+      "type": "link"
+    },
+    {
       "callsign": "NB5C-R",
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30",
       "location": "Livingston, TX",
       "node": "569169",
       "type": "repeater"
+    },
+    {
+      "callsign": "YI5THA-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "iraq-basra",
+      "node": "569185",
+      "type": "link"
     },
     {
       "callsign": "YM2KGZ-R",
@@ -35650,11 +35850,27 @@
       "type": "repeater"
     },
     {
+      "callsign": "W8CJB-R",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Traverse City, MI",
+      "node": "569288",
+      "type": "repeater"
+    },
+    {
       "callsign": "KJ7OMO-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
       "location": "Allstar Node 2105",
       "node": "569391",
+      "type": "link"
+    },
+    {
+      "callsign": "VO1RV-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "St. John's, NL, Canada",
+      "node": "569456",
       "type": "link"
     },
     {
@@ -35669,7 +35885,7 @@
       "callsign": "PY2KBE-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Presidente Prudente-",
+      "location": "Presidente Prudente-SP",
       "node": "570646",
       "type": "repeater"
     },
@@ -35852,7 +36068,7 @@
     {
       "callsign": "E25HO-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "575675",
       "type": "link"
@@ -36084,7 +36300,7 @@
     {
       "callsign": "DO0TEK-R",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "[SVX]Kirchheim Teck 439.250",
       "node": "582439",
       "type": "repeater"
@@ -36412,7 +36628,7 @@
     {
       "callsign": "K6IAN-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Casa Grande, AZ",
       "node": "592267",
       "type": "link"
@@ -36604,7 +36820,7 @@
     {
       "callsign": "DO0HWI-R",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "[Svx] 438.5625, Wismar",
       "node": "597402",
       "type": "repeater"
@@ -36621,7 +36837,7 @@
       "callsign": "CS5GPM-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "V D Pinheiro V Do Conde",
+      "location": "Vi D Pinheiro V D Conde",
       "node": "598770",
       "type": "link"
     },
@@ -36709,7 +36925,7 @@
       "callsign": "AC5LC-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Conroe, TX USA",
+      "location": "Conroe, TX",
       "node": "602105",
       "type": "link"
     },
@@ -37316,7 +37532,7 @@
     {
       "callsign": "6K5ZPE-L",
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-31",
       "location": "D70JJ-R\uc804\uad6d\uc5d0\ucf54\ub9c1\ud06c\ud074\ub7fd",
       "node": "619620",
       "type": "link"
@@ -37349,7 +37565,7 @@
       "callsign": "YM1KE-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Tango Alfa 439.400-1",
+      "location": "Tango Alfa 439.400-123T",
       "node": "620166",
       "type": "repeater"
     },
@@ -37421,7 +37637,7 @@
       "callsign": "2E0LXY-L",
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30",
-      "location": "Wakefield, IO93FR",
+      "location": "West Yorkshire",
       "node": "621907",
       "type": "link"
     },
@@ -38092,7 +38308,7 @@
     {
       "callsign": "LU1EAC-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Exaltacion de la Cruz",
       "node": "640342",
       "type": "link"
@@ -38253,7 +38469,7 @@
       "callsign": "K7GND-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Florence, OR",
+      "location": "FLORENCE OREGON",
       "node": "643832",
       "type": "link"
     },
@@ -38293,14 +38509,14 @@
       "callsign": "M3NRQ-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Sheffield uk",
+      "location": "Sheffield Meadowhead",
       "node": "645712",
       "type": "link"
     },
     {
       "callsign": "W7ITL-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "LibreSDR AllStar Hotspot",
       "node": "645718",
       "type": "link"
@@ -38612,7 +38828,7 @@
     {
       "callsign": "VA2KAS-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "Gaspesie",
       "node": "655503",
       "type": "link"
@@ -38628,7 +38844,7 @@
     {
       "callsign": "EA4RCR-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "656057",
       "type": "link"
@@ -38804,7 +39020,7 @@
     {
       "callsign": "E29SZE-R",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "Krabi",
       "node": "661240",
       "type": "repeater"
@@ -39228,7 +39444,7 @@
     {
       "callsign": "PY2DPT-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "673251",
       "type": "link"
@@ -39404,7 +39620,7 @@
     {
       "callsign": "KE5WFD-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Angleton,TX",
       "node": "676704",
       "type": "repeater"
@@ -39580,7 +39796,7 @@
     {
       "callsign": "IQ0FM-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "430.200 +1,6MHz 156,7Hz",
       "node": "681572",
       "type": "repeater"
@@ -39740,7 +39956,7 @@
     {
       "callsign": "F0GVD-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[Svx] JN12AN les angles",
       "node": "685255",
       "type": "link"
@@ -40348,7 +40564,7 @@
     {
       "callsign": "PY7JD-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[Svx] Caruaru-Pe",
       "node": "701725",
       "type": "link"
@@ -40428,7 +40644,7 @@
     {
       "callsign": "WA5WRL-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Dallas TX",
       "node": "703396",
       "type": "link"
@@ -40933,7 +41149,7 @@
       "callsign": "KB7SQS-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "TWIN FALLS,ID",
+      "location": "Twin Falls, ID",
       "node": "720238",
       "type": "repeater"
     },
@@ -41244,7 +41460,7 @@
     {
       "callsign": "DB0TUX-R",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "Perwenitz near Berlin",
       "node": "729661",
       "type": "repeater"
@@ -41332,7 +41548,7 @@
     {
       "callsign": "VK3DGM-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Melbourne, Australia",
       "node": "731401",
       "type": "link"
@@ -42036,7 +42252,7 @@
     {
       "callsign": "YM9KE-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "TRAC ERZURUM",
       "node": "753353",
       "type": "repeater"
@@ -42493,7 +42709,7 @@
       "callsign": "KC2RC-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Kings County Radio C",
+      "location": "Kings County Radio Club",
       "node": "768013",
       "type": "repeater"
     },
@@ -42860,7 +43076,7 @@
     {
       "callsign": "AB9OV-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "*LA FAMILIA*",
       "node": "776844",
       "type": "repeater"
@@ -43138,6 +43354,14 @@
       "type": "repeater"
     },
     {
+      "callsign": "IQ2AS-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "[Svx] Sala Radio Elettra 3",
+      "node": "783782",
+      "type": "link"
+    },
+    {
       "callsign": "PR7JPA-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
@@ -43184,6 +43408,14 @@
       "location": "Havertown, PA",
       "node": "785766",
       "type": "link"
+    },
+    {
+      "callsign": "S55UZA-R",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "[Svx] Mrzlica, 439.275 MHz",
+      "node": "785783",
+      "type": "repeater"
     },
     {
       "callsign": "N1DJS-R",
@@ -43412,7 +43644,7 @@
     {
       "callsign": "W6DWY-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Brookings, Oregon",
       "node": "793849",
       "type": "repeater"
@@ -43432,6 +43664,14 @@
       "location": "Wigan Manchester UK",
       "node": "794453",
       "type": "repeater"
+    },
+    {
+      "callsign": "DS3DIF-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Taean, Korea",
+      "node": "795204",
+      "type": "link"
     },
     {
       "callsign": "N7DXF-L",
@@ -43596,7 +43836,7 @@
     {
       "callsign": "S51HT-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Kresnice 433.625 Mhz",
       "node": "799619",
       "type": "link"
@@ -43612,7 +43852,7 @@
     {
       "callsign": "OE9PKV-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[Svx] Rep Thueringen JN47UE",
       "node": "800375",
       "type": "repeater"
@@ -43669,7 +43909,7 @@
       "callsign": "KK7BSQ-L",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Tucson,Az",
+      "location": "Tucson AZ",
       "node": "801170",
       "type": "link"
     },
@@ -44012,7 +44252,7 @@
     {
       "callsign": "N8QOP-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Roscommon MI, USA",
       "node": "809815",
       "type": "repeater"
@@ -44364,7 +44604,7 @@
     {
       "callsign": "HC6BY-R",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "Network RADE-HC",
       "node": "819662",
       "type": "repeater"
@@ -44408,6 +44648,14 @@
       "location": "Victoria, BC, CA",
       "node": "820559",
       "type": "link"
+    },
+    {
+      "callsign": "HP1LAV-R",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "LIRAZO PANAMA",
+      "node": "820970",
+      "type": "repeater"
     },
     {
       "callsign": "N7EAL-L",
@@ -44556,7 +44804,7 @@
     {
       "callsign": "CE6RTV-R",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "RED E.CHILE-Valdivia",
       "node": "825530",
       "type": "repeater"
@@ -44636,7 +44884,7 @@
     {
       "callsign": "OE6XDG-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[Svx] Lachtal 145.7 -0.6MHz",
       "node": "827580",
       "type": "repeater"
@@ -45516,7 +45764,7 @@
     {
       "callsign": "ZS6WR-R",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "Weltervreden Park, ZA",
       "node": "851394",
       "type": "repeater"
@@ -46277,7 +46525,7 @@
       "callsign": "W4MIN-R",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
-      "location": "Arcadia, FL",
+      "location": "Arcadia, FL 147.180",
       "node": "870070",
       "type": "repeater"
     },
@@ -46292,7 +46540,7 @@
     {
       "callsign": "DB0OR-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Iberg/Harz",
       "node": "870227",
       "type": "link"
@@ -46380,7 +46628,7 @@
     {
       "callsign": "CE5NCV-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "438.835 RPT Los Angeles",
       "node": "872160",
       "type": "repeater"
@@ -46567,6 +46815,14 @@
       "last_seen": "2026-12-29",
       "location": "cascais",
       "node": "876927",
+      "type": "link"
+    },
+    {
+      "callsign": "KK6ES-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Valley Springs, CA",
+      "node": "877691",
       "type": "link"
     },
     {
@@ -46772,8 +47028,8 @@
     {
       "callsign": "YY1DAZ-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
-      "location": "MaracaiboZuliaVenezu",
+      "last_seen": "2026-12-31",
+      "location": "MaracaiboZuliaVenezuela",
       "node": "884612",
       "type": "link"
     },
@@ -46820,7 +47076,7 @@
     {
       "callsign": "WB4TWA-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "*LAGRANDE* Radio Club",
       "node": "885583",
       "type": "link"
@@ -47084,7 +47340,7 @@
     {
       "callsign": "G8TPX-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "Ickenham, England",
       "node": "889866",
       "type": "link"
@@ -47252,7 +47508,7 @@
     {
       "callsign": "NP3EA-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Lares, Puerto Rico",
       "node": "894545",
       "type": "link"
@@ -47300,7 +47556,7 @@
     {
       "callsign": "DO1MPP-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[Svx] Bad Berleburg",
       "node": "895738",
       "type": "link"
@@ -47484,7 +47740,7 @@
     {
       "callsign": "LU1DZB-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "Z\u00e1rate, Buenos Aires",
       "node": "900749",
       "type": "link"
@@ -48204,7 +48460,7 @@
     {
       "callsign": "CE2RVE-L",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "146.650, Quilpue -Chile",
       "node": "920696",
       "type": "link"
@@ -48476,7 +48732,7 @@
     {
       "callsign": "EA2RKS-R",
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-31",
       "location": "Arsa 438.600 T.114.8 Zg",
       "node": "929174",
       "type": "repeater"
@@ -48572,7 +48828,7 @@
     {
       "callsign": "KC9MCC-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Beetown Wi",
       "node": "930729",
       "type": "repeater"
@@ -48738,6 +48994,14 @@
       "type": "link"
     },
     {
+      "callsign": "E25LF-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "Lablae Uttaradit @OK07A",
+      "node": "935640",
+      "type": "link"
+    },
+    {
       "callsign": "CE2VOV-L",
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
@@ -48844,7 +49108,7 @@
     {
       "callsign": "TA4AAE-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "938281",
       "type": "repeater"
@@ -49556,7 +49820,7 @@
     {
       "callsign": "TG5MOY-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": null,
       "node": "956940",
       "type": "link"
@@ -50036,7 +50300,7 @@
     {
       "callsign": "W5KA-R",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Austin TX",
       "node": "969909",
       "type": "repeater"
@@ -50364,7 +50628,7 @@
     {
       "callsign": "6K5ZGC-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "D70JJ-R\uc804\uad6d\uc5d0\ucf54\ub9c1\ud06c\ud074\ub7fd",
       "node": "979299",
       "type": "link"
@@ -50460,7 +50724,7 @@
     {
       "callsign": "DF2OO-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "Saarburg, Germany",
       "node": "982524",
       "type": "link"
@@ -50543,6 +50807,14 @@
       "last_seen": "2026-12-29",
       "location": "[Svx]Mt.Hoernli ZH",
       "node": "983475",
+      "type": "link"
+    },
+    {
+      "callsign": "IR1DQ-L",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": null,
+      "node": "983646",
       "type": "link"
     },
     {
@@ -50764,7 +51036,7 @@
     {
       "callsign": "HF4ALL-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "[SVX] TG2610 Polonia",
       "node": "990091",
       "type": "link"
@@ -50970,6 +51242,14 @@
       "type": "link"
     },
     {
+      "callsign": "N8NOE-R",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "location": "WATERFORD, MI.",
+      "node": "996214",
+      "type": "repeater"
+    },
+    {
       "callsign": "*OMIK*",
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-29",
@@ -51116,7 +51396,7 @@
     {
       "callsign": "DL3NDD-L",
       "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-31",
       "location": "145.400 Aschaffenburg",
       "node": "1002015",
       "type": "link"
