@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 171,
-  "generated": "2026-12-31",
+  "count": 173,
+  "generated": "2027-01-01",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -437,6 +437,25 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "OK2USB"
+    },
+    {
+      "country": "AR",
+      "dashboard": "https://xlx147.radiohub.ar",
+      "dial": {
+        "host": "201.32.130.128",
+        "kind": "urf",
+        "modules": [
+          "A",
+          "B",
+          "C",
+          "Z"
+        ]
+      },
+      "id": "147",
+      "license": "CC-BY-4.0",
+      "name": "XLX147 Patagonia Argentina",
+      "network": "urf",
+      "source": "dvref"
     },
     {
       "country": "US",
@@ -1779,6 +1798,23 @@
       "network": "urf",
       "source": "dvref",
       "sponsor": "N0AD"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://xlx.octanenetwork.net",
+      "dial": {
+        "host": "xlx.octanenetwork.net",
+        "kind": "urf",
+        "modules": [
+          "A"
+        ]
+      },
+      "id": "732",
+      "license": "CC-BY-4.0",
+      "name": "Octane Network URF732",
+      "network": "urf",
+      "source": "dvref",
+      "sponsor": "THE OCTANE NETWORK!"
     },
     {
       "country": "IT",

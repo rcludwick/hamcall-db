@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1795,
-  "generated": "2026-12-31",
+  "count": 1798,
+  "generated": "2027-01-01",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -8755,6 +8755,21 @@
       "sponsor": "DRCC Team"
     },
     {
+      "country": "CN",
+      "dashboard": "http://222.134.74.2",
+      "dial": {
+        "host": "222.134.74.2",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "18996",
+      "license": "CC-BY-4.0",
+      "name": "BH4OGZ-C4FM",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "BH4OGZ"
+    },
+    {
       "country": "US",
       "dashboard": "https://ysf.kb3ztd.com",
       "description": "Misfit Hams",
@@ -8930,7 +8945,7 @@
     {
       "country": "US",
       "dashboard": "http://64.176.206.150",
-      "description": "Casual Talk",
+      "description": "No Cliques",
       "dial": {
         "host": "64.176.206.150",
         "kind": "ysf",
@@ -8938,7 +8953,7 @@
       },
       "id": "19710",
       "license": "CC-BY-4.0",
-      "name": "Worldwide-QSO",
+      "name": "PARK-N-CHAT",
       "network": "ysf",
       "source": "dvref",
       "sponsor": "W1ACB"
@@ -15223,6 +15238,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "Wolf Pack Network"
+    },
+    {
+      "country": "US",
+      "description": "WDTPRS Net",
+      "dial": {
+        "host": "45.79.144.31",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "28958",
+      "license": "CC-BY-4.0",
+      "name": "Zednet",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "wb0yle"
     },
     {
       "country": "ES",
@@ -23861,6 +23891,21 @@
     },
     {
       "country": "AR",
+      "dashboard": "https://xlx147.radiohub.ar",
+      "description": "URF147",
+      "dial": {
+        "host": "201.32.130.128",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "72147",
+      "license": "CC-BY-4.0",
+      "name": "URF147",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
+      "country": "AR",
       "dashboard": "http://ycs722.xreflector.net/ycs/",
       "description": "(YCS722)",
       "dial": {
@@ -24223,8 +24268,8 @@
     },
     {
       "country": "US",
-      "dashboard": "http://xlx.octanenetwork.net",
-      "description": "Octane XLX732",
+      "dashboard": "https://xlx.octanenetwork.net",
+      "description": "URF732",
       "dial": {
         "host": "xlx.octanenetwork.net",
         "kind": "ysf",
@@ -24232,9 +24277,10 @@
       },
       "id": "73200",
       "license": "CC-BY-4.0",
-      "name": "Octane XLX732",
+      "name": "URF732",
       "network": "ysf",
-      "source": "dvref"
+      "source": "dvref",
+      "sponsor": "THE OCTANE NETWORK!"
     },
     {
       "country": "UA",
