@@ -1,0 +1,99 @@
+{
+  "api_version": "v1",
+  "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
+  "client_refresh_days": 7,
+  "count": 16,
+  "generated": "2027-01-02",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
+  "network": "dmr",
+  "schema_version": 1,
+  "source": {
+    "name": "DVRef",
+    "url": "https://dvref.com/api/v2/dmr/networks/taint-network/talkgroups/"
+  },
+  "system": "taint-network",
+  "talkgroups": [
+    {
+      "name": "United States",
+      "source": "dvref",
+      "tg": 1
+    },
+    {
+      "name": "Russia",
+      "source": "dvref",
+      "tg": 7
+    },
+    {
+      "name": "Canada",
+      "source": "dvref",
+      "tg": 10
+    },
+    {
+      "name": "Egypt",
+      "source": "dvref",
+      "tg": 20
+    },
+    {
+      "name": "South Africa",
+      "source": "dvref",
+      "tg": 27
+    },
+    {
+      "name": "Greece",
+      "source": "dvref",
+      "tg": 30
+    },
+    {
+      "name": "Netherlands",
+      "source": "dvref",
+      "tg": 31
+    },
+    {
+      "name": "Belgium",
+      "source": "dvref",
+      "tg": 32
+    },
+    {
+      "name": "France",
+      "source": "dvref",
+      "tg": 33
+    },
+    {
+      "name": "Spain",
+      "source": "dvref",
+      "tg": 34
+    },
+    {
+      "name": "Hungary",
+      "source": "dvref",
+      "tg": 36
+    },
+    {
+      "name": "Italy",
+      "source": "dvref",
+      "tg": 39
+    },
+    {
+      "name": "Romania",
+      "source": "dvref",
+      "tg": 40
+    },
+    {
+      "name": "Switzerland",
+      "source": "dvref",
+      "tg": 41
+    },
+    {
+      "name": "Austria",
+      "source": "dvref",
+      "tg": 43
+    },
+    {
+      "name": "TAINT Main",
+      "source": "dvref",
+      "tg": 82468
+    }
+  ]
+}

@@ -3,12 +3,12 @@
   "api_version": "v1",
   "attribution": "Satellite data from the SatNOGS database (https://db.satnogs.org/), Libre Space Foundation.",
   "client_refresh_days": 1,
-  "count": 1415,
+  "count": 1416,
   "element_files": [
     "amateur.txt",
     "all.txt"
   ],
-  "generated": "2026-12-29",
+  "generated": "2027-01-02",
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "modifications": "Only satellites in orbit with an active downlink and elements at most 30 days old, and only their active transmitters. Each transmitter has an added amateur flag: the amateur service, or an unknown service with no frequency violation, a downlink in an amateur-satellite band and either an uplink in one or IARU coordination. Uplinks removed unless the transmitter is amateur and, for an unknown service, the uplink is in such a band; fields reformatted; email addresses removed. One satellite is kept per catalogue number. Elements are unchanged.",
@@ -11983,6 +11983,32 @@
           "type": "Transmitter",
           "unconfirmed": false,
           "updated": "2021-04-17",
+          "uplink_high": null,
+          "uplink_low": null
+        }
+      ]
+    },
+    {
+      "amateur": false,
+      "name": "USA 264",
+      "names": [
+        "2015-058A and NOSS 3-7 (A)"
+      ],
+      "norad_id": 40964,
+      "transmitters": [
+        {
+          "amateur": false,
+          "baud": null,
+          "description": "Mode S",
+          "downlink_high": 2232500000,
+          "downlink_low": 2232500000,
+          "frequency_violation": false,
+          "invert": false,
+          "mode": "FM",
+          "service": "Unknown",
+          "type": "Transmitter",
+          "unconfirmed": false,
+          "updated": "2026-01-23",
           "uplink_high": null,
           "uplink_low": null
         }
@@ -54816,7 +54842,7 @@
   "schema_version": 1,
   "sources": [
     {
-      "fetched": "2026-12-29",
+      "fetched": "2027-01-02",
       "name": "satnogs",
       "url": "https://db.satnogs.org/"
     }

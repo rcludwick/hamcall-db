@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 549,
-  "generated": "2027-01-01",
+  "count": 551,
+  "generated": "2027-01-02",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -4454,6 +4454,21 @@
     },
     {
       "country": "US",
+      "dashboard": "http://p25.ke2aem.com",
+      "dial": {
+        "host": "45.77.202.192",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "31329",
+      "license": "CC-BY-4.0",
+      "name": "BROADNET",
+      "network": "p25",
+      "source": "dvref",
+      "sponsor": "BROADNET REPEATER SYSTEMS"
+    },
+    {
+      "country": "US",
       "dashboard": "http://bridge.kc5jmj.com",
       "description": "<p>SWLA-LINK</p>\r\n<p>Southwest Louisiana Digital Link System</p>",
       "dial": {
@@ -5268,6 +5283,19 @@
     },
     {
       "country": "US",
+      "dial": {
+        "host": "44.27.144.40",
+        "kind": "p25",
+        "port": 41000
+      },
+      "id": "32178",
+      "license": "CC-BY-4.0",
+      "name": "drycreek east tn",
+      "network": "p25",
+      "source": "dvref"
+    },
+    {
+      "country": "US",
       "dashboard": "http://66492.ip.hamvoip.org",
       "dial": {
         "host": "66492.ip.hamvoip.org",
@@ -5526,7 +5554,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://xlx.ctridash.info:8081",
+      "dashboard": "http://xlx.ctridash.info:8088",
       "description": "<p>US-Rhode Island URF</p>",
       "dial": {
         "host": "xlx.ctridash.info",

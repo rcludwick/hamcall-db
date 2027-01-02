@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 198,
-  "generated": "2027-01-01",
+  "count": 200,
+  "generated": "2027-01-02",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -3687,6 +3687,54 @@
       "sponsor": "FreeSTAR Network",
       "system": "systemx",
       "talkgroups": "reflectors/dmr/systemx/talkgroups.json"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://dashboard.taint.network",
+      "description": "<p>TAINT is an independent, next-generation amateur radio network designed to provide worldwide digital voice connectivity through a unified, distributed infrastructure.</p>\r\n<p>Our DMR network features geographically distributed US-East and US-West master servers, more than 340 talkgroups, dynamic talkgroup routing, centralized network management, and native interoperability with P25 and NXDN.</p>\r\n<p>TAINT is designed around reliability, interoperability, innovation, and accessibility to the amateur radio community.</p>\r\n<p>Website: https://taint.network<br>Dashboard: https://dashboard.taint.network<br>Community: https://community.taint.network</p>",
+      "dial": {
+        "host": "master-use1.taint.network",
+        "kind": "mmdvm",
+        "port": 62031,
+        "requires": [
+          "dmr_id",
+          "password"
+        ],
+        "system": "taint-network",
+        "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/taint-network/talkgroups/"
+      },
+      "id": "taint-network-server-taint-us-east",
+      "license": "CC-BY-4.0",
+      "name": "TAINT US-East",
+      "network": "dmr",
+      "source": "dvref",
+      "sponsor": "TAINT Network",
+      "system": "taint-network",
+      "talkgroups": "reflectors/dmr/taint-network/talkgroups.json"
+    },
+    {
+      "country": "US",
+      "dashboard": "https://dashboard.taint.network",
+      "description": "<p>TAINT is an independent, next-generation amateur radio network designed to provide worldwide digital voice connectivity through a unified, distributed infrastructure.</p>\r\n<p>Our DMR network features geographically distributed US-East and US-West master servers, more than 340 talkgroups, dynamic talkgroup routing, centralized network management, and native interoperability with P25 and NXDN.</p>\r\n<p>TAINT is designed around reliability, interoperability, innovation, and accessibility to the amateur radio community.</p>\r\n<p>Website: https://taint.network<br>Dashboard: https://dashboard.taint.network<br>Community: https://community.taint.network</p>",
+      "dial": {
+        "host": "master-usw1.taint.network",
+        "kind": "mmdvm",
+        "port": 62031,
+        "requires": [
+          "dmr_id",
+          "password"
+        ],
+        "system": "taint-network",
+        "talkgroups_url": "https://dvref.com/api/v2/dmr/networks/taint-network/talkgroups/"
+      },
+      "id": "taint-network-server-taint-us-west",
+      "license": "CC-BY-4.0",
+      "name": "TAINT US-West",
+      "network": "dmr",
+      "source": "dvref",
+      "sponsor": "TAINT Network",
+      "system": "taint-network",
+      "talkgroups": "reflectors/dmr/taint-network/talkgroups.json"
     },
     {
       "country": "IT",

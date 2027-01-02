@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 1798,
-  "generated": "2027-01-01",
+  "count": 1802,
+  "generated": "2027-01-02",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -440,10 +440,10 @@
     },
     {
       "country": "JP",
-      "dashboard": "http://122.30.23.161/",
+      "dashboard": "http://122.26.184.245/",
       "description": "XLX109F",
       "dial": {
-        "host": "122.30.23.161",
+        "host": "122.26.184.245",
         "kind": "ysf",
         "port": 42000
       },
@@ -2629,7 +2629,7 @@
     },
     {
       "country": "US",
-      "dashboard": "http://xlx.ctridash.info:8081",
+      "dashboard": "http://xlx.ctridash.info:8088",
       "description": "URF401",
       "dial": {
         "host": "xlx.ctridash.info",
@@ -4623,6 +4623,20 @@
       "source": "dvref"
     },
     {
+      "country": "US",
+      "description": "FusionCarolina",
+      "dial": {
+        "host": "45.32.219.15",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "01125",
+      "license": "CC-BY-4.0",
+      "name": "CAROLINK",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
       "country": "FR",
       "description": "French Riviera",
       "dial": {
@@ -5028,6 +5042,21 @@
       "sponsor": "GW3ATZ"
     },
     {
+      "country": "US",
+      "description": "LLD1820",
+      "dial": {
+        "host": "44.27.130.101",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "01820",
+      "license": "CC-BY-4.0",
+      "name": "LLD1820",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "Stephen Collins"
+    },
+    {
       "country": "HU",
       "dashboard": "https://vmi2909834.contaboserver.net/xlxd/",
       "description": "YSF Balaton",
@@ -5199,6 +5228,21 @@
       "network": "ysf",
       "source": "dvref",
       "sponsor": "F5KAV Club"
+    },
+    {
+      "country": "ES",
+      "description": "EA3IGD Spain",
+      "dial": {
+        "host": "93.176.172.190",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "02143",
+      "license": "CC-BY-4.0",
+      "name": "SpainCAT",
+      "network": "ysf",
+      "source": "dvref",
+      "sponsor": "EA3IGD"
     },
     {
       "country": "ES",
@@ -7036,6 +7080,21 @@
       "sponsor": "IZ2BKS"
     },
     {
+      "country": "CN",
+      "dashboard": "http://82.157.141.121:8080/dashboard?protocol=ysf",
+      "description": "China YSF 9829",
+      "dial": {
+        "host": "82.157.141.121",
+        "kind": "ysf",
+        "port": 42000
+      },
+      "id": "09829",
+      "license": "CC-BY-4.0",
+      "name": "YSF-TG9829",
+      "network": "ysf",
+      "source": "dvref"
+    },
+    {
       "country": "DE",
       "dashboard": "https://xlx-owl.de/",
       "description": "URF508",
@@ -8757,6 +8816,7 @@
     {
       "country": "CN",
       "dashboard": "http://222.134.74.2",
+      "description": "China C4FM",
       "dial": {
         "host": "222.134.74.2",
         "kind": "ysf",
@@ -27255,7 +27315,6 @@
     },
     {
       "country": "IT",
-      "description": "-",
       "dial": {
         "host": "81.56.72.184",
         "kind": "ysf",

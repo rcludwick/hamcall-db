@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 193,
-  "generated": "2027-01-01",
+  "count": 194,
+  "generated": "2027-01-02",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -412,6 +412,25 @@
       "id": "M17-077",
       "license": "CC-BY-4.0",
       "name": "IT-HAM",
+      "network": "m17",
+      "source": "dvref"
+    },
+    {
+      "country": "IT",
+      "dashboard": "https://ysf.iq5qd.it/m17/",
+      "dial": {
+        "callsign": "M17-079",
+        "host": "ysf.iq5qd.it",
+        "kind": "m17",
+        "modules": [
+          "A",
+          "B"
+        ],
+        "port": 17000
+      },
+      "id": "M17-079",
+      "license": "CC-BY-4.0",
+      "name": "IT-SMAM",
       "network": "m17",
       "source": "dvref"
     },

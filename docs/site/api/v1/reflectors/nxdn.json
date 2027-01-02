@@ -2,8 +2,8 @@
   "api_version": "v1",
   "attribution": "Reflector data provided by DVRef \u2014 https://dvref.com/",
   "client_refresh_days": 7,
-  "count": 501,
-  "generated": "2027-01-01",
+  "count": 503,
+  "generated": "2027-01-02",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "modifications": "Reformatted from the upstream source into hamcall-db's common reflector JSON schema. Field names and structure differ from upstream. Email addresses have been removed from the free-text fields (name, sponsor, description) and replaced with '[email removed]'; values are otherwise unmodified.",
@@ -717,6 +717,22 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "VK3JED"
+    },
+    {
+      "country": "ES",
+      "dashboard": "https://nxdn.radioaficionats.com",
+      "description": "<p>Reflector NXDN CATALANA - Xarxa Catalana Digital</p>",
+      "dial": {
+        "host": "87.106.80.210",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "1714",
+      "license": "CC-BY-4.0",
+      "name": "NXDN Reflector CATALANA (Xarxa Catalana Digital)",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "EA3HKB"
     },
     {
       "country": "GB",
@@ -2392,6 +2408,21 @@
       "network": "nxdn",
       "source": "dvref",
       "sponsor": "YL3IM"
+    },
+    {
+      "country": "US",
+      "description": "<p>North America Communications Network &mdash; Native NXDN TG25. Operated by K2ESF. Dedicated NXDN reflector with planned automated weather reports and severe weather alerts</p>",
+      "dial": {
+        "host": "146.12.36.252",
+        "kind": "nxdn",
+        "port": 41400
+      },
+      "id": "25",
+      "license": "CC-BY-4.0",
+      "name": "North America Native NXDN",
+      "network": "nxdn",
+      "source": "dvref",
+      "sponsor": "K2ESF"
     },
     {
       "country": "US",
